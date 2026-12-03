@@ -15,18 +15,48 @@
 #show math.equation.where(block: true): set block(above: 0.7em, below: 0.75em)
 
 #let pale = rgb("#eaf2fe")
-#let border = rgb("#bccfea")
+#let table-border = rgb("#62758d")
 #let blue = rgb("#4472a8")
 
+#let note-box(title, body) = block(
+  width: 100%,
+  breakable: false,
+  fill: pale,
+  stroke: (left: 1.6pt + blue),
+  inset: (x: 9pt, y: 6pt),
+  above: 0.7em,
+  below: 0.7em,
+)[#strong[#title.] #body]
+
+// Fit the image inside both limits without cropping or reserving empty space.
+#let lesson-image(path, alt: none, max-height: 100mm) = layout(area => {
+  let by-height = image(path, alt: alt, height: max-height)
+  if measure(by-height).width <= area.width {
+    by-height
+  } else {
+    image(path, alt: alt, width: area.width)
+  }
+})
+
+#let image-row(..panels) = {
+  let cells = panels.pos()
+  block(breakable: false, grid(
+    columns: (1fr,) * cells.len(),
+    column-gutter: 5mm,
+    align: center + horizon,
+    ..cells,
+  ))
+}
+
 #show figure.caption: set text(size: 9pt)
-#show table: set table(stroke: (x, y) => (bottom: 0.5pt + border), inset: (x: 7pt, y: 5pt))
+#show table: set table(stroke: 0.65pt + table-border, inset: (x: 7pt, y: 5pt))
 
 = Introduction to digital forensics and biometrics
 <introduction-to-digital-forensics-and-biometrics>
 == What is digital forensics?
 <what-is-digital-forensics>
-#quote(block: true)[
-\[!info\] Definition --- Digital forensics Digital forensics applies scientific methods to identify, collect, examine and analyse data while preserving information integrity and maintaining a strict chain of custody.
+#note-box([Definition --- Digital forensics])[
+Digital forensics applies scientific methods to identify, collect, examine and analyse data while preserving information integrity and maintaining a strict chain of custody.
 ]
 
 - #strong[Integrity] means preserving the evidence against alteration.
@@ -40,16 +70,17 @@ Organisations depend on large amounts of valuable data. When data are damaged, s
 
 Cybercrime cost projections show the economic scale, though they do not capture every consequence for the people affected.
 
-#figure(image("Lesson 1/Pics/lecture01-p15-cybercrime-projection.png", alt: "Projected cybercrime costs from 2020 to 2031"),
-  caption: [
-    Projected cybercrime costs from 2020 to 2031
-  ]
-)
-
-#figure(image("Lesson 1/Pics/lecture01-p15-economic-scale-comparison.png", alt: "Projected 2026 national GDP values alongside a cybercrime cost estimate, in trillions of dollars"),
-  caption: [
-    Projected 2026 national GDP values alongside a cybercrime cost estimate, in trillions of dollars
-  ]
+#image-row(
+  figure(lesson-image("Lesson 1/Pics/lecture01-p15-cybercrime-projection.png", alt: "Projected cybercrime costs from 2020 to 2031"),
+    caption: [
+      Projected cybercrime costs from 2020 to 2031
+    ]
+  ),
+  figure(lesson-image("Lesson 1/Pics/lecture01-p15-economic-scale-comparison.png", alt: "Projected 2026 national GDP values alongside a cybercrime cost estimate, in trillions of dollars"),
+    caption: [
+      Projected 2026 national GDP values alongside a cybercrime cost estimate, in trillions of dollars
+    ]
+  ),
 )
 
 The GDP comparison is only a way to show scale: cybercrime costs are not a country's GDP. Affected sectors include critical infrastructure, banking, telecommunications, technology, chemicals, energy and transport.
@@ -140,7 +171,7 @@ Forensic traces may be accidental, partial or deliberately obscured. Report conc
 
 Digital forensics initially focused heavily on computer storage, including hidden or deleted files. Its scope now includes many interconnected domains:
 
-#figure(image("Lesson 1/Pics/lecture01-p20-digital-forensics-domains.png", alt: "Digital forensics domains: computer, network, cloud, AI, OSINT, mobile, multimedia, social media, automotive/GPS and IoT"),
+#figure(lesson-image("Lesson 1/Pics/lecture01-p20-digital-forensics-domains.png", alt: "Digital forensics domains: computer, network, cloud, AI, OSINT, mobile, multimedia, social media, automotive/GPS and IoT"),
   caption: [
     Digital forensics domains: computer, network, cloud, AI, OSINT, mobile, multimedia, social media, automotive/GPS and IoT
   ]
@@ -155,7 +186,7 @@ Biometric traits fall into two broad groups:
 - #strong[Physiological:] characteristics of the body, such as fingerprints, face, hand, eyes, DNA and anthropometric measurements.
 - #strong[Behavioral:] characteristics of actions, such as voice, signature, gait, keystroke dynamics and social interactions.
 
-#figure(image("Lesson 1/Pics/lecture01-p21-biometric-traits.png", alt: "Original classification of physiological and behavioral biometric traits"),
+#figure(lesson-image("Lesson 1/Pics/lecture01-p21-biometric-traits.png", alt: "Original classification of physiological and behavioral biometric traits"),
   caption: [
     Original classification of physiological and behavioral biometric traits
   ]
@@ -167,7 +198,7 @@ Other physiological signals include heart activity, EEG, muscle activity and ski
 <topics-in-digital-forensics>
 Digital forensics covers evidence handling, disk, network, multimedia and social media analysis, biometric identification, reporting and legal issues. Machine learning and deep learning can help analyze evidence and understand attacks that use these techniques.
 
-#figure(image("Lesson 1/Pics/lecture01-p22-course-roadmap.png", alt: "Digital investigation workflow covering evidence handling, enhancement, analysis, machine learning and explainability"),
+#figure(lesson-image("Lesson 1/Pics/lecture01-p22-course-roadmap.png", alt: "Digital investigation workflow covering evidence handling, enhancement, analysis, machine learning and explainability"),
   caption: [
     Digital investigation workflow covering evidence handling, enhancement, analysis, machine learning and explainability
   ]
@@ -226,7 +257,7 @@ The material is already digital. Converting analogue sources, such as film or ma
 <iso-iec-270372012-memory-devices>
 Covered sources include computer storage, removable media, phones, memory cards, GPS/navigation systems, cameras and CCTV, networked computers and network devices. Connected appliances, smart sensors and other IoT devices may also store relevant information.
 
-#figure(image("Lesson 1/Pics/lecture01-p28-digital-devices-and-peripherals.png", alt: "Digital devices, devices with memory and peripherals, with examples of hardware"),
+#figure(lesson-image("Lesson 1/Pics/lecture01-p28-digital-devices-and-peripherals.png", alt: "Digital devices, devices with memory and peripherals, with examples of hardware"),
   caption: [
     Digital devices, devices with memory and peripherals, with examples of hardware
   ]
@@ -279,7 +310,7 @@ Some recovery procedures can irreversibly alter or destroy a damaged source. Bef
 <roles-in-handling-digital-evidence>
 Suppose an attacker compromises a computer. Its files, storage and current state may reveal what changed and how the attack occurred. Different actors handle this #strong[digital evidence (DE)] at different stages.
 
-#figure(image("Lesson 2/Pics/lecture02-slides-p03-attacker-and-evidence.png", alt: "Compromised computers as potential digital evidence"),
+#figure(lesson-image("Lesson 2/Pics/lecture02-slides-p03-attacker-and-evidence.png", alt: "Compromised computers as potential digital evidence"),
   caption: [
     Compromised computers as potential digital evidence
   ]
@@ -289,7 +320,7 @@ Suppose an attacker compromises a computer. Its files, storage and current state
 <incident-response-specialist-irs>
 The #strong[IRS] first responds to the incident, limits damage and alerts the appropriate authorities. This may be a system administrator or emergency responder, rather than an investigator appointed to handle evidence. Incident containment can alter evidence, so the IRS must record actions and communicate them to investigators.
 
-#figure(image("Lesson 2/Pics/lecture02-slides-p04-incident-response.png", alt: "Incident response precedes the appointed forensic intervention"),
+#figure(lesson-image("Lesson 2/Pics/lecture02-slides-p04-incident-response.png", alt: "Incident response precedes the appointed forensic intervention"),
   caption: [
     Incident response precedes the appointed forensic intervention
   ]
@@ -299,7 +330,7 @@ The #strong[IRS] first responds to the incident, limits damage and alerts the ap
 <digital-evidence-first-responder-defr>
 The #strong[DEFR] is an authorised, trained operator appointed to intervene on the scene. The DEFR identifies evidence, isolates devices, seizes equipment or acquires data, and consults the IRS about what happened.
 
-#figure(image("Lesson 2/Pics/lecture02-slides-p05-first-responder.png", alt: "An authority appoints the DEFR, who interacts with the incident responders"),
+#figure(lesson-image("Lesson 2/Pics/lecture02-slides-p05-first-responder.png", alt: "An authority appoints the DEFR, who interacts with the incident responders"),
   caption: [
     An authority appoints the DEFR, who interacts with the incident responders
   ]
@@ -309,7 +340,7 @@ The #strong[DEFR] is an authorised, trained operator appointed to intervene on t
 <digital-evidence-specialist-and-forensic-lab-manager>
 The #strong[DES] has specialist technical competence, for example in operating systems and network acquisition. Specialists can assist on the scene or analyse acquired evidence in the laboratory. The #strong[FLM] manages laboratory activities, where analysis supports conclusions.
 
-#figure(image("Lesson 2/Pics/lecture02-slides-p06-evidence-to-laboratory.png", alt: "Evidence passes from the first responder to the forensic laboratory and specialists"),
+#figure(lesson-image("Lesson 2/Pics/lecture02-slides-p06-evidence-to-laboratory.png", alt: "Evidence passes from the first responder to the forensic laboratory and specialists"),
   caption: [
     Evidence passes from the first responder to the forensic laboratory and specialists
   ]
@@ -361,8 +392,8 @@ Acquire relevant information within the authorised scope. Unrelated information 
 <identification-volatile-data>
 Evidence has both a #strong[physical component]---the device---and #strong[logical content]---its data. Identify relevant sources and prioritise information at risk of disappearing.
 
-#quote(block: true)[
-\[!info\] Definition --- Volatile data Data in temporary memory, such as RAM, that may be lost when power is removed or the system restarts. Examples include running processes, open connections and current system state.
+#note-box([Definition --- Volatile data])[
+Data in temporary memory, such as RAM, that may be lost when power is removed or the system restarts. Examples include running processes, open connections and current system state.
 ]
 
 Also identify sources difficult to locate or access: remote/cloud storage, geographically dispersed systems, very small memory cards and embedded IoT storage. Map peripherals and communications, including past communications, even if the device is currently disconnected.
@@ -395,7 +426,7 @@ The order depends on the system. For example, local writes may change quickly wh
 <identification-procedure>
 First decide whether to collect the physical device or acquire its data on the scene. Then determine whether it is switched on or off: these choices lead to different procedures.
 
-#figure(image("Lesson 2/Pics/lecture02-slides-p15-identification-decisions.png", alt: "Decision tree for collection or acquisition of powered-on and powered-off devices"),
+#figure(lesson-image("Lesson 2/Pics/lecture02-slides-p15-identification-decisions.png", alt: "Decision tree for collection or acquisition of powered-on and powered-off devices"),
   caption: [
     Decision tree for collection or acquisition of powered-on and powered-off devices
   ]
@@ -429,7 +460,7 @@ These describe different dimensions: #emph[live] concerns operating state; #emph
 
 Disconnect power if abrupt power loss can preserve the relevant data. Consider a standard shutdown if abrupt power loss could damage them. A normal shutdown performs writes and changes system state, so assess and document the choice.
 
-#figure(image("Lesson 2/Pics/lecture02-notes-p11-switched-on-collection.png", alt: "Collection procedure for switched-on devices"),
+#figure(lesson-image("Lesson 2/Pics/lecture02-notes-p11-switched-on-collection.png", alt: "Collection procedure for switched-on devices"),
   caption: [
     Collection procedure for switched-on devices
   ]
@@ -439,7 +470,7 @@ Disconnect power if abrupt power loss can preserve the relevant data. Consider a
 <collection-switched-off-devices>
 Verify that the device is off. Disconnect power and remove any battery. Remove storage where appropriate, label it and record its type, vendor, serial number, part number and capacity. Package it safely and retain its accessories. Acquire and hash the data on site or in the lab.
 
-#figure(image("Lesson 2/Pics/lecture02-notes-p12-switched-off-collection.png", alt: "Collection procedure for switched-off devices"),
+#figure(lesson-image("Lesson 2/Pics/lecture02-notes-p12-switched-off-collection.png", alt: "Collection procedure for switched-off devices"),
   caption: [
     Collection procedure for switched-off devices
   ]
@@ -447,7 +478,7 @@ Verify that the device is off. Disconnect power and remove any battery. Remove s
 
 == Case examples
 <case-examples>
-#figure(image("Lesson 2/Pics/lecture02-slides-p22-acquisition-scenes.png", alt: "Four acquisition contexts: compromised computers, personal equipment and camera, server infrastructure, and medical data"),
+#figure(lesson-image("Lesson 2/Pics/lecture02-slides-p22-acquisition-scenes.png", alt: "Four acquisition contexts: compromised computers, personal equipment and camera, server infrastructure, and medical data"),
   caption: [
     Four acquisition contexts: compromised computers, personal equipment and camera, server infrastructure, and medical data
   ]
@@ -519,7 +550,7 @@ Acquire the visible content promptly because a defamatory post may disappear bef
 <example-of-live-acquisition-of-a-post>
 Download available content and document its presentation with screenshots or printouts. The credibility of the capture also depends on the #strong[computer, user and network]: malware, human error or network redirection can affect what is recorded.
 
-#figure(image("Lesson 2/Pics/lecture02-slides-p28-computer-user-network.png", alt: "Computer, user and network as parts of the online acquisition environment"),
+#figure(lesson-image("Lesson 2/Pics/lecture02-slides-p28-computer-user-network.png", alt: "Computer, user and network as parts of the online acquisition environment"),
   caption: [
     Computer, user and network as parts of the online acquisition environment
   ]
@@ -531,7 +562,7 @@ Document the acquisition environment with a live operating system, video of the 
 <how-to-ensure-authenticity>
 Compute a digest at acquisition and compare it later to detect changes.
 
-#figure(image("Lesson 2/Pics/lecture02-slides-p29-hash-digest.png", alt: "A message is mapped to an MD5 digest"),
+#figure(lesson-image("Lesson 2/Pics/lecture02-slides-p29-hash-digest.png", alt: "A message is mapped to an MD5 digest"),
   caption: [
     A message is mapped to an MD5 digest
   ]
@@ -545,8 +576,8 @@ Changing $56$ to $57$ gives $429$, hence $d = 9$: the alteration is detected. Bu
 
 === Hash functions
 <hash-functions>
-#quote(block: true)[
-\[!info\] Definition --- Hash and digest A hash function maps a variable-length bit string $f$ to a fixed-length digest $d = H\(f\)$ of $n$ bits.
+#note-box([Definition --- Hash and digest])[
+A hash function maps a variable-length bit string $f$ to a fixed-length digest $d = H\(f\)$ of $n$ bits.
 ]
 
 $ H : { 0\,1 }^(*) arrow.r { 0\,1 }^n . $
@@ -592,7 +623,7 @@ A digest can be compared with the hashes of guesses or known inputs. Success dep
 
 Two executables can share the same MD5 digest and behave differently. In this example, `hello.exe` prints a greeting and `erase.exe` displays a simulated deletion message.
 
-#figure(image("Lesson 2/Pics/lecture02-slides-p32-md5-executable-collision.png", alt: "Two different executable programs sharing the same MD5 digest"),
+#figure(lesson-image("Lesson 2/Pics/lecture02-slides-p32-md5-executable-collision.png", alt: "Two different executable programs sharing the same MD5 digest"),
   caption: [
     Two different executable programs sharing the same MD5 digest
   ]
@@ -602,7 +633,7 @@ Two executables can share the same MD5 digest and behave differently. In this ex
 <collision-attacks>
 An attacker may deliberately construct different files with the same digest, undermining a comparison based only on that hash.
 
-#figure(image("Lesson 2/Pics/lecture02-slides-p33-collision-attack.png", alt: "Ordinary different digests contrasted with a deliberately constructed collision"),
+#figure(lesson-image("Lesson 2/Pics/lecture02-slides-p33-collision-attack.png", alt: "Ordinary different digests contrasted with a deliberately constructed collision"),
   caption: [
     Ordinary different digests contrasted with a deliberately constructed collision
   ]
@@ -629,7 +660,7 @@ An attacker may deliberately construct different files with the same digest, und
 
 The last four belong to SHA-2. Larger digests provide a larger output space, but algorithm design and known attacks also matter.
 
-#figure(image("Lesson 2/Pics/lecture02-slides-p34-digest-lengths.png", alt: "Original table showing different digest lengths for the same input"),
+#figure(lesson-image("Lesson 2/Pics/lecture02-slides-p34-digest-lengths.png", alt: "Original table showing different digest lengths for the same input"),
   caption: [
     Original table showing different digest lengths for the same input
   ]
@@ -639,7 +670,7 @@ The last four belong to SHA-2. Larger digests provide a larger output space, but
 <limits-of-cryptographic-security>
 The 2017 SHA-1 collision demonstration showed that a collision could be computed more cheaply than a brute-force search. The figure gives a historical comparison with MD5 and SHA-1 brute force.
 
-#figure(image("Lesson 2/Pics/lecture02-slides-p35-collision-cost-comparison.png", alt: "Historical comparison of collision attack computational costs"),
+#figure(lesson-image("Lesson 2/Pics/lecture02-slides-p35-collision-cost-comparison.png", alt: "Historical comparison of collision attack computational costs"),
   caption: [
     Historical comparison of collision attack computational costs
   ]
@@ -716,7 +747,7 @@ Commercial, free and open-source tools are available. Open-source tools can help
 <memory-space-on-a-device>
 Traditional HDDs store information along tracks, subdivided into sectors. Filesystems allocate space in #strong[clusters], or allocation units, grouping sectors for efficient management.
 
-#figure(image("Lesson 3/Pics/lecture03-p07-disk-geometry.png", alt: "Disk geometry: track, geometrical sector, track sector and cluster"),
+#figure(lesson-image("Lesson 3/Pics/lecture03-p07-disk-geometry.png", alt: "Disk geometry: track, geometrical sector, track sector and cluster"),
   caption: [
     Disk geometry: track, geometrical sector, track sector and cluster
   ]
@@ -743,7 +774,7 @@ $ ⌈9 / 4⌉ = 3 upright(" clusters")\,#h(2em) 3 dot.op 4 = 12 upright(" KB all
 
 The last 3 KB remain assigned to the file's cluster and cannot be allocated to another file.
 
-#figure(image("Lesson 3/Pics/lecture03-p07-file-slack.png", alt: "A file occupies two complete allocation units and part of the third, leaving slack"),
+#figure(lesson-image("Lesson 3/Pics/lecture03-p07-file-slack.png", alt: "A file occupies two complete allocation units and part of the third, leaving slack"),
   caption: [
     A file occupies two complete allocation units and part of the third, leaving slack
   ]
@@ -753,7 +784,7 @@ The last 3 KB remain assigned to the file's cluster and cannot be allocated to a
 <example-on-a-sheet>
 Imagine each row as an allocation unit and each sentence as a file that must begin on a new row. If a sentence ends halfway through a row, its unused remainder illustrates slack.
 
-#figure(image("Lesson 3/Pics/lecture03-p08-allocation-sheet.png", alt: "Original sheet analogy for allocating sentences to rows"),
+#figure(lesson-image("Lesson 3/Pics/lecture03-p08-allocation-sheet.png", alt: "Original sheet analogy for allocating sentences to rows"),
   caption: [
     Original sheet analogy for allocating sentences to rows
   ]
@@ -765,7 +796,7 @@ Deleting a file generally removes or updates its filesystem references and frees
 
 In the example, #strong[file A is 12 KB] and occupies three 4 KB clusters without slack. Delete A and write #strong[file B of 9 KB] in the same allocation: B overwrites 9 KB, while the remaining #strong[3 KB may retain A's data]. Complete overwrite destroys those remnants; partial overwrite may leave useful fragments.
 
-#figure(image("Lesson 3/Pics/lecture03-p09-partial-overwrite.png", alt: "File B overwrites part of file A’s former allocation, leaving an old-data remnant"),
+#figure(lesson-image("Lesson 3/Pics/lecture03-p09-partial-overwrite.png", alt: "File B overwrites part of file A’s former allocation, leaving an old-data remnant"),
   caption: [
     File B overwrites part of file A's former allocation, leaving an old-data remnant
   ]
@@ -779,7 +810,7 @@ A #strong[G-list] (#emph[grown defect list]) tracks sectors that developed defec
 <example-on-a-sheet-1>
 Removing a sentence's index does not erase the writing. A replacement sentence overwrites only the space it uses, leaving parts of the old text. Smaller allocation units reduce potential slack, at the cost of different management overheads.
 
-#figure(image("Lesson 3/Pics/lecture03-p10-overwritten-sheet.png", alt: "Original annotated sheet showing indexes, overwritten writing and surviving text"),
+#figure(lesson-image("Lesson 3/Pics/lecture03-p10-overwritten-sheet.png", alt: "Original annotated sheet showing indexes, overwritten writing and surviving text"),
   caption: [
     Original annotated sheet showing indexes, overwritten writing and surviving text
   ]
@@ -836,8 +867,8 @@ Moving a file to a trash directory is different from removing its references. On
 
 == Data carving
 <data-carving>
-#quote(block: true)[
-\[!info\] Definition --- Data carving Extracting files or fragments from a larger byte stream using content patterns and structural information, without relying on filesystem indexes.
+#note-box([Definition --- Data carving])[
+Extracting files or fragments from a larger byte stream using content patterns and structural information, without relying on filesystem indexes.
 ]
 
 A #strong[magic number] is a characteristic byte pattern indicating a format. Filename extensions alone are insufficient.
@@ -894,7 +925,7 @@ foremost -s 10000 -t ole,jpg -i image.dd -o recovered-after-skip
 <foremost-audit.txt-file>
 The audit records the invocation, input length, output directory, configuration, recovered types, sizes and offsets.
 
-#figure(image("Lesson 3/Pics/lecture03-p18-foremost-audit.png", alt: "Foremost audit showing a mismatch between the filename and byte offset"),
+#figure(lesson-image("Lesson 3/Pics/lecture03-p18-foremost-audit.png", alt: "Foremost audit showing a mismatch between the filename and byte offset"),
   caption: [
     Foremost audit showing a mismatch between the filename and byte offset
   ]
@@ -916,7 +947,7 @@ To inspect the reported offset on a working image:
 xxd -s 312832 -l 512 image.dd
 ```
 
-#figure(image("Lesson 3/Pics/lecture03-p18-jpeg-hexdump.png", alt: "Original hexadecimal dump showing FF D8 and JFIF at byte offset 0x4C600"),
+#figure(lesson-image("Lesson 3/Pics/lecture03-p18-jpeg-hexdump.png", alt: "Original hexadecimal dump showing FF D8 and JFIF at byte offset 0x4C600"),
   caption: [
     Original hexadecimal dump showing FF D8 and JFIF at byte offset 0x4C600
   ]
@@ -992,13 +1023,13 @@ The workflow is #strong[identification and collection → acquisition and verifi
 
 It may be printed on a label, the back of the device or beneath a removable battery. On an operating phone, `*#06#` can display it, but interacting with evidence changes its state and must be justified and recorded.
 
-#figure(image("Lesson 3/Pics/lecture03-p25-imei-labels.png", alt: "Examples of IMEI labels and equipment markings"),
+#figure(lesson-image("Lesson 3/Pics/lecture03-p25-imei-labels.png", alt: "Examples of IMEI labels and equipment markings"),
   caption: [
     Examples of IMEI labels and equipment markings
   ]
 )
 
-#figure(image("Lesson 3/Pics/lecture03-p25-imei-lookup.png", alt: "Original IMEI database example showing device model and allocation information"),
+#figure(lesson-image("Lesson 3/Pics/lecture03-p25-imei-lookup.png", alt: "Original IMEI database example showing device model and allocation information"),
   caption: [
     Original IMEI database example showing device model and allocation information
   ]
@@ -1008,7 +1039,7 @@ It may be printed on a label, the back of the device or beneath a removable batt
 
 The #strong[SIM] (Subscriber Identity Module) supports access to the cellular network. Its #strong[ICCID] (Integrated Circuit Card Identification) identifies the card and can be used to look up operator information. The equipment and card identifiers each identify hardware. Attributing use to a person requires further evidence.
 
-#figure(image("Lesson 3/Pics/lecture03-p26-iccid-lookup.png", alt: "Original ICCID lookup example returning operator and network information"),
+#figure(lesson-image("Lesson 3/Pics/lecture03-p26-iccid-lookup.png", alt: "Original ICCID lookup example returning operator and network information"),
   caption: [
     Original ICCID lookup example returning operator and network information
   ]
@@ -1024,7 +1055,7 @@ If on, document the displayed information and, where possible, compare device ti
 
 Avoid browsing menus or opening messages. Preserve power where appropriate while isolating Bluetooth, Wi-Fi and cellular connections. GPS reception can also affect recorded location state.
 
-#figure(image("Lesson 3/Pics/lecture03-p28-radio-isolation.png", alt: "Original comparison of jamming, Faraday shielding and airplane mode"),
+#figure(lesson-image("Lesson 3/Pics/lecture03-p28-radio-isolation.png", alt: "Original comparison of jamming, Faraday shielding and airplane mode"),
   caption: [
     Original comparison of jamming, Faraday shielding and airplane mode
   ]
@@ -1105,8 +1136,8 @@ Commercial suites include #strong[Cellebrite, Magnet AXIOM and Oxygen]. Open-sou
 <network-forensics>
 === Introduction to network forensics
 <introduction-to-network-forensics>
-#quote(block: true)[
-\[!info\] Definition --- Network forensics Monitoring and analysing network traffic to gather information, compile evidence and detect intrusions.
+#note-box([Definition --- Network forensics])[
+Monitoring and analysing network traffic to gather information, compile evidence and detect intrusions.
 ]
 
 Network evidence is often #strong[volatile] and #strong[not comprehensively logged]. Once communication ends, uncaptured information may be lost. Recording everything requires storage and processing resources that can conflict with real-time service requirements.
@@ -1148,7 +1179,7 @@ Isolation helps preserve evidence. Incident response can begin as soon as the in
 <osi-stack-structure>
 The #strong[OSI model] describes seven layers of communication. Peer layers interact logically, while data pass through the local stack and physical medium.
 
-#figure(image("Lesson 4/Pics/lecture04-p06-osi-stack.png", alt: "Original seven-layer OSI overview and associated information types"),
+#figure(lesson-image("Lesson 4/Pics/lecture04-p06-osi-stack.png", alt: "Original seven-layer OSI overview and associated information types"),
   caption: [
     Original seven-layer OSI overview and associated information types
   ]
@@ -1211,7 +1242,7 @@ Selective capture saves storage but excludes data that cannot be recovered later
 <example-traffic-analysis-on-encrypted-channels>
 A phone communicates through an access point while another device captures the observable traffic. Encrypted payloads remain unreadable, but #strong[packet-length statistics can reveal application-related patterns].
 
-#figure(image("Lesson 4/Pics/lecture04-p09-encrypted-traffic-capture.png", alt: "Capturing observable traffic between a mobile device and the network"),
+#figure(lesson-image("Lesson 4/Pics/lecture04-p09-encrypted-traffic-capture.png", alt: "Capturing observable traffic between a mobile device and the network"),
   caption: [
     Capturing observable traffic between a mobile device and the network
   ]
@@ -1219,7 +1250,7 @@ A phone communicates through an access point while another device captures the o
 
 The historical Facebook/Twitter example represents each stream by its #strong[average packet length] and #strong[variance]. Different activity patterns produce distinguishable groups in the illustrated dataset.
 
-#figure(image("Lesson 4/Pics/lecture04-p09-application-traffic-statistics.png", alt: "Mean packet length versus variance for traffic associated with several applications"),
+#figure(lesson-image("Lesson 4/Pics/lecture04-p09-application-traffic-statistics.png", alt: "Mean packet length versus variance for traffic associated with several applications"),
   caption: [
     Mean packet length versus variance for traffic associated with several applications
   ]
@@ -1231,13 +1262,13 @@ Packet statistics can also help infer which video is being viewed. Classificatio
 <video-surveillance-streaming>
 The same idea applies to an encrypted Wi-Fi camera stream. Movement changes visual content and can change the encoded traffic pattern. An observer may infer presence or movement without seeing the decrypted video.
 
-#figure(image("Lesson 4/Pics/lecture04-p09-surveillance-side-channel.png", alt: "Encrypted surveillance traffic as a side channel for inferring activity"),
+#figure(lesson-image("Lesson 4/Pics/lecture04-p09-surveillance-side-channel.png", alt: "Encrypted surveillance traffic as a side channel for inferring activity"),
   caption: [
     Encrypted surveillance traffic as a side channel for inferring activity
   ]
 )
 
-#figure(image("Lesson 4/Pics/lecture04-p10-surveillance-scene.png", alt: "Original simulated scene used to illustrate motion relative to the camera"),
+#figure(lesson-image("Lesson 4/Pics/lecture04-p10-surveillance-scene.png", alt: "Original simulated scene used to illustrate motion relative to the camera"),
   caption: [
     Original simulated scene used to illustrate motion relative to the camera
   ]
@@ -1245,22 +1276,22 @@ The same idea applies to an encrypted Wi-Fi camera stream. Movement changes visu
 
 The examples retain three distinct patterns:
 
-#figure(image("Lesson 4/Pics/lecture04-p10-approaching-camera.png", alt: "Approaching the camera: the illustrated packet-length trend increases"),
-  caption: [
-    Approaching the camera: the illustrated packet-length trend increases
-  ]
-)
-
-#figure(image("Lesson 4/Pics/lecture04-p10-lateral-motion.png", alt: "Lateral motion: a different packet-length pattern is observed"),
-  caption: [
-    Lateral motion: a different packet-length pattern is observed
-  ]
-)
-
-#figure(image("Lesson 4/Pics/lecture04-p10-moving-away.png", alt: "Moving away from the camera: the illustrated packet-length trend decreases"),
-  caption: [
-    Moving away from the camera: the illustrated packet-length trend decreases
-  ]
+#image-row(
+  figure(lesson-image("Lesson 4/Pics/lecture04-p10-approaching-camera.png", alt: "Approaching the camera: the illustrated packet-length trend increases"),
+    caption: [
+      Approaching the camera: the illustrated packet-length trend increases
+    ]
+  ),
+  figure(lesson-image("Lesson 4/Pics/lecture04-p10-lateral-motion.png", alt: "Lateral motion: a different packet-length pattern is observed"),
+    caption: [
+      Lateral motion: a different packet-length pattern is observed
+    ]
+  ),
+  figure(lesson-image("Lesson 4/Pics/lecture04-p10-moving-away.png", alt: "Moving away from the camera: the illustrated packet-length trend decreases"),
+    caption: [
+      Moving away from the camera: the illustrated packet-length trend decreases
+    ]
+  ),
 )
 
 The model was trained on a CGI reconstruction and applied to a real scene. A known layout and constrained movement in a corridor help interpretation. Camera motion and multiple nearby people make inference harder.
@@ -1271,7 +1302,7 @@ Wireless sensing can also infer movement from changes in radio propagation. The 
 <ethernet>
 Ethernet operates at the #strong[data-link layer] and carries #strong[frames]. Source and destination #strong[MAC addresses are 48 bits], or 6 bytes. A frame also includes payload and an error-checking #strong[Frame Check Sequence (FCS)].
 
-#figure(image("Lesson 4/Pics/lecture04-p13-ethernet-frame-formats.png", alt: "Original Ethernet II and IEEE 802.3 frame diagrams, including address and control fields"),
+#figure(lesson-image("Lesson 4/Pics/lecture04-p13-ethernet-frame-formats.png", alt: "Original Ethernet II and IEEE 802.3 frame diagrams, including address and control fields"),
   caption: [
     Original Ethernet II and IEEE 802.3 frame diagrams, including address and control fields
   ]
@@ -1279,7 +1310,7 @@ Ethernet operates at the #strong[data-link layer] and carries #strong[frames]. S
 
 In #strong[shared Ethernet], devices share a medium. A transmitted frame reaches the segment's devices; a normal NIC accepts relevant destination frames and ignores unrelated unicast traffic. Simultaneous transmissions can collide and require retransmission.
 
-#figure(image("Lesson 4/Pics/lecture04-p13-shared-ethernet.png", alt: "Shared Ethernet bus connecting multiple computers"),
+#figure(lesson-image("Lesson 4/Pics/lecture04-p13-shared-ethernet.png", alt: "Shared Ethernet bus connecting multiple computers"),
   caption: [
     Shared Ethernet bus connecting multiple computers
   ]
@@ -1287,7 +1318,7 @@ In #strong[shared Ethernet], devices share a medium. A transmitted frame reaches
 
 #strong[Switched Ethernet] forwards known unicast frames towards the relevant port rather than every port. Separate links improve efficiency; full-duplex links avoid the shared-medium collision problem. Repeaters/hubs repeat signals, while bridges/switches perform selective forwarding.
 
-#figure(image("Lesson 4/Pics/lecture04-p13-switched-ethernet.png", alt: "Switched Ethernet: traffic follows the links towards the destination"),
+#figure(lesson-image("Lesson 4/Pics/lecture04-p13-switched-ethernet.png", alt: "Switched Ethernet: traffic follows the links towards the destination"),
   caption: [
     Switched Ethernet: traffic follows the links towards the destination
   ]
@@ -1304,7 +1335,7 @@ A #strong[MAC address] identifies an interface for local frame delivery; an #str
 + The target replies; the learned mapping is cached.
 + The sender can address the Ethernet frame appropriately.
 
-#figure(image("Lesson 4/Pics/lecture04-p16-arp-resolution.png", alt: "Original ARP request/reply and cache-update sequence"),
+#figure(lesson-image("Lesson 4/Pics/lecture04-p16-arp-resolution.png", alt: "Original ARP request/reply and cache-update sequence"),
   caption: [
     Original ARP request/reply and cache-update sequence
   ]
@@ -1359,7 +1390,7 @@ Protect ARP associations and apply switch and gateway controls against redirecti
 
 Use authenticated encrypted communications to protect content, while recognising that metadata can remain observable. Unexpected address mappings are investigation leads; they must be interpreted in the network's configuration and DHCP context.
 
-#figure(image("Lesson 4/Pics/lecture04-p19-passive-active-mitm.png", alt: "Original comparison of passive interception and active modification in a MITM position"),
+#figure(lesson-image("Lesson 4/Pics/lecture04-p19-passive-active-mitm.png", alt: "Original comparison of passive interception and active modification in a MITM position"),
   caption: [
     Original comparison of passive interception and active modification in a MITM position
   ]
@@ -1376,7 +1407,7 @@ Network evidence includes packet captures, live router state, server logs and wi
 <pcap-files>
 Classic #strong[PCAP] stores captured packets. A global header appears once, followed by a header and the captured bytes for each packet.
 
-#figure(image("Lesson 5/Pics/lecture05-p03-pcap-record-layout.png", alt: "Classic PCAP layout showing one global header followed by packet headers and data"),
+#figure(lesson-image("Lesson 5/Pics/lecture05-p03-pcap-record-layout.png", alt: "Classic PCAP layout showing one global header followed by packet headers and data"),
   caption: [
     Classic PCAP layout showing one global header followed by packet headers and data
   ]
@@ -1391,7 +1422,7 @@ A derived CSV can group packets into flows. The example records the application 
 
 In the example, `[79, -185]` represents a 79-byte outgoing packet followed by a 185-byte incoming packet.
 
-#figure(image("Lesson 5/Pics/lecture05-p04-csv-flow-example.png", alt: "Facebook flow table with the signed packet-length column highlighted and the direction convention below"),
+#figure(lesson-image("Lesson 5/Pics/lecture05-p04-csv-flow-example.png", alt: "Facebook flow table with the signed packet-length column highlighted and the direction convention below"),
   caption: [
     Facebook flow table with the signed packet-length column highlighted and the direction convention below
   ]
@@ -1407,7 +1438,7 @@ Trojan spyware operates on a compromised endpoint and can collect communications
 <tcpip-router>
 A router interconnects networks. It uses the destination IP address and its routing table to select a next hop and outgoing interface. Packets between the same endpoints can take different paths when more than one route is available. Routing tables and configurations help explain how traffic was forwarded.
 
-#figure(image("Lesson 5/Pics/lecture05-p07-routes-and-routing-table.png", alt: "Network with several possible paths between two hosts, beside a routing table with destinations, next routers, ports and costs"),
+#figure(lesson-image("Lesson 5/Pics/lecture05-p07-routes-and-routing-table.png", alt: "Network with several possible paths between two hosts, beside a routing table with destinations, next routers, ports and costs"),
   caption: [
     Network with several possible paths between two hosts, beside a routing table with destinations, next routers, ports and costs
   ]
@@ -1419,7 +1450,7 @@ A router interconnects networks. It uses the destination IP address and its rout
 - #strong[Ports.] LAN and WAN ports carry network traffic. Console and auxiliary ports provide administrative access, for example by using a terminal emulator with a local cable or modem.
 - #strong[Modes.] Setup, user, privileged, global configuration and interface configuration. The active mode controls which operations are available.
 
-#figure(image("Lesson 5/Pics/lecture05-p08-router-ports.png", alt: "Router rear panel with serial and Fast Ethernet interfaces marked"),
+#figure(lesson-image("Lesson 5/Pics/lecture05-p08-router-ports.png", alt: "Router rear panel with serial and Fast Ethernet interfaces marked"),
   caption: [
     Router rear panel with serial and Fast Ethernet interfaces marked
   ]
@@ -1607,7 +1638,7 @@ An anomaly-based IDS flags deviations from a normal profile. It can detect unfam
 <traceback-strategies>
 #strong[Traceback] uses network evidence to infer where a packet, flow or transferred file originated. It is useful in distributed denial-of-service investigations and when source IP addresses may be spoofed. A recovered route can identify a likely originating network or terminal. Attributing activity to a person requires additional evidence.
 
-#figure(image("Lesson 6/Pics/lecture06-p03-traceback-path.png", alt: "Traffic path from the source to the victim and traceback along the reverse sequence of routers"),
+#figure(lesson-image("Lesson 6/Pics/lecture06-p03-traceback-path.png", alt: "Traffic path from the source to the victim and traceback along the reverse sequence of routers"),
   caption: [
     Traffic path from the source to the victim and traceback along the reverse sequence of routers
   ]
@@ -1650,7 +1681,7 @@ The Silk Road case illustrates the value of correlating service, financial and e
 <deep-web-applications>
 Tor uses a relay-based anonymity overlay. Freenet and ZeroNet are examples of peer-to-peer publishing systems. ZeroNet uses BitTorrent for distribution and Bitcoin-style cryptography to sign content. #link("https://freenet.org/about/")[Freenet project history] · #link("https://zeronet.io/docs/faq/")[ZeroNet documentation]
 
-#figure(image("Lesson 6/Pics/lecture06-p08-surface-deep-dark-web.png", alt: "Iceberg diagram illustrating examples of surface-web, deep-web and dark-web content"),
+#figure(lesson-image("Lesson 6/Pics/lecture06-p08-surface-deep-dark-web.png", alt: "Iceberg diagram illustrating examples of surface-web, deep-web and dark-web content"),
   caption: [
     Iceberg diagram illustrating examples of surface-web, deep-web and dark-web content
   ]
@@ -1662,16 +1693,17 @@ Tor uses a relay-based anonymity overlay. Freenet and ZeroNet are examples of pe
 <tor-network>
 For a connection to an ordinary website, the Tor client builds a circuit through entry, middle and exit relays. It encrypts outgoing data with a separate key for each relay, as in $K_1\(K_2\(K_3\(upright("DATA")\)\)\)$. Each relay removes its own layer. The entry relay sees the client connection, and the exit relay connects to the destination.
 
-#figure(image("Lesson 6/Pics/lecture06-p09-onion-routing-circuit.png", alt: "Tor circuit with an onion proxy, directory information and three relays leading to an external destination"),
-  caption: [
-    Tor circuit with an onion proxy, directory information and three relays leading to an external destination
-  ]
-)
-
-#figure(image("Lesson 6/Pics/lecture06-p09-onion-encryption-layers.png", alt: "Nested Tor encryption layers labeled by relay key"),
-  caption: [
-    Nested Tor encryption layers labeled by relay key
-  ]
+#image-row(
+  figure(lesson-image("Lesson 6/Pics/lecture06-p09-onion-routing-circuit.png", alt: "Tor circuit with an onion proxy, directory information and three relays leading to an external destination"),
+    caption: [
+      Tor circuit with an onion proxy, directory information and three relays leading to an external destination
+    ]
+  ),
+  figure(lesson-image("Lesson 6/Pics/lecture06-p09-onion-encryption-layers.png", alt: "Nested Tor encryption layers labeled by relay key"),
+    caption: [
+      Nested Tor encryption layers labeled by relay key
+    ]
+  ),
 )
 
 Most Tor cells have a fixed size, which limits what cell length reveals. Fixed-length cells are #strong[512 bytes] on older link versions and #strong[514 bytes] on link protocol version 4 and later. A cell is a unit of the Tor protocol. #link("https://spec.torproject.org/tor-spec/preliminaries.html")[Tor link protocol specification]
@@ -1746,7 +1778,7 @@ Ken is found dead in a shared apartment. The example assumes one culprit among B
 <dempstershafer-theory>
 The #strong[theory of belief functions] combines separate bodies of evidence while allowing each piece to support a set of outcomes. Belief in a claim and belief in its complement can both be zero when all support remains uncommitted.
 
-#figure(image("Lesson 6/Pics/lecture06-p16-sensor-fusion.png", alt: "Measurements from several sources converging in a sensor-fusion diagram"),
+#figure(lesson-image("Lesson 6/Pics/lecture06-p16-sensor-fusion.png", alt: "Measurements from several sources converging in a sensor-fusion diagram"),
   caption: [
     Measurements from several sources converging in a sensor-fusion diagram
   ]
@@ -1847,7 +1879,7 @@ All intersections are nonempty, so $K = 1$. Under the stated encoding, John has 
 <example-fusion-of-multiple-ids>
 On the frame $X = { A\,N }$, sensor 1 assigns $\(0.32\,0.25\,0.43\)$ and sensor 2 assigns $\(0.35\,0.10\,0.55\)$ to ${ A }\,{ N }\,X$, respectively.
 
-#figure(image("Lesson 6/Pics/lecture06-p24-ids-product-table.png", alt: "Products grouped by contribution to attack, normal and uncertainty"),
+#figure(lesson-image("Lesson 6/Pics/lecture06-p24-ids-product-table.png", alt: "Products grouped by contribution to attack, normal and uncertainty"),
   caption: [
     Products grouped by contribution to attack, normal and uncertainty
   ]
@@ -1874,7 +1906,7 @@ Attack has the strongest singleton support. The last row is the mass assigned to
 <example-fusion-of-more-ids>
 Combine the first two sensors and then add each subsequent sensor to the result. The rule is commutative and associative when the sources satisfy its assumptions and each combination is defined.
 
-#figure(image("Lesson 6/Pics/lecture06-p25-six-ids-fusion.png", alt: "Six IDS inputs and the results of combining their evidence sequentially"),
+#figure(lesson-image("Lesson 6/Pics/lecture06-p25-six-ids-fusion.png", alt: "Six IDS inputs and the results of combining their evidence sequentially"),
   caption: [
     Six IDS inputs and the results of combining their evidence sequentially
   ]
@@ -2029,7 +2061,7 @@ Multimedia forensics examines images, videos, and audio to reconstruct their #st
 
 Processing starts inside the acquiring device. Later platforms may resize, recompress, or remove metadata, adding further changes even without deliberate tampering.
 
-#figure(image("Lesson 8/Pics/processing-history.png", alt: "Processing history of multimedia content"),
+#figure(lesson-image("Lesson 8/Pics/processing-history.png", alt: "Processing history of multimedia content"),
   caption: [
     Processing history of multimedia content
   ]
@@ -2069,7 +2101,7 @@ Manipulation predates AI: traditional compositing and modern generative tools ca
 <trace-the-origin-of-a-given-content>
 Viral content produces many edited copies. Compare them to reconstruct a #strong[provenance tree]: the original is the root; derived versions form branches. This helps trace the source, distribution, and sequence of edits.
 
-#figure(image("Lesson 8/Pics/content-provenance.png", alt: "Provenance tree of edited image copies"),
+#figure(lesson-image("Lesson 8/Pics/content-provenance.png", alt: "Provenance tree of edited image copies"),
   caption: [
     Provenance tree of edited image copies
   ]
@@ -2135,7 +2167,7 @@ Higher bit depths, such as 12 or 16 bits, preserve finer intensity differences, 
 <binary-signals>
 Binary images use $I\(x\,y\)in { 0\,1 }$ to represent shape, such as fingerprint ridges or silhouettes for gait analysis. Filtering can clean the image before binarization. Difficult traces may still require grayscale or color information.
 
-#figure(image("Lesson 8/Pics/binary-signals.png", alt: "Fingerprint filtering and binarization; silhouette extraction"),
+#figure(lesson-image("Lesson 8/Pics/binary-signals.png", alt: "Fingerprint filtering and binarization; silhouette extraction"),
   caption: [
     Fingerprint filtering and binarization; silhouette extraction
   ]
@@ -2166,7 +2198,7 @@ A #strong[depth map] $D =\[d\(x\,y\)\]$ stores distance from the camera instead 
 
 Depth supports 3D face/body modelling, pose compensation, and detection of presentation attacks, such as showing a flat photograph to a face-recognition system.
 
-#figure(image("Lesson 8/Pics/depth-maps.png", alt: "Depth maps and corresponding face photographs"),
+#figure(lesson-image("Lesson 8/Pics/depth-maps.png", alt: "Depth maps and corresponding face photographs"),
   caption: [
     Depth maps and corresponding face photographs
   ]
@@ -2204,7 +2236,7 @@ Track one coordinate series per joint. With $J$ joints, positions yield #strong[
 
 Acquire motion with #strong[RGB cameras, depth cameras or IMUs] (accelerometers and gyroscopes). Applications include gait identification, activity recognition and medical movement analysis. Kinect estimates skeleton joints from camera data. Phones and glasses can record motion with built-in sensors.
 
-#figure(image("Lesson 8/Pics/joint-acquisition.png", alt: "From camera images to joint detection and skeleton tracking"),
+#figure(lesson-image("Lesson 8/Pics/joint-acquisition.png", alt: "From camera images to joint detection and skeleton tracking"),
   caption: [
     From camera images to joint detection and skeleton tracking
   ]
@@ -2223,7 +2255,7 @@ $ y\[n\]=\(h * x\)\[n\]= sum_i x\[i\]h\[n - i\]\,#h(2em) y\(t\)= integral_(- oo)
 
 Flip $h$, shift it by $n$, then sum the pointwise products. Each output sample measures the alignment of the input with that flipped template at one shift. When the nonzero samples of the rectangle and ramp are disjoint, the output is zero. It rises as they overlap and falls as they separate.
 
-#figure(image("Lesson 9/Pics/lecture09-p02-convolution-overlap.png", alt: "Input and filter before and after flipping, with sample alignments and convolution output"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p02-convolution-overlap.png", alt: "Input and filter before and after flipping, with sample alignments and convolution output"),
   caption: [
     Input and filter before and after flipping, with sample alignments and convolution output
   ]
@@ -2231,7 +2263,7 @@ Flip $h$, shift it by $n$, then sum the pointwise products. Each output sample m
 
 For two identical rectangular pulses, the overlap length rises and falls linearly, so their convolution is triangular.
 
-#figure(image("Lesson 9/Pics/lecture09-p02-rectangle-convolution.png", alt: "Convolution of two rectangular pulses"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p02-rectangle-convolution.png", alt: "Convolution of two rectangular pulses"),
   caption: [
     Convolution of two rectangular pulses
   ]
@@ -2241,7 +2273,7 @@ For two identical rectangular pulses, the overlap length rises and falls linearl
 <example-1d-signals-audio>
 Let $x_i\(t\)= sin\(2 pi f_i t\)$. The example starts with $f_0 = 440$ Hz and adds $f_1 = 294$ Hz. The sum has a more complex waveform than either tone alone.
 
-#figure(image("Lesson 9/Pics/lecture09-p03-one-and-two-tones.png", alt: "One sinusoid, two individual sinusoids, and their summed waveform"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p03-one-and-two-tones.png", alt: "One sinusoid, two individual sinusoids, and their summed waveform"),
   caption: [
     One sinusoid, two individual sinusoids, and their summed waveform
   ]
@@ -2249,7 +2281,7 @@ Let $x_i\(t\)= sin\(2 pi f_i t\)$. The example starts with $f_0 = 440$ Hz and ad
 
 Add $f_2 = 349$ Hz and $f_3 = 523$ Hz. Compare the equal-weight sum with $0.5 x_0 + 0.2 x_1 + 0.8 x_2 + 0.4 x_3$. Changing the amplitudes changes the waveform while retaining the same component frequencies.
 
-#figure(image("Lesson 9/Pics/lecture09-p04-four-tone-mixtures.png", alt: "Four equal-weight sinusoidal components and the corresponding unequal-weight mixture"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p04-four-tone-mixtures.png", alt: "Four equal-weight sinusoidal components and the corresponding unequal-weight mixture"),
   caption: [
     Four equal-weight sinusoidal components and the corresponding unequal-weight mixture
   ]
@@ -2259,7 +2291,7 @@ Add $f_2 = 349$ Hz and $f_3 = 523$ Hz. Compare the equal-weight sum with $0.5 x_
 <fourier-transform>
 The Fourier transform measures how strongly a signal projects onto sine and cosine components. In the weighted example, a normalized projection onto $x_0$ recovers $0.5$ when the components are orthogonal over the observation interval. The other weights follow from the other projections. The forward kernel is $e^(- j 2 pi f t) = cos\(2 pi f t\)- j sin\(2 pi f t\)$, with $j^2 = - 1$.
 
-#figure(image("Lesson 9/Pics/lecture09-p05-sinusoid-matching.png", alt: "A sinusoid overlaid on the mixed signal to illustrate matching one component"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p05-sinusoid-matching.png", alt: "A sinusoid overlaid on the mixed signal to illustrate matching one component"),
   caption: [
     A sinusoid overlaid on the mixed signal to illustrate matching one component
   ]
@@ -2281,7 +2313,7 @@ Here $k$ is a frequency-bin index. Each coefficient has magnitude $\|X\[k\]\|$ a
 <fourier-properties>
 Linearity preserves sums and scalar weights. A time shift changes phase, modulation shifts the spectrum, and convolution in time becomes multiplication in frequency. The table uses angular frequency $omega$.
 
-#figure(image("Lesson 9/Pics/lecture09-p07-fourier-properties.png", alt: "Original Fourier properties table in the angular-frequency convention"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p07-fourier-properties.png", alt: "Original Fourier properties table in the angular-frequency convention"),
   caption: [
     Original Fourier properties table in the angular-frequency convention
   ]
@@ -2291,7 +2323,7 @@ Linearity preserves sums and scalar weights. A time shift changes phase, modulat
 <fourier-transform-1d-examples>
 For a causal exponential $x\[n\]= alpha^n u\[n\]$, where $u\[n\]$ is the unit step and $\|alpha\|< 1$, the discrete-time spectrum is $X\(e^(j omega)\)= 1\/\(1 - alpha e^(- j omega)\)$. The time plot labels $alpha = 0.9$ and the spectrum formula uses $0.5$, so the panels illustrate different parameter settings.
 
-#figure(image("Lesson 9/Pics/lecture09-p08-exponential-transform.png", alt: "Decaying sequence and example periodic magnitude and phase spectra"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p08-exponential-transform.png", alt: "Decaying sequence and example periodic magnitude and phase spectra"),
   caption: [
     Decaying sequence and example periodic magnitude and phase spectra
   ]
@@ -2310,7 +2342,7 @@ For a causal exponential $x\[n\]= alpha^n u\[n\]$, where $u\[n\]$ is the unit st
   , kind: table
   )
 
-#figure(image("Lesson 9/Pics/lecture09-p08-fourier-transform-pairs.png", alt: "Original sinusoid, Gaussian and rectangular-pulse transform pairs"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p08-fourier-transform-pairs.png", alt: "Original sinusoid, Gaussian and rectangular-pulse transform pairs"),
   caption: [
     Original sinusoid, Gaussian and rectangular-pulse transform pairs
   ]
@@ -2318,13 +2350,13 @@ For a causal exponential $x\[n\]= alpha^n u\[n\]$, where $u\[n\]$ is the unit st
 
 The speech example concentrates much of its energy below about 4 kHz. The music example extends over a wider band. A whole-record spectrum shows which frequencies are present across the recording.
 
-#figure(image("Lesson 9/Pics/lecture09-p09-speech-waveform-and-spectrum.png", alt: "Speech waveform beside its magnitude spectrum"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p09-speech-waveform-and-spectrum.png", alt: "Speech waveform beside its magnitude spectrum"),
   caption: [
     Speech waveform beside its magnitude spectrum
   ]
 )
 
-#figure(image("Lesson 9/Pics/lecture09-p09-music-spectrum.png", alt: "Magnitude spectrum of the music example"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p09-music-spectrum.png", alt: "Magnitude spectrum of the music example"),
   caption: [
     Magnitude spectrum of the music example
   ]
@@ -2336,7 +2368,7 @@ The #strong[short-time Fourier transform (STFT)] tracks how frequency content ch
 
 $ X_d\(f\)= sum_n x\[n\]w\[n - d R\]e^(- j 2 pi f n T) . $
 
-#figure(image("Lesson 9/Pics/lecture09-p10-stft-window-shifts.png", alt: "Overlapping windows shifted across an audio waveform"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p10-stft-window-shifts.png", alt: "Overlapping windows shifted across an audio waveform"),
   caption: [
     Overlapping windows shifted across an audio waveform
   ]
@@ -2344,7 +2376,7 @@ $ X_d\(f\)= sum_n x\[n\]w\[n - d R\]e^(- j 2 pi f n T) . $
 
 The spectrogram displays time frames along columns, frequency bins along rows and $\|X_d\(f\)\|$ as pixel intensity. If the shifted windows sum to one at every sample, the full complex transforms satisfy $sum_d X_d\(f\)= X\(f\)$. Longer windows improve frequency resolution. Shorter windows improve time resolution.
 
-#figure(image("Lesson 9/Pics/lecture09-p10-tone-and-music-spectrograms.png", alt: "Spectrogram of successive tones beside a denser music spectrogram"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p10-tone-and-music-spectrograms.png", alt: "Spectrogram of successive tones beside a denser music spectrogram"),
   caption: [
     Spectrogram of successive tones beside a denser music spectrogram
   ]
@@ -2354,7 +2386,7 @@ The spectrogram displays time frames along columns, frequency bins along rows an
 <spectrograms-examples>
 Six recordings from five male speakers show the same Finnish word, #emph[puhujantunnistus]. Which two recordings share a speaker? #strong[B and E], according to the original exercise. The pair has similar contours and energy patterns despite slightly different durations. These visual similarities are clues for comparison. #link("https://www.cs.joensuu.fi/pages/pums/public_results/2004_PhLic_Kinnunen_Tomi.pdf")[Kinnunen, Fig. 1.2 and answer on p.~144]
 
-#figure(image("Lesson 9/Pics/lecture09-p11-speaker-spectrograms.png", alt: "Six labeled speech spectrograms for the same-speaker exercise"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p11-speaker-spectrograms.png", alt: "Six labeled speech spectrograms for the same-speaker exercise"),
   caption: [
     Six labeled speech spectrograms for the same-speaker exercise
   ]
@@ -2377,19 +2409,20 @@ The frequency indices are $u\,v$. In the exponent, each coordinate is divided by
 <d-dft-examples>
 A rectangular patch gives a product of sinc-like profiles along the two frequency axes. A photograph often has strong low-frequency magnitude. Phase carries alignment and helps preserve the positions of edges.
 
-#figure(image("Lesson 9/Pics/lecture09-p13-rectangle-2d-transform.png", alt: "Rectangular patch and its 2D frequency response"),
-  caption: [
-    Rectangular patch and its 2D frequency response
-  ]
+#image-row(
+  figure(lesson-image("Lesson 9/Pics/lecture09-p13-rectangle-2d-transform.png", alt: "Rectangular patch and its 2D frequency response"),
+    caption: [
+      Rectangular patch and its 2D frequency response
+    ]
+  ),
+  figure(lesson-image("Lesson 9/Pics/lecture09-p13-photograph-magnitude-and-phase.png", alt: "Photograph with its Fourier magnitude and phase representations"),
+    caption: [
+      Photograph with its Fourier magnitude and phase representations
+    ]
+  ),
 )
 
-#figure(image("Lesson 9/Pics/lecture09-p13-photograph-magnitude-and-phase.png", alt: "Photograph with its Fourier magnitude and phase representations"),
-  caption: [
-    Photograph with its Fourier magnitude and phase representations
-  ]
-)
-
-#figure(image("Lesson 9/Pics/lecture09-p13-photograph-log-spectrum.png", alt: "Portrait paired with the log-magnitude of its spectrum"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p13-photograph-log-spectrum.png", alt: "Portrait paired with the log-magnitude of its spectrum"),
   caption: [
     Portrait paired with the log-magnitude of its spectrum
   ]
@@ -2397,7 +2430,7 @@ A rectangular patch gives a product of sinc-like profiles along the two frequenc
 
 A local fingerprint patch resembles $w\(x\,y\)= A cos\[2 pi f_0\(x cos theta + y sin theta\)\]$. The peaks sit at $plus.minus f_0\(cos theta\,sin theta\)$. Their distance from the origin gives the ridge frequency, or reciprocal spacing. Their direction is perpendicular to the ridges. $A$ controls the amplitude.
 
-#figure(image("Lesson 9/Pics/lecture09-p13-fingerprint-spatial-frequency.png", alt: "Fingerprint ridge patch and its two dominant spatial-frequency peaks"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p13-fingerprint-spatial-frequency.png", alt: "Fingerprint ridge patch and its two dominant spatial-frequency peaks"),
   caption: [
     Fingerprint ridge patch and its two dominant spatial-frequency peaks
   ]
@@ -2409,7 +2442,7 @@ A local fingerprint patch resembles $w\(x\,y\)= A cos\[2 pi f_0\(x cos theta + y
 <filtering-in-frequency-domain>
 Transform $x$ and $h$, multiply corresponding coefficients $Y = H X$, then invert $Y$. The DFT product implements circular convolution. Zero-padding to at least the full linear-convolution length gives the linear result. The response magnitude is often shown as $20 log_10\|H\|$ dB, with phase in radians.
 
-#figure(image("Lesson 9/Pics/lecture09-p15-filter-impulse-and-frequency-response.png", alt: "A filter impulse response beside its frequency response"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p15-filter-impulse-and-frequency-response.png", alt: "A filter impulse response beside its frequency response"),
   caption: [
     A filter impulse response beside its frequency response
   ]
@@ -2418,7 +2451,7 @@ Transform $x$ and $h$, multiply corresponding coefficients $Y = H X$, then inver
 - #strong[Low-pass / high-pass] retain low / high frequencies.
 - #strong[Band-pass / band-reject] retain / suppress a selected band. A narrow band-reject filter can reduce a tonal interference in a recording. Frequencies removed from the noise are also removed from the desired signal.
 
-#figure(image("Lesson 9/Pics/lecture09-p15-four-filter-types.png", alt: "Low-pass, high-pass, band-pass and band-reject responses"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p15-four-filter-types.png", alt: "Low-pass, high-pass, band-pass and band-reject responses"),
   caption: [
     Low-pass, high-pass, band-pass and band-reject responses
   ]
@@ -2428,13 +2461,13 @@ Transform $x$ and $h$, multiply corresponding coefficients $Y = H X$, then inver
 <examples-of-filtering>
 Additive white Gaussian noise (AWGN) contaminates a sinusoid. An averaging filter retains much of the low-frequency tone while reducing broadband noise. A $3 times 3$ average with weights $1\/9$ smooths pixel fluctuations and blurs edges.
 
-#figure(image("Lesson 9/Pics/lecture09-p16-average-filter-on-noisy-sinusoid.png", alt: "Original and noisy sinusoids beside the moving-average output"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p16-average-filter-on-noisy-sinusoid.png", alt: "Original and noisy sinusoids beside the moving-average output"),
   caption: [
     Original and noisy sinusoids beside the moving-average output
   ]
 )
 
-#figure(image("Lesson 9/Pics/lecture09-p16-average-filter-on-image.png", alt: "Image region filtered with a three-by-three averaging kernel"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p16-average-filter-on-image.png", alt: "Image region filtered with a three-by-three averaging kernel"),
   caption: [
     Image region filtered with a three-by-three averaging kernel
   ]
@@ -2444,13 +2477,13 @@ Additive white Gaussian noise (AWGN) contaminates a sinusoid. An averaging filte
 <filtering-for-biometrics>
 Fingerprint ridges can have bright pores, breaks from cuts or creases, or joins from moisture or pressure. A bank of oriented #strong[Gabor filters] enhances the local ridge pattern at the expected orientation and spacing. Thresholding then separates the enhanced ridges and valleys. Audio filtering uses the same principle of selecting useful frequency content.
 
-#figure(image("Lesson 9/Pics/lecture09-p17-gabor-filters-and-fingerprint.png", alt: "Oriented Gabor kernels and fingerprint before filtering, after filtering, and after thresholding"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p17-gabor-filters-and-fingerprint.png", alt: "Oriented Gabor kernels and fingerprint before filtering, after filtering, and after thresholding"),
   caption: [
     Oriented Gabor kernels and fingerprint before filtering, after filtering, and after thresholding
   ]
 )
 
-#figure(image("Lesson 9/Pics/lecture09-p17-audio-frequency-components.png", alt: "Audio illustration showing sinusoidal components and a broadband waveform"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p17-audio-frequency-components.png", alt: "Audio illustration showing sinusoidal components and a broadband waveform"),
   caption: [
     Audio illustration showing sinusoidal components and a broadband waveform
   ]
@@ -2460,7 +2493,7 @@ Fingerprint ridges can have bright pores, breaks from cuts or creases, or joins 
 <subband-division>
 A filter bank splits a signal into frequency bands. Each band can be analyzed or encoded separately and the bands can be combined to reconstruct the signal. In images, subbands represent structure at different scales. In audio, they separate frequency ranges that may contain different sources or noise.
 
-#figure(image("Lesson 9/Pics/lecture09-p18-subband-filter-bank.png", alt: "Polyphase filter bank separating an input waveform into multiple subbands"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p18-subband-filter-bank.png", alt: "Polyphase filter bank separating an input waveform into multiple subbands"),
   caption: [
     Polyphase filter bank separating an input waveform into multiple subbands
   ]
@@ -2470,7 +2503,7 @@ A filter bank splits a signal into frequency bands. Each band can be analyzed or
 <example-2>
 Narrower bands track variations in $\|S\(f\)\|$ more closely. The voice demonstration compares reconstructions with 128, 512, 1,024 and 8,192 bands. Separate 64-band examples add impulsive noise or music. The band count needed depends on the signal and which details must survive.
 
-#figure(image("Lesson 9/Pics/lecture09-p19-subband-widths.png", alt: "Original spectrum and piecewise approximations with several subband widths"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p19-subband-widths.png", alt: "Original spectrum and piecewise approximations with several subband widths"),
   caption: [
     Original spectrum and piecewise approximations with several subband widths
   ]
@@ -2482,7 +2515,7 @@ Narrower bands track variations in $\|S\(f\)\|$ more closely. The voice demonstr
 <digital-camera-model>
 Light reflected by the scene is focused onto a sensor array. A color filter array lets each photosite sample a color band. The sensor turns light into charge, readout electronics produce a voltage and an analog-to-digital converter (ADC) quantizes it. In-camera processing reconstructs color and may correct the image before storage. These stages leave pixel traces that can complement editable EXIF metadata.
 
-#figure(image("Lesson 9/Pics/lecture09-p21-digital-camera-pipeline.png", alt: "Camera pipeline from scene and lens through color filters, sensor, digitization, processing and storage"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p21-digital-camera-pipeline.png", alt: "Camera pipeline from scene and lens through color filters, sensor, digitization, processing and storage"),
   caption: [
     Camera pipeline from scene and lens through color filters, sensor, digitization, processing and storage
   ]
@@ -2492,7 +2525,7 @@ Light reflected by the scene is focused onto a sensor array. A color filter arra
 <lens-aberration>
 #strong[Snell's law] gives $n sin theta = n_f sin theta_f$, with angles measured from the normal. The refractive index varies with wavelength, so red and blue rays can reach different points on the sensor. With $cos theta_R approx cos theta_B$ and $tan theta_c = x_c\/f$ in the geometry shown below, $n_B x_B approx n_R x_R$. Thus $x_R approx alpha x_B$ with $alpha = n_B\/n_R$. #link("https://openstax.org/books/university-physics-volume-3/pages/1-3-refraction")[Law of refraction]
 
-#figure(image("Lesson 9/Pics/lecture09-p22-refraction-and-dispersion.png", alt: "Off-axis red and blue ray displacements and a prism showing wavelength-dependent refraction"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p22-refraction-and-dispersion.png", alt: "Off-axis red and blue ray displacements and a prism showing wavelength-dependent refraction"),
   caption: [
     Off-axis red and blue ray displacements and a prism showing wavelength-dependent refraction
   ]
@@ -2502,13 +2535,13 @@ Light reflected by the scene is focused onto a sensor array. A color filter arra
 <chromatic-aberration>
 Lateral chromatic aberration produces color fringes at high-contrast edges, especially toward the image periphery. An achromatic doublet reduces wavelength-dependent focus differences.
 
-#figure(image("Lesson 9/Pics/lecture09-p23-chromatic-aberration-and-doublet.png", alt: "Uncorrected lens dispersion beside compensation with an achromatic doublet"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p23-chromatic-aberration-and-doublet.png", alt: "Uncorrected lens dispersion beside compensation with an achromatic doublet"),
   caption: [
     Uncorrected lens dispersion beside compensation with an achromatic doublet
   ]
 )
 
-#figure(image("Lesson 9/Pics/lecture09-p23-colour-fringing-centre-edge.png", alt: "Bark texture near the center and outer edge of the lens, showing stronger color fringing at the edge"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p23-colour-fringing-centre-edge.png", alt: "Bark texture near the center and outer edge of the lens, showing stronger color fringing at the edge"),
   caption: [
     Bark texture near the center and outer edge of the lens, showing stronger color fringing at the edge
   ]
@@ -2524,13 +2557,13 @@ In practice, use green as the reference and fit the red and blue alignments. A l
 <radial-distortion>
 Radial distortion shifts image points toward or away from the distortion center, bending straight lines into barrel or pincushion shapes. The effect is conspicuous in fisheye images. Firmware can resample to correct it. Omnidirectional systems can also require tangential correction.
 
-#figure(image("Lesson 9/Pics/lecture09-p25-radial-distortion-original-and-corrected.png", alt: "Original camera view and the same view after radial correction"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p25-radial-distortion-original-and-corrected.png", alt: "Original camera view and the same view after radial correction"),
   caption: [
     Original camera view and the same view after radial correction
   ]
 )
 
-#figure(image("Lesson 9/Pics/lecture09-p25-fisheye-and-omnidirectional.png", alt: "Fisheye and omnidirectional views paired with their optical hardware"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p25-fisheye-and-omnidirectional.png", alt: "Fisheye and omnidirectional views paired with their optical hardware"),
   caption: [
     Fisheye and omnidirectional views paired with their optical hardware
   ]
@@ -2544,13 +2577,13 @@ $ r_u = r_d + k_1 r_d^3 + k_2 r_d^5 . $
 
 Calibration estimates $k_1\,k_2$. Distortion and color-alignment parameters can help distinguish candidate lenses or camera models. Firmware corrections can weaken the traces. #link("https://www.eee.hku.hk/optima/pub/conference/0601_EIf.pdf")[Choi, Lam and Wong, source identification from lens aberration]
 
-#figure(image("Lesson 9/Pics/lecture09-p26-street-correction-and-distortion-grids.png", alt: "Street scene before and after correction, paired with normal, barrel and pincushion grids"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p26-street-correction-and-distortion-grids.png", alt: "Street scene before and after correction, paired with normal, barrel and pincushion grids"),
   caption: [
     Street scene before and after correction, paired with normal, barrel and pincushion grids
   ]
 )
 
-#figure(image("Lesson 9/Pics/lecture09-p26-chromatic-displacement-fields.png", alt: "Lens ray geometry and two chromatic displacement fields, one with a locally inconsistent region"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p26-chromatic-displacement-fields.png", alt: "Lens ray geometry and two chromatic displacement fields, one with a locally inconsistent region"),
   caption: [
     Lens ray geometry and two chromatic displacement fields, one with a locally inconsistent region
   ]
@@ -2564,7 +2597,7 @@ Calibration estimates $k_1\,k_2$. Distortion and color-alignment parameters can 
 - #strong[Laser printer.] A laser writes an electrostatic image onto an optical photoconductor (OPC) drum. Toner attaches to the pattern, transfers to paper and is fused with heat and pressure.
 - #strong[Document scanner.] A moving optical system illuminates the page. A sensor samples reflected light and the scanner assembles the measurements into a digital image.
 
-#figure(image("Lesson 9/Pics/lecture09-p27-inkjet-and-laser-printing.png", alt: "Inkjet droplet deposition, laser printing stages and the laser path to a photoconductor"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p27-inkjet-and-laser-printing.png", alt: "Inkjet droplet deposition, laser printing stages and the laser path to a photoconductor"),
   caption: [
     Inkjet droplet deposition, laser printing stages and the laser path to a photoconductor
   ]
@@ -2587,13 +2620,13 @@ Calibration estimates $k_1\,k_2$. Distortion and color-alignment parameters can 
 
 Deliberately embedded marks, such as yellow tracking dots on some printers, are #strong[extrinsic] signatures. The wine-label example uses print characteristics to compare a questioned label with a reference. A mismatch supports a different printing source under comparable conditions.
 
-#figure(image("Lesson 9/Pics/lecture09-p29-scanning-and-printing-pipelines.png", alt: "Scanner processing and two printing pipelines from hardcopy or document file to output"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p29-scanning-and-printing-pipelines.png", alt: "Scanner processing and two printing pipelines from hardcopy or document file to output"),
   caption: [
     Scanner processing and two printing pipelines from hardcopy or document file to output
   ]
 )
 
-#figure(image("Lesson 9/Pics/lecture09-p29-scanner-printer-and-inkjet-details.png", alt: "Scanner optics, printer mechanisms and microscope examples of different inkjet dot shapes"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p29-scanner-printer-and-inkjet-details.png", alt: "Scanner optics, printer mechanisms and microscope examples of different inkjet dot shapes"),
   caption: [
     Scanner optics, printer mechanisms and microscope examples of different inkjet dot shapes
   ]
@@ -2605,7 +2638,7 @@ Deliberately embedded marks, such as yellow tracking dots on some printers, are 
 <digitalization>
 A photosite collects photo-generated charge during exposure. Readout converts that charge to a voltage. Within the linear, unsaturated range, the response scales with the collected light. The array samples this response at individual photosites.
 
-#figure(image("Lesson 9/Pics/lecture09-p31-photosite-and-sensor-array.png", alt: "Photosite converting incoming light into a voltage, and linear and two-dimensional sensor arrays"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p31-photosite-and-sensor-array.png", alt: "Photosite converting incoming light into a voltage, and linear and two-dimensional sensor arrays"),
   caption: [
     Photosite converting incoming light into a voltage, and linear and two-dimensional sensor arrays
   ]
@@ -2615,7 +2648,7 @@ A photosite collects photo-generated charge during exposure. Readout converts th
 <cmos-active-pixel-sensors-aps>
 The illustrated three-transistor pixel contains a photodiode, a reset transistor, a source follower and a row-select transistor. Each row connects its selected pixels to the column readout lines.
 
-#figure(image("Lesson 9/Pics/lecture09-p32-cmos-active-pixel-circuit.png", alt: "Three-transistor CMOS active-pixel circuit with reset, row and column lines"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p32-cmos-active-pixel-circuit.png", alt: "Three-transistor CMOS active-pixel circuit with reset, row and column lines"),
   caption: [
     Three-transistor CMOS active-pixel circuit with reset, row and column lines
   ]
@@ -2629,7 +2662,7 @@ The animation demonstrates sequential row selection and voltage readout. The sel
 <ccd>
 A #strong[charge-coupled device] accumulates charge at the photosites during exposure. Clocked gates transfer charge packets through shift registers to an amplifier, which converts them into voltage for sampling. Exposure and charge transfer are distinct from the subsequent sequential readout.
 
-#figure(image("Lesson 9/Pics/lecture09-p34-ccd-charge-transfer.png", alt: "CCD gates and the potential well holding a charge packet below the active gate"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p34-ccd-charge-transfer.png", alt: "CCD gates and the potential well holding a charge packet below the active gate"),
   caption: [
     CCD gates and the potential well holding a charge packet below the active gate
   ]
@@ -2639,7 +2672,7 @@ A #strong[charge-coupled device] accumulates charge at the photosites during exp
 <photosensors-in-a-camera>
 Under uniform illumination, ideal photosites give equal outputs. Real pixels vary slightly in size and sensitivity because of manufacturing. #strong[Fixed-pattern noise] describes repeatable spatial differences, including dark-signal nonuniformity and #strong[photo-response nonuniformity] (PRNU). Photon shot noise and readout noise add variation from one capture to another.
 
-#figure(image("Lesson 9/Pics/lecture09-p36-photosensor-and-photon-collection.png", alt: "Photosensor diagram illustrating the collection and readout of incoming photons"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p36-photosensor-and-photon-collection.png", alt: "Photosensor diagram illustrating the collection and readout of incoming photons"),
   caption: [
     Photosensor diagram illustrating the collection and readout of incoming photons
   ]
@@ -2653,13 +2686,13 @@ Acquisition traces can support links between an image and a candidate camera or 
 <photo-response-non-uniformity-prnu>
 Imagine photosites as buckets collecting rain at a uniform rate. Differences between the buckets produce unequal water levels. Similarly, individual pixels respond differently under uniform light.
 
-#figure(image("Lesson 9/Pics/lecture09-p38-scene-and-sensor-array.png", alt: "Scene over a pixel array in the PRNU demonstration"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p38-scene-and-sensor-array.png", alt: "Scene over a pixel array in the PRNU demonstration"),
   caption: [
     Scene over a pixel array in the PRNU demonstration
   ]
 )
 
-#figure(image("Lesson 9/Pics/lecture09-p39-p40-bucket-array-and-unequal-responses.png", alt: "Original paired illustrations of a grid of buckets and unequal measured responses"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p39-p40-bucket-array-and-unequal-responses.png", alt: "Original paired illustrations of a grid of buckets and unequal measured responses"),
   caption: [
     Original paired illustrations of a grid of buckets and unequal measured responses
   ]
@@ -2685,7 +2718,7 @@ $ hat(K) = frac(sum_(i = 1)^N W_i I_i, sum_(i = 1)^N I_i^2) . $
 
 Apply the denoiser to the measured image $I_i$.
 
-#figure(image("Lesson 9/Pics/lecture09-p43-prnu-residual-derivation.png", alt: "PRNU residual derivation separating the intensity-weighted term from the remaining noise"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p43-prnu-residual-derivation.png", alt: "PRNU residual derivation separating the intensity-weighted term from the remaining noise"),
   caption: [
     PRNU residual derivation separating the intensity-weighted term from the remaining noise
   ]
@@ -2707,7 +2740,7 @@ Use about 20 bright, unsaturated #strong[flat-field] reference images. Uniform c
 
 === PRNU in practice
 <prnu-in-practice>
-#figure(image("Lesson 9/Pics/lecture09-p45-prnu-workflow.png", alt: "PRNU workflow comparing a camera fingerprint from flat-field images with the residual of a questioned image"),
+#figure(lesson-image("Lesson 9/Pics/lecture09-p45-prnu-workflow.png", alt: "PRNU workflow comparing a camera fingerprint from flat-field images with the residual of a questioned image"),
   caption: [
     PRNU workflow comparing a camera fingerprint from flat-field images with the residual of a questioned image
   ]
@@ -2722,13 +2755,19 @@ A strong match supports a common sensor origin. Strong compression, scaling, cro
 <prnu-in-practice-1>
 #strong[Question.] Did either candidate device take the office photo? Estimate each device's photo-response non-uniformity (PRNU) and look for it in the same questioned image.
 
-#box(image("Lesson 10/Pics/lecture10-p02-prnu-workflow.png", alt: "Workflow for estimating and matching camera PRNU")) #box(image("Lesson 10/Pics/lecture10-p03-prnu-questioned-image.png", alt: "Questioned office photo loaded in the camera comparison tool"))
+#image-row(
+  lesson-image("Lesson 10/Pics/lecture10-p02-prnu-workflow.png", alt: "Workflow for estimating and matching camera PRNU", max-height: 66mm),
+  lesson-image("Lesson 10/Pics/lecture10-p03-prnu-questioned-image.png", alt: "Questioned office photo loaded in the camera comparison tool", max-height: 66mm),
+)
 
 + Take about #strong[10--20 flat-field photos] with each candidate, for example of an evenly lit wall. Use enough light for a measurable sensor pattern and avoid clipping because saturated pixels lose intensity variation.
 + For each reference $I_i$, subtract its denoised version $F\(I_i\)$ to get $W_i = I_i - F\(I_i\)$. Estimate the device pattern pixel by pixel using $hat(K) = sum_i I_i W_i\/sum_i I_i^2$.
 + For questioned image $J$, compare $W_J = J - F\(J\)$ with the expected pattern $J hat(K)$. Compute normalized cross-correlation across pixel shifts to test alignment. Peak-to-correlation energy (#strong[PCE]) measures the peak against the background energy of the correlation surface. #link("../Lesson%209/9.%20Camera%20forensics%20and%20acquisition%20traces.md")[PRNU estimation] · #link("https://ws.binghamton.edu/fridrich/Research/EI7254-18.pdf")[PCE and false-alarm model]
 
-#box(image("Lesson 10/Pics/lecture10-p04-flat-field-reference-capture.png", alt: "Taking a flat-field reference photo of a plain wall")) #box(image("Lesson 10/Pics/lecture10-p05-p06-prnu-phone-and-camera-comparison.png", alt: "Phone reference setup on the left and camera reference setup on the right"))
+#image-row(
+  lesson-image("Lesson 10/Pics/lecture10-p04-flat-field-reference-capture.png", alt: "Taking a flat-field reference photo of a plain wall", max-height: 66mm),
+  lesson-image("Lesson 10/Pics/lecture10-p05-p06-prnu-phone-and-camera-comparison.png", alt: "Phone reference setup on the left and camera reference setup on the right", max-height: 66mm),
+)
 
 #figure(
   align(center)[#table(
@@ -2750,7 +2789,7 @@ Ordinary photos can serve as references if they reliably come from one device. S
 <digital-camera-model-1>
 Light passes through the lens and color filters to the sensor. The camera digitizes the sensor readings and processes them into an image. Sensor imperfections and digital processing leave different traces.
 
-#figure(image("Lesson 10/Pics/lecture10-p07-camera-model-and-colour-filter.png", alt: "Camera pipeline from lens and color filters to digitization, processing, and storage"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p07-camera-model-and-colour-filter.png", alt: "Camera pipeline from lens and color filters to digitization, processing, and storage"),
   caption: [
     Camera pipeline from lens and color filters to digitization, processing, and storage
   ]
@@ -2760,7 +2799,10 @@ Light passes through the lens and color filters to the sensor. The camera digiti
 <spectrum-of-colors>
 White light can contain many wavelengths. A prism separates them. An RGB display uses three primary channels to reproduce a range of perceived colors. Each filter or primary has its own spectral response.
 
-#box(image("Lesson 10/Pics/lecture10-p08-visible-light-dispersion.png", alt: "Prism dispersing visible light into its component colors")) #box(image("Lesson 10/Pics/lecture10-p08-rgb-spectrum-and-chromaticity.png", alt: "Example red, green, and blue spectral peaks beside a chromaticity diagram"))
+#image-row(
+  lesson-image("Lesson 10/Pics/lecture10-p08-visible-light-dispersion.png", alt: "Prism dispersing visible light into its component colors", max-height: 66mm),
+  lesson-image("Lesson 10/Pics/lecture10-p08-rgb-spectrum-and-chromaticity.png", alt: "Example red, green, and blue spectral peaks beside a chromaticity diagram", max-height: 66mm),
+)
 
 === Color sensors
 <color-sensors>
@@ -2769,7 +2811,7 @@ A CCD or CMOS photosite integrates incoming light into a single reading. Color a
 - #strong[Three-chip camera.] Prisms and filters split the incoming light into three bands, each measured by a separate sensor.
 - #strong[Single-chip camera.] A color filter array (#strong[CFA]) lets each photosite measure one band. Firmware estimates the other two values at each site. This reconstruction is #strong[demosaicing].
 
-#figure(image("Lesson 10/Pics/lecture10-p09-single-chip-demosaicing.png", alt: "Single-chip color mosaic and reconstruction of three channels and a full-color image"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p09-single-chip-demosaicing.png", alt: "Single-chip color mosaic and reconstruction of three channels and a full-color image"),
   caption: [
     Single-chip color mosaic and reconstruction of three channels and a full-color image
   ]
@@ -2779,7 +2821,7 @@ A CCD or CMOS photosite integrates incoming light into a single reading. Color a
 <cfa-interpolation-detection>
 A Bayer CFA repeats a $2 times 2$ tile with two green, one red, and one blue site. Each reconstructed channel contains a regular arrangement of measured and estimated values. Values estimated from neighbors can retain periodic correlations.
 
-#figure(image("Lesson 10/Pics/lecture10-p10-bayer-mosaic-and-rgb-channels.png", alt: "Bayer mosaic enlarged from an image and its separated RGB color planes"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p10-bayer-mosaic-and-rgb-channels.png", alt: "Bayer mosaic enlarged from an image and its separated RGB color planes"),
   caption: [
     Bayer mosaic enlarged from an image and its separated RGB color planes
   ]
@@ -2787,7 +2829,7 @@ A Bayer CFA repeats a $2 times 2$ tile with two green, one red, and one blue sit
 
 In the green example, estimate missing values in the first column from the measured samples immediately above and below. Row 2 gives $\(10 + 12\)\/2 = 11$, and row 4 gives $\(12 + 6\)\/2 = 9$.
 
-#figure(image("Lesson 10/Pics/lecture10-p10-green-channel-interpolation.png", alt: "Worked green-channel interpolation with both estimated values circled"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p10-green-channel-interpolation.png", alt: "Worked green-channel interpolation with both estimated values circled"),
   caption: [
     Worked green-channel interpolation with both estimated values circled
   ]
@@ -2797,7 +2839,7 @@ In the green example, estimate missing values in the first column from the measu
 <color-interpolation>
 The available neighbors depend on the channel and CFA position. A basic interpolator averages along the relevant row or column. An edge-aware method can choose the smoother direction to avoid averaging across a sharp transition.
 
-#figure(image("Lesson 10/Pics/lecture10-p11-directional-colour-interpolation.png", alt: "Vertical and horizontal green and blue interpolation patterns"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p11-directional-colour-interpolation.png", alt: "Vertical and horizontal green and blue interpolation patterns"),
   caption: [
     Vertical and horizontal green and blue interpolation patterns
   ]
@@ -2807,7 +2849,7 @@ The available neighbors depend on the channel and CFA position. A basic interpol
 <demosaicing-artifacts>
 Fine detail can cause false color. In the lighthouse comparison, bilinear interpolation produces color along the fence and nearby edges. Methods A and B reduce it. Differences in interpolation can provide clues about the model or firmware that processed an image.
 
-#figure(image("Lesson 10/Pics/lecture10-p12-demosaicing-artifacts-comparison.png", alt: "Original lighthouse image beside bilinear interpolation and methods A and B"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p12-demosaicing-artifacts-comparison.png", alt: "Original lighthouse image beside bilinear interpolation and methods A and B"),
   caption: [
     Original lighthouse image beside bilinear interpolation and methods A and B
   ]
@@ -2817,7 +2859,10 @@ Fine detail can cause false color. In the lighthouse comparison, bilinear interp
 <similar-traces-in-resampled-images>
 Resizing creates correlations. In this example, a $6 times 6$ grid expands to $6 times 12$ by inserting columns between recorded samples. The first interpolated value is $\(11 + 3\)\/2 = 7$. A region with a different resampling trace may have been processed separately. Legitimate resizing can leave the same trace. Acquisition traces also help distinguish scanner and camera images.
 
-#box(image("Lesson 10/Pics/lecture10-p13-resampling-example-image.png", alt: "Photograph used to introduce local resizing traces")) #box(image("Lesson 10/Pics/lecture10-p13-resampling-grid.png", alt: "Original 6-by-6 grid and first inserted column in the 6-by-12 grid"))
+#image-row(
+  lesson-image("Lesson 10/Pics/lecture10-p13-resampling-example-image.png", alt: "Photograph used to introduce local resizing traces", max-height: 66mm),
+  lesson-image("Lesson 10/Pics/lecture10-p13-resampling-grid.png", alt: "Original 6-by-6 grid and first inserted column in the 6-by-12 grid", max-height: 66mm),
+)
 
 === A simple estimation approach
 <a-simple-estimation-approach>
@@ -2831,7 +2876,7 @@ $ hat(I)_d\(x\,y\)= sum_(\(u\,v\)in cal(N)) alpha_(u\,v) I\(x + u\,y + v\)\,#h(2
 
 A small residual $r$ makes the interpolation model more plausible at that pixel.
 
-#figure(image("Lesson 10/Pics/lecture10-p15-demosaicing-neighbourhood.png", alt: "Demosaicing neighborhood of width and height 2m plus 1 around a missing green sample"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p15-demosaicing-neighbourhood.png", alt: "Demosaicing neighborhood of width and height 2m plus 1 around a missing green sample"),
   caption: [
     Demosaicing neighborhood of width and height 2m plus 1 around a missing green sample
   ]
@@ -2841,7 +2886,7 @@ A small residual $r$ makes the interpolation model more plausible at that pixel.
 <expectation-maximization-main-description>
 Suppose points came from two Gaussian sources $A$ and $B$ with unknown labels. Start with estimates of the sources. Assign each point probabilities of belonging to either source, then refit each source with those probabilities as weights. The illustrated points have $\(P\(A\)\,P\(B\)\)=\(0.6\,0.4\)$ and $\(0.2\,0.8\)$. Update the probabilities and refit until the estimates stabilize.
 
-#figure(image("Lesson 10/Pics/lecture10-p16-em-two-source-example.png", alt: "Expectation-maximization illustration with two Gaussian sources and soft assignments"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p16-em-two-source-example.png", alt: "Expectation-maximization illustration with two Gaussian sources and soft assignments"),
   caption: [
     Expectation-maximization illustration with two Gaussian sources and soft assignments
   ]
@@ -2870,7 +2915,7 @@ The bound follows from the concavity of $log$. #link("https://doi.org/10.1111/j.
 <examples>
 Take the magnitude of the two-dimensional Fourier transform of the probability map. In the CFA example, regularly spaced interpolation sites produce distinct spectral peaks. The comparison image has a diffuse spectrum. Image texture, resizing, and compression can affect the pattern, so interpret the peaks alongside other traces.
 
-#figure(image("Lesson 10/Pics/lecture10-p20-cfa-probability-maps-and-spectra.png", alt: "CFA and comparison images, their probability maps, and the corresponding Fourier magnitudes"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p20-cfa-probability-maps-and-spectra.png", alt: "CFA and comparison images, their probability maps, and the corresponding Fourier magnitudes"),
   caption: [
     CFA and comparison images, their probability maps, and the corresponding Fourier magnitudes
   ]
@@ -2887,7 +2932,7 @@ A coding standard specifies the bitstream structure and how to decode it. Encode
 - #strong[Lossless] coding reconstructs the input exactly by exploiting redundancy. An analogy is Morse code, where common #strong[E] uses one dot and rarer #strong[J] uses a dot and three dashes. ZIP is a lossless format. GIF applies lossless LZW coding to palette indices. Producing the palette from a full-color image can discard colors. #link("https://giflib.sourceforge.net/gifstandard/GIF89a.html")[GIF89a specification]
 - #strong[Lossy] coding accepts reconstruction error to use fewer bits. Baseline JPEG and MP3 are examples. JPEG 2000 supports both reversible and irreversible coding.
 
-#figure(image("Lesson 10/Pics/lecture10-p23-letter-frequency-and-morse-code.png", alt: "English letter frequencies and the corresponding International Morse code chart"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p23-letter-frequency-and-morse-code.png", alt: "English letter frequencies and the corresponding International Morse code chart"),
   caption: [
     English letter frequencies and the corresponding International Morse code chart
   ]
@@ -2905,7 +2950,7 @@ $ upright(S S I M)\(a\,b\)= frac(\(2 mu_a mu_b + c_1\)\(2 sigma_(a b) + c_2\), \
 
 No-reference metrics estimate quality from the reconstructed image alone. Subjective tests ask viewers to rate perceived quality. The plot compares the bit rates the two encoders use to reach given PSNR values.
 
-#figure(image("Lesson 10/Pics/lecture10-p24-distortion-versus-bitrate.png", alt: "Rate–distortion comparison of x264 and x265, plotting PSNR against bit rate"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p24-distortion-versus-bitrate.png", alt: "Rate–distortion comparison of x264 and x265, plotting PSNR against bit rate"),
   caption: [
     Rate--distortion comparison of x264 and x265, plotting PSNR against bit rate
   ]
@@ -2929,7 +2974,7 @@ Using the JPEG measurements and a 24-bit RGB reference, divide 24 by the compres
 
 At QF 10 the sky shows more visible blocks and lower fidelity. QF is an encoder control.
 
-#figure(image("Lesson 10/Pics/lecture10-p25-jpeg-quality-comparison.png", alt: "Lighthouse at JPEG quality factors 90 and 10 with enlarged details"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p25-jpeg-quality-comparison.png", alt: "Lighthouse at JPEG quality factors 90 and 10 with enlarged details"),
   caption: [
     Lighthouse at JPEG quality factors 90 and 10 with enlarged details
   ]
@@ -2943,7 +2988,7 @@ At QF 10 the sky shows more visible blocks and lower fidelity. QF is an encoder 
 
 Chroma subsampling and coefficient quantization discard information. YUV is used here as shorthand for the luma/chroma conversion. #link("https://www.w3.org/Graphics/JPEG/itu-t81.pdf")[JPEG standard, Annex A] · #link("https://www.itu.int/rec/dologin_pub.asp?id=T-REC-T.871-201105-I%21%21PDF-E&lang=e&type=items")[JFIF color convention, § 6.2]
 
-#figure(image("Lesson 10/Pics/lecture10-p26-jpeg-encoder-flow.png", alt: "JPEG encoder flow from RGB conversion through transform, quantization, and coding"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p26-jpeg-encoder-flow.png", alt: "JPEG encoder flow from RGB conversion through transform, quantization, and coding"),
   caption: [
     JPEG encoder flow from RGB conversion through transform, quantization, and coding
   ]
@@ -2953,13 +2998,16 @@ Chroma subsampling and coefficient quantization discard information. YUV is used
 <frequency-representation>
 For a smooth block, the DCT often concentrates most energy into a few low-frequency coefficients. The top-left #strong[DC] coefficient represents the block average up to scaling and level shift. The #strong[AC] coefficients represent variation. Small coefficients can become zero after quantization, which reduces the number of values to code.
 
-#box(image("Lesson 10/Pics/lecture10-p27-block-fft-and-dct.png", alt: "Block Fourier and cosine transform comparison with the concentration of DCT energy highlighted")) #box(image("Lesson 10/Pics/lecture10-p27-dct-eight-by-eight-block.png", alt: "An 8-by-8 sample block and its illustrative sparse DCT representation"))
+#image-row(
+  lesson-image("Lesson 10/Pics/lecture10-p27-block-fft-and-dct.png", alt: "Block Fourier and cosine transform comparison with the concentration of DCT energy highlighted", max-height: 66mm),
+  lesson-image("Lesson 10/Pics/lecture10-p27-dct-eight-by-eight-block.png", alt: "An 8-by-8 sample block and its illustrative sparse DCT representation", max-height: 66mm),
+)
 
 === Quantization & blocking artifacts
 <quantization-blocking-artifacts>
 For $q = 2$, floor $x\/q$. With $x =\(39\,38\,37\,38\)$, the indices are $\(19\,19\,18\,19\)$. Multiplying by $q$ reconstructs $\(38\,38\,36\,38\)$, so $x - tilde(x) =\(1\,0\,1\,0\)$. JPEG DCT quantization normally rounds to the nearest integer. #link("https://www.w3.org/Graphics/JPEG/itu-t81.pdf")[JPEG standard, § A.3.4]
 
-#figure(image("Lesson 10/Pics/lecture10-p28-floor-quantization-example.png", alt: "Worked quantization with step size 2, reconstructed samples, and errors"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p28-floor-quantization-example.png", alt: "Worked quantization with step size 2, reconstructed samples, and errors"),
   caption: [
     Worked quantization with step size 2, reconstructed samples, and errors
   ]
@@ -2967,7 +3015,7 @@ For $q = 2$, floor $x\/q$. With $x =\(39\,38\,37\,38\)$, the indices are $\(19\,
 
 Coarser quantization generally reduces the bit rate and increases distortion. Processing blocks independently can make their boundaries visible (#strong[blocking]). Losing high-frequency detail around sharp edges can produce ripples (#strong[ringing]).
 
-#figure(image("Lesson 10/Pics/lecture10-p28-blocking-and-ringing.png", alt: "JPEG blocking and ringing artifacts annotated on a portrait"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p28-blocking-and-ringing.png", alt: "JPEG blocking and ringing artifacts annotated on a portrait"),
   caption: [
     JPEG blocking and ringing artifacts annotated on a portrait
   ]
@@ -2977,7 +3025,7 @@ Coarser quantization generally reduces the bit rate and increases distortion. Pr
 <frame-building>
 JPEG markers identify the start and end of the image, its frame and scans, and tables needed for decoding. The frame gives dimensions, components, and sampling factors. The scan identifies its components and entropy table selectors. Quantization and Huffman tables describe decoding parameters. APP1 can hold Exif metadata. Layout choices and table values can help compare encoders. #link("https://www.w3.org/Graphics/JPEG/itu-t81.pdf")[JPEG standard, Annex B]
 
-#figure(image("Lesson 10/Pics/lecture10-p29-jpeg-frame-structure.png", alt: "Simplified JPEG frame, scan, segment, and block structure with their parameters"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p29-jpeg-frame-structure.png", alt: "Simplified JPEG frame, scan, segment, and block structure with their parameters"),
   caption: [
     Simplified JPEG frame, scan, segment, and block structure with their parameters
   ]
@@ -2987,7 +3035,7 @@ JPEG markers identify the start and end of the image, its frame and scans, and t
 <similar-strategies-for-audio-mp3>
 MP3 (#strong[MPEG-1 Audio Layer III]) uses a filter bank and transform to represent sound in frequency bands. A psychoacoustic model estimates masking, where a strong sound makes nearby components or quantization noise less audible. The encoder uses this estimate to allocate bits, quantize and code the coefficients, then format the bitstream.
 
-#figure(image("Lesson 10/Pics/lecture10-p30-mp3-encoder.png", alt: "MP3 coding diagram with the filter bank and psychoacoustic model driving bit allocation"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p30-mp3-encoder.png", alt: "MP3 coding diagram with the filter bank and psychoacoustic model driving bit allocation"),
   caption: [
     MP3 coding diagram with the filter bank and psychoacoustic model driving bit allocation
   ]
@@ -2997,13 +3045,16 @@ MP3 (#strong[MPEG-1 Audio Layer III]) uses a filter bank and transform to repres
 <generic-predictive-video-coding-architectures>
 Neighboring frames share much of their content. For a block in frame $t$, the encoder searches a window in a decoded reference frame $t - k$. The displacement $\(d_x\,d_y\)$ is a #strong[motion vector]. It signals the selected predictor and codes the residual, $upright("current block") - upright("predicted block")$.
 
-#box(image("Lesson 10/Pics/lecture10-p31-motion-search-window.png", alt: "Motion search window and block displacement between current and reference frames")) #box(image("Lesson 10/Pics/lecture10-p31-motion-vector-scene-example.png", alt: "Scene example showing motion search and the prediction-plus-residual relationship"))
+#image-row(
+  lesson-image("Lesson 10/Pics/lecture10-p31-motion-search-window.png", alt: "Motion search window and block displacement between current and reference frames", max-height: 66mm),
+  lesson-image("Lesson 10/Pics/lecture10-p31-motion-vector-scene-example.png", alt: "Scene example showing motion search and the prediction-plus-residual relationship", max-height: 66mm),
+)
 
 === Example: MC-prediction for two consecutive frames
 <example-mc-prediction-for-two-consecutive-frames>
 The two traffic frames differ because the cars move. Motion-compensated blocks predict most of the current frame. The residual is prominent around moving objects and newly exposed regions. Adding the residual back to the prediction reconstructs the current frame, subject to coding loss.
 
-#figure(image("Lesson 10/Pics/lecture10-p32-motion-compensation-and-residual.png", alt: "Reference traffic frame, current frame, motion-compensated prediction, and residual"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p32-motion-compensation-and-residual.png", alt: "Reference traffic frame, current frame, motion-compensated prediction, and residual"),
   caption: [
     Reference traffic frame, current frame, motion-compensated prediction, and residual
   ]
@@ -3013,7 +3064,7 @@ The two traffic frames differ because the cars move. Motion-compensated blocks p
 <constant-bit-rate>
 #strong[Constant bit rate (CBR)] targets a fixed bit rate. With the same bit budget, motion or fine detail can raise distortion. At #strong[250 kbit/s] and #strong[1 Mbit/s], quality varies with both rate and content.
 
-#figure(image("Lesson 10/Pics/lecture10-p33-constant-bitrate-comparison.png", alt: "Two video clips encoded at 250 kbit/s and 1 Mbit/s"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p33-constant-bitrate-comparison.png", alt: "Two video clips encoded at 250 kbit/s and 1 Mbit/s"),
   caption: [
     Two video clips encoded at 250 kbit/s and 1 Mbit/s
   ]
@@ -3023,7 +3074,7 @@ The two traffic frames differ because the cars move. Motion-compensated blocks p
 <constant-quality>
 In #strong[constant rate factor (CRF)] mode the encoder varies the bit rate with content to target a quality level. In this example, lowering CRF from 45 to 27 increases one file from #strong[665 KB to 2.0 MB], and another from #strong[1.2 MB to 5.3 MB].
 
-#figure(image("Lesson 10/Pics/lecture10-p34-constant-quality-comparison.png", alt: "Two clips at CRF 45 and CRF 27 with their resulting file sizes"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p34-constant-quality-comparison.png", alt: "Two clips at CRF 45 and CRF 27 with their resulting file sizes"),
   caption: [
     Two clips at CRF 45 and CRF 27 with their resulting file sizes
   ]
@@ -3033,7 +3084,7 @@ In #strong[constant rate factor (CRF)] mode the encoder varies the bit rate with
 <coding-current-image-and-video-compression-standards>
 JPEG and JPEG 2000 encode still images. H.26x and MPEG standards cover uses such as video calls, disc storage and digital television. H.265 is also called HEVC and H.266 is VVC. Ogg and WebM package coded streams in containers. #link("https://www.itu.int/rec/T-REC-H.266")[ITU-T H.266] · #link("https://xiph.org/ogg/")[Xiph, Ogg] · #link("https://www.webmproject.org/about/")[WebM Project]
 
-#figure(image("Lesson 10/Pics/lecture10-p35-compression-standards-table.png", alt: "Image and video compression standards, applications and example bit rates"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p35-compression-standards-table.png", alt: "Image and video compression standards, applications and example bit rates"),
   caption: [
     Image and video compression standards, applications and example bit rates
   ]
@@ -3043,7 +3094,7 @@ JPEG and JPEG 2000 encode still images. H.26x and MPEG standards cover uses such
 <jpeg-compression-footprints>
 Look for discontinuities aligned with the $8 times 8$ grid, quantization patterns in DCT coefficient distributions, and coding parameters stored in the file. A smooth distribution before quantization can acquire regularly spaced occupied bins after discretization. This matters when the current file has been exported in another format and its visible encoding parameters no longer describe earlier processing.
 
-#figure(image("Lesson 10/Pics/lecture10-p36-jpeg-coefficient-distributions.png", alt: "DCT coefficient distributions illustrating the effect of quantization on occupied values"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p36-jpeg-coefficient-distributions.png", alt: "DCT coefficient distributions illustrating the effect of quantization on occupied values"),
   caption: [
     DCT coefficient distributions illustrating the effect of quantization on occupied values
   ]
@@ -3060,7 +3111,7 @@ $ b_2 = "round" #h(-0.167em) (Q_1 / Q_2 "round" #h(-0.167em) (c / Q_1)) . $
 
 Periodic gaps or peaks and coefficient statistics such as leading digits can support a previous-compression hypothesis. For instance, if an already compressed beach photo is combined with an uncompressed portrait and saved as JPEG, the regions can have different compression histories. Equal steps and shifted block grids can obscure the illustrated pattern. Ordinary re-saving can also cause double compression.
 
-#figure(image("Lesson 10/Pics/lecture10-p37-double-quantization-histograms.png", alt: "Single and double JPEG histograms for steps 3 then 2, and 2 then 3"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p37-double-quantization-histograms.png", alt: "Single and double JPEG histograms for steps 3 then 2, and 2 then 3"),
   caption: [
     Single and double JPEG histograms for steps 3 then 2, and 2 then 3
   ]
@@ -3070,7 +3121,7 @@ Periodic gaps or peaks and coefficient statistics such as leading digits can sup
 <social-media-statistics>
 Upload pipelines can resize and recompress images. The illustrated Facebook, Twitter, and Flickr coefficient distributions differ even at the same final quality factor. Such differences can help infer how an image was processed.
 
-#figure(image("Lesson 10/Pics/lecture10-p38-social-platform-coefficient-plots.png", alt: "Example Facebook, Twitter, and Flickr coefficient distributions at quality factors 80 and 85"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p38-social-platform-coefficient-plots.png", alt: "Example Facebook, Twitter, and Flickr coefficient distributions at quality factors 80 and 85"),
   caption: [
     Example Facebook, Twitter, and Flickr coefficient distributions at quality factors 80 and 85
   ]
@@ -3078,7 +3129,7 @@ Upload pipelines can resize and recompress images. The illustrated Facebook, Twi
 
 #strong[FusionNET] combines DCT histograms with noise residuals to classify image patches. The confusion matrix shows, for example, that #strong[91.31%] of Facebook patches in the study were labeled Facebook. This is a benchmark result for the tested platform pipelines and data. #link("https://iris.uniroma1.it/retrieve/e3835323-897d-15e8-e053-a505fe0a3de9/Amerini_Social-Network-Identification_2019.pdf")[Amerini et al., FusionNET]
 
-#figure(image("Lesson 10/Pics/lecture10-p38-fusionnet-confusion-matrix.png", alt: "FusionNET confusion matrix for original and social-platform image patches"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p38-fusionnet-confusion-matrix.png", alt: "FusionNET confusion matrix for original and social-platform image patches"),
   caption: [
     FusionNET confusion matrix for original and social-platform image patches
   ]
@@ -3090,7 +3141,7 @@ Upload pipelines can resize and recompress images. The illustrated Facebook, Twi
 <digital-audio>
 Sound is a pressure variation traveling through a medium. The arriving wave moves the microphone diaphragm, just as it moves the eardrum. The microphone converts that motion into a varying voltage.
 
-#figure(image("Lesson 10/Pics/lecture10-p40-soundwave-and-microphone-output.png", alt: "Acoustic wave and microphone output alongside the corresponding receiver in the human ear"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p40-soundwave-and-microphone-output.png", alt: "Acoustic wave and microphone output alongside the corresponding receiver in the human ear"),
   caption: [
     Acoustic wave and microphone output alongside the corresponding receiver in the human ear
   ]
@@ -3100,7 +3151,7 @@ Sound is a pressure variation traveling through a medium. The arriving wave move
 <digital-audio-acquisition>
 Amplify the microphone voltage and send it to an analogue-to-digital converter (#strong[ADC]). #strong[Sampling] takes readings at discrete times. #strong[Quantization] maps each reading to a discrete amplitude level. Store the resulting sequence of numbers. CD audio uses #strong[44.1 kHz]. G.711 narrowband telephony uses #strong[8 kHz]. #link("https://www.itu.int/rec/t-rec-g.711-198811-i/en")[ITU-T G.711]
 
-#figure(image("Lesson 10/Pics/lecture10-p41-audio-acquisition-chain.png", alt: "Audio acquisition chain from sound and microphone voltage to sampled and quantized numbers"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p41-audio-acquisition-chain.png", alt: "Audio acquisition chain from sound and microphone voltage to sampled and quantized numbers"),
   caption: [
     Audio acquisition chain from sound and microphone voltage to sampled and quantized numbers
   ]
@@ -3110,7 +3161,7 @@ Amplify the microphone voltage and send it to an analogue-to-digital converter (
 <from-soundwave-to-voltage>
 In a #strong[condenser microphone], the diaphragm and a fixed backplate form a capacitor. Sound changes the gap and therefore the capacitance. A biased circuit turns the variation into an electrical signal.
 
-#figure(image("Lesson 10/Pics/lecture10-p42-condenser-microphone-transduction.png", alt: "Condenser microphone cross-section with diaphragm, counter electrode, bias circuit, and output waveform"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p42-condenser-microphone-transduction.png", alt: "Condenser microphone cross-section with diaphragm, counter electrode, bias circuit, and output waveform"),
   caption: [
     Condenser microphone cross-section with diaphragm, counter electrode, bias circuit, and output waveform
   ]
@@ -3120,7 +3171,7 @@ In a #strong[condenser microphone], the diaphragm and a fixed backplate form a c
 <digital-audio-reproduction>
 A digital-to-analogue converter (#strong[DAC]) and reconstruction filter turn the stored samples into a continuous voltage waveform. An amplifier drives the loudspeaker, which produces pressure variations in the air.
 
-#figure(image("Lesson 10/Pics/lecture10-p43-digital-to-analogue-reproduction.png", alt: "Digital samples passing through a DAC and reconstruction stage to drive a loudspeaker"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p43-digital-to-analogue-reproduction.png", alt: "Digital samples passing through a DAC and reconstruction stage to drive a loudspeaker"),
   caption: [
     Digital samples passing through a DAC and reconstruction stage to drive a loudspeaker
   ]
@@ -3130,7 +3181,7 @@ A digital-to-analogue converter (#strong[DAC]) and reconstruction filter turn th
 <audio-playback>
 In a dynamic loudspeaker, current through a voice coil in a magnetic field moves the coil and its cone. The cone's motion produces the outgoing sound wave.
 
-#figure(image("Lesson 10/Pics/lecture10-p44-loudspeaker-operation.png", alt: "Dynamic loudspeaker cross-section beside a photograph of a speaker cone"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p44-loudspeaker-operation.png", alt: "Dynamic loudspeaker cross-section beside a photograph of a speaker cone"),
   caption: [
     Dynamic loudspeaker cross-section beside a photograph of a speaker cone
   ]
@@ -3150,7 +3201,7 @@ Electrical hum or power electronics can imprint the #strong[electrical network f
 + For each window, form $S\(f\)= sum_(k = 1)^L w_k P_(B\,k)\(k f\)$. Here $P_(B\,k)$ is the power spectrum near harmonic $k$, $w_k$ its weight, and $f$ a candidate frequency near $f_0$. Track the peak of $S\(f\)$ through time.
 + Compare the trajectory with a reference, or use features such as its mean, variance, and autoregressive coefficients to classify a grid. #link("https://mast.umd.edu/files/paper_ENF/conf_paper7_WIFS13.pdf")[Hajj-Ahmad et al., ENF grid classification]
 
-#figure(image("Lesson 10/Pics/lecture10-p47-enf-grid-examples.png", alt: "Two sets of example ENF time traces from six grid locations"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p47-enf-grid-examples.png", alt: "Two sets of example ENF time traces from six grid locations"),
   caption: [
     Two sets of example ENF time traces from six grid locations
   ]
@@ -3160,13 +3211,16 @@ Electrical hum or power electronics can imprint the #strong[electrical network f
 <sound-propagation>
 Sound travels through air at about #strong[343 m/s at 20 °C]. Travel time depends on path length and the speed in the medium. Reflections change the path. Spreading and absorption reduce amplitude. The attenuation plot shows that air absorption also varies with frequency and humidity.
 
-#box(image("Lesson 10/Pics/lecture10-p48-wave-propagation-and-speed-table.png", alt: "Pressure propagation around a speaker and sound speeds in gases, liquids, and solids")) #box(image("Lesson 10/Pics/lecture10-p48-air-absorption-by-frequency-and-humidity.png", alt: "Air absorption in dB per 30 m as a function of frequency and relative humidity"))
+#image-row(
+  lesson-image("Lesson 10/Pics/lecture10-p48-wave-propagation-and-speed-table.png", alt: "Pressure propagation around a speaker and sound speeds in gases, liquids, and solids", max-height: 66mm),
+  lesson-image("Lesson 10/Pics/lecture10-p48-air-absorption-by-frequency-and-humidity.png", alt: "Air absorption in dB per 30 m as a function of frequency and relative humidity", max-height: 66mm),
+)
 
 === Reverberation and event localization
 <reverberation-and-event-localization>
 A microphone receives the direct sound and delayed, attenuated reflections. In the schematic, the direct path arrives at #strong[0.3 s], the floor reflection at #strong[1 s], and the longer reflected path at #strong[2.9 s]. The reflected paths arrive #strong[0.7 s] and #strong[2.6 s] after the direct sound.
 
-#figure(image("Lesson 10/Pics/lecture10-p49-direct-and-reflected-sound-paths.png", alt: "Direct and reflected sound paths with their arrivals on a common time axis"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p49-direct-and-reflected-sound-paths.png", alt: "Direct and reflected sound paths with their arrivals on a common time axis"),
   caption: [
     Direct and reflected sound paths with their arrivals on a common time axis
   ]
@@ -3174,7 +3228,7 @@ A microphone receives the direct sound and delayed, attenuated reflections. In t
 
 The #strong[room impulse response] $h\(t\)$ describes how the surroundings transform a short pulse. For source signal $x\(t\)$ the received signal can be modeled as $y\(t\)=\(x * h\)\(t\)$. The church example has a longer reverberant tail than the Troller's Gill example. Arrival delays and decay can provide clues about the space and the source--microphone geometry.
 
-#figure(image("Lesson 10/Pics/lecture10-p49-church-and-outdoor-impulse-responses.png", alt: "Church and outdoor locations alongside their measured impulse responses"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p49-church-and-outdoor-impulse-responses.png", alt: "Church and outdoor locations alongside their measured impulse responses"),
   caption: [
     Church and outdoor locations alongside their measured impulse responses
   ]
@@ -3184,11 +3238,14 @@ The #strong[room impulse response] $h\(t\)$ describes how the surroundings trans
 <microphones-structure>
 Microphones differ in transducer type (#strong[dynamic], #strong[condenser], #strong[electret condenser]), sensitivity, frequency response, and directionality. A #strong[polar pattern] shows sensitivity versus arrival angle. An omnidirectional microphone responds similarly at all angles in the plotted plane. Directional patterns favor some angles.
 
-#box(image("Lesson 10/Pics/lecture10-p50-microphone-transducer-structures.png", alt: "Dynamic, condenser, and electret microphone transducer schematics")) #box(image("Lesson 10/Pics/lecture10-p50-microphone-polar-patterns.png", alt: "Omnidirectional and directional microphone polar patterns"))
+#image-row(
+  lesson-image("Lesson 10/Pics/lecture10-p50-microphone-transducer-structures.png", alt: "Dynamic, condenser, and electret microphone transducer schematics", max-height: 66mm),
+  lesson-image("Lesson 10/Pics/lecture10-p50-microphone-polar-patterns.png", alt: "Omnidirectional and directional microphone polar patterns", max-height: 66mm),
+)
 
 The iPhone, iPhone 3G, and iPhone 3GS curves show differences in the frequency response of the recording chains. The room, sound source, and processing can also affect the observed spectrum.
 
-#figure(image("Lesson 10/Pics/lecture10-p50-iphone-microphone-frequency-responses.png", alt: "Measured response curves for three iPhone recording chains"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p50-iphone-microphone-frequency-responses.png", alt: "Measured response curves for three iPhone recording chains"),
   caption: [
     Measured response curves for three iPhone recording chains
   ]
@@ -3202,7 +3259,7 @@ Train a microphone classifier on labeled recordings. Extract the same features f
 - #strong[PLP] uses perceptual linear prediction. The corresponding predictive coefficients are labelled #strong[PLCPP].
 - #strong[MFCC] are mel-frequency cepstral coefficients.
 
-#figure(image("Lesson 10/Pics/lecture10-p51-microphone-recognition-workflow.png", alt: "Microphone identification workflow using the same features for training and testing"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p51-microphone-recognition-workflow.png", alt: "Microphone identification workflow using the same features for training and testing"),
   caption: [
     Microphone identification workflow using the same features for training and testing
   ]
@@ -3210,7 +3267,7 @@ Train a microphone classifier on labeled recordings. Extract the same features f
 
 The histograms show that individual feature distributions can overlap between microphones. A classification result depends on the feature set, training data, and recording conditions.
 
-#figure(image("Lesson 10/Pics/lecture10-p51-microphone-feature-distributions.png", alt: "Example third-coefficient distributions for twelve microphones"),
+#figure(lesson-image("Lesson 10/Pics/lecture10-p51-microphone-feature-distributions.png", alt: "Example third-coefficient distributions for twelve microphones"),
   caption: [
     Example third-coefficient distributions for twelve microphones
   ]
@@ -3223,7 +3280,7 @@ The histograms show that individual feature distributions can overlap between mi
 <quality-enhancement>
 === Image/video enhancement
 <imagevideo-enhancement>
-#figure(image("Lesson 11/Pics/page-003-figure-01.png", alt: "Image enhancement example"),
+#figure(lesson-image("Lesson 11/Pics/page-003-figure-01.png", alt: "Image enhancement example"),
   caption: [
     Image enhancement example
   ]
@@ -3254,19 +3311,19 @@ Common operations in multimedia forensics include:
 - #strong[Contrast enhancement, blur reduction, and color equalization.]
 - #strong[Image magnification:] increases displayed image size; recovering additional detail requires more than resizing alone.
 
-#figure(image("Lesson 11/Pics/page-005-figure-01.png", alt: "Enhanced vehicle detail"),
+#figure(lesson-image("Lesson 11/Pics/page-005-figure-01.png", alt: "Enhanced vehicle detail"),
   caption: [
     Enhanced vehicle detail
   ]
 )
 
-#figure(image("Lesson 11/Pics/page-005-figure-02.png", alt: "Enhanced vehicle license plate"),
+#figure(lesson-image("Lesson 11/Pics/page-005-figure-02.png", alt: "Enhanced vehicle license plate"),
   caption: [
     Enhanced vehicle license plate
   ]
 )
 
-#figure(image("Lesson 11/Pics/page-005-figure-03.png", alt: "Surveillance video enhancement examples"),
+#figure(lesson-image("Lesson 11/Pics/page-005-figure-03.png", alt: "Surveillance video enhancement examples"),
   caption: [
     Surveillance video enhancement examples
   ]
@@ -3289,19 +3346,19 @@ $ I'\(x\,y\)= frac(I^g\(x\,y\)- m, M - m)\,#h(2em) M eq.not m . $
 
 Given $g$, $m$, and $M$, these transformations convert one image into another. Here $I^g$ denotes the gamma-transformed image.
 
-#figure(image("Lesson 11/Pics/page-006-figure-01.png", alt: "Image before and after contrast enhancement"),
+#figure(lesson-image("Lesson 11/Pics/page-006-figure-01.png", alt: "Image before and after contrast enhancement"),
   caption: [
     Image before and after contrast enhancement
   ]
 )
 
-#figure(image("Lesson 11/Pics/page-006-figure-02.png", alt: "Photograph before and after contrast enhancement"),
+#figure(lesson-image("Lesson 11/Pics/page-006-figure-02.png", alt: "Photograph before and after contrast enhancement"),
   caption: [
     Photograph before and after contrast enhancement
   ]
 )
 
-#figure(image("Lesson 11/Pics/page-006-figure-03.png", alt: "Intensity histograms before and after enhancement"),
+#figure(lesson-image("Lesson 11/Pics/page-006-figure-03.png", alt: "Intensity histograms before and after enhancement"),
   caption: [
     Intensity histograms before and after enhancement
   ]
@@ -3347,8 +3404,8 @@ else:
     image_eq = image_matrix.copy()
 ```
 
-#quote(block: true)[
-\[!info\] Histogram equalization The loop iterates over pixels, applies the lookup table and handles a constant image. Normalizing with the first occupied cumulative bin handles empty leading bins.
+#note-box([Histogram equalization])[
+The loop iterates over pixels, applies the lookup table and handles a constant image. Normalizing with the first occupied cumulative bin handles empty leading bins.
 ]
 
 CLAHE (contrast-limited adaptive histogram equalization) is another option. Full invertibility is not guaranteed. Independent channel equalization can also change color balance.
@@ -3366,13 +3423,13 @@ $ K = mat(delim: "[", 0, - 1, 0; - 1, 5, - 1; 0, - 1, 0) . $
 
 The kernel sums to 1; it is a sharpening filter with a high-pass contribution, rather than a pure high-pass filter.
 
-#figure(image("Lesson 11/Pics/page-008-figure-01.png", alt: "Image before and after sharpening"),
+#figure(lesson-image("Lesson 11/Pics/page-008-figure-01.png", alt: "Image before and after sharpening"),
   caption: [
     Image before and after sharpening
   ]
 )
 
-#figure(image("Lesson 11/Pics/page-008-figure-02.png", alt: "Sharpening kernel"),
+#figure(lesson-image("Lesson 11/Pics/page-008-figure-02.png", alt: "Sharpening kernel"),
   caption: [
     Sharpening kernel
   ]
@@ -3382,13 +3439,15 @@ The kernel sums to 1; it is a sharpening filter with a high-pass contribution, r
 <magnification>
 Image processing can increase image size and apparent clarity. With video, multiple frames can be used, and subtle motion can be magnified.
 
-#figure(image("Lesson 11/Pics/page-009-figure-01.png", alt: "Image magnification example"),
+#figure(lesson-image("Lesson 11/Pics/page-009-figure-01.png", alt: "Image magnification example"),
   caption: [
     Image magnification example
   ]
 )
 
-#box(image("Lesson 11/Pics/page-009-figure-02.png", alt: "Magnification of a video detail")) \#\#\# Magnification: code examples
+#align(center, lesson-image("Lesson 11/Pics/page-009-figure-02.png", alt: "Magnification of a video detail", max-height: 66mm))
+
+=== Magnification: code examples
 
 For Eulerian video magnification, install PyEVM:
 
@@ -3421,13 +3480,13 @@ scale_up = cv2.resize(
 <blurring-compensation>
 Visual comparisons illustrate blur reduction and deblurring.
 
-#figure(image("Lesson 11/Pics/page-011-figure-01.png", alt: "Blurred and restored sphere"),
+#figure(lesson-image("Lesson 11/Pics/page-011-figure-01.png", alt: "Blurred and restored sphere"),
   caption: [
     Blurred and restored sphere
   ]
 )
 
-#figure(image("Lesson 11/Pics/page-011-figure-02.png", alt: "Blurred and restored vehicle detail"),
+#figure(lesson-image("Lesson 11/Pics/page-011-figure-02.png", alt: "Blurred and restored vehicle detail"),
   caption: [
     Blurred and restored vehicle detail
   ]
@@ -3444,7 +3503,7 @@ result = cv2.warpPerspective(frame, matrix, (500, 600))
 
 The output size is 500 pixels wide by 600 pixels high.
 
-#figure(image("Lesson 11/Pics/page-012-figure-01.png", alt: "Perspective correction of a license plate"),
+#figure(lesson-image("Lesson 11/Pics/page-012-figure-01.png", alt: "Perspective correction of a license plate"),
   caption: [
     Perspective correction of a license plate
   ]
@@ -3457,27 +3516,29 @@ Two families of techniques:
 - #strong[Classical methods:] adaptive filtering.
 - #strong[Neural network methods:] learned denoising strategies.
 
-#figure(image("Lesson 11/Pics/page-013-figure-01.png", alt: "Noise reduction in a building photograph"),
+#figure(lesson-image("Lesson 11/Pics/page-013-figure-01.png", alt: "Noise reduction in a building photograph"),
   caption: [
     Noise reduction in a building photograph
   ]
 )
 
-#box(image("Lesson 11/Pics/page-013-figure-02.png", alt: "Noise reduction in a video frame")) \#\#\# Lens distortion correction
+#align(center, lesson-image("Lesson 11/Pics/page-013-figure-02.png", alt: "Noise reduction in a video frame", max-height: 66mm))
+
+=== Lens distortion correction
 
 Lens geometry and optical imperfections can bend straight lines or stretch parts of an image. Correcting that distortion may help with measurements or visual comparison.
 
-#quote(block: true)[
-\[!info\] Lens distortion Strong lens distortion can occur with fisheye-like geometry.
+#note-box([Lens distortion])[
+Strong lens distortion can occur with fisheye-like geometry.
 ]
 
-#figure(image("Lesson 11/Pics/page-014-figure-01.png", alt: "Fisheye lens distortion"),
+#figure(lesson-image("Lesson 11/Pics/page-014-figure-01.png", alt: "Fisheye lens distortion"),
   caption: [
     Fisheye lens distortion
   ]
 )
 
-#figure(image("Lesson 11/Pics/page-014-figure-02.png", alt: "Lens distortion correction"),
+#figure(lesson-image("Lesson 11/Pics/page-014-figure-02.png", alt: "Lens distortion correction"),
   caption: [
     Lens distortion correction
   ]
@@ -3487,7 +3548,7 @@ Lens geometry and optical imperfections can bend straight lines or stretch parts
 <frame-integration>
 Combining frames can improve visibility.
 
-#figure(image("Lesson 11/Pics/page-015-figure-01.png", alt: "Visibility improvement through frame integration"),
+#figure(lesson-image("Lesson 11/Pics/page-015-figure-01.png", alt: "Visibility improvement through frame integration"),
   caption: [
     Visibility improvement through frame integration
   ]
@@ -3534,7 +3595,7 @@ Tasks include:
 - #strong[Removal or reduction of unwanted sounds:] air conditioning and electrical equipment are examples. Intermittent sounds, such as barking dogs, can be more troublesome; spectrogram analysis helps locate their time-frequency regions.
 - #strong[Electronic measurements and visualization.]
 
-#figure(image("Lesson 11/Pics/page-019-figure-01.png", alt: "Audio analysis workstation"),
+#figure(lesson-image("Lesson 11/Pics/page-019-figure-01.png", alt: "Audio analysis workstation"),
   caption: [
     Audio analysis workstation
   ]
@@ -3570,13 +3631,13 @@ y = sig.sosfilt(sos, x) * 2.0
 
 The filter order is `10`. The code produces the low-pass output. Frequency selection alone does not fully isolate the instruments.
 
-#figure(image("Lesson 11/Pics/page-020-figure-01.png", alt: "Original and filtered audio waveforms"),
+#figure(lesson-image("Lesson 11/Pics/page-020-figure-01.png", alt: "Original and filtered audio waveforms"),
   caption: [
     Original and filtered audio waveforms
   ]
 )
 
-#figure(image("Lesson 11/Pics/page-020-figure-02.png", alt: "Low-pass filter frequency response"),
+#figure(lesson-image("Lesson 11/Pics/page-020-figure-02.png", alt: "Low-pass filter frequency response"),
   caption: [
     Low-pass filter frequency response
   ]
@@ -3612,13 +3673,13 @@ S_background = mask_i * S_full
 
 `S_foreground` and `S_background` are magnitude spectrograms. Playback requires inverse transformation with phase information.
 
-#figure(image("Lesson 11/Pics/page-021-figure-01.png", alt: "Foreground magnitude spectrogram"),
+#figure(lesson-image("Lesson 11/Pics/page-021-figure-01.png", alt: "Foreground magnitude spectrogram"),
   caption: [
     Foreground magnitude spectrogram
   ]
 )
 
-#figure(image("Lesson 11/Pics/page-021-figure-02.png", alt: "Background magnitude spectrogram"),
+#figure(lesson-image("Lesson 11/Pics/page-021-figure-02.png", alt: "Background magnitude spectrogram"),
   caption: [
     Background magnitude spectrogram
   ]
@@ -3631,7 +3692,7 @@ S_background = mask_i * S_full
 - Speech analysis also supports message transcription.
 - Enhancement can make whispered and distant voices more audible.
 
-#figure(image("Lesson 11/Pics/page-022-figure-01.png", alt: "Speech waveforms and spectrograms"),
+#figure(lesson-image("Lesson 11/Pics/page-022-figure-01.png", alt: "Speech waveforms and spectrograms"),
   caption: [
     Speech waveforms and spectrograms
   ]
@@ -3663,7 +3724,7 @@ Further reading: #link("https://www.montana.edu/rmaher/publications/maher_forens
 <example-original-frame>
 #strong[Task:] enhance the visibility of the face of the person in this frame.
 
-#figure(image("Lesson 11/Pics/page-025-figure-01.png", alt: "Original dark video frame"),
+#figure(lesson-image("Lesson 11/Pics/page-025-figure-01.png", alt: "Original dark video frame"),
   caption: [
     Original dark video frame
   ]
@@ -3688,55 +3749,66 @@ Possible processing sequence:
 
 Sharpening improves edge contrast; it is not a general inverse solution to blur.
 
-#figure(image("Lesson 11/Pics/page-026-figure-01.png", alt: "Dark video frame"),
-  caption: [
-    Dark video frame
-  ]
+#image-row(
+  figure(lesson-image("Lesson 11/Pics/page-026-figure-01.png", alt: "Dark video frame"),
+    caption: [
+      Dark video frame
+    ]
+  ),
+  figure(lesson-image("Lesson 11/Pics/page-026-figure-02.png", alt: "Enlarged face detail"),
+    caption: [
+      Enlarged face detail
+    ]
+  ),
 )
 
-#figure(image("Lesson 11/Pics/page-026-figure-02.png", alt: "Enlarged face detail"),
-  caption: [
-    Enlarged face detail
-  ]
+#image-row(
+  [
+    === Denoising
+    <denoising>
+    #figure(lesson-image("Lesson 11/Pics/page-027-figure-01.png", alt: "Denoised frame"),
+      caption: [
+        Denoised frame
+      ]
+    )
+  ],
+  [
+    === Gamma correction
+    <gamma-correction>
+    #figure(lesson-image("Lesson 11/Pics/page-028-figure-01.png", alt: "Gamma-corrected frame"),
+      caption: [
+        Gamma-corrected frame
+      ]
+    )
+  ],
 )
 
-=== Denoising
-<denoising>
-#figure(image("Lesson 11/Pics/page-027-figure-01.png", alt: "Denoised frame"),
-  caption: [
-    Denoised frame
-  ]
-)
-
-=== Gamma correction
-<gamma-correction>
-#figure(image("Lesson 11/Pics/page-028-figure-01.png", alt: "Gamma-corrected frame"),
-  caption: [
-    Gamma-corrected frame
-  ]
-)
-
-=== Sharpening
-<sharpening-1>
-#figure(image("Lesson 11/Pics/page-029-figure-01.png", alt: "Sharpened frame"),
-  caption: [
-    Sharpened frame
-  ]
-)
-
-=== Detail
-<detail>
-#figure(image("Lesson 11/Pics/page-030-figure-01.png", alt: "Selected face detail"),
-  caption: [
-    Selected face detail
-  ]
+#image-row(
+  [
+    === Sharpening
+    <sharpening-1>
+    #figure(lesson-image("Lesson 11/Pics/page-029-figure-01.png", alt: "Sharpened frame"),
+      caption: [
+        Sharpened frame
+      ]
+    )
+  ],
+  [
+    === Detail
+    <detail>
+    #figure(lesson-image("Lesson 11/Pics/page-030-figure-01.png", alt: "Selected face detail"),
+      caption: [
+        Selected face detail
+      ]
+    )
+  ],
 )
 
 === Enlargement
 <enlargement>
 The selected detail is enlarged by a factor of three.
 
-#figure(image("Lesson 11/Pics/page-031-figure-01.png", alt: "Enlarged face detail"),
+#figure(lesson-image("Lesson 11/Pics/page-031-figure-01.png", alt: "Enlarged face detail"),
   caption: [
     Enlarged face detail
   ]
@@ -3781,8 +3853,8 @@ dim = (width, height)
 Ifinal = cv2.resize(image_detail, dim, interpolation=cv2.INTER_LANCZOS4)
 ```
 
-#quote(block: true)[
-\[!info\] Parameter interpretation The code rescales the observed minimum and maximum to 0--255, then uses exponent 1.1. For normalized intensities between 0 and 1, that exponent darkens them. The preceding contrast stretch can still brighten the overall result. The crop is 70 × 70 pixels and the output is 210 × 210 pixels.
+#note-box([Parameter interpretation])[
+The code rescales the observed minimum and maximum to 0--255, then uses exponent 1.1. For normalized intensities between 0 and 1, that exponent darkens them. The preceding contrast stretch can still brighten the overall result. The crop is 70 × 70 pixels and the output is 210 × 210 pixels.
 ]
 
 == How to write a report
@@ -3831,11 +3903,11 @@ A forensic report usually contains:
 
 #strong[Conclusions.] Report the improvements observed in image quality and the limits of interpretation.
 
-#quote(block: true)[
-\[!info\] Interpretation Enhancement alone does not establish identity or validate demographic inferences. Support conclusions with the evidence and method used.
+#note-box([Interpretation])[
+Enhancement alone does not establish identity or validate demographic inferences. Support conclusions with the evidence and method used.
 ]
 
-#figure(image("Lesson 11/Pics/page-036-figure-01.png", alt: "Frame discussed in executive summary"),
+#figure(lesson-image("Lesson 11/Pics/page-036-figure-01.png", alt: "Frame discussed in executive summary"),
   caption: [
     Frame discussed in executive summary
   ]
@@ -3910,7 +3982,7 @@ Substantiate handling and reproducibility claims with the actual procedures, sof
 - If particular regions or time instants were selected, explain why: for example, “the subject of interest entered the camera's field of view at …”.
 - Explain why specific tools and configurations were used.
 
-#figure(image("Lesson 11/Pics/page-040-figure-01.png", alt: "Digital evidence media"),
+#figure(lesson-image("Lesson 11/Pics/page-040-figure-01.png", alt: "Digital evidence media"),
   caption: [
     Digital evidence media
   ]
@@ -3933,7 +4005,7 @@ Idenoised = cv2.fastNlMeansDenoisingColored(I, None, 4, 4, 3, 7)
 
 Explain why the parameters were chosen and describe how the result changed.
 
-#figure(image("Lesson 11/Pics/page-042-figure-01.png", alt: "Denoised image"),
+#figure(lesson-image("Lesson 11/Pics/page-042-figure-01.png", alt: "Denoised image"),
   caption: [
     Denoised image
   ]
@@ -3947,7 +4019,7 @@ $ m = 0.1\,#h(2em) M = 0.5\,#h(2em) g = 1.1 . $
 
 Document the operations and reasons for selecting each parameter. These fixed limits differ from the observed-minimum and maximum normalization used in the earlier code.
 
-#figure(image("Lesson 11/Pics/page-043-figure-01.png", alt: "Gamma-corrected image"),
+#figure(lesson-image("Lesson 11/Pics/page-043-figure-01.png", alt: "Gamma-corrected image"),
   caption: [
     Gamma-corrected image
   ]
@@ -3963,19 +4035,19 @@ image_detail = image_sharp[350:420, 290:360, :]
 
 Explain why the detail was selected. Magnify it by a factor of three.
 
-#figure(image("Lesson 11/Pics/page-044-figure-01.png", alt: "Sharpened image"),
+#figure(lesson-image("Lesson 11/Pics/page-044-figure-01.png", alt: "Sharpened image"),
   caption: [
     Sharpened image
   ]
 )
 
-#figure(image("Lesson 11/Pics/page-044-figure-02.png", alt: "Selected face detail"),
+#figure(lesson-image("Lesson 11/Pics/page-044-figure-02.png", alt: "Selected face detail"),
   caption: [
     Selected face detail
   ]
 )
 
-#figure(image("Lesson 11/Pics/page-044-figure-03.png", alt: "Enlarged face detail"),
+#figure(lesson-image("Lesson 11/Pics/page-044-figure-03.png", alt: "Enlarged face detail"),
   caption: [
     Enlarged face detail
   ]
@@ -3994,7 +4066,7 @@ Padova, 29/05/2023 \ Name and surname
 
 Support each conclusion with the analysis.
 
-#figure(image("Lesson 11/Pics/page-045-figure-01.png", alt: "Processed face detail"),
+#figure(lesson-image("Lesson 11/Pics/page-045-figure-01.png", alt: "Processed face detail"),
   caption: [
     Processed face detail
   ]
@@ -4056,13 +4128,21 @@ Example chain-of-custody table:
 <digital-editing-of-pictures-pictures-and-information>
 Editing can change what a photograph communicates by moving objects, combining scenes or changing how a person appears. Examples include repositioned pyramids on a magazine cover, different treatments of a portrait, a composite news photograph and disputed football frames.
 
-#box(image("Lesson 12/Pics/lecture12-p02-pyramids-and-magazine-cover.png", alt: "National Geographic cover and pyramid scene")) #box(image("Lesson 12/Pics/lecture12-p02-magazine-cover-comparison.png", alt: "Two magazine covers using the same portrait")) #box(image("Lesson 12/Pics/lecture12-p02-news-photo-composite.png", alt: "News photograph with circled details revealing a composite")) #box(image("Lesson 12/Pics/lecture12-p02-football-offside-frames.png", alt: "Football frames with different offside lines"))
+#image-row(
+  lesson-image("Lesson 12/Pics/lecture12-p02-pyramids-and-magazine-cover.png", alt: "National Geographic cover and pyramid scene", max-height: 66mm),
+  lesson-image("Lesson 12/Pics/lecture12-p02-magazine-cover-comparison.png", alt: "Two magazine covers using the same portrait", max-height: 66mm),
+)
+
+#image-row(
+  lesson-image("Lesson 12/Pics/lecture12-p02-news-photo-composite.png", alt: "News photograph with circled details revealing a composite", max-height: 66mm),
+  lesson-image("Lesson 12/Pics/lecture12-p02-football-offside-frames.png", alt: "Football frames with different offside lines", max-height: 66mm),
+)
 
 == Image manipulation in science
 <image-manipulation-in-science>
 In science, edited figures can misrepresent observations and undermine independent verification. Compare repeated or altered structures in gels, astronomical images, and radiographs.
 
-#figure(image("Lesson 12/Pics/lecture12-p03-scientific-image-comparisons.png", alt: "Scientific image comparisons, including gel bands flagged with arrows"),
+#figure(lesson-image("Lesson 12/Pics/lecture12-p03-scientific-image-comparisons.png", alt: "Scientific image comparisons, including gel bands flagged with arrows"),
   caption: [
     Scientific image comparisons, including gel bands flagged with arrows
   ]
@@ -4072,13 +4152,16 @@ In science, edited figures can misrepresent observations and undermine independe
 <fake-images-from-computer-graphics>
 Computer graphics can produce photorealistic images. A single image can contain both a photographed face and a rendered body, as in the fashion examples. Visual plausibility alone is weak evidence of origin.
 
-#box(image("Lesson 12/Pics/lecture12-p04-computer-graphics-versus-photos.png", alt: "Labeled comparison of renderings and photographs")) #box(image("Lesson 12/Pics/lecture12-p04-photographed-faces-on-rendered-bodies.png", alt: "Fashion images combining photographed faces with rendered bodies"))
+#image-row(
+  lesson-image("Lesson 12/Pics/lecture12-p04-computer-graphics-versus-photos.png", alt: "Labeled comparison of renderings and photographs", max-height: 66mm),
+  lesson-image("Lesson 12/Pics/lecture12-p04-photographed-faces-on-rendered-bodies.png", alt: "Fashion images combining photographed faces with rendered bodies", max-height: 66mm),
+)
 
 == Image forgery
 <image-forgery>
 #strong[Manipulation] changes image contents while concealing the change. #strong[Splicing] combines material from different images. #strong[Copy-move] reuses material within the same image. Either can add or conceal objects.
 
-#figure(image("Lesson 12/Pics/lecture12-p05-aircraft-and-missile-forgeries.png", alt: "Aircraft image and annotated missile-launch forgery"),
+#figure(lesson-image("Lesson 12/Pics/lecture12-p05-aircraft-and-missile-forgeries.png", alt: "Aircraft image and annotated missile-launch forgery"),
   caption: [
     Aircraft image and annotated missile-launch forgery
   ]
@@ -4088,7 +4171,7 @@ Computer graphics can produce photorealistic images. A single image can contain 
 <basic-principle-homogeneity>
 Regions acquired and processed together should have compatible forensic traces. Compare local measurements across the image. A pasted butterfly may carry traces of its source image even where it blends visually into the host.
 
-#figure(image("Lesson 12/Pics/lecture12-p06-butterfly-splice-and-local-footprints.png", alt: "Butterfly splice with a region grid and mismatched PRNU, CFA, and double-JPEG traces"),
+#figure(lesson-image("Lesson 12/Pics/lecture12-p06-butterfly-splice-and-local-footprints.png", alt: "Butterfly splice with a region grid and mismatched PRNU, CFA, and double-JPEG traces"),
   caption: [
     Butterfly splice with a region grid and mismatched PRNU, CFA, and double-JPEG traces
   ]
@@ -4106,7 +4189,10 @@ A mismatch raises suspicion. Compare several traces because local image content 
 <detecting-duplicated-regions>
 Scan overlapping windows or match local features such as SIFT descriptors. An unusually close match between spatially separated regions can flag a copy-move. In the example, copied foliage covers a truck. Matching establishes correspondence. The direction of copying requires other evidence.
 
-#box(image("Lesson 12/Pics/lecture12-p08-copy-move-before-and-after.png", alt: "Scene before and after foliage was copied over the truck")) #box(image("Lesson 12/Pics/lecture12-p08-copy-move-matched-regions.png", alt: "Copy-move analysis highlights matching foliage in red and blue"))
+#image-row(
+  lesson-image("Lesson 12/Pics/lecture12-p08-copy-move-before-and-after.png", alt: "Scene before and after foliage was copied over the truck", max-height: 66mm),
+  lesson-image("Lesson 12/Pics/lecture12-p08-copy-move-matched-regions.png", alt: "Copy-move analysis highlights matching foliage in red and blue", max-height: 66mm),
+)
 
 === Example using Forensically
 <example-using-forensically>
@@ -4119,7 +4205,7 @@ The questioned JPEG shows a flying saucer over a mountain valley. The demonstrat
 
 A local AI edit may leave a regional discrepancy. Regenerating the whole image may leave a global generator signature, which gives limited information about how much of the original scene survives.
 
-#figure(image("Lesson 12/Pics/lecture12-p09-forensically-demo-image.png", alt: "Questioned flying-saucer JPEG in the Forensically interface"),
+#figure(lesson-image("Lesson 12/Pics/lecture12-p09-forensically-demo-image.png", alt: "Questioned flying-saucer JPEG in the Forensically interface"),
   caption: [
     Questioned flying-saucer JPEG in the Forensically interface
   ]
@@ -4129,7 +4215,7 @@ A local AI edit may leave a regional discrepancy. Regenerating the whole image m
 <consistency-from-physics-and-real-environments>
 Check whether illumination, shadows, perspective, reflections, and video motion obey a common scene model. In the camp image, the annotated shadow directions illustrate how one object can conflict with the others.
 
-#figure(image("Lesson 12/Pics/lecture12-p10-camp-shadow-directions.png", alt: "Cast-shadow directions in the camp scene"),
+#figure(lesson-image("Lesson 12/Pics/lecture12-p10-camp-shadow-directions.png", alt: "Cast-shadow directions in the camp scene"),
   caption: [
     Cast-shadow directions in the camp scene
   ]
@@ -4141,25 +4227,35 @@ With one dominant light, draw a line through each object point and its correspon
 
 In the original snow scene the shadow lines cluster near the Sun. In the synthetic example they disagree with each other and with the visible Sun.
 
-#box(image("Lesson 12/Pics/lecture12-p12-cast-shadow-projection.png", alt: "Projection of an object and cast shadow from a common light source")) #box(image("Lesson 12/Pics/lecture12-p12-snow-scene-shadow-comparison.png", alt: "Shadow lines in the original and synthetic snow scenes"))
+#image-row(
+  lesson-image("Lesson 12/Pics/lecture12-p12-cast-shadow-projection.png", alt: "Projection of an object and cast shadow from a common light source", max-height: 66mm),
+  lesson-image("Lesson 12/Pics/lecture12-p12-snow-scene-shadow-comparison.png", alt: "Shadow lines in the original and synthetic snow scenes", max-height: 66mm),
+)
 
 === Incident light
 <incident-light>
 Shading can estimate the direction of incident light under assumptions about surface geometry and illumination. In the composite, one person appears lit from the side while the other two are lit mainly from above.
 
-#box(image("Lesson 12/Pics/lecture12-p13-illumination-estimates-for-golf-balls.png", alt: "Illumination directions estimated from shading on golf balls")) #box(image("Lesson 12/Pics/lecture12-p13-inconsistent-illumination-in-composite.png", alt: "Composite with source-light direction estimates for three people"))
+#image-row(
+  lesson-image("Lesson 12/Pics/lecture12-p13-illumination-estimates-for-golf-balls.png", alt: "Illumination directions estimated from shading on golf balls", max-height: 66mm),
+  lesson-image("Lesson 12/Pics/lecture12-p13-inconsistent-illumination-in-composite.png", alt: "Composite with source-light direction estimates for three people", max-height: 66mm),
+)
 
 === Reflections
 <reflections>
 For a planar mirror, the lines joining each object point to its reflected counterpart are parallel in 3D and normal to the mirror. In a perspective image, the projected lines should share one vanishing point or pass through a common tolerance region. In the synthetic dressing-table image, the shoulder and brush correspondences are incompatible.
 
-#box(image("Lesson 12/Pics/lecture12-p14-mirror-convergence-and-tolerance.png", alt: "Two views of valid mirror geometry, with exact rays and relaxed constraints")) #box(image("Lesson 12/Pics/lecture12-p14-projection-of-planar-reflections.png", alt: "Perspective projection of points and reflections across a planar mirror")) #box(image("Lesson 12/Pics/lecture12-p14-inconsistent-mirror-reflection.png", alt: "Synthetic dressing-table reflection with incompatible rays"))
+#image-row(
+  lesson-image("Lesson 12/Pics/lecture12-p14-mirror-convergence-and-tolerance.png", alt: "Two views of valid mirror geometry, with exact rays and relaxed constraints", max-height: 66mm),
+  lesson-image("Lesson 12/Pics/lecture12-p14-projection-of-planar-reflections.png", alt: "Perspective projection of points and reflections across a planar mirror", max-height: 66mm),
+  lesson-image("Lesson 12/Pics/lecture12-p14-inconsistent-mirror-reflection.png", alt: "Synthetic dressing-table reflection with incompatible rays", max-height: 66mm),
+)
 
 === Example
 <example-4>
 The same correspondence test applies to a planar glass façade. Connect visible points on the people and surroundings to their reflected counterparts.
 
-#figure(image("Lesson 12/Pics/lecture12-p15-reflection-in-glass-facade.png", alt: "Correspondence lines between people and their reflections in a glass façade"),
+#figure(lesson-image("Lesson 12/Pics/lecture12-p15-reflection-in-glass-facade.png", alt: "Correspondence lines between people and their reflections in a glass façade"),
   caption: [
     Correspondence lines between people and their reflections in a glass façade
   ]
@@ -4169,7 +4265,7 @@ The same correspondence test applies to a planar glass façade. Connect visible 
 <video-editing>
 In the elevator demonstration, the closing segment was played backward and reused to make the doors appear to open with nobody inside. A residual after recompression highlights a local discrepancy. The known source sequence explains how the edit was made.
 
-#figure(image("Lesson 12/Pics/lecture12-p16-elevator-video-frame.png", alt: "Still from the elevator video demonstration"),
+#figure(lesson-image("Lesson 12/Pics/lecture12-p16-elevator-video-frame.png", alt: "Still from the elevator video demonstration"),
   caption: [
     Still from the elevator video demonstration
   ]
@@ -4179,7 +4275,7 @@ In the elevator demonstration, the closing segment was played backward and reuse
 <environment-estimation>
 Compare the environment visible in a video with the environment suggested by its audio. Structure from motion (SfM) estimates 3D structure from views taken at different positions. Echoes and reverberation provide acoustic clues. Strong indoor reverberation paired with an apparently open-air scene can suggest that the tracks have different origins.
 
-#figure(image("Lesson 12/Pics/lecture12-p11-audio-video-geometry-comparison.png", alt: "Comparison of video-derived scene geometry with the space inferred from audio"),
+#figure(lesson-image("Lesson 12/Pics/lecture12-p11-audio-video-geometry-comparison.png", alt: "Comparison of video-derived scene geometry with the space inferred from audio"),
   caption: [
     Comparison of video-derived scene geometry with the space inferred from audio
   ]
@@ -4189,13 +4285,23 @@ Compare the environment visible in a video with the environment suggested by its
 <ballistic-motion>
 Track the object in successive frames, correct for perspective, and compare the measured positions with a physical trajectory. A freely moving ball under constant gravity follows a parabola in the plane of motion when drag is negligible. In the demonstration, the tracked positions deviate systematically from the yellow model.
 
-#box(image("Lesson 12/Pics/lecture12-p19-basketball-video-frame.png", alt: "Opening still from the basketball video")) #box(image("Lesson 12/Pics/lecture12-p20-observed-and-modelled-ball-trajectories.png", alt: "Tracked ball positions and yellow parabolic model after perspective correction"))
+#image-row(
+  lesson-image("Lesson 12/Pics/lecture12-p19-basketball-video-frame.png", alt: "Opening still from the basketball video", max-height: 66mm),
+  lesson-image("Lesson 12/Pics/lecture12-p20-observed-and-modelled-ball-trajectories.png", alt: "Tracked ball positions and yellow parabolic model after perspective correction", max-height: 66mm),
+)
 
 === Multiple-origin tracking
 <multiple-origin-tracking>
 Match regions against images found elsewhere to identify possible sources for a composite. Similarity relations between originals, copies, and edited variants can be represented as a graph. The cyclist scene combines a bicycle photograph with a nuclear-test photograph. The lion composite combines a photograph of a lion undergoing a scan with MGM imagery.
 
-#box(image("Lesson 12/Pics/lecture12-p21-image-provenance-graph.png", alt: "Example graph of related images and their variants")) #box(image("Lesson 12/Pics/lecture12-p21-cyclist-composite-and-source-photos.png", alt: "Cyclist composite with its two source photographs")) #box(image("Lesson 12/Pics/lecture12-p21-lion-composite-and-source-images.png", alt: "Lion composite, original scan photograph, and MGM imagery"))
+#image-row(
+  lesson-image("Lesson 12/Pics/lecture12-p21-image-provenance-graph.png", alt: "Example graph of related images and their variants", max-height: 66mm),
+)
+
+#image-row(
+  lesson-image("Lesson 12/Pics/lecture12-p21-cyclist-composite-and-source-photos.png", alt: "Cyclist composite with its two source photographs", max-height: 66mm),
+  lesson-image("Lesson 12/Pics/lecture12-p21-lion-composite-and-source-images.png", alt: "Lion composite, original scan photograph, and MGM imagery", max-height: 66mm),
+)
 
 == Multimedia forgery as a cybersecurity issue
 <multimedia-forgery-as-a-cybersecurity-issue>
@@ -4203,7 +4309,7 @@ Deep learning makes synthetic media easier to produce. Film effects, design, and
 
 Classifying portraits as real or generated can be difficult. Artificial-looking hair boundaries, inconsistent lens reflections and incompatible shadows can reveal generated images. Some authentic portraits also look unusual.
 
-#figure(image("Lesson 12/Pics/lecture12-p22-manual-editing-and-deepfake-comparison.png", alt: "Manual film retouching compared with a deepfake of the same face"),
+#figure(lesson-image("Lesson 12/Pics/lecture12-p22-manual-editing-and-deepfake-comparison.png", alt: "Manual film retouching compared with a deepfake of the same face"),
   caption: [
     Manual film retouching compared with a deepfake of the same face
   ]
@@ -4232,7 +4338,11 @@ Look for errors in fine detail and facial geometry, including hair, skin texture
 
 Video adds evidence from optical flow, head motion, blinking patterns, and speech--lip synchronization. Early systems sometimes omitted blinks. Later generators reproduced them, so blink presence alone lost its value as a cue. Physical checks such as shadow consistency can still help, with results depending on the generator and the scene.
 
-#box(image("Lesson 12/Pics/lecture12-p24-face-detail-artifacts.png", alt: "Example of artifacts around facial features")) #box(image("Lesson 12/Pics/lecture12-p24-paired-deepfake-video-frames.png", alt: "Paired face-video frames used to illustrate deepfake detection")) #box(image("Lesson 12/Pics/lecture12-p24-deepfake-video-examples.png", alt: "Face reenactment and synthetic video examples"))
+#image-row(
+  lesson-image("Lesson 12/Pics/lecture12-p24-face-detail-artifacts.png", alt: "Example of artifacts around facial features", max-height: 66mm),
+  lesson-image("Lesson 12/Pics/lecture12-p24-paired-deepfake-video-frames.png", alt: "Paired face-video frames used to illustrate deepfake detection", max-height: 66mm),
+  lesson-image("Lesson 12/Pics/lecture12-p24-deepfake-video-examples.png", alt: "Face reenactment and synthetic video examples", max-height: 66mm),
+)
 
 === Statistical anomaly
 <statistical-anomaly>
@@ -4242,7 +4352,14 @@ $ P\(D = d\)= log_10 (1 + 1 / d)\,#h(2em) d = 1\,dots.h\,9 . $
 
 The distributions differ for photographs, GAN images and conventional CGI. In this example, GAN curves fall between the others. A deviation is a statistical cue whose value depends on the comparison data and compression history.
 
-#box(image("Lesson 12/Pics/lecture12-p25-jpeg-first-digit-extraction.png", alt: "JPEG pipeline for extracting first digits of quantized DCT coefficients")) #box(image("Lesson 12/Pics/lecture12-p25-benford-first-digit-distribution.png", alt: "Benford first-digit probability distribution")) #box(image("Lesson 12/Pics/lecture12-p25-first-digit-statistics-by-image-origin.png", alt: "Example first-digit distributions for photographs, GAN images, and CGI"))
+#image-row(
+  lesson-image("Lesson 12/Pics/lecture12-p25-jpeg-first-digit-extraction.png", alt: "JPEG pipeline for extracting first digits of quantized DCT coefficients", max-height: 66mm),
+)
+
+#image-row(
+  lesson-image("Lesson 12/Pics/lecture12-p25-benford-first-digit-distribution.png", alt: "Benford first-digit probability distribution", max-height: 66mm),
+  lesson-image("Lesson 12/Pics/lecture12-p25-first-digit-statistics-by-image-origin.png", alt: "Example first-digit distributions for photographs, GAN images, and CGI", max-height: 66mm),
+)
 
 === Summary of deepfake detectors
 <summary-of-deepfake-detectors>
@@ -4274,13 +4391,21 @@ The result uses the leading digits of $pi = 3.1415926535897 dots.h$.
 <watermark-in-history>
 Anamorphosis conceals an image through distortion. Holbein's #emph[The Ambassadors] reveals a skull from an oblique viewing angle. Schoen's #emph[Vexierbild] and cylindrical anamorphosis use changes in viewpoint or reflection to expose a hidden image. Linguistic steganography, Cardan's grille, and encoding letters as musical notes illustrate other ways to conceal information.
 
-#box(image("Lesson 12/Pics/lecture12-p30-holbein-anamorphic-skull.png", alt: "Holbein’s painting with a detail of the skull seen at the intended angle")) #box(image("Lesson 12/Pics/lecture12-p31-schoen-vexierbild.png", alt: "Schoen’s Vexierbild and the image revealed by changing the viewing angle")) #box(image("Lesson 12/Pics/lecture12-p31-cylindrical-anamorphism.png", alt: "A distorted picture and the cylinder that reveals it in reflection")) #box(image("Lesson 12/Pics/lecture12-p32-letters-encoded-as-musical-notes.png", alt: "Historical mapping of letters to notes on a musical staff"))
+#image-row(
+  lesson-image("Lesson 12/Pics/lecture12-p30-holbein-anamorphic-skull.png", alt: "Holbein’s painting with a detail of the skull seen at the intended angle", max-height: 66mm),
+  lesson-image("Lesson 12/Pics/lecture12-p31-schoen-vexierbild.png", alt: "Schoen’s Vexierbild and the image revealed by changing the viewing angle", max-height: 66mm),
+)
+
+#image-row(
+  lesson-image("Lesson 12/Pics/lecture12-p31-cylindrical-anamorphism.png", alt: "A distorted picture and the cylinder that reveals it in reflection", max-height: 66mm),
+  lesson-image("Lesson 12/Pics/lecture12-p32-letters-encoded-as-musical-notes.png", alt: "Historical mapping of letters to notes on a musical staff", max-height: 66mm),
+)
 
 === A taxonomy of watermarking
 <a-taxonomy-of-watermarking>
 Data hiding includes steganography, watermarking, and covert communication. #strong[Fingerprinting] assigns distinct marks to copies so the source of a leaked copy can be traced. #strong[Reversible watermarking] allows exact recovery of the original host. #strong[Fragile] marks are designed to change under editing. #strong[Semi-fragile] marks tolerate selected routine operations and reveal other modifications.
 
-#figure(image("Lesson 12/Pics/lecture12-p33-taxonomy-of-data-hiding.png", alt: "Data-hiding taxonomy with fingerprinting, reversible, and fragile watermarking branches"),
+#figure(lesson-image("Lesson 12/Pics/lecture12-p33-taxonomy-of-data-hiding.png", alt: "Data-hiding taxonomy with fingerprinting, reversible, and fragile watermarking branches"),
   caption: [
     Data-hiding taxonomy with fingerprinting, reversible, and fragile watermarking branches
   ]
@@ -4312,7 +4437,7 @@ Typical design goals include blind recovery without the original, resistance to 
   , kind: table
   )
 
-#figure(image("Lesson 12/Pics/lecture12-p36-watermark-roc-and-data-hiding-bit-error.png", alt: "ROC for watermark detection and bit-error curves for message recovery"),
+#figure(lesson-image("Lesson 12/Pics/lecture12-p36-watermark-roc-and-data-hiding-bit-error.png", alt: "ROC for watermark detection and bit-error curves for message recovery"),
   caption: [
     ROC for watermark detection and bit-error curves for message recovery
   ]
@@ -4328,7 +4453,7 @@ Typical design goals include blind recovery without the original, resistance to 
 <a-model-for-data-hiding>
 Perceptual analysis identifies how strongly each part of the host can be changed. A key controls the modulation of the message into a mark. Embed it, distribute the marked media, and use the key to detect or decode it after possible processing.
 
-#figure(image("Lesson 12/Pics/lecture12-p38-data-hiding-system.png", alt: "Perceptual analysis, keyed modulation, media processing, and extraction"),
+#figure(lesson-image("Lesson 12/Pics/lecture12-p38-data-hiding-system.png", alt: "Perceptual analysis, keyed modulation, media processing, and extraction"),
   caption: [
     Perceptual analysis, keyed modulation, media processing, and extraction
   ]
@@ -4348,13 +4473,19 @@ The contrast sensitivity function (CSF) peaks at intermediate spatial frequencie
 
 $ alpha\[n_1\,n_2\]= sqrt(h\[n_1\,n_2\]^2 + v\[n_1\,n_2\]^2) . $
 
-#box(image("Lesson 12/Pics/lecture12-p41-human-contrast-sensitivity-curve.png", alt: "Contrast sensitivity as a function of spatial frequency in cycles per degree")) #box(image("Lesson 12/Pics/lecture12-p41-contrast-sensitivity-grating.png", alt: "Grating varying in both spatial frequency and contrast"))
+#image-row(
+  lesson-image("Lesson 12/Pics/lecture12-p41-human-contrast-sensitivity-curve.png", alt: "Contrast sensitivity as a function of spatial frequency in cycles per degree", max-height: 66mm),
+  lesson-image("Lesson 12/Pics/lecture12-p41-contrast-sensitivity-grating.png", alt: "Grating varying in both spatial frequency and contrast", max-height: 66mm),
+)
 
 === Examples of perceptual mask
 <examples-of-perceptual-mask>
 Fine detail such as hair, grass, and foliage can hide stronger modifications. Smooth regions require smaller changes. The masks are shown at ten times their original display strength.
 
-#box(image("Lesson 12/Pics/lecture12-p42-portrait-and-perceptual-mask.png", alt: "Portrait and its amplified perceptual mask")) #box(image("Lesson 12/Pics/lecture12-p43-bridge-and-perceptual-mask.png", alt: "Bridge scene and its amplified perceptual mask"))
+#image-row(
+  lesson-image("Lesson 12/Pics/lecture12-p42-portrait-and-perceptual-mask.png", alt: "Portrait and its amplified perceptual mask", max-height: 66mm),
+  lesson-image("Lesson 12/Pics/lecture12-p43-bridge-and-perceptual-mask.png", alt: "Bridge scene and its amplified perceptual mask", max-height: 66mm),
+)
 
 === Model for spread-spectrum embedding
 <model-for-spread-spectrum-embedding>
@@ -4364,7 +4495,7 @@ $ p_i\[n\]= cases(delim: "{", alpha\[n\]s\[n\]\, & n in T_i\,, 0\, & upright("ot
 
 Each bit contributes across its tile, where the mask gives the most weight to pixels that can hide the changes.
 
-#figure(image("Lesson 12/Pics/lecture12-p44-spread-spectrum-encoder.png", alt: "Spread-spectrum encoder with keyed pseudorandom generation, masking, and modulation"),
+#figure(lesson-image("Lesson 12/Pics/lecture12-p44-spread-spectrum-encoder.png", alt: "Spread-spectrum encoder with keyed pseudorandom generation, masking, and modulation"),
   caption: [
     Spread-spectrum encoder with keyed pseudorandom generation, masking, and modulation
   ]
@@ -4378,13 +4509,20 @@ $ hat(b) = "sgn" chevron.l y\,p chevron.r\,#h(2em) chevron.l y\,p chevron.r = ch
 
 For independent, identically distributed zero-mean Gaussian host samples and equally likely bits, this sign rule is optimal for a known pulse. The watermark adds coherently in the sum. Uncorrelated contributions tend to cancel.
 
-#box(image("Lesson 12/Pics/lecture12-p45-detection-and-decoding-workflow.png", alt: "Preprocessing and key-based demodulation feeding detection and decoding")) #box(image("Lesson 12/Pics/lecture12-p45-tile-correlation-decoder.png", alt: "Tile decoder that multiplies, sums, and thresholds"))
+#image-row(
+  lesson-image("Lesson 12/Pics/lecture12-p45-detection-and-decoding-workflow.png", alt: "Preprocessing and key-based demodulation feeding detection and decoding", max-height: 66mm),
+  lesson-image("Lesson 12/Pics/lecture12-p45-tile-correlation-decoder.png", alt: "Tile decoder that multiplies, sums, and thresholds", max-height: 66mm),
+)
 
 === Performance
 <performance>
 For a fixed image and embedding strength, more pixels per bit generally reduce BER and improve robustness while reducing payload. Increasing embedding strength can improve recovery at the cost of visibility. The measured curves also depend on the image and statistical assumptions.
 
-#box(image("Lesson 12/Pics/lecture12-p46-bit-errors-by-pixels-per-bit.png", alt: "Empirical and theoretical BER versus pixels per bit for several images under Gaussian noise")) #box(image("Lesson 12/Pics/lecture12-p46-robustness-visibility-and-payload.png", alt: "Trade-off between robustness, visibility, and payload")) #box(image("Lesson 12/Pics/lecture12-p47-bit-errors-under-different-statistical-models.png", alt: "Experimental and theoretical BER curves for Gaussian and Laplacian models"))
+#image-row(
+  lesson-image("Lesson 12/Pics/lecture12-p46-bit-errors-by-pixels-per-bit.png", alt: "Empirical and theoretical BER versus pixels per bit for several images under Gaussian noise", max-height: 66mm),
+  lesson-image("Lesson 12/Pics/lecture12-p46-robustness-visibility-and-payload.png", alt: "Trade-off between robustness, visibility, and payload", max-height: 66mm),
+  lesson-image("Lesson 12/Pics/lecture12-p47-bit-errors-under-different-statistical-models.png", alt: "Experimental and theoretical BER curves for Gaussian and Laplacian models", max-height: 66mm),
+)
 
 === Attacks
 <attacks>
@@ -4424,7 +4562,7 @@ Social media evidence often comes from a limited view of a platform. Direct acqu
   , kind: table
   )
 
-#figure(image("Lesson 13/Pics/lecture13-p04-social-traces.png", alt: "Relationships among users, groups, posts and comments"),
+#figure(lesson-image("Lesson 13/Pics/lecture13-p04-social-traces.png", alt: "Relationships among users, groups, posts and comments"),
   caption: [
     Relationships among users, groups, posts and comments
   ]
@@ -4436,13 +4574,13 @@ A social graph $G =\(V\,E\)$ represents accounts as nodes $V$ and relationships 
 
 Build separate graphs from friend lists, photo tags and direct messages. Match them with event timelines and location clues. Comparing snapshots from different times can reveal changes in the graph or in visible content.
 
-#figure(image("Lesson 13/Pics/lecture13-p05-activity-timeline.png", alt: "Timestamped activity across several sources"),
+#figure(lesson-image("Lesson 13/Pics/lecture13-p05-activity-timeline.png", alt: "Timestamped activity across several sources"),
   caption: [
     Timestamped activity across several sources
   ]
 )
 
-#figure(image("Lesson 13/Pics/lecture13-p05-interaction-graphs.png", alt: "Social graphs built from friend lists, photo tags and direct messages"),
+#figure(lesson-image("Lesson 13/Pics/lecture13-p05-interaction-graphs.png", alt: "Social graphs built from friend lists, photo tags and direct messages"),
   caption: [
     Social graphs built from friend lists, photo tags and direct messages
   ]
@@ -4458,13 +4596,13 @@ To study communities and outliers in a network of supporters:
 
 Network proximity and language similarity are leads. Attribution requires corroboration.
 
-#figure(image("Lesson 13/Pics/lecture13-p06-community-relationships.png", alt: "Directed relationships between communities"),
+#figure(lesson-image("Lesson 13/Pics/lecture13-p06-community-relationships.png", alt: "Directed relationships between communities"),
   caption: [
     Directed relationships between communities
   ]
 )
 
-#figure(image("Lesson 13/Pics/lecture13-p06-mapped-images.png", alt: "Map of categorized images inferred from social media activity"),
+#figure(lesson-image("Lesson 13/Pics/lecture13-p06-mapped-images.png", alt: "Map of categorized images inferred from social media activity"),
   caption: [
     Map of categorized images inferred from social media activity
   ]
@@ -4478,7 +4616,7 @@ Graphs and timelines change as users add, remove or hide content, so a later col
 <spreading-of-data-through-networks>
 Posts, datasets, images, videos and software spread through sharing networks. Epidemic diffusion models describe how sharing propagates. Edits and re-uploads create copies and near duplicates.
 
-#figure(image("Lesson 13/Pics/lecture13-p08-content-diffusion.png", alt: "Content spreading across connected accounts"),
+#figure(lesson-image("Lesson 13/Pics/lecture13-p08-content-diffusion.png", alt: "Content spreading across connected accounts"),
   caption: [
     Content spreading across connected accounts
   ]
@@ -4488,19 +4626,19 @@ Posts, datasets, images, videos and software spread through sharing networks. Ep
 <tracing-the-origin-of-shared-content>
 Which copy came first, when did it appear, and where did it come from? #strong[Phylogenetic analysis] represents the evolution of related copies as a tree, by analogy with biological lineage. It supports content traceback, copyright investigation, malware profiling and verification of misleading media.
 
-#figure(image("Lesson 13/Pics/lecture13-p09-biological-phylogeny.png", alt: "Biological tree illustrating the lineage analogy"),
+#figure(lesson-image("Lesson 13/Pics/lecture13-p09-biological-phylogeny.png", alt: "Biological tree illustrating the lineage analogy"),
   caption: [
     Biological tree illustrating the lineage analogy
   ]
 )
 
-#figure(image("Lesson 13/Pics/lecture13-p09-media-origins.png", alt: "Music distributed through different channels and services"),
+#figure(lesson-image("Lesson 13/Pics/lecture13-p09-media-origins.png", alt: "Music distributed through different channels and services"),
   caption: [
     Music distributed through different channels and services
   ]
 )
 
-#figure(image("Lesson 13/Pics/lecture13-p09-file-variants.png", alt: "File variants moving through a network"),
+#figure(lesson-image("Lesson 13/Pics/lecture13-p09-file-variants.png", alt: "File variants moving through a network"),
   caption: [
     File variants moving through a network
   ]
@@ -4515,13 +4653,13 @@ Which copy came first, when did it appear, and where did it come from? #strong[P
 
 Dissimilarity is noisy. The resulting tree is a reconstruction hypothesis.
 
-#figure(image("Lesson 13/Pics/lecture13-p10-dissimilarity-graph.png", alt: "Weighted dissimilarity graph for related image variants"),
+#figure(lesson-image("Lesson 13/Pics/lecture13-p10-dissimilarity-graph.png", alt: "Weighted dissimilarity graph for related image variants"),
   caption: [
     Weighted dissimilarity graph for related image variants
   ]
 )
 
-#figure(image("Lesson 13/Pics/lecture13-p10-image-phylogeny-tree.png", alt: "Directed tree showing the inferred order of image variants"),
+#figure(lesson-image("Lesson 13/Pics/lecture13-p10-image-phylogeny-tree.png", alt: "Directed tree showing the inferred order of image variants"),
   caption: [
     Directed tree showing the inferred order of image variants
   ]
@@ -4537,7 +4675,7 @@ Improve the tree by combining dissimilarity measures, modeling uncertainty, chec
 <from-the-internet-of-things-to-the-internet-of-everything>
 The #strong[Internet of Things (IoT)] connects heterogeneous devices with sensors, software and processing capability. Communication can occur automatically. The broader view includes thing-to-thing, person-to-thing and person-to-person interactions. Examples include smart homes and cities, power grids, manufacturing, healthcare, agriculture and environmental monitoring.
 
-#figure(image("Lesson 13/Pics/lecture13-p13-iot-interactions.png", alt: "Thing-to-thing, person-to-thing and person-to-person IoT interactions"),
+#figure(lesson-image("Lesson 13/Pics/lecture13-p13-iot-interactions.png", alt: "Thing-to-thing, person-to-thing and person-to-person IoT interactions"),
   caption: [
     Thing-to-thing, person-to-thing and person-to-person IoT interactions
   ]
@@ -4559,7 +4697,7 @@ Many interfaces and varied hardware expand the attack surface. Low-cost or resou
 
 Correlate observations across levels. A single device may hold only part of the event history.
 
-#figure(image("Lesson 13/Pics/lecture13-p16-device-network-cloud-layers.png", alt: "IoT evidence layers showing devices, network and cloud applications"),
+#figure(lesson-image("Lesson 13/Pics/lecture13-p16-device-network-cloud-layers.png", alt: "IoT evidence layers showing devices, network and cloud applications"),
   caption: [
     IoT evidence layers showing devices, network and cloud applications
   ]
@@ -4616,7 +4754,7 @@ Independent road tests found higher nitrogen oxide emissions than laboratory tes
 <incident-3-strava-case>
 Aggregated fitness tracks revealed the layout of some military facilities through repeated routes. A heat map can expose an operational pattern even when it summarizes activity across many users.
 
-#figure(image("Lesson 13/Pics/lecture13-p26-strava-heatmap.png", alt: "Fitness heat map showing repeated routes within a military facility"),
+#figure(lesson-image("Lesson 13/Pics/lecture13-p26-strava-heatmap.png", alt: "Fitness heat map showing repeated routes within a military facility"),
   caption: [
     Fitness heat map showing repeated routes within a military facility
   ]
@@ -4660,7 +4798,7 @@ Noise comes from measurement error or contamination. It can create unusual value
 <historical-example-ozone-depletion>
 In 1985, ground-based measurements revealed Antarctic ozone depletion. Nimbus-7 had also measured unusually low values, but its processing flagged and set aside readings outside the expected range. A quality filter can therefore suppress the phenomenon an investigation needs to detect. #link("https://science.nasa.gov/earth/earth-observatory/research-satellites-for-atmospheric-sciences-1978-present/")[NASA account of Nimbus-7 processing]
 
-#figure(image("Lesson 13/Pics/lecture13-p33-ozone-measurements.png", alt: "Halley ground measurements and TOMS satellite estimates in Dobson units"),
+#figure(lesson-image("Lesson 13/Pics/lecture13-p33-ozone-measurements.png", alt: "Halley ground measurements and TOMS satellite estimates in Dobson units"),
   caption: [
     Halley ground measurements and TOMS satellite estimates in Dobson units
   ]
@@ -4674,7 +4812,7 @@ Networks and devices produce large, fast-changing datasets. Some failures are ra
 <example-of-anomalies>
 A network attack may produce unusual traffic. Tampered images may contain regions with inconsistent pixel characteristics. Other applications include suspicious transactions, abnormal access patterns, malware detection, production monitoring and fault prediction.
 
-#figure(image("Lesson 13/Pics/lecture13-p35-face-anomaly-map.png", alt: "Face image and corresponding local anomaly map"),
+#figure(lesson-image("Lesson 13/Pics/lecture13-p35-face-anomaly-map.png", alt: "Face image and corresponding local anomaly map"),
   caption: [
     Face image and corresponding local anomaly map
   ]
@@ -4705,7 +4843,7 @@ The #strong[Well-Defined Anomaly Distribution (WDAD)] assumption gives anomalies
   , kind: table
   )
 
-#figure(image("Lesson 13/Pics/lecture13-p38-anomaly-taxonomy.png", alt: "Point, contextual and collective anomalies illustrated on time series"),
+#figure(lesson-image("Lesson 13/Pics/lecture13-p38-anomaly-taxonomy.png", alt: "Point, contextual and collective anomalies illustrated on time series"),
   caption: [
     Point, contextual and collective anomalies illustrated on time series
   ]
@@ -4715,7 +4853,7 @@ The #strong[Well-Defined Anomaly Distribution (WDAD)] assumption gives anomalies
 <point-anomalies>
 A traffic-volume observation or residual can stand out on one router link even when the other links look ordinary.
 
-#figure(image("Lesson 13/Pics/lecture13-p39-traffic-volume-anomalies.png", alt: "Traffic volumes on router links and detected anomalous points"),
+#figure(lesson-image("Lesson 13/Pics/lecture13-p39-traffic-volume-anomalies.png", alt: "Traffic volumes on router links and detected anomalous points"),
   caption: [
     Traffic volumes on router links and detected anomalous points
   ]
@@ -4725,7 +4863,7 @@ A traffic-volume observation or residual can stand out on one router link even w
 <contextual-anomalies>
 The same low temperature can be normal in winter and anomalous in summer. Compare each observation with the seasonal baseline for its date.
 
-#figure(image("Lesson 13/Pics/lecture13-p40-seasonal-temperature.png", alt: "Two similar temperatures classified differently by their position in the seasonal cycle"),
+#figure(lesson-image("Lesson 13/Pics/lecture13-p40-seasonal-temperature.png", alt: "Two similar temperatures classified differently by their position in the seasonal cycle"),
   caption: [
     Two similar temperatures classified differently by their position in the seasonal cycle
   ]
@@ -4735,7 +4873,7 @@ The same low temperature can be normal in winter and anomalous in summer. Compar
 <collective-anomalies>
 A skipped heartbeat appears in the sequence as an unusual interval or waveform. The individual amplitudes in that interval can remain within the usual range.
 
-#figure(image("Lesson 13/Pics/lecture13-p41-heartbeat-pattern.png", alt: "Heartbeat trace with an anomalous interval circled"),
+#figure(lesson-image("Lesson 13/Pics/lecture13-p41-heartbeat-pattern.png", alt: "Heartbeat trace with an anomalous interval circled"),
   caption: [
     Heartbeat trace with an anomalous interval circled
   ]
@@ -4745,7 +4883,7 @@ A skipped heartbeat appears in the sequence as an unusual interval or waveform. 
 <signal-decomposition>
 An additive time-series model is $x_t = T_t + S_t + r_t$, where $T_t$ is the trend, $S_t$ the seasonal component and $r_t$ the remainder. Inspect the remainder for departures after accounting for trend and seasonality. Depending on the signal, components can combine multiplicatively or include additional cycles.
 
-#figure(image("Lesson 13/Pics/lecture13-p42-time-series-decomposition.png", alt: "Observed time series separated into trend, seasonal and remainder components"),
+#figure(lesson-image("Lesson 13/Pics/lecture13-p42-time-series-decomposition.png", alt: "Observed time series separated into trend, seasonal and remainder components"),
   caption: [
     Observed time series separated into trend, seasonal and remainder components
   ]
@@ -4759,7 +4897,7 @@ An additive time-series model is $x_t = T_t + S_t + r_t$, where $T_t$ is the tre
 - Timing scores measure how early or late a change is detected.
 - Window scores use a tolerance around the true event, or compare predicted and reference intervals. Specify how multiple alarms in one window are counted.
 
-#figure(image("Lesson 13/Pics/lecture13-p43-point-vs-change-detection.png", alt: "Point labels compared with change points at the boundaries of anomalous intervals"),
+#figure(lesson-image("Lesson 13/Pics/lecture13-p43-point-vs-change-detection.png", alt: "Point labels compared with change points at the boundaries of anomalous intervals"),
   caption: [
     Point labels compared with change points at the boundaries of anomalous intervals
   ]
@@ -4807,13 +4945,13 @@ $ "MCC" = frac(T P thin T N - F P thin F N, sqrt(\(T P + F P\)\(T P + F N\)\(T N
 
 A #strong[ROC curve] plots TPR against FPR as the decision threshold varies. #strong[ROC AUC] is its area. A precision--recall curve shows how precision changes with recall. Accuracy alone can mask poor recall when anomalies are rare.
 
-#figure(image("Lesson 13/Pics/lecture13-p45-roc-curves.png", alt: "ROC curves for different levels of discrimination"),
+#figure(lesson-image("Lesson 13/Pics/lecture13-p45-roc-curves.png", alt: "ROC curves for different levels of discrimination"),
   caption: [
     ROC curves for different levels of discrimination
   ]
 )
 
-#figure(image("Lesson 13/Pics/lecture13-p46-binary-metric-comparison.png", alt: "Detector scores with similar accuracy and different recall and MCC values"),
+#figure(lesson-image("Lesson 13/Pics/lecture13-p46-binary-metric-comparison.png", alt: "Detector scores with similar accuracy and different recall and MCC values"),
   caption: [
     Detector scores with similar accuracy and different recall and MCC values
   ]
@@ -4831,13 +4969,13 @@ $upright(R M S E) = sqrt(upright(M S E))$. Range-normalized RMSE divides RMSE by
 <window-based-metrics>
 The #strong[Numenta Anomaly Benchmark (NAB)] scores detections in time windows. Earlier detections inside a window earn more credit. False alarms and missed windows incur penalties. The #strong[Rand index] measures the fraction of pairs of time points for which two segmentations agree on whether the points belong to the same segment. #link("https://arxiv.org/abs/1510.03336")[NAB paper]
 
-#figure(image("Lesson 13/Pics/lecture13-p48-anomaly-windows.png", alt: "Time series with annotated anomaly windows"),
+#figure(lesson-image("Lesson 13/Pics/lecture13-p48-anomaly-windows.png", alt: "Time series with annotated anomaly windows"),
   caption: [
     Time series with annotated anomaly windows
   ]
 )
 
-#figure(image("Lesson 13/Pics/lecture13-p48-nab-scoring-window.png", alt: "NAB score as a function of detection time relative to the anomaly window"),
+#figure(lesson-image("Lesson 13/Pics/lecture13-p48-nab-scoring-window.png", alt: "NAB score as a function of detection time relative to the anomaly window"),
   caption: [
     NAB score as a function of detection time relative to the anomaly window
   ]
@@ -4847,7 +4985,7 @@ The #strong[Numenta Anomaly Benchmark (NAB)] scores detections in time windows. 
 <choosing-a-detection-threshold>
 Automate threshold selection where possible and keep it configurable. Excessive false alarms overload reviewers. Tune the threshold against the costs of misses and false alarms for the application. In a high-volume alert stream, tolerating some misses may keep the workload manageable.
 
-#figure(image("Lesson 13/Pics/lecture13-p49-binary-classification-example.png", alt: "Examples of true negatives, false positives, false negatives and true positives"),
+#figure(lesson-image("Lesson 13/Pics/lecture13-p49-binary-classification-example.png", alt: "Examples of true negatives, false positives, false negatives and true positives"),
   caption: [
     Examples of true negatives, false positives, false negatives and true positives
   ]
@@ -4872,22 +5010,22 @@ Automate threshold selection where possible and keep it configurable. Excessive 
   , kind: table
   )
 
-#figure(image("Lesson 13/Pics/lecture13-p50-one-class-svm.png", alt: "One-class SVM separating normal observations from anomalies"),
-  caption: [
-    One-class SVM separating normal observations from anomalies
-  ]
-)
-
-#figure(image("Lesson 13/Pics/lecture13-p50-data-depth.png", alt: "Nested data-depth contours showing central and peripheral observations"),
-  caption: [
-    Nested data-depth contours showing central and peripheral observations
-  ]
-)
-
-#figure(image("Lesson 13/Pics/lecture13-p50-outlier-projection.png", alt: "Scatter plot with a direction of projection for examining outliers"),
-  caption: [
-    Scatter plot with a direction of projection for examining outliers
-  ]
+#image-row(
+  figure(lesson-image("Lesson 13/Pics/lecture13-p50-one-class-svm.png", alt: "One-class SVM separating normal observations from anomalies"),
+    caption: [
+      One-class SVM separating normal observations from anomalies
+    ]
+  ),
+  figure(lesson-image("Lesson 13/Pics/lecture13-p50-data-depth.png", alt: "Nested data-depth contours showing central and peripheral observations"),
+    caption: [
+      Nested data-depth contours showing central and peripheral observations
+    ]
+  ),
+  figure(lesson-image("Lesson 13/Pics/lecture13-p50-outlier-projection.png", alt: "Scatter plot with a direction of projection for examining outliers"),
+    caption: [
+      Scatter plot with a direction of projection for examining outliers
+    ]
+  ),
 )
 
 === Learning conditions (1/2)
