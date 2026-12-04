@@ -1,0 +1,24 @@
+[
+  {
+    "question": "What is a key characteristic of non-volatile memory?",
+    "type": "single",
+    "answers": [
+      "It is used for temporary storage",
+      "Data is retained even when power is off",
+      "Data is lost when power is off",
+      "It cannot be accessed without a password"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "question": "Which method, on its own, is NOT a reliable way to obtain a forensic copy of data from a disk?",
+    "type": "single",
+    "answers": [
+      "Logical copy",
+      "Bitwise copy",
+      "Disk cloning",
+      "Drag & Drop"
+    ],
+    "correctIndex": 3
+  }
+]

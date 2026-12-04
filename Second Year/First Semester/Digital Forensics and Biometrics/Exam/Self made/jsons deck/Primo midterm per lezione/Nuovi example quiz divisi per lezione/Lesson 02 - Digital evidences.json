@@ -1,0 +1,24 @@
+[
+  {
+    "type": "single",
+    "question": "In the course workflow for collecting a powered-on device, which sequence correctly orders the initial checks?",
+    "answers": [
+      "Check if data are stable / Perform live acquisition of volatile data / Check if cryptography is applied",
+      "Check if live analysis is needed / check if cryptography is applied / Check if data are stable",
+      "Check if cryptography is applied / Store the device in a safe way / Check if data are stable",
+      "Check if cryptography is applied / Unplug / Check if data are stable"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "type": "single",
+    "question": "In the course workflow for collecting a powered-on device, which sequence correctly orders the checks leading up to shutdown?",
+    "answers": [
+      "Check if data are stable / Check if data are volatile / Switch-off the device",
+      "Check if data are volatile / Check if data are stable / Switch-off the device",
+      "Perform live acquisition of non-volatile data / Check if cryptography is applied / Check if data are stable",
+      "Check if cryptography is applied / Store the device in a safe way / Check if data are stable"
+    ],
+    "correctIndex": 1
+  }
+]

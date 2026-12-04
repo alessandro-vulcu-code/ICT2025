@@ -1,0 +1,145 @@
+[
+  {
+    "type": "single",
+    "question": "How can IoT devices contribute to a digital investigation?",
+    "answers": [
+      "They can guarantee that every event has a complete timeline",
+      "They can determine the legal outcome without further analysis",
+      "They can provide additional information that tests an investigative hypothesis",
+      "They can replace the need to preserve other forms of evidence"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "type": "single",
+    "question": "How did emissions control differ between normal driving and laboratory emissions testing in the affected Volkswagen diesel cars?",
+    "answers": [
+      "The software reduced the effectiveness of emissions controls during normal driving.",
+      "The software kept emissions controls equally effective in both conditions.",
+      "The software made emissions controls more effective during normal driving.",
+      "The software disabled navigation during normal driving."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "type": "single",
+    "question": "What do edges represent in a social interaction graph?",
+    "answers": [
+      "Relationships such as being connected, messaging, or being mentioned",
+      "Media properties such as image size, format, and resolution",
+      "Device features such as sensors, processors, and storage capacity",
+      "Account details such as passwords, settings, and recovery codes"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "type": "single",
+    "question": "What does a phylogenetic tree represent when tracing digital content?",
+    "answers": [
+      "Possible parent-child relationships among related content copies",
+      "The chronological order of all user logins on a platform",
+      "The storage locations used by devices that downloaded the content",
+      "The network connections between every account that shared content"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "type": "single",
+    "question": "What does Average Detection Delay measure for change points?",
+    "answers": [
+      "The average time elapsed from a true change point to its corresponding detection.",
+      "The average distance between predicted and nominal clusters",
+      "The average number of points inside each detection window",
+      "The average number of false alarms between actual change times"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "type": "single",
+    "question": "What does precision measure in binary anomaly detection?",
+    "answers": [
+      "The fraction of predicted anomalies that are true anomalies",
+      "The fraction of true anomalies that are correctly detected",
+      "The fraction of nominal points that are correctly identified",
+      "The fraction of detected changes that occur within a window"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "type": "single",
+    "question": "What privacy risk resulted from the TRENDnet camera compromise?",
+    "answers": [
+      "Compromised feeds exposed users’ exercise routes and routines.",
+      "Compromised feeds revealed users’ passwords and payment details.",
+      "Compromised feeds exposed private activities inside users’ homes.",
+      "Compromised feeds revealed private messages stored on users’ phones."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "type": "single",
+    "question": "What sensitive information could be inferred from Strava’s heat maps?",
+    "answers": [
+      "The maps could reveal the layout of military bases.",
+      "The maps could reveal the identities of military personnel.",
+      "The maps could reveal the schedules of military patrols.",
+      "The maps could reveal the contents of military communications."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "type": "single",
+    "question": "In the IoT forensics approach discussed in the course, what technology can provide a shared, tamper-evident evidence log alongside intrusion detection?",
+    "answers": [
+      "Distributed ledger technology",
+      "Cloud storage alone",
+      "Biometric access control",
+      "Facial recognition"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "type": "single",
+    "question": "Which method can identify the onset of a sustained change in a time series that may indicate a collective anomaly?",
+    "answers": [
+      "Outlier detection for isolated point anomalies",
+      "Change point detection for collective anomalies",
+      "Binary classification for labelled training samples",
+      "Density estimation for clustered nominal points"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "type": "single",
+    "question": "Which quantity does specificity evaluate in a binary classifier?",
+    "answers": [
+      "Correctly identified nominal points among actual nominal points",
+      "Correctly identified anomalies among actual anomaly points",
+      "True anomalies among points predicted as anomalous",
+      "Predicted changes that fall within actual change windows"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "type": "single",
+    "question": "Why can social media forensic findings be difficult to reproduce over time?",
+    "answers": [
+      "Investigators must rely on physical devices instead of online data",
+      "Platforms preserve identical timelines for every investigator",
+      "Interactions change, and some data may become concealed",
+      "Social graphs contain no relationships between user accounts"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "type": "single",
+    "question": "Why should teams avoid delaying refrigeration incident response to collect live evidence?",
+    "answers": [
+      "Evidence preservation takes priority over system safety measures.",
+      "Live testing takes priority over isolating faulty controllers.",
+      "Safety and continuity take priority over live evidence collection.",
+      "Firmware updates take priority over keeping services operational."
+    ],
+    "correctIndex": 2
+  }
+]
