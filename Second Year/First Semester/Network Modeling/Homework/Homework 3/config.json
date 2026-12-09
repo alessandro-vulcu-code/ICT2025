@@ -1,0 +1,16 @@
+{
+  "link": {
+    "capacity_bytes_per_s": 650000,
+    "buffer_bytes": 20480
+  },
+  "shaper": {"rho": 180000, "b": 4096, "bi": 16384, "mu": 220000, "bo": 4096},
+  "source": {"clustering_seconds": 0.001, "simultaneous_batch": true, "phase_max_seconds": 1},
+  "cac": {
+    "epsilons": [0.001, 0.01, 0.1],
+    "main_epsilon": 0.01,
+    "slot_seconds": 0.005,
+    "buffer_sweep_bytes": {"start": 0, "stop": 49152, "step": 512}
+  },
+  "calibration": {"seed": 33000, "replications": 6, "warmup_seconds": 60, "measurement_seconds": 1800},
+  "validation": {"seed": 33100, "replications": 8, "warmup_seconds": 60, "measurement_seconds": 600}
+}
