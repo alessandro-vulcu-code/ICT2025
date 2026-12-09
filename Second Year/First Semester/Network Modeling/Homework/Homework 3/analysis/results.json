@@ -1,0 +1,484 @@
+{
+  "config": {
+    "link": {
+      "capacity_bytes_per_s": 650000,
+      "buffer_bytes": 20480
+    },
+    "shaper": {
+      "rho": 180000,
+      "b": 4096,
+      "bi": 16384,
+      "mu": 220000,
+      "bo": 4096
+    },
+    "source": {
+      "clustering_seconds": 0.001,
+      "simultaneous_batch": true,
+      "phase_max_seconds": 1
+    },
+    "cac": {
+      "epsilons": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "main_epsilon": 0.01,
+      "slot_seconds": 0.005,
+      "buffer_sweep_bytes": {
+        "start": 0,
+        "stop": 49152,
+        "step": 512
+      }
+    },
+    "calibration": {
+      "seed": 33000,
+      "replications": 6,
+      "warmup_seconds": 60,
+      "measurement_seconds": 1800
+    },
+    "validation": {
+      "seed": 33100,
+      "replications": 8,
+      "warmup_seconds": 60,
+      "measurement_seconds": 600
+    }
+  },
+  "calibration": [
+    {
+      "seed": 33000,
+      "offered_link_rate_bytes_per_s": 107677.76277777778,
+      "peak_wire_bin_bytes_per_s": 220000.0000178814,
+      "peak_completion_bin_bytes_per_s": 476200.0,
+      "lag1_byte_correlation": 0.41944657216682096,
+      "lag4_byte_correlation": 0.11758951805476854
+    },
+    {
+      "seed": 33001,
+      "offered_link_rate_bytes_per_s": 108768.52333333333,
+      "peak_wire_bin_bytes_per_s": 220000.0000178814,
+      "peak_completion_bin_bytes_per_s": 480800.0,
+      "lag1_byte_correlation": 0.4200793240104932,
+      "lag4_byte_correlation": 0.12289103934894788
+    },
+    {
+      "seed": 33002,
+      "offered_link_rate_bytes_per_s": 108296.13388888889,
+      "peak_wire_bin_bytes_per_s": 220000.0000178814,
+      "peak_completion_bin_bytes_per_s": 477200.0,
+      "lag1_byte_correlation": 0.41947455859425004,
+      "lag4_byte_correlation": 0.11916688749283504
+    },
+    {
+      "seed": 33003,
+      "offered_link_rate_bytes_per_s": 108197.98333333334,
+      "peak_wire_bin_bytes_per_s": 220000.00002384186,
+      "peak_completion_bin_bytes_per_s": 478400.0,
+      "lag1_byte_correlation": 0.41806208711906856,
+      "lag4_byte_correlation": 0.1191240073528786
+    },
+    {
+      "seed": 33004,
+      "offered_link_rate_bytes_per_s": 108165.57111111112,
+      "peak_wire_bin_bytes_per_s": 220000.0000178814,
+      "peak_completion_bin_bytes_per_s": 480800.0,
+      "lag1_byte_correlation": 0.4202927795624741,
+      "lag4_byte_correlation": 0.12293199349098577
+    },
+    {
+      "seed": 33005,
+      "offered_link_rate_bytes_per_s": 108493.52111111111,
+      "peak_wire_bin_bytes_per_s": 220000.00002384186,
+      "peak_completion_bin_bytes_per_s": 478800.0,
+      "lag1_byte_correlation": 0.4175751568691939,
+      "lag4_byte_correlation": 0.12489241165221393
+    }
+  ],
+  "admitted": {
+    "buffer_bytes": 20480,
+    "P1": 2,
+    "P2": 3,
+    "P3_0.001": 4,
+    "P3_0.01": 4,
+    "P3_0.1": 5
+  },
+  "predictions": {
+    "1": {
+      "packet_bound": 0.0,
+      "time_bound": 0.0
+    },
+    "2": {
+      "packet_bound": 8.489114242501011e-63,
+      "time_bound": 2.2527922470840075e-63
+    },
+    "3": {
+      "packet_bound": 2.5138096995060375e-22,
+      "time_bound": 9.293871371433706e-23
+    },
+    "4": {
+      "packet_bound": 7.052470811582942e-09,
+      "time_bound": 3.7744311576233616e-09
+    },
+    "5": {
+      "packet_bound": 0.013893583049076303,
+      "time_bound": 0.010360591181778801
+    },
+    "6": {
+      "packet_bound": 1.0,
+      "time_bound": 1.0
+    }
+  },
+  "simulation": {
+    "independent": {
+      "1": {
+        "utilization": {
+          "mean": 0.16600066941966618,
+          "half_width_95": 0.0004019539374059779
+        },
+        "loss": {
+          "mean": 0.0,
+          "half_width_95": 0.0
+        },
+        "offered_packets": {
+          "mean": 65322.375,
+          "half_width_95": 133.71477291682655
+        },
+        "lost_packets": {
+          "mean": 0.0,
+          "half_width_95": 0.0
+        },
+        "peak_waiting_bytes": {
+          "mean": 410.875,
+          "half_width_95": 11.344190890087852
+        },
+        "p50_ms": {
+          "mean": 1.6663461538541924,
+          "half_width_95": 0.0031080189037396844
+        },
+        "p95_ms": {
+          "mean": 1.9759615384522533,
+          "half_width_95": 0.0016752189380497217
+        },
+        "p99_ms": {
+          "mean": 2.0111538461478062,
+          "half_width_95": 0.0005953884384777367
+        },
+        "virtual_tail_at_buffer": {
+          "mean": 0.0,
+          "half_width_95": 0.0
+        },
+        "total_observed_losses": 0,
+        "total_offered_packets": 522579
+      },
+      "2": {
+        "utilization": {
+          "mean": 0.3324740028332222,
+          "half_width_95": 0.0011445490067185085
+        },
+        "loss": {
+          "mean": 0.0,
+          "half_width_95": 0.0
+        },
+        "offered_packets": {
+          "mean": 130776.75,
+          "half_width_95": 328.58334389721375
+        },
+        "lost_packets": {
+          "mean": 0.0,
+          "half_width_95": 0.0
+        },
+        "peak_waiting_bytes": {
+          "mean": 1638.5,
+          "half_width_95": 27.031137923048682
+        },
+        "p50_ms": {
+          "mean": 1.7153846153821206,
+          "half_width_95": 0.0013749907088480898
+        },
+        "p95_ms": {
+          "mean": 2.733398385497665,
+          "half_width_95": 0.005467406805814798
+        },
+        "p99_ms": {
+          "mean": 3.3577114760179683,
+          "half_width_95": 0.007553669451209328
+        },
+        "virtual_tail_at_buffer": {
+          "mean": 0.0,
+          "half_width_95": 0.0
+        },
+        "total_observed_losses": 0,
+        "total_offered_packets": 1046214
+      },
+      "3": {
+        "utilization": {
+          "mean": 0.4987587314252689,
+          "half_width_95": 0.0014585266244931368
+        },
+        "loss": {
+          "mean": 0.0,
+          "half_width_95": 0.0
+        },
+        "offered_packets": {
+          "mean": 196147.75,
+          "half_width_95": 530.3464434825404
+        },
+        "lost_packets": {
+          "mean": 0.0,
+          "half_width_95": 0.0
+        },
+        "peak_waiting_bytes": {
+          "mean": 3479.25,
+          "half_width_95": 38.8232489804072
+        },
+        "p50_ms": {
+          "mean": 1.8046153846054125,
+          "half_width_95": 0.0019445304962412706
+        },
+        "p95_ms": {
+          "mean": 3.3526693764359017,
+          "half_width_95": 0.006803842823241239
+        },
+        "p99_ms": {
+          "mean": 4.102333148860729,
+          "half_width_95": 0.015867867121544515
+        },
+        "virtual_tail_at_buffer": {
+          "mean": 0.0,
+          "half_width_95": 0.0
+        },
+        "total_observed_losses": 0,
+        "total_offered_packets": 1569182
+      },
+      "4": {
+        "utilization": {
+          "mean": 0.6654107449998297,
+          "half_width_95": 0.0019009257601951134
+        },
+        "loss": {
+          "mean": 2.8606527323393274e-06,
+          "half_width_95": 4.429639727845882e-06
+        },
+        "offered_packets": {
+          "mean": 261727.75,
+          "half_width_95": 750.3171832294316
+        },
+        "lost_packets": {
+          "mean": 0.75,
+          "half_width_95": 1.1610074596127393
+        },
+        "peak_waiting_bytes": {
+          "mean": 18696.25,
+          "half_width_95": 1364.1245514645207
+        },
+        "p50_ms": {
+          "mean": 2.061802043458627,
+          "half_width_95": 0.01140599373030335
+        },
+        "p95_ms": {
+          "mean": 7.014099041173335,
+          "half_width_95": 0.09123418280087933
+        },
+        "p99_ms": {
+          "mean": 11.844333146127624,
+          "half_width_95": 0.3195349809538201
+        },
+        "virtual_tail_at_buffer": {
+          "mean": 1.1974440706813048e-05,
+          "half_width_95": 2.2810871071901875e-05
+        },
+        "total_observed_losses": 6,
+        "total_offered_packets": 2093822
+      },
+      "5": {
+        "utilization": {
+          "mean": 0.8296113995511061,
+          "half_width_95": 0.0020393476933285156
+        },
+        "loss": {
+          "mean": 0.002184427281556835,
+          "half_width_95": 0.00019486024759071138
+        },
+        "offered_packets": {
+          "mean": 327111.5,
+          "half_width_95": 900.7696602860117
+        },
+        "lost_packets": {
+          "mean": 714.625,
+          "half_width_95": 64.54777259141886
+        },
+        "peak_waiting_bytes": {
+          "mean": 20479.75,
+          "half_width_95": 0.3870024865375798
+        },
+        "p50_ms": {
+          "mean": 4.160605138141982,
+          "half_width_95": 0.054330292959379474
+        },
+        "p95_ms": {
+          "mean": 22.429035058186013,
+          "half_width_95": 0.3829006474168044
+        },
+        "p99_ms": {
+          "mean": 30.007628656317927,
+          "half_width_95": 0.1845456383918269
+        },
+        "virtual_tail_at_buffer": {
+          "mean": 0.01808190209384774,
+          "half_width_95": 0.002506200930615483
+        },
+        "total_observed_losses": 5717,
+        "total_offered_packets": 2616892
+      },
+      "6": {
+        "utilization": {
+          "mean": 0.9544122283141969,
+          "half_width_95": 0.0012372032659915275
+        },
+        "loss": {
+          "mean": 0.04039393688734791,
+          "half_width_95": 0.0008693145955641399
+        },
+        "offered_packets": {
+          "mean": 392561.125,
+          "half_width_95": 958.6760562102523
+        },
+        "lost_packets": {
+          "mean": 15857.875,
+          "half_width_95": 371.6074204694669
+        },
+        "peak_waiting_bytes": {
+          "mean": 20480.0,
+          "half_width_95": 0.0
+        },
+        "p50_ms": {
+          "mean": 17.012139436189955,
+          "half_width_95": 0.26192519071860954
+        },
+        "p95_ms": {
+          "mean": 31.40838635290981,
+          "half_width_95": 0.019036370972955907
+        },
+        "p99_ms": {
+          "mean": 32.263683828587375,
+          "half_width_95": 0.009119337045775184
+        },
+        "virtual_tail_at_buffer": {
+          "mean": 0.9519686054887029,
+          "half_width_95": 0.028223551137768015
+        },
+        "total_observed_losses": 126863,
+        "total_offered_packets": 3140489
+      }
+    },
+    "synchronized": {
+      "2": {
+        "utilization": {
+          "mean": 0.33200139257362843,
+          "half_width_95": 0.0008033609657827594
+        },
+        "loss": {
+          "mean": 0.0,
+          "half_width_95": 0.0
+        },
+        "offered_packets": {
+          "mean": 130644.75,
+          "half_width_95": 267.4295458336531
+        },
+        "lost_packets": {
+          "mean": 0.0,
+          "half_width_95": 0.0
+        },
+        "peak_waiting_bytes": {
+          "mean": 2106.125,
+          "half_width_95": 40.585319361678195
+        },
+        "p50_ms": {
+          "mean": 1.9332692307862942,
+          "half_width_95": 0.0031458077535738995
+        },
+        "p95_ms": {
+          "mean": 3.869615384594738,
+          "half_width_95": 0.003350437900857988
+        },
+        "p99_ms": {
+          "mean": 3.997307692301888,
+          "half_width_95": 0.00254930096241987
+        },
+        "total_observed_losses": 0,
+        "total_offered_packets": 1045158
+      },
+      "3": {
+        "utilization": {
+          "mean": 0.4980015300774809,
+          "half_width_95": 0.001205235926116669
+        },
+        "loss": {
+          "mean": 0.0,
+          "half_width_95": 0.0
+        },
+        "offered_packets": {
+          "mean": 195967.125,
+          "half_width_95": 401.1443187504796
+        },
+        "lost_packets": {
+          "mean": 0.0,
+          "half_width_95": 0.0
+        },
+        "peak_waiting_bytes": {
+          "mean": 4617.75,
+          "half_width_95": 21.55549423483807
+        },
+        "p50_ms": {
+          "mean": 3.5763476106343006,
+          "half_width_95": 0.010174872489653515
+        },
+        "p95_ms": {
+          "mean": 6.04995410839857,
+          "half_width_95": 0.0024113385487352047
+        },
+        "p99_ms": {
+          "mean": 6.519888199336332,
+          "half_width_95": 0.004780508126207048
+        },
+        "total_observed_losses": 0,
+        "total_offered_packets": 1567737
+      },
+      "4": {
+        "utilization": {
+          "mean": 0.6537764978693852,
+          "half_width_95": 0.0014480478707122816
+        },
+        "loss": {
+          "mean": 0.01605574305156906,
+          "half_width_95": 0.0006551105171612008
+        },
+        "offered_packets": {
+          "mean": 261289.5,
+          "half_width_95": 534.8590916673062
+        },
+        "lost_packets": {
+          "mean": 4195.25,
+          "half_width_95": 172.5989149716709
+        },
+        "peak_waiting_bytes": {
+          "mean": 20480.0,
+          "half_width_95": 0.0
+        },
+        "p50_ms": {
+          "mean": 10.00035903495533,
+          "half_width_95": 0.08572377985301653
+        },
+        "p95_ms": {
+          "mean": 30.08283649252137,
+          "half_width_95": 0.09081006277457968
+        },
+        "p99_ms": {
+          "mean": 31.831856875039186,
+          "half_width_95": 0.02779376851247294
+        },
+        "total_observed_losses": 33562,
+        "total_offered_packets": 2090316
+      }
+    }
+  }
+}
