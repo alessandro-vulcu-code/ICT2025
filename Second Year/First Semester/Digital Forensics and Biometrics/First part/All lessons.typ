@@ -1268,12 +1268,6 @@ The same idea applies to an encrypted Wi-Fi camera stream. Movement changes visu
   ]
 )
 
-#figure(lesson-image("Lesson 4/Pics/lecture04-p10-surveillance-scene.png", alt: "Original simulated scene used to illustrate motion relative to the camera"),
-  caption: [
-    Original simulated scene used to illustrate motion relative to the camera
-  ]
-)
-
 The examples retain three distinct patterns:
 
 #image-row(
