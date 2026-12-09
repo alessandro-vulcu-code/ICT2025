@@ -1,0 +1,91 @@
+[
+  {
+    "question": "Drag the correct category next to each activity.",
+    "type": "drag-drop",
+    "options": [
+      "Cybersecurity",
+      "Digital Forensics"
+    ],
+    "slots": [
+      {
+        "label": "Preventing unauthorized access to a network",
+        "correctIndex": 0
+      },
+      {
+        "label": "Collecting evidence to prove what has happened",
+        "correctIndex": 1
+      },
+      {
+        "label": "Reconstructing a specific incident",
+        "correctIndex": 1
+      },
+      {
+        "label": "Avoiding misuse of a computing facility",
+        "correctIndex": 0
+      },
+      {
+        "label": "Monitoring the working state of a computing facility",
+        "correctIndex": 0
+      },
+      {
+        "label": "Performing offline analysis of digital evidence",
+        "correctIndex": 1
+      },
+      {
+        "label": "Taking care of the acquisition, storage, and validation of digital evidence",
+        "correctIndex": 1
+      }
+    ],
+    "reuseOptions": true
+  },
+  {
+    "question": "In the acquisition and handling of digital evidence (DE), match each explanation to the most suitable property of the tools and procedures used.",
+    "type": "dropdown",
+    "options": [
+      "Adequateness",
+      "Reliability",
+      "Verifiability",
+      "Reproducibility",
+      "Pertinence"
+    ],
+    "slots": [
+      {
+        "label": "The Digital Evidence First Responder must select the best acquisition tools and strategies.",
+        "correctIndex": 0
+      },
+      {
+        "label": "The authenticity of the digital evidence must be ensured and demonstrated.",
+        "correctIndex": 1
+      },
+      {
+        "label": "The DEFR and DES can justify their choices.",
+        "correctIndex": 2
+      },
+      {
+        "label": "The sequence of operations can be reconstructed and repeated.",
+        "correctIndex": 3
+      },
+      {
+        "label": "The digital evidence must be relevant to the incident, as shown in the documentation.",
+        "correctIndex": 4
+      }
+    ]
+  },
+  {
+    "question": "Which of the following fields can be included within digital forensics?",
+    "type": "multiple",
+    "options": [
+      "Cloud forensics",
+      "Disk forensics",
+      "Multimedia forensics",
+      "Forensic genomics",
+      "Mobile forensics"
+    ],
+    "correctIndices": [
+      0,
+      1,
+      2,
+      4
+    ]
+  }
+]

@@ -1,0 +1,53 @@
+[
+  {
+    "type": "single",
+    "question": "What is the purpose of noise reduction in audio forensics?",
+    "answers": [
+      "To increase the volume of the audio.",
+      "To change the pitch of the audio.",
+      "To add effects to the audio.",
+      "To enhance the clarity of the audio."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "type": "single",
+    "question": "What is the role of image sharpening in digital photography?",
+    "answers": [
+      "To stabilize the image during capture.",
+      "To adjust color tones for accurate reproduction.",
+      "To enhance the clarity and definition of details.",
+      "To reduce the file size of the image."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "type": "multiple",
+    "question": "In the course’s example of a low-resolution surveillance recording at night, which operations are proposed to improve visibility of a face?",
+    "options": [
+      "magnification",
+      "frame integration",
+      "gamma correction",
+      "blurring compensation",
+      "Motion enhancement",
+      "noise reduction"
+    ],
+    "correctIndices": [
+      0,
+      1,
+      2,
+      5
+    ]
+  },
+  {
+    "type": "single",
+    "question": "What is a common application of audio enhancement in investigations?",
+    "answers": [
+      "Editing podcasts.",
+      "Creating music tracks.",
+      "Event reconstruction.",
+      "Broadcasting live events."
+    ],
+    "correctIndex": 2
+  }
+]

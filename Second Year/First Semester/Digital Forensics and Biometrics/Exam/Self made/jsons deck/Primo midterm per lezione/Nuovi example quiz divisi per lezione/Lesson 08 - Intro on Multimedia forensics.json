@@ -1,0 +1,113 @@
+[
+  {
+    "type": "single",
+    "question": "Which compression strategy aims to reduce file size by introducing some distortion?",
+    "answers": [
+      "Lossless compression",
+      "Raw image format",
+      "Lossy compression",
+      "Uncompressed storage"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "type": "single",
+    "question": "Which of the following is a characteristic of lossy compression formats?",
+    "answers": [
+      "They achieve high compression ratios at the cost of some quality loss.",
+      "They are used exclusively for audio files.",
+      "They retain all original data without any loss.",
+      "They do not introduce any artifacts."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "type": "dropdown",
+    "question": "Complete the statements about multimedia processing traces.",
+    "options": [
+      "Aim to remove or obscure traces left by processing.",
+      "Look for traces left by editing operations.",
+      "Can leave traces in multimedia content."
+    ],
+    "slots": [
+      {
+        "label": "Antiforensic strategies",
+        "correctIndex": 0
+      },
+      {
+        "label": "Forensic analysts",
+        "correctIndex": 1
+      },
+      {
+        "label": "Irreversible processing operations",
+        "correctIndex": 2
+      }
+    ]
+  },
+  {
+    "type": "single",
+    "question": "What does the term 'compression' refer to in the context of digital images?",
+    "answers": [
+      "Enhancing the resolution of the image.",
+      "Reducing the file size of the multimedia content.",
+      "Increasing the brightness of the image.",
+      "Changing the color balance of the image."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "type": "single",
+    "question": "What is a common editing operation performed on images?",
+    "answers": [
+      "Changing the camera model",
+      "Geometric transformations",
+      "Converting to a different file format without editing",
+      "Increasing the file size"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "type": "single",
+    "question": "What is a key characteristic of passive methods in multimedia forensics?",
+    "answers": [
+      "They focus solely on color correction.",
+      "They are only applicable to audio files.",
+      "They rely on traces left by the image's history.",
+      "They require real-time data capture."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "type": "single",
+    "question": "What is the main purpose of lossless compression?",
+    "answers": [
+      "To reduce data size at the cost of fidelity.",
+      "To enhance the quality of the original data.",
+      "To introduce artifacts in the compressed file.",
+      "To ensure perfect reconstruction without distortion."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "type": "single",
+    "question": "What is the main purpose of using active methods in multimedia forensics?",
+    "answers": [
+      "To use authentication information recorded or added when preparing the content for later verification.",
+      "To enhance the visual quality of the image.",
+      "To edit the content for better aesthetics.",
+      "To compress the image for storage."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "type": "single",
+    "question": "What is the primary purpose of metadata in digital forensics?",
+    "answers": [
+      "To provide information about the owner and origin of the content.",
+      "To edit the content for better aesthetics.",
+      "To compress the file size of the multimedia content.",
+      "To enhance the visual quality of the image."
+    ],
+    "correctIndex": 0
+  }
+]

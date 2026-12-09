@@ -1,0 +1,289 @@
+[
+  {
+    "type": "single",
+    "question": "What is the role of neural networks in deepfake creation?",
+    "answers": [
+      "To enhance audio quality in videos.",
+      "To compress video files for faster loading.",
+      "To automatically edit video content.",
+      "To learn and replicate facial features and expressions."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "type": "single",
+    "question": "What is the significance of analyzing local correlation in image forensics?",
+    "answers": [
+      "It helps identify inconsistencies in image regions.",
+      "It improves the overall image quality.",
+      "It reduces the file size of images.",
+      "It enhances the color accuracy of images."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "type": "single",
+    "question": "What type of watermark is designed to be visible to the naked eye?",
+    "answers": [
+      "Visible watermark.",
+      "Imperceptible watermark.",
+      "Invisible watermark.",
+      "Steganographic watermark."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "type": "single",
+    "question": "Which of the following best describes the concept of steganography?",
+    "answers": [
+      "A method of data compression.",
+      "Creating a visible watermark on a document.",
+      "Encrypting a message to prevent unauthorized access.",
+      "Hiding a message within an object with low detectability."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "type": "single",
+    "question": "Which of the following is a characteristic of imperceptible data hiding?",
+    "answers": [
+      "It is only applicable to audio files.",
+      "It requires significant alterations to the original content.",
+      "The embedding does not cause a perceptible change to the host content.",
+      "It is easily detectable by users."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "type": "drag-drop",
+    "question": "Classify each technique as passive analysis or active protection or embedding.",
+    "options": [
+      "Passive",
+      "Active"
+    ],
+    "slots": [
+      {
+        "label": "Watermarking",
+        "correctIndex": 1
+      },
+      {
+        "label": "CFA estimation",
+        "correctIndex": 0
+      },
+      {
+        "label": "Steganography",
+        "correctIndex": 1
+      },
+      {
+        "label": "PRNU estimation",
+        "correctIndex": 0
+      },
+      {
+        "label": "Analyzing compression traces",
+        "correctIndex": 0
+      },
+      {
+        "label": "Encryption",
+        "correctIndex": 1
+      },
+      {
+        "label": "Checking inconsistencies",
+        "correctIndex": 0
+      }
+    ],
+    "reuseOptions": true
+  },
+  {
+    "type": "drag-drop",
+    "question": "Match each statement to the typical role of encryption or imperceptible watermarking.",
+    "options": [
+      "Watermarking",
+      "Encryption"
+    ],
+    "slots": [
+      {
+        "label": "Does not make copies traceable after decryption",
+        "correctIndex": 1
+      },
+      {
+        "label": "Can support traceability while the content remains accessible",
+        "correctIndex": 0
+      },
+      {
+        "label": "Can be embedded with no perceptible change to the content",
+        "correctIndex": 0
+      },
+      {
+        "label": "Restricts access to multimedia content to authorized users",
+        "correctIndex": 1
+      },
+      {
+        "label": "Can add identifiers while keeping the content accessible",
+        "correctIndex": 0
+      }
+    ],
+    "reuseOptions": true
+  },
+  {
+    "type": "drag-drop",
+    "question": "Match each evaluation task to its usual metric.",
+    "options": [
+      "ROC curve",
+      "Bit error rate (BER)",
+      "Peak signal-to-noise ratio (PSNR)",
+      "Bit rate"
+    ],
+    "slots": [
+      {
+        "label": "Characterizing watermark detection across thresholds",
+        "correctIndex": 0
+      },
+      {
+        "label": "Measuring errors in recovered hidden bits",
+        "correctIndex": 1
+      },
+      {
+        "label": "Measuring signal distortion relative to the original",
+        "correctIndex": 2
+      },
+      {
+        "label": "Measuring compression cost in a rate–distortion analysis",
+        "correctIndex": 3
+      }
+    ]
+  },
+  {
+    "type": "dropdown",
+    "question": "Match each concept to its intended goal.",
+    "options": [
+      "Conceal the presence of the hidden message from outsiders.",
+      "Keep an embedded mark detectable to an intended detector.",
+      "Remove or disrupt the embedded information."
+    ],
+    "slots": [
+      {
+        "label": "Steganography",
+        "correctIndex": 0
+      },
+      {
+        "label": "Watermarking",
+        "correctIndex": 1
+      },
+      {
+        "label": "An attack on an embedded mark",
+        "correctIndex": 2
+      }
+    ]
+  },
+  {
+    "type": "dropdown",
+    "question": "Match each description to the corresponding watermarking technique.",
+    "options": [
+      "Spread-transform dither modulation (STDM)",
+      "Quantization-based watermarking",
+      "Additive spread-spectrum watermarking"
+    ],
+    "slots": [
+      {
+        "label": "Combines a projection onto a spreading direction with quantization.",
+        "correctIndex": 0
+      },
+      {
+        "label": "Uses a message-dependent quantizer.",
+        "correctIndex": 1
+      },
+      {
+        "label": "Spreads a watermark over many host samples, in a manner analogous to CDMA.",
+        "correctIndex": 2
+      }
+    ]
+  },
+  {
+    "type": "single",
+    "question": "What does the term 'blind' refer to in watermarking?",
+    "answers": [
+      "Recovery of the watermark without access to the original object.",
+      "The watermark is only detectable by software.",
+      "The watermark is visible to the naked eye.",
+      "The watermark can be easily removed."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "type": "single",
+    "question": "What does the term 'cut-and-paste' refer to in digital forensics?",
+    "answers": [
+      "Pasting text onto an image.",
+      "Removing background from an image.",
+      "Cutting an image into smaller pieces.",
+      "Copying and replacing parts of an image."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "type": "single",
+    "question": "What is a watermark?",
+    "answers": [
+      "A message adhered to an object that carries complementary information.",
+      "A method of compressing digital files.",
+      "A type of encryption for securing data.",
+      "A visual design element used in graphic design."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "type": "single",
+    "question": "What is an attack in the context of watermarking?",
+    "answers": [
+      "A process for compressing digital files.",
+      "An operation aimed at eliminating or distorting hidden data.",
+      "A method for creating new digital content.",
+      "A technique for enhancing the visibility of watermarks."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "type": "single",
+    "question": "How do watermark detection and payload recovery differ in the course’s comparison?",
+    "answers": [
+      "Watermark detection tests for a particular keyed mark, while payload recovery extracts the embedded message bits.",
+      "Watermarking requires a password, while data hiding does not.",
+      "Watermarking is only for images, while data hiding is for all media types.",
+      "Watermarking is reversible, while data hiding is not."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "type": "single",
+    "question": "What is the main difference between additive spread-spectrum and quantization-based watermarking?",
+    "answers": [
+      "Additive spread-spectrum adds the watermark to the host signal, while quantization-based uses an information-dependent quantizer.",
+      "Additive spread-spectrum is reversible, while quantization-based is not.",
+      "Additive spread-spectrum requires a password, while quantization-based does not.",
+      "Additive spread-spectrum is only for audio, while quantization-based is for images."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "type": "single",
+    "question": "What is the main purpose of watermarking?",
+    "answers": [
+      "To enhance the visual appeal of images.",
+      "To improve the loading speed of websites.",
+      "To protect the integrity and ownership of digital content.",
+      "To increase the file size of digital media."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "type": "single",
+    "question": "What is the purpose of a perceptual mask in watermarking?",
+    "answers": [
+      "To enhance the brightness of the image.",
+      "To determine how much modification can be made to each pixel without being visible.",
+      "To compress the image size.",
+      "To create a visible watermark."
+    ],
+    "correctIndex": 1
+  }
+]

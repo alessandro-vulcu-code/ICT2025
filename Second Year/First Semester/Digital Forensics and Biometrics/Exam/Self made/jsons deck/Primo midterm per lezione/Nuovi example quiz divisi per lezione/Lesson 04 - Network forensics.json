@@ -1,0 +1,100 @@
+[
+  {
+    "type": "multiple",
+    "question": "Which statements describe the “Stop, look, and listen” method of network evidence collection?",
+    "options": [
+      "It requires much larger memory storage than a \"Catch-it-as-you-can\" strategy",
+      "Only certain packets are stored",
+      "it requires fast processing",
+      "It performs a real-time processing",
+      "All the listened packets are stored"
+    ],
+    "correctIndices": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "type": "single",
+    "question": "In relation to Ethernet forensics, select the following TRUE statements.",
+    "answers": [
+      "MAC flooding force switches into the promiscuous mode",
+      "Sniffing packets in a switched ethernet can be performed whenever the network card is set in promiscuous mode.",
+      "Sniffing packets can be performed using an ARP spoofing strategy",
+      "It is necessary to alter the ARP table."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "type": "multiple",
+    "question": "Which checks does the course list as possible clues when investigating suspicious packet capture?",
+    "options": [
+      "Sending a broadcast ARP with a wrong MAC/IP pairing",
+      "Check the ping latency",
+      "Sending a ping to the suspected machine with a wrong MAC address",
+      "Check for duplicates in the ARP table of a machine."
+    ],
+    "correctIndices": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "type": "multiple",
+    "question": "Select among the following, some sniffing tools or softwares",
+    "options": [
+      "Wireshark",
+      "Ettercap",
+      "Snort",
+      "Ethereal",
+      "Neped",
+      "ARP watch"
+    ],
+    "correctIndices": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "type": "multiple",
+    "question": "Which measures can help detect traffic interception, mitigate ARP-based interception, or protect intercepted payloads?",
+    "options": [
+      "Configure static ARP entries for selected hosts.",
+      "Use Snort with appropriate detection rules.",
+      "Wireshark",
+      "Flooding the network",
+      "Encrypt sensitive data or sessions, for example with PGP or SSH."
+    ],
+    "correctIndices": [
+      0,
+      1,
+      4
+    ]
+  },
+  {
+    "type": "single",
+    "question": "What can occur when a switch’s MAC address table fills and a destination MAC address remains unknown?",
+    "answers": [
+      "The switch reboots automatically.",
+      "The switch shuts down completely.",
+      "The switch can flood unknown unicast frames to eligible ports in the same VLAN.",
+      "The switch starts filtering packets."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "type": "single",
+    "question": "Considering the data collection method \"Catch-it-as-you-can\" in network forensics, select the wrong statement among the following ones.",
+    "answers": [
+      "All the packets are captured.",
+      "Large storage capacities are required.",
+      "Fast packet analysis algorithms are required.",
+      "It is usually operated at packet level."
+    ],
+    "correctIndex": 2
+  }
+]

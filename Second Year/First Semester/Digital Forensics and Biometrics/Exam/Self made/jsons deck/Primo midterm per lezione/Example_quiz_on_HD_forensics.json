@@ -1,0 +1,145 @@
+[
+    {
+        "type": "single",
+        "question": "What does slack space refer to in digital forensics?",
+        "answers": [
+            "The space allocated for temporary files.",
+            "The area where deleted files are permanently stored.",
+            "The unused space between the logical end of a file and the end of its last allocated cluster.",
+            "The space used for system logs."
+        ],
+        "correctIndex": 2
+    },
+    {
+        "type": "single",
+        "question": "What does the term 'G-list' refer to in the context of hard drives?",
+        "answers": [
+            "A list of all files on the hard drive.",
+            "A list of sectors that are currently in use.",
+            "A record of defects identified after manufacture, such as sectors the drive has remapped.",
+            "A list of deleted files."
+        ],
+        "correctIndex": 2
+    },
+    {
+        "type": "single",
+        "question": "What is a cluster in the context of a disk file system?",
+        "answers": [
+            "The fundamental unit of disk space allocation used for managing files and directories.",
+            "A software tool for data recovery.",
+            "A physical component of the hard drive.",
+            "A type of file format used for documents."
+        ],
+        "correctIndex": 0
+    },
+    {
+        "type": "single",
+        "question": "What is a key characteristic of SSDs that complicates data recovery?",
+        "answers": [
+            "They store data in a single location.",
+            "They are immune to data loss.",
+            "They do not use any form of data compression.",
+            "NAND flash must be erased in blocks before its cells can be programmed again."
+        ],
+        "correctIndex": 3
+    },
+    {
+        "type": "single",
+        "question": "What is the primary challenge in retrieving relevant data from memory devices?",
+        "answers": [
+            "Ignoring file formats and types.",
+            "Filtering out irrelevant information while ensuring no critical data is missed.",
+            "Only focusing on the most recent files.",
+            "Assuming all data is relevant."
+        ],
+        "correctIndex": 1
+    },
+    {
+        "type": "single",
+        "question": "What is the purpose of garbage collection in SSDs?",
+        "answers": [
+            "To increase the storage capacity of the SSD.",
+            "To create backups of all stored data.",
+            "To reclaim space by moving valid pages out of partially invalid blocks and then erasing those blocks.",
+            "To permanently delete all data from the SSD. ⌃"
+        ],
+        "correctIndex": 2
+    },
+    {
+        "type": "single",
+        "question": "Which command tells an SSD that certain logical blocks are no longer in use?",
+        "answers": [
+            "ERASE",
+            "TRIM",
+            "DELETE",
+            "FORMAT"
+        ],
+        "correctIndex": 1
+    },
+    {
+        "type": "single",
+        "question": "In mobile device forensics, the ICCID code refers to ... (select the correct statement)",
+        "answers": [
+            "... the Subscriber Identity Module card.",
+            "... the version of PC/SC support standard.",
+            "... the specific mobile terminal.",
+            "... a code to unlock the phone."
+        ],
+        "correctIndex": 0
+    },
+    {
+        "type": "single",
+        "question": "In mobile device forensics, the IMEI code refers to ... (select the correct statement)",
+        "answers": [
+            "... the specific mobile terminal.",
+            "... the version of PC/SC support standard.",
+            "... the Subscriber Identity Module card.",
+            "... a code to unlock the phone."
+        ],
+        "correctIndex": 0
+    },
+    {
+        "type": "single",
+        "question": "In the course workflow for collecting a powered-on device, which sequence correctly orders the initial checks?",
+        "answers": [
+            "Check if data are stable / Perform live acquisition of volatile data / Check if cryptography is applied",
+            "Check if live analysis is needed / check if cryptography is applied / Check if data are stable",
+            "Check if cryptography is applied / Store the device in a safe way / Check if data are stable",
+            "Check if cryptography is applied / Unplug / Check if data are stable"
+        ],
+        "correctIndex": 1
+    },
+    {
+        "type": "single",
+        "question": "In the course workflow for collecting a powered-on device, which sequence correctly orders the checks leading up to shutdown?",
+        "answers": [
+            "Check if data are stable / Check if data are volatile / Switch-off the device",
+            "Check if data are volatile / Check if data are stable / Switch-off the device",
+            "Perform live acquisition of non-volatile data / Check if cryptography is applied / Check if data are stable",
+            "Check if cryptography is applied / Store the device in a safe way / Check if data are stable"
+        ],
+        "correctIndex": 1
+    },
+    {
+        "type": "single",
+        "question": "Which statement about file carving and fragmentation is false?",
+        "answers": [
+            "Foremost can be used to carve files from a disk image.",
+            "File signatures can help identify the beginning and, for some formats, the end of a file.",
+            "File carving can recover files from unallocated disk space.",
+            "Recovering works better if the file is fragmented."
+        ],
+        "correctIndex": 3
+    },
+    {
+        "type": "single",
+        "question": "Which statement about file carving and file signatures is false?",
+        "answers": [
+            "PhotoRec can carve files from a disk image.",
+            "Magic numbers are the same for all the file types.",
+            "File carving can recover files from unallocated disk space.",
+            "Recovering works better if the file is not fragmented."
+        ],
+        "correctIndex": 1
+    }
+]
