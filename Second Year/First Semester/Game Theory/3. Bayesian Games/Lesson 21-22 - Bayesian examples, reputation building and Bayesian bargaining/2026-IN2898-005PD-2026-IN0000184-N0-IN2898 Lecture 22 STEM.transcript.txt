@@ -1,0 +1,434 @@
+[00:00:01] Welcome to this lecture of game theory. I'm Leonardo Badia, the lecturer for this course.
+[00:00:07] In this first part of the lecture, we discuss a classic example of signaling game. And the
+[00:00:15] remainder of this lecture is all about applications of Bayesian games to classic
+[00:00:21] scenarios. And we see if we can get some insight. So consider this as exercises
+[00:00:25] slash applications, but also inspirations for your project, because if you are doing a game
+[00:00:31] theory project you might, well these examples deal with menial situations of economic interaction
+[00:00:38] basically. But you can think of applying them to any IT interaction in networking or distributed
+[00:00:44] systems. This first example is also important for well its meaning in the context of higher
+[00:00:52] education. So the problem goes like this should we pursue a master degree after a
+[00:00:58] bachelor probably if you are attending this lecture you already made your call
+[00:01:02] on that but let's see how the situation from let's say a political
+[00:01:05] point of view because very often you hear
+[00:01:08] somebody say well the master degree is kind of useless
+[00:01:11] you better concentrate on your job activity straight after your bachelor
+[00:01:16] so don't go for a master i mean you don't need it
+[00:01:20] you just better work hard after your bachelor you gain much more experience and that's it.
+[00:01:25] Are they correct or not? Well let's see this from a game theoretic perspective. So the idea is
+[00:01:30] yeah well you're a freshly graduated bachelor student and well that's a player and that player
+[00:01:36] is uncertain whether to pursue a master degree or not. So this is player one in a game
+[00:01:43] And player one can be highly or lowly skilled.
+[00:01:47] So let's mean that H means play one is smart, talented,
+[00:01:51] and player one is not so bright.
+[00:01:54] Okay, maybe he finished the bachelor,
+[00:01:55] but yeah, he's not feeling very confident
+[00:01:58] about going for higher education
+[00:02:00] because that would be tough.
+[00:02:02] Well, that is the type of layer one,
+[00:02:04] because player one, of course knows
+[00:02:07] with a certain degree of confidence
+[00:02:09] whether he's bright or dumb,
+[00:02:12] But play one is not revealing it to you.
+[00:02:15] Play one is, well, at least if you ask every one of us
+[00:02:19] that you know that there are some cognitive biases even.
+[00:02:23] So if you ask every, each one of us believes
+[00:02:26] to be smarter than the remainder of the population.
+[00:02:30] So, and of course, if you are asked,
+[00:02:34] are you smarter than your peers?
+[00:02:36] Most of the people answer yes.
+[00:02:38] Very few people recognize that
+[00:02:39] that are smarter people than them.
+[00:02:41] But we consider in this case that player one
+[00:02:45] is actually perfectly aware of being smart or dumb,
+[00:02:49] but player one is not simply telling you, okay?
+[00:02:53] So we frame this in a Bayesian context.
+[00:02:56] So the information about being highly or lowly skilled
+[00:03:00] is private information to player one.
+[00:03:03] Okay, this is decided with a priority.
+[00:03:05] And then of course,
+[00:03:07] depending on whether you are talented or not there is a different cost of getting a master's degree
+[00:03:12] and I don't mean the economic cost only but especially the effort or how much you have to
+[00:03:18] study to graduate. So of course this is influenced by your by the type of the player
+[00:03:23] because if the player is talented the cost is much lower so CH is the cost for a highly
+[00:03:29] skilled player to get a degree which is two and CL is the cost for a lowly skilled player
+[00:03:34] for a dumb student to graduate is five.
+[00:03:37] So it's much harder for a dumb student
+[00:03:40] to get a master's degree, but it is possible.
+[00:03:42] It just takes longer and more effort
+[00:03:44] to understand the subjects.
+[00:03:46] But if the student doesn't go for a master's degree,
+[00:03:48] well, the cost is zero, of course.
+[00:03:50] So now the catch here is that player two
+[00:03:54] is an employer that can give the student a job.
+[00:03:57] And the job can be a manager job or a blue collar job,
+[00:04:01] meaning a simple employee not a not a managing position. So the two positions give different
+[00:04:09] wage so also player one pays a cost possibly maybe zero but also gets a wage and the wage
+[00:04:16] is 10 for the manager position and six for the blue collar position. So clearly the best outcome
+[00:04:21] would be to be given a manager position without having to bother getting a degree.
+[00:04:26] okay maybe that's the best case you get ten in that case and instead if you
+[00:04:30] study hard and maybe you're of a low type so you pay five to graduate and then
+[00:04:36] you only get a blue-collar job your net utility is one so overall the utility
+[00:04:41] you get is the wage minus the cost also you want to compute the net profit
+[00:04:50] for the employer of course employer has to pay a wage so that should be kept
+[00:04:55] account but let's just compute the net profit for the employer because if the employer hires a good
+[00:05:01] student of course he has to pay or she has to pay a wage but they are generally happy to have
+[00:05:07] a good employee so in general the net cost of the employer the net profit of the employer
+[00:05:17] sorry, depends on how skilled is the employee and what assignment, what task is assigned to him or
+[00:05:25] her. Importantly, we make a very strong assumption that is the degree has no effect whatsoever.
+[00:05:31] So, hiring a graduate or a non-graduate doesn't really matter. So, let's say that the degree
+[00:05:37] is just kind of useless. Maybe you think so that your degree is just a piece of paper
+[00:05:43] because you often hear many people say well degree is just a piece of paper you can be very smart
+[00:05:48] but you didn't have the opportunity to study so you don't have any degree so what okay let's assume
+[00:05:53] that so in this table i just blocked the net utility for the employer well without considering
+[00:06:02] the degree of the student i'm just considering that in this case the best situation is that
+[00:06:10] the employer hires a good student,
+[00:06:13] a highly skilled student,
+[00:06:14] regardless of whether they have a master's degree or not,
+[00:06:17] but this guy is put in a managing position,
+[00:06:20] or this girl is put in a managing position.
+[00:06:22] So hiring a highly skilled student
+[00:06:24] and assigning him or her a managing position
+[00:06:27] is the best for the employer.
+[00:06:29] Of course, they have a very smart manager,
+[00:06:31] and this gives utility 10 to the employer.
+[00:06:35] If they hire a lowly skilled individual
+[00:06:38] and they assign a managing position,
+[00:06:39] Well, that's very bad. So utility is just zero. They don't gain anything. They just
+[00:06:44] put a dumb person in charge. It can happen.
+[00:06:47] And then if instead they assign a blue collar job, well, of course, hiring a highly skilled
+[00:06:53] individual is still better, but well, the position is not so relevant. So the utility
+[00:06:59] for the employer is just five. And if they have a lowly skilled individual, I mean,
+[00:07:04] let's say they have, they know the guy in front of them is dumb. So it is more convenient
+[00:07:09] to give them a blue-collar job. Of course this is not as profitable as having a skilled individual
+[00:07:14] but utility is three. So you see the table I think is very sensible in that
+[00:07:19] hiring, I mean the managing position, hiring a highly skilled student is always better
+[00:07:25] and the manager position is more risky for the employer to sign because there is a bigger
+[00:07:31] difference between hiring a smart manager or hiring a stupid manager. Okay I say stupid but
+[00:07:38] let's just say not so talented. Okay. So depending on the type, the, uh, so in principle this
+[00:07:46] looks like depending on the type player one should not go for a graduation. Why? Well,
+[00:07:54] if he's smart, he better ask the, uh, the rumor says if he's really smart, he should
+[00:08:01] better go for a managing position without holding a degree. They get utility without
+[00:08:07] any cost. Well the thing is that we are framing the master degree as a signal because the type
+[00:08:16] of H and L allows the student to differentiate his action and so maybe this is useful.
+[00:08:23] So ideally we want to see if it can happen that smart student goes first go further
+[00:08:30] for a master's degree and not so talented student,
+[00:08:35] just stop with the bachelor.
+[00:08:38] And this might be a useful information
+[00:08:40] as a separating strategy for the employer.
+[00:08:44] So the structure of the game is like this.
+[00:08:46] This is a tree put in standard form,
+[00:08:48] but you can rearrange if you want
+[00:08:49] in the butterfly shape that we saw for single game.
+[00:08:52] But this is a signaling game
+[00:08:54] because we see two actions available to player one
+[00:08:58] and also two types of them.
+[00:08:59] This is the branch where player one is smart, is highly skilled, and this is the branch where
+[00:09:05] player one is not so skilled, is lowly skilled, low skills. And now, so you see, nature chooses
+[00:09:11] whether player one is smart or not so smart, and player one knows, but player two does not.
+[00:09:17] So player two is confused between these two nodes, but player two can observe the move made
+[00:09:24] by player one. So this is the signal the player one sends to the employer, and this is why,
+[00:09:29] I mean we might think that graduating is important. We'll see if it's the case. So player one is telling
+[00:09:34] look I graduated. I mean player one cannot really say look I'm smart because everybody can pretend
+[00:09:40] being smart but player one can really say well look at my grades look I graduated but player
+[00:09:46] two can think well maybe player two player one sorry graduated indeed but player one is
+[00:09:53] not so smart, because even not so smart people can graduate just with more effort.
+[00:09:58] So it might be that there is a pulling strategy for player one, that is to always graduate,
+[00:10:03] even if you're dumb, and then player two thinks you are smart, but you are actually not so
+[00:10:09] smart, but you graduated, and then they give you a manager position, which would be very bad
+[00:10:13] for them. So you see, if you're not very, if you're not very smart, and you get a degree,
+[00:10:20] and player two assigns you a manager position, they get zero, even if you
+[00:10:24] don't graduate. So U is for undergraduates and D is for having a
+[00:10:28] degree. So if you have a degree or you don't have a degree, if you are put
+[00:10:33] in a manager position and you are not so talented, that's very bad for the
+[00:10:37] employer. It's very good for you because you get a very good wage.
+[00:10:42] Okay, and if you are put, well, here the outcome is not so good actually
+[00:10:46] because here you have to pay the cost for graduating, which is fine if you
+[00:10:49] not so talented. Okay, so you can check the numbers and it goes like this. If you are, if it is
+[00:10:53] convenient for you, I suggest you stop the video, you try to recompute the numbers yourself based
+[00:10:58] on this observation so you see that you get it right. Okay, let's see what kind of equilibrium
+[00:11:05] we can get. Before going on with equilibrium, let's remark that in this kind of game where
+[00:11:11] player two has non-singleton information sets, we need to set beliefs for player two.
+[00:11:17] Specifically, there is a belief in the blue information set, and a belief in the gray information set.
+[00:11:23] So, mu of u is the belief here, and clearly we are in this node with probability 1 minus mu.
+[00:11:29] And same goes for the gray information set, which is after observing that the one place d, mu d, and one minus mu.
+[00:11:37] So we need to specify these beliefs later on, because we don't simply look for Bayesian equilibria,
+[00:11:42] but we look for perfect Bayesian equilibria,
+[00:11:44] and remember that perfect Bayesian equilibria
+[00:11:45] needs to specify the beliefs too.
+[00:11:49] Okay, so in general, player two can believe
+[00:11:53] that player one is choosing a Mr.Strategy, okay?
+[00:11:56] So whatever, this also falls down to pure strategies
+[00:11:59] if the probabilities are zero or one, remember.
+[00:12:02] So let's say that the general belief of player two
+[00:12:05] is that mu is chosen with probability sigma H
+[00:12:08] when the type is H,
+[00:12:09] and mu is chosen with probability sigma L
+[00:12:11] when the type is L.
+[00:12:13] This means, and remember, this is Bayes' rule,
+[00:12:16] that mu of U is P times sigma H
+[00:12:19] divided by P sigma H plus one minus P times sigma L,
+[00:12:24] and the same for mu D.
+[00:12:25] What do I mean by that?
+[00:12:26] Well, the probability that you are in this node,
+[00:12:29] given that you are in either of these two nodes,
+[00:12:32] is the overall probability
+[00:12:33] that this information set is entered,
+[00:12:35] which can happen with probability P,
+[00:12:37] and then probably one chooses U,
+[00:12:40] which happens with already sigma h, or one minus p which means play one is of low type and still
+[00:12:46] chooses u which happens with already sigma l. So this is why I wrote in the denominator p sigma
+[00:12:52] h plus one minus p sigma l. And the probability that we really are in the high type is p sigma
+[00:12:58] h only. So we apply basis rule and we get this belief. And this can be done for mu d as well.
+[00:13:05] you just change 1 minus sigma H, 1 minus sigma L and so on. And notice that this also includes
+[00:13:12] pure strategy in that you can say, well, if your belief is that player 1, if player
+[00:13:18] 2's belief is that player 1 is always playing U, so a pure strategy, it means sigma H
+[00:13:24] is equal to 1 or sigma L is equal to 1 or both. This is a pure strategy for the
+[00:13:30] two types of layer one. Okay, if this happens, we have troubles here, because in that case,
+[00:13:36] some of these denominators go to zero. So if, for example, D is never chosen, never chosen at all,
+[00:13:42] so sigma H equal to sigma L equal to one, well then you have a correct way to apply
+[00:13:50] this belief, mu U. You can compute mu U because you always know that you go for it,
+[00:13:56] So you always go for u, so it's simply a pooling strategy and the probability that you are in this node as opposed to this node is simply the prior, right, because player one always plays u.
+[00:14:09] So mu u is p and one minus mu u is one minus p, quite obviously.
+[00:14:14] But what about mu d? Mu d is difficult to compute because this
+[00:14:21] formula does not work. I said sigma h and sigma l are both equal to one. So
+[00:14:26] this Bayes' rule is inapplicable. It goes to zero divided by zero, something
+[00:14:31] odd. So actually this simply means, according to the definition, that mu d
+[00:14:36] is arbitrary. So we can decide later on what mu d fits
+[00:14:42] our assumption about the perfect Bayesian equilibrium. So remember this. This is true
+[00:14:46] in general, according to Bayes' rule, but if we have pure strategies, there might be
+[00:14:52] something fishy about the denominator, so we simply say, well, in that case, Bayes'
+[00:14:57] rule is not applicable, but we say the belief is arbitrary. Okay, so now, what
+[00:15:03] about the perfect Bayesian equilibrium? Well, to derive the perfect Bayesian equilibrium,
+[00:15:08] we can do several ways.
+[00:15:10] One thing we saw is to derive a normal forum presentation.
+[00:15:14] But when we derive a normal forum presentation,
+[00:15:15] we must be careful.
+[00:15:17] What are the player's strategies?
+[00:15:19] Well, let's go back to the tree.
+[00:15:21] What is the strategy of player one?
+[00:15:23] Player one is a Bayesian player.
+[00:15:24] He's the first to move,
+[00:15:25] but player one knows the type of himself or herself.
+[00:15:29] So player one can make two decisions.
+[00:15:32] What to do when my type is H
+[00:15:33] and what to do when my type is L.
+[00:15:35] So the binary nature of these choices
+[00:15:38] means player one has four possible strategies.
+[00:15:41] And this is because our strategy of player one
+[00:15:44] is a pair of U or D values.
+[00:15:47] And these values are related to the type.
+[00:15:51] Instead player two has no type,
+[00:15:53] but still has four strategies.
+[00:15:55] Why?
+[00:15:56] Because player two moves in two circumstances.
+[00:15:59] After observing U played by one,
+[00:16:01] or after observing D.
+[00:16:02] So this is not a consequence of a type, because player two has no type, but it's a consequence of the dynamic game.
+[00:16:09] So it's a consequence of observing a different signal given by player one.
+[00:16:13] Player one can send a signal U or send a signal D.
+[00:16:16] And this is very nice because, well, you often think, what can this signal be?
+[00:16:20] Well, this signal is actually nothing that player one does intentionally, but is, well, I certify my competence in some way,
+[00:16:28] showing that I own, that I hold a master degree. Well you can infer maybe that since you have a
+[00:16:36] master degree you must be smart but that is not a correctly made decision always
+[00:16:42] 100% of the times because you certainly know some graduates that are dumb. So what
+[00:16:49] can you say about this? Well the derivation of the matrix includes a set four strategies
+[00:16:56] for player one and four strategies for player two.
+[00:16:59] And here the strategy for player one
+[00:17:01] is what to do when you are of type H
+[00:17:04] and what to do of type L.
+[00:17:06] Instead for player two is reaction to observing U
+[00:17:10] or reaction to observing D.
+[00:17:12] That's the dynamic part.
+[00:17:13] There is no Bayesian element here
+[00:17:14] because player two has no type.
+[00:17:17] Still player two can believe that player one
+[00:17:19] having a type will play,
+[00:17:21] I mean player two is perfectly aware
+[00:17:22] that there are these four strategies available to player one.
+[00:17:24] So for numeric representation,
+[00:17:26] let's just set a P is equal to one quarter,
+[00:17:28] because we need to put some numbers.
+[00:17:30] And one quarter means that, well,
+[00:17:32] smart people are kinda rare in the world, okay?
+[00:17:34] Well, not so common.
+[00:17:36] It's more frequent to encounter dumb people.
+[00:17:39] Okay, then if you do your math, you get these numbers.
+[00:17:43] So this is a normal form,
+[00:17:45] and notice that here in the first row,
+[00:17:48] or in the last row for player one,
+[00:17:50] you have pooling strategies.
+[00:17:51] That is, player 1 always goes for not getting any degree,
+[00:17:56] or they always go for getting a degree.
+[00:17:59] Instead, UD and DU are separate strategies.
+[00:18:02] UD means player 1 doesn't get a degree if they are smart,
+[00:18:06] and they do get a degree only if they are not so smart.
+[00:18:09] And DU is the opposite.
+[00:18:11] So smart people get a degree, not so talented
+[00:18:14] and smart people don't get a degree.
+[00:18:16] OK, I mean, it might be, to me, it makes more sense.
+[00:18:19] I like to hope that, I like to think that DU is what happens, like smart people go to the university
+[00:18:26] and not so smart people stay away from it, but it can also be the opposite. Maybe it's UD,
+[00:18:31] so really smart people don't get a degree because they see there is no use in getting
+[00:18:36] a degree, while dumb people get a degree. Let's hope it's not the case because you are
+[00:18:39] presently getting a degree, so I hope you're not dumb. Okay, what can we say about this game?
+[00:18:44] if you compute the best responses in the usual way, we see we have two pure
+[00:18:51] strategy Nash equilibria. Actually, we have also mixed one, which is, I mean, a bit
+[00:18:55] complicated to derive and, I mean, I don't want to do that because it's no
+[00:18:59] use here, but they want to discuss the two different equilibria for the
+[00:19:02] meaning in the context of higher education, which is interesting. So these two pure
+[00:19:08] strategy, Bayesian equilibria, I mean, so far I just proven that they are Nash
+[00:19:13] equilibria, right? I didn't show that they are perfect Bayesian equilibria, but it's
+[00:19:17] kind of easy, so let me skip that. How to prove they're also perfect Bayesian equilibria?
+[00:19:21] Are they systems of beliefs that sustain them? Yes, there are, because, well,
+[00:19:26] the first one is, this one is a separating Bayesian equilibrium, so it's
+[00:19:31] easy to find the system of beliefs, it's simply one or zero depending on
+[00:19:35] In this case, you play DU, which is good.
+[00:19:37] It means smart people go to the university
+[00:19:40] for a master degree, not so smart people don't.
+[00:19:43] So in that case, the signal reveals the type.
+[00:19:47] And so if the employer sees that you got a degree,
+[00:19:51] they know that you are smart with probability 100%.
+[00:19:54] And if they see you don't have a degree,
+[00:19:56] they know you're not so smart with probability 100%.
+[00:19:58] So the belief is easy.
+[00:20:00] In this case instead, there is W,
+[00:20:03] meaning a pooling strategy.
+[00:20:04] We will discuss this later,
+[00:20:05] but this is a pulling strategy it means the type is just the prior because the signal doesn't tell
+[00:20:10] anything. So this DUBM respects intuition which is what we would like to have in the society
+[00:20:18] which is well if you have a degree if you hold a master degree it doesn't really mean you are
+[00:20:22] smarter than the others because you can get well there are there can be smart people who
+[00:20:27] do not have a degree or you can get a degree and still be dumb I mean it doesn't prove your
+[00:20:32] brain. Nevertheless, it means that it is convenient for smart people to get a
+[00:20:37] degree. It is not convenient for not so smart people to get it. And therefore,
+[00:20:42] observing the type, observing the signal, sorry, the employer knows your
+[00:20:45] type. If they see you have a good master degree, they know you're smart.
+[00:20:48] If they see you don't, then they know you're not so smart. And therefore,
+[00:20:52] they assign a blue color after observing you, that is not a degree, and a
+[00:20:57] manager position after observing that you have a degree. And, well, the beliefs are
+[00:21:02] easy, and everything is kind of straightforward.
+[00:21:04] So that's the nice Nash equilibrium
+[00:21:05] that we hope in the best world, like everybody
+[00:21:08] goes to university only is smart,
+[00:21:10] and they get very good position.
+[00:21:11] Well, by the way, I can tell you,
+[00:21:13] this is what generally happens to the graduate
+[00:21:14] in the program of ICT, for instance, multimedia.
+[00:21:17] They are very smart all the time,
+[00:21:19] and they get very good position.
+[00:21:21] OK, but that's not the end of it,
+[00:21:23] because there is also another Nash equilibrium.
+[00:21:25] There is a pooling equilibrium, which is, well,
+[00:21:28] what some politicians like, in certain countries, at least,
+[00:21:31] they say well it's no use to get a degree because we are not a very technological country.
+[00:21:34] We should just focus on our local products and tourism and making good shoes and I don't know
+[00:21:41] something like that or sporting hazelnuts. Something stupid like that or exploiting oil
+[00:21:46] which is our natural resources and that's it. So why do you want to get a degree?
+[00:21:53] It's best if you stay undergraduate and everybody gets a menial job.
+[00:21:57] So, in this case, I mean, this is not avoidable. It's very important. It can happen. So that's
+[00:22:03] also Nash equilibrium. If this is the case, well, let's define it better. What is the
+[00:22:08] belief? Well, the belief that you are smart. If the employer observes that you play you,
+[00:22:15] it's one quarter like the prior, because there is no update after observing that nobody
+[00:22:21] graduates. What about mu d? As said, mu d in this case is arbitrary, right? Well surely it is not one.
+[00:22:29] So because if in this tree, so let's go back to this tree, mu one mu u sorry is equal to one
+[00:22:35] quarter because everybody plays u. So there is no way to tell these two notes apart if not
+[00:22:41] using the prior which is p and one magic. And these know these two notes are never entered
+[00:22:45] so Bayes' rule does not apply, so what can we say? Well, surely if we want to sustain this equilibrium
+[00:22:52] of w, wb, it cannot be that mu d is equal one, because if mu d is equal one, it would be stupid
+[00:23:01] of the employer, so for some reason when everybody gets a degree, then they believe that
+[00:23:08] almost nobody gets a degree, right?
+[00:23:11] Because everybody plays W.
+[00:23:13] So you, if you are smart, you if you're dumb.
+[00:23:16] So everybody goes straight to the market
+[00:23:19] as an undergraduate.
+[00:23:21] But in the rare event that somebody does,
+[00:23:25] what is the policy that the employer should adopt?
+[00:23:27] Well, if they believe that new D is equal one,
+[00:23:32] it means whenever you see a graduate,
+[00:23:35] they're very, very rare,
+[00:23:36] But when you see them, they are 100% smart.
+[00:23:38] They don't give a blue-collar job.
+[00:23:40] They give a manager position.
+[00:23:41] Because in this node, B is not the best response.
+[00:23:44] M is.
+[00:23:45] But when you start merging these two nodes,
+[00:23:47] here B is the best response for the employer.
+[00:23:50] So this means that these must have a weight,
+[00:23:54] a weight bigger than 0.
+[00:23:55] Because if this is 0, there is no way you choose B of M.
+[00:23:58] But if this is weighted more than this,
+[00:24:00] maybe B is preferred.
+[00:24:02] Because you see here, you get utility 3 versus 0.
+[00:24:04] Here, you get a lower utility.
+[00:24:05] So, it's very important, this highlights the idea of perfect Bayesian equilibrium, because what happens of the equilibrium is very complicated.
+[00:24:16] You need to set the belief. Depending on the belief, you might play a sequential rational strategy or not.
+[00:24:22] So, if your belief is, as an employer, belief of player 2 is this, is the only instance, so this is 100% of belief, well, there is no way to say you play B.
+[00:24:32] But if you are still undecided and you know the probability of these two nodes, maybe you prefer B over M because M is convenient here but not convenient here.
+[00:24:41] So what can you say about the belief? Well, you can say that it is true that D is a better answer to D than M if this happens.
+[00:24:52] Mu D times five plus one minus D mu D times three is greater than mu D ten plus zero, which means mu D is less than three eighths.
+[00:25:00] So this is very important.
+[00:25:03] Let's say once again,
+[00:25:04] why should player two prefer to play B over M?
+[00:25:08] Well, player two takes expectation of what happens
+[00:25:11] because player two doesn't know if they are here or here,
+[00:25:13] but player two can take expectations about the beliefs
+[00:25:16] and they say, well, the belief,
+[00:25:18] if I play M, I get 10 only if I'm snowed
+[00:25:21] with probability mu D.
+[00:25:22] If I play B, sometimes I get five,
+[00:25:24] sometimes I get three with probability mu D
+[00:25:26] and one minus mu D respectively.
+[00:25:27] So I can compute my expected payoff
+[00:25:29] And it turns out that if they believe that mu d is not so big, so less than 3 eighths,
+[00:25:35] they prefer to play b.
+[00:25:37] So this also gives you some intuition from the political side, if you're interested
+[00:25:42] in this kind of matters.
+[00:25:43] So in this situation, this is what some politicians always propose.
+[00:25:49] Like, well, we should not fund universities because after all, the university themselves
+[00:25:53] in this lecture, I saw a letter by Professor Leonardo Badia where he said the degree
+[00:25:58] doesn't matter.
+[00:25:59] The degree doesn't make you smarter.
+[00:26:01] So why shouldn't we go for all W as a strategy?
+[00:26:05] And therefore, that will be for the employer.
+[00:26:08] Well, this is sustainable only if the graduated people
+[00:26:12] are smart in less than 3 eighths of the cases.
+[00:26:16] So if you don't want this equilibrium,
+[00:26:18] so you want that your degree really matters,
+[00:26:20] you should avoid that dumb people graduate.
+[00:26:23] So this is why also when you see professors
+[00:26:26] Professors are trying to avoid your graduation if you don't pass the exam, it might look
+[00:26:31] that they are, well, bad people that they don't want to graduate, it's your dream to
+[00:26:36] graduate.
+[00:26:37] Well, professors have a very challenging task.
+[00:26:39] They should prevent dumb people to graduate, otherwise it's really this kind of equilibrium.
+[00:26:44] So if everybody graduates, or if graduating means that you are not really smart and
+[00:26:51] tells nothing to the employer, then the result will be a society where nobody graduates
+[00:26:55] in the end.
+[00:26:56] and everybody gets a menial job, like a blue collar job. Nobody gets a good position in
+[00:27:02] the job market. Okay. So this is depending on the numbers, of course, but also gives
+[00:27:09] you some hint of what happens in the society and so what policies you should promote.
+[00:27:14] The other interesting aspect that there is no single national equilibrium. So where
+[00:27:17] to polarize the system is a matter in this case of a political drive, but in an
+[00:27:24] engineering system can be an engineering choice and this is what can be important
+[00:27:28] for you and interested. So important in this situation where the pooling
+[00:27:33] strategy computes some beliefs automatically but some other beliefs
+[00:27:36] are not computed directly they are arbitrary you must verify the
+[00:27:41] condition of rationality so whatever you impose can be sustained by only
+[00:27:44] certain ranges of beliefs and you have to find that. Okay so this
+[00:27:49] concludes this first exercise of course our first example of course there
+[00:27:52] are something more to be said, like there
+[00:27:55] is a mix of equilibrium in between these two.
+[00:27:57] Some strategies are dominated, like UD, for example.
+[00:28:00] Luckily, it's dominated.
+[00:28:01] You see, it's strictly dominated.
+[00:28:03] So you never play UD.
+[00:28:04] And I thought it might seem in some rumor
+[00:28:07] that, well, only dumb people go to the academia.
+[00:28:09] Not true.
+[00:28:10] This is a dominant strategy, a situation
+[00:28:11] where only dumb people go to the academia
+[00:28:13] would be dominated, so it can happen.
+[00:28:15] I mean, assuming people are rational,
+[00:28:17] but if people are dumb, maybe that's the case.
+[00:28:19] So there are some more considerations you can make,
+[00:28:22] But let's just stop here for now because I made my coin and we have a next sample to see in the next video.

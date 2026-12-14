@@ -1,0 +1,337 @@
+\documentclass[10pt]{article}
+
+\usepackage[english]{babel} 
+\usepackage[T1]{fontenc}
+\usepackage{cite, url,color} % Citation numbers being automatically sorted and properly "compressed/ranged". 
+%\usepackage{pgfplots}
+\usepackage{graphics,amsfonts}
+\usepackage[pdftex]{graphicx}
+\usepackage[cmex10]{amsmath}
+% Also, note that the amsmath package sets \interdisplaylinepenalty to 10000
+% thus preventing page breaks from occurring within multiline equations. Use:
+ \interdisplaylinepenalty=2500
+% after loading amsmath to restore such page breaks as IEEEtran.cls normally does.
+
+\usepackage[utf8]{inputenc}
+%% Useful packages for creation of two-column and more complex figures
+
+% Compact lists
+\usepackage{enumitem}
+
+
+\usepackage{array}
+% http://www.ctan.org/tex-archive/macros/latex/required/tools/
+\usepackage{mdwmath}
+\usepackage{mdwtab}
+%mdwtab.sty	-- A complete ground-up rewrite of LaTeX's `tabular' and  `array' environments.  Has lots of advantages over
+%		   the standard version, and over the version in `array.sty'.
+% *** SUBFIGURE PACKAGES ***
+\usepackage[tight,footnotesize]{subfigure}
+
+\usepackage[top=2cm, bottom=2cm, right=1.6cm,left=1.6cm]{geometry}
+\usepackage{indentfirst}
+
+\usepackage{times}
+%\usepackage[active]{srcltx}
+\graphicspath{{./figure/}}
+
+\setlength\parindent{0pt}
+\linespread{1}
+
+\def\C#1{\mathcal{#1}}
+
+\renewcommand{\phi}{\varphi}
+% COMMON OPERATORS
+\newcommand{\floor}[1]{{\left\lfloor #1\right\rfloor}}
+\newcommand{\ceil}[1]{{\left\lceil #1\right\rceil}}
+\newcommand{\E}[1]{\mathop{\rm E}\nolimits\left[#1\right]} % Expectation
+\newcommand{\pr}[1]{\Pr\left[ #1 \right]}
+\renewcommand{\P}[1]{\mathrm{P}\left[ #1 \right]}
+\newcommand{\mbb}{\mathbb}
+\newcommand{\mrr}{\mathrm}
+\newcommand{\mmin}[1]{{\min\left\{#1\right\}}}
+\newcommand{\mmax}[1]{{\max\left\{#1\right\}}}
+\newcommand{\id}[1]{\mathbf{1}\(#1\)} % Unit function  
+\newcommand{\Heav}[1]{\mathcal{H}\left(#1\right)} % Heaviside function
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rect}[1]{\mathrm{rect}\!\left(#1\right)}
+\newcommand{\sinc}[1]{\mathrm{sinc}\!\left(#1\right)}
+\newcommand{\bin}[2]{{\left(\begin{array}{c}#1\\#2\end{array}\right)}}
+
+\newcommand{\me}[2]{\left[ {#1} \right]_{(#2)}} % Submatrix \me{P}{i,j} produces [P]_{i,j} and denotes the element in the i-th row and j-th column of P
+\newcommand{\vv}[1]{\left[ {#1} \right]} % Submatrix \vv{a,b,c} produces [a,b,c]
+
+\newcommand{\Set}[1]{{\C #1}} 
+\newcommand{\Setd}[2]{\Set{#1}=\left\{#2\right\}}  % Set definition: \Set{S}{0,1,2} produces S={01,2,} where S is in mathcal 
+
+\newcommand{\mat}[1]{{\hbox{\textbf{#1}}}}
+\newcommand{\ei}[1]{{\mat{e}_{#1}}}   % all zero vector except in the $#1$-th element which is one
+\newcommand{\ind}[1]{\mathbf{\chi}\left\{#1\right\}} % Indicator function \ind{A}=1 if A is true, \ind{A}=0 otherwise. 
+
+% FORMATTING
+\newcommand{\ie}{i.e.,\,}
+\newcommand{\eg}{e.g.,\,}
+\newcommand{\columnbreak}{\vfill\eject} % Column break
+
+% REFERENCES
+\newcommand{\Fig}[1]{Fig.~\ref{#1}}
+\newcommand{\eq}[1]{(\ref{#1})}
+\newcommand{\Tab}[1]{Tab.~\ref{#1}}
+\newcommand{\Sec}[1]{Sec.~\ref{#1}}
+
+% COMMENTS/REVISIONS
+\newcommand{\AZ}[1]{\textit{\color{magenta}#1}} 
+
+\usepackage{booktabs}
+\setlength{\parskip}{3pt}
+\begin{document}
+\title{Network Modeling -- AY 2026/2027\\
+Homework 3 -- Call Admission Control}
+\author{Alessandro Vulcu -- ID 2185190\\University of Padua}
+\date{}
+\maketitle
+
+\section{Source, shaper and bottleneck}
+
+Each call reuses the Homework~1 model of the camera-on Zoom uplink. I fit it
+to the same 180~s training CSV of Ethernet frame lengths. The 1~ms clustering
+rule and exclusion of the boundary clusters leave 7,233 complete cycles.
+I sample each cycle uniformly with replacement, keeping its joint inter-batch
+interval, packet count and packet lengths. Following Homework~2, packets in
+a sampled batch share the batch timestamp. Independent calls use independent
+random streams and initial offsets uniform over $[0,1)$~s.
+
+Each call uses the unmodified Homework~2 composite shaper. The token bucket
+starts full, replenishes at $\rho=180{,}000$~B/s and holds $b=4{,}096$~B.
+The TBF input FIFO holds $B_i=16{,}384$~B. The LBF serializes packets at
+$\mu=220{,}000$~B/s and has a $B_o=4{,}096$~B waiting FIFO. The largest
+source packet is $L_{\max}=1{,}341$~B. A packet reaches the shared link at its LBF
+completion time. The link operates in simulated time as a non-preemptive,
+work-conserving FIFO at $c=650{,}000$~B/s. Its default physical storage is
+$B_q=20{,}480$~B (20~KiB), counting waiting bytes. A new packet starts service
+immediately if the link is idle. Otherwise, it is discarded if adding it
+would exceed $B_q$. When service starts and arrivals share a timestamp,
+the link frees queue space first. It processes simultaneous arrivals in
+call ID and packet ID order. The identifiers travel together so different
+calls can reuse local IDs.
+
+\paragraph{Peak-rate descriptor.}
+Over six single-call runs I measured a mean shaped output rate of
+108,267~B/s. For the peak, I integrated the bytes serialized by the LBF
+in consecutive 5~ms windows, counting partial packets at the edges, and
+divided by 5~ms. The maximum measured rate was 220,000~B/s in every run.
+The configured serializer gives the same hard wire-rate peak $r_p=\mu$.
+For queue analysis I also binned whole packets at completion times. That
+count can reach 480,800~B/s over 5~ms because a packet already in service
+at a bin edge contributes its entire length to the bin where it completes.
+
+\section{Deterministic admission}
+
+\textbf{P1} accepts a new call if the resulting $N$ satisfies $Nr_p\le c$.
+LBF completion arrivals carry at most $\mu t+L_{\max}$ bytes per call in
+any interval of length $t$, since at most one packet is already being
+serialized at its left edge. Hence $Nr_p\le c$ and $B_q\ge NL_{\max}$
+are sufficient for zero bottleneck loss from an empty queue, including
+coincident packet completions.
+
+\textbf{P2} uses the assigned test $N\rho\le c$ and $Nb\le B_q$.
+If each stream presented to the bottleneck obeys the envelope
+$b+\rho t$, the aggregate bound is $Nb+N\rho t$. Service drains its
+linear term, so infinite-buffer workload is at most $Nb$ and the
+finite queue can accept every packet. This argument assumes an empty
+initial queue, constant service and a valid envelope at the bottleneck
+input. The TBF enforces the envelope at its own output. LBF completion
+times can compress some interdeparture gaps. A sufficient post-LBF
+envelope is $b+\rho t+(\rho/\mu)L_{\max}$ when $\rho\le\mu$.
+To see this, take the first completion in the interval and go back to
+the start of its uninterrupted LBF service period. For $S$ bytes served
+before that first packet, the extra time is at most $(S+L_{\max})/\mu$.
+Apply the TBF envelope from that busy-period start and subtract $S$.
+Since $(\rho/\mu)S\le S$, the only remaining allowance is
+$(\rho/\mu)L_{\max}$. Thus the assigned test is implemented as written,
+and its guarantee for this packetized link can be checked with the
+larger envelope. At $N=3$ this gives 15,580~B, within the chosen queue.
+For P1 at $N=2$, the packetization allowance is 2,682~B.
+
+\clearpage
+\section{Statistical admission with buffering}
+
+\textbf{P3} applies the Chernoff and union bounds from the buffered CAC
+lecture. A slot of duration $\Delta=5$~ms supplies $s=c\Delta$ bytes
+of service. The pair $(X,K)$ counts the total completed LBF bytes and
+packets from one call in a slot. I fit its joint empirical distribution
+using all slots of the six calibration runs after warm-up, including empty
+slots. The analytical model assumes these pairs are independent between
+calls and i.i.d. over slots. The actual packet simulator preserves the
+HW1/HW2 timing and therefore the across-slot correlation.
+
+Any packet dropped at the finite queue would take the workload of a
+virtual infinite queue above $B_q$ after its arrival. Both queues start empty
+and serve at the same rate. The virtual queue accepts every arrival, so its
+unfinished work before an arrival is at least that of the finite queue.
+If the finite waiting bytes plus the new packet exceed $B_q$, the
+virtual workload after accepting that packet also exceeds $B_q$. The
+virtual workload is the largest excess of arrivals over service in an
+interval ending at the observation time. For a suffix spanning $m$ slots,
+I charge only $(m-2)_+s$ bytes of service, because both endpoint slots
+may be partial. I count all bytes in those slots. Thus an exceedance
+requires at least one $m$-slot suffix with bytes above
+$B_q+(m-2)_+s$.
+
+Let $M(\theta)=\E{e^{\theta X}}$, $A=M(\theta)^N$ and
+$r=Ae^{-\theta s}$. The Chernoff factors for $m=1$ and $m\ge 2$ are
+respectively $A$ and $A^2r^{m-2}$, apart from the shared factor
+$e^{-\theta B_q}$. Summing gives a time-sampled bound
+$U_{\mathrm{time}}(\theta)$ when $r<1$. For the packet loss bound,
+I count all offered packets in a slot whenever that slot has a suffix
+exceedance, then divide the expected count by the mean number of offered
+packets per slot. By symmetry this weights one tagged call, replacing one
+factor $M$ by $M_K=\E{Ke^{\theta X}}/\E{K}$. The bounds used are
+\begin{align}
+ U_{\mathrm{time}}(\theta) &= e^{-\theta B_q}
+       \left(A+\frac{A^2}{1-r}\right), &
+ U_{\mathrm{pkt}}(\theta) &= \frac{M_K(\theta)}{M(\theta)}U_{\mathrm{time}}(\theta).
+\end{align}
+I minimize each bound separately over $0<\theta\le 64$~KiB$^{-1}$ with
+$r<1$ and cap it at one. Without a feasible positive tilt the score is one.
+P3 admits the next call if the minimized packet score is strictly below
+$\varepsilon$. The time score also bounds the virtual waiting-byte tail
+under the surrogate, since waiting bytes are part of the virtual workload.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.82\textwidth]{analysis/dimensioning.pdf}
+\caption{Maximum admitted population versus queue capacity at 650,000~B/s.
+The vertical line marks the 20~KiB validation queue. The sweep uses 0.5~KiB steps.}
+\label{fig:dimensioning}
+\end{figure}
+
+At 20~KiB, P1 admits two calls and P2 admits three. P3 admits four
+at $\varepsilon=0.1\%$ and $1\%$, and five at $10\%$.
+Increasing the buffer lowers the statistical score at fixed $N$.
+At this link rate, P1 stays flat and P2 becomes rate-limited at three.
+P3 admits at most five over the plotted sweep. At six calls the mean
+offered rate almost reaches capacity, leaving little margin for bursts.
+
+\clearpage
+\section{Packet-level validation}
+
+I use six calibration seeds 33000--33005 with 60~s of warm-up and
+1,800~s of measurement per run. Validation uses eight independent
+replications with seeds 33100--33107, 60~s of warm-up and 600~s of
+measurement. The NumPy seed sequence is keyed by the replication
+seed and call ID. The sequence gives one phase and a separate child
+stream for cycle draws. Each replication reuses the first $N$ call
+streams across populations. Populations 1--6 cover $N_{\max}-1$,
+$N_{\max}$ and $N_{\max}+1$ for every policy and outage level in
+Fig.~\ref{fig:dimensioning} at the main queue size.
+
+Utilization is the fraction of the measurement interval for which the
+link is busy. Loss is the fraction of shaped packets arriving at the
+bottleneck during measurement that are discarded there. Shaper drops
+occur upstream and are excluded from this fraction. Bottleneck delay
+runs from arrival until transmission completion. The experiment follows
+each admitted packet to completion, including packets arriving just
+before the end of measurement. Queue statistics use time spent at each
+waiting occupancy, including empty periods. Table~\ref{tab:validation}
+reports means and, where shown, 95\% Student-$t$ confidence intervals
+across replications.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{r r r r r r}
+\toprule
+$N$ & Utilization (\%) & Packet loss (\%) & Median (ms) & p95 (ms) & p99 (ms)\\
+\midrule
+1 & $16.60\pm0.04$ & $0$ & 1.67 & $1.976\pm0.002$ & 2.01\\
+2 & $33.25\pm0.11$ & $0$ & 1.72 & $2.733\pm0.005$ & 3.36\\
+3 & $49.88\pm0.15$ & $0$ & 1.80 & $3.353\pm0.007$ & 4.10\\
+4 & $66.54\pm0.19$ & $0.00029$ & 2.06 & $7.01\pm0.09$ & 11.84\\
+5 & $82.96\pm0.20$ & $0.218\pm0.019$ & 4.16 & $22.43\pm0.38$ & 30.01\\
+6 & $95.44\pm0.12$ & $4.039\pm0.087$ & 17.01 & $31.41\pm0.02$ & 32.26\\
+\bottomrule
+\end{tabular}
+\caption{Independent calls at 20~KiB. Percentile columns are means of
+run percentiles for delivered packets. Zero entries indicate no observed
+drops. At four calls, six of 2,093,822 arrivals were dropped across three
+of eight runs.}
+\label{tab:validation}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.82\textwidth]{analysis/delay_cdf.pdf}
+\caption{Bottleneck delay CDF pooled across independent replications below,
+at and above the 1\% P3 admission limit.}
+\label{fig:delay}
+\end{figure}
+
+At the 1\% target, P3 raises utilization from 49.88\% under P2 to
+66.54\%. With five calls, observed loss still meets the 1\% target,
+although the fitted packet score is 1.389\%. The p95 delay grows from
+7.01~ms to 22.43~ms across that step. At six calls, the finite queue
+drops about 4\% of offered packets. The delay percentiles at that
+population describe the survivors.
+
+\clearpage
+\section{Occupancy and model validation}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.88\textwidth]{analysis/queue_ccdf.pdf}
+\caption{Empirical time-weighted queue-occupancy CCDF, with 1\% target and
+20~KiB capacity marked. The virtual link replays identical arrivals with
+unlimited storage. Zero empirical tails are omitted on the log scale.}
+\label{fig:occupancy}
+\end{figure}
+
+The finite queue cannot exceed 20~KiB, so I replay the same traffic
+through a virtual queue to measure the unconstrained waiting tail there.
+At $N=4$, the virtual queue exceeds 20~KiB for $0.00120\%$ of
+measurement time on average, below the $1\%$ target. Exceedances occur
+in three of eight runs. The observed time tail and packet loss are both
+above their fitted scores, $3.77\times 10^{-9}$ and
+$7.05\times 10^{-9}$ respectively as probabilities.
+At $N=5$, virtual waiting exceeds 20~KiB for $1.808\pm0.251\%$ of the
+time, above the fitted time score of $1.036\%$. Finite-buffer packet loss
+is only $0.218\%$ there, below both the target and the fitted packet score.
+A queue sampled in time and packets dropped from a finite buffer describe
+different events. Dropping packets also reduces subsequent backlog.
+
+Across the six calibration runs, the mean lag-one correlation of
+per-slot shaped bytes was 0.419 and the mean lag-four correlation was
+0.121. These correlations can make runs of high-traffic slots more common
+than the product of marginal MGFs predicts. The bound counts partial
+slots in full and sums over overlapping intervals, adding slack under the
+slot model. With correlated traffic, fitted scores can fall above or below
+the observed tails. The empirical MGFs come from finite calibration samples.
+The smallest simulated tails have substantial sampling uncertainty.
+
+\section{Dependence stress test and conclusions}
+
+For each replication I replay the first call's shaped sequence with
+its same phase in all calls, keeping distinct call IDs. This preserves
+the single-call traffic distribution while making bursts coincide.
+I use the population admitted by each policy at the 1\% setting.
+
+\begin{center}
+\begin{tabular}{l r r r r}
+\toprule
+Policy & Calls & Utilization (\%) & Packet loss (\%) & p95 delay (ms)\\
+\midrule
+P1 & 2 & $33.20\pm0.08$ & 0 & $3.870\pm0.003$\\
+P2 & 3 & $49.80\pm0.12$ & 0 & $6.050\pm0.002$\\
+P3 & 4 & $65.38\pm0.14$ & $1.606\pm0.066$ & $30.08\pm0.09$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+P1 and P2 maintain zero bottleneck loss in the stress runs, as
+expected from their deterministic envelopes and the queue allowance at
+this configuration. P3 exceeds the 1\% target with synchronized calls.
+For independent calls, it supports a higher load at the tested target,
+but its score is a bound for the fitted slot model. In particular,
+cross-call dependence invalidates the MGF product, and temporal
+correlation limits the accuracy of the predicted rare-event tail even
+when calls are independent.
+\end{document}

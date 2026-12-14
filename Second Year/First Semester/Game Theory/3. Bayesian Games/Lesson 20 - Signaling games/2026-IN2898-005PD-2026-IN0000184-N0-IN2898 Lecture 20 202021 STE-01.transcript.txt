@@ -1,0 +1,562 @@
+[00:00:01] Welcome to this lecture on game theory.
+[00:00:04] My name is Ronaldo Badia, and I'm
+[00:00:05] the lecturer for this course.
+[00:00:08] In today's lecture, we discuss what
+[00:00:10] happens if we combine dynamic games with Bayesian games.
+[00:00:14] So the formal name would be dynamic games
+[00:00:17] with incomplete information because, well, we can even
+[00:00:20] call them dynamic Bayesian games.
+[00:00:23] But Bayesian games are always dynamic,
+[00:00:26] if you remember, because there is a first preliminary move
+[00:00:28] by nature.
+[00:00:29] But we wonder what happens if we plug in a move by nature in the beginning and again
+[00:00:37] that is already dynamic.
+[00:00:39] So actually we saw what happens in a situation like that.
+[00:00:43] We saw something like this and we're going to reprise that example.
+[00:00:47] But our goal is to discuss what happens to the concept of Nash equilibrium.
+[00:00:52] And this already goes through a history of refinements.
+[00:00:56] because you might remember that we saw the Nash equilibrium
+[00:01:00] defined in the context of static games
+[00:01:02] of complete information.
+[00:01:04] And there, the plain Nash equilibrium is enough.
+[00:01:07] But then we discuss what happens
+[00:01:09] if you have dynamic games.
+[00:01:11] If you have complete information,
+[00:01:14] well, still the plain Nash equilibrium
+[00:01:16] might be insufficient.
+[00:01:17] And this is why we extended this concept
+[00:01:20] to the idea of subgame perfect equilibrium.
+[00:01:23] So if the information is perfect,
+[00:01:26] is complete and perfect.
+[00:01:28] So we have a sequential gain, for example,
+[00:01:31] we simply apply backward induction.
+[00:01:33] So it's a natural outcome,
+[00:01:34] but there is a mismatch between the idea
+[00:01:36] of Nash equilibrium and backward induction
+[00:01:38] because backward induction would be the rational outcome,
+[00:01:42] would give the rational outcome,
+[00:01:44] which is the sub game perfect equilibrium.
+[00:01:47] But if you apply the definition of Nash equilibrium,
+[00:01:50] we get some odd results that have issue of credibility.
+[00:01:53] like there might be non-credible threats if you remember we discussed this and we are going to
+[00:02:01] reprise this and to avoid that Nash equilibria are stupid or irrational or illogical we introduced
+[00:02:10] the idea of sub game perfect equilibrium as refined so as a game perfect equilibrium is
+[00:02:14] a Nash equilibrium that has some special properties so it's a special Nash equilibrium
+[00:02:19] it must be a Nash equilibrium in itself, but also has some more requirements, some additional
+[00:02:25] requirements that make it stronger and more rational. Basically, it is a Nash equilibrium
+[00:02:30] in every possible subgame, meaning it is a pure Nash equilibrium, a concentrated Nash equilibrium
+[00:02:37] in every possible instance. And this is what avoids issues of non-credibility,
+[00:02:43] the non-rationality.
+[00:02:45] Okay, now, if a Bayesian game is static
+[00:02:50] under this, well, meaning of a permanent movement nature,
+[00:02:55] but after that, everything else is simultaneous,
+[00:02:58] then we are content enough with the plain Nash equilibrium.
+[00:03:02] So we don't need any further extension.
+[00:03:04] We proved in the previous lecture.
+[00:03:06] We saw that we just need to extend
+[00:03:08] the concept of strategy.
+[00:03:09] we can have strategies where a type agent representation is in order so we
+[00:03:15] need to represent each player with the type with a more complicated strategy
+[00:03:20] and the strategy is to define what each type does but beyond that we can
+[00:03:25] use the plain concept of Nash equilibrium. Now we wonder what if we
+[00:03:31] combine by agent and dynamic? We wonder can we use subgame perfect equilibrium because
+[00:03:36] dynamic would require to use sub-game perfect equilibrium, not just plain national equilibrium.
+[00:03:41] And we wonder, is it enough in the Bayesian version of static games, it is enough to use
+[00:03:47] the same thing as for non-Bayesian static games? And for Bayesian dynamic games, is it
+[00:03:54] enough to use the same solution concept as for non-Bayesian dynamic games? That's the question.
+[00:04:00] Well, the answer, unfortunately, is no, because we can try use sub game perfect equilibrium.
+[00:04:10] But to long story short, is that we get a clash between the dynamic of the Bayesian
+[00:04:18] game, meaning the preliminary charge of nature, and the dynamic that is real gameplay.
+[00:04:24] And let me explain what I mean with this example.
+[00:04:27] I mean, we might have a clash.
+[00:04:29] It's not mandatory to have a clash actually.
+[00:04:31] So sometimes using the sub game perfect equilibrium
+[00:04:34] is enough.
+[00:04:35] Some other times we need an extension.
+[00:04:37] Similar to what we had in dynamic games.
+[00:04:40] Sometimes the Nash equilibrium is enough
+[00:04:44] because the Nash equilibrium is also sub game perfect,
+[00:04:47] shortly put.
+[00:04:48] But in other cases we have multiple Nash equilibria
+[00:04:51] and only a few of them are sub game perfect equilibria.
+[00:04:54] So we need to distinguish between these two situations.
+[00:04:58] Now, if we add Bayesian on top of that,
+[00:05:01] it might be the subgame perfect equilibrium is enough,
+[00:05:04] or we need a further extension.
+[00:05:07] Let's see this example that we already saw.
+[00:05:09] The entry game is the simplest example
+[00:05:11] we can think of.
+[00:05:13] Just to summarize, the entry game is a game
+[00:05:16] between a newcomer, an entrant that can enter
+[00:05:20] or stay out a given system.
+[00:05:21] can be a market or a network or a battlefield or like the new boss of the neighborhood so player one wants to enter the system and player two is an incumbent so he's the boss of the system the current the current head of the king of the hill the current alpha lion alpha alpha wolf whatever so.
+[00:05:49] So, player two might be happy that player one is a newcomer or might fight player one.
+[00:05:58] So there are two possibilities, this is the evolution of the game.
+[00:06:01] If player one decides to stay out, the game immediately ends, player one gets nothing
+[00:06:05] and player two keeps being the boss.
+[00:06:08] If player one enters, player two might fight, but fighting actually is very negative
+[00:06:13] for both.
+[00:06:13] They get minus one
+[00:06:15] And if they play to accepts they split the previous
+[00:06:20] Dominance the previous kingdom of player to a the payoff of two is split among them. So of course
+[00:06:27] It's kind of evident that one is better than negative one. So if
+[00:06:34] Player two has to make call the two should prefer to accept rather than fighting
+[00:06:39] Okay, but actually this game,
+[00:06:43] when solved for Nash equilibria has two Nash equilibria.
+[00:06:47] One Nash equilibrium is player one entering
+[00:06:49] and player two accepting it.
+[00:06:52] And this is of course a rational choice.
+[00:06:54] Player one can derive this
+[00:06:56] as the result of backward induction
+[00:06:58] because player one can anticipate
+[00:07:00] that player two will accept it
+[00:07:02] because when player two faces this choice
+[00:07:04] between fight and accept,
+[00:07:06] player two prefers one over negative one.
+[00:07:08] so player two will eventually accept and player one can anticipate this being
+[00:07:13] rational and able to make predictions so player one decides to enter okay this is
+[00:07:20] a Nash equilibrium there's also some gain perfect no one wants to deviate
+[00:07:24] from that why because the two choices of player one are but the
+[00:07:28] choice of player one is to enter player one doesn't want to deviate to being
+[00:07:31] out because he will get or she will get zero versus one which is the
+[00:07:35] pay off and one is better. And player two doesn't want to change the fight because this of course
+[00:07:41] worsens the payoff of player two from plus one to negative one. So again no one wants to deviate.
+[00:07:47] This is a Nash equilibrium. It's also subgame perfect in that in every possible subgame
+[00:07:54] this is a Nash equilibrium. We already proven it is a Nash equilibrium of the whole game.
+[00:07:59] It's also a Nash equilibrium of this subgame. The subgame where only two has to make a call
+[00:08:03] between fight and accept and of course the best response is to accept. So this is a subgame perfect
+[00:08:09] equilibrium. There is another Nash equilibrium that is not subgame perfect which is O F meaning
+[00:08:14] player one stays out and player two fights. Well actually player two never has to fight
+[00:08:21] because player one stays out so it can seems well logical that player one doesn't want to
+[00:08:29] because he's afraid or she's afraid that player 2 will fight, because player 2 somehow announced
+[00:08:34] or better is player 1's belief that player 2 will fight. Nevertheless, this is a non-credible threat
+[00:08:42] because it implies that player 2 has a non-rational behavior in this subgame, the subgame made of
+[00:08:49] this last part of the tree. Player 2 will always accept because player 2 prefers to accept
+[00:08:53] fighting but this is not put to the test because if player one stays out the game ends and so player
+[00:09:02] two can theoretically claim ah you know if you entered i would have fought you well this is not
+[00:09:08] true but how can we disprove that nobody knows because player one decides to stay out so and
+[00:09:14] player one doesn't want to test this because if player one believes well trust that player two
+[00:09:19] will fight, player one doesn't want to deviate, to enter,
+[00:09:22] because the payoff will switch from zero to negative one,
+[00:09:25] which is bad for player one.
+[00:09:29] So this is a Nash equilibrium, but is kinda illogical.
+[00:09:33] It involves some irrational decision-making by player two.
+[00:09:38] And this is because there is a sub-game,
+[00:09:41] which is this last parallel tree,
+[00:09:42] where we don't play a Nash equilibrium.
+[00:09:45] The thing that makes this a Nash equilibrium
+[00:09:47] the whole game is that this sub game is never played. It does never come into practice.
+[00:09:54] That's the key point. So if you remember, I made an example. It's like when my brother says,
+[00:09:59] well, it's perfectly fine to, I don't know, to speed over the limit and say,
+[00:10:06] well, that's dangerous. Well, and he tells me, well, I, you know what? I'm still alive.
+[00:10:11] So it means it's not dangerous.
+[00:10:14] That's wrong, actually, it was risky to do so,
+[00:10:18] but yeah, the fact that this didn't happen,
+[00:10:22] it doesn't make it a good choice, okay.
+[00:10:26] Very well, so this is not Bayesian.
+[00:10:28] So we already should know this.
+[00:10:29] This was just a summary of past lectures.
+[00:10:32] We already know that.
+[00:10:33] Okay, we also discussed what happens
+[00:10:36] if we make this game Bayesian
+[00:10:37] and we change player two to a type version with two types.
+[00:10:43] So player two can be normal,
+[00:10:45] the left or crazy to the right.
+[00:10:47] The crazy version of player two likes to fight.
+[00:10:50] So the payoff of player two when fighting
+[00:10:52] is plus two instead of negative one.
+[00:10:55] And this is a Bayesian game,
+[00:10:57] in that player two has a type,
+[00:11:00] this is determined by nature.
+[00:11:02] And the thing is player one moves before player two.
+[00:11:05] so player one does not know what will happen and player one is unable to distinguish between
+[00:11:10] these two nodes because this is this the difference between these two nodes in this
+[00:11:15] information this big information set is made by nature but only revealed to player two
+[00:11:19] it is actually the type of layer so we don't play one does not know which is which
+[00:11:26] player one does not know if player one is facing a normal player two or a crazy player two
+[00:11:33] Of course, player one has this information about the prior because the prior is common
+[00:11:39] knowledge.
+[00:11:40] So, only thing that player one can assume, player two perfectly knows whether he or
+[00:11:44] she is normal or crazy.
+[00:11:47] Player one can estimate that player two is normal with probability P and crazy with
+[00:11:51] one minus P.
+[00:11:52] That's all that player one can assume.
+[00:11:55] And we already saw this game.
+[00:11:56] We saw this is what happens, for example, if P is equal to two thirds, we have this
+[00:12:00] table.
+[00:12:00] or we derive this normal form,
+[00:12:02] and this was a previous lecture,
+[00:12:04] so don't make me recall it,
+[00:12:05] it's just that we claimed,
+[00:12:08] like we stopped here, we said,
+[00:12:11] if we just look at Nash equilibria
+[00:12:12] without discussing anything related to subgame perfection,
+[00:12:16] we have three,
+[00:12:17] because we can just block the best responses,
+[00:12:20] and we see we have three plain Nash equilibria,
+[00:12:23] which is EAF, OFA, and OFF.
+[00:12:28] The point is that these three Nash equilibria,
+[00:12:32] actually are Nash equilibria,
+[00:12:35] but not all are sub-game perfect equilibria.
+[00:12:38] There is only one sub-game perfect equilibrium,
+[00:12:41] which is EAF.
+[00:12:44] This is, well, the slide says CY.
+[00:12:46] It's easy to see why,
+[00:12:47] because there are three sub-games here.
+[00:12:51] One is the whole game itself,
+[00:12:54] and the other two are these sub-trees.
+[00:12:56] this one and this one.
+[00:12:58] And here we need player two to make a rational call.
+[00:13:02] So in this subtree, player two is normal
+[00:13:05] and prefers to accept because one is better
+[00:13:08] than negative one.
+[00:13:09] Here, player two prefers to fight
+[00:13:11] because two is better than one.
+[00:13:14] So here player two chooses A
+[00:13:16] and here player two chooses F.
+[00:13:18] So AF is essentially player two is the only strategy
+[00:13:22] that leads to a subgame perfect equilibrium. These are the two strategies FA or FF happen
+[00:13:31] to look like rational only I mean they are Nash equilibria only because player one decides to
+[00:13:38] stay out and player one doesn't want to deviate because deviating will lead to a fight well for
+[00:13:44] sure will lead to a fight if player two just double F very likely will lead to a fight if
+[00:13:50] player 2 chooses FA. Actually, in FA, player 2 chooses to fight only when it is normal.
+[00:13:57] That's even stranger because the crazy player 2 accents, but the normal player 2 fights.
+[00:14:03] The thing is, P is two-thirds, so it is more likely for player 2 to be normal. And
+[00:14:09] therefore, this FA is still a situation where most of the time player 2 fights, and player
+[00:14:19] irrational that a normal player 2 will fight. A crazy player 2 might fight, but a normal player 2 will never fight, because normal player 2 will accept.
+[00:14:30] So FA or FF are stupid strategies. The point is, because player 1 is afraid that player 2 will fight, player 1 stays out. But this turns out to be a non-credible threat, as usual.
+[00:14:41] So by the way, so this is perfectly analogous to what we saw in the non Bayesian entry entry game.
+[00:14:50] So the sub game perfect equilibrium is when player one enters and then he's well greeted accordingly.
+[00:14:58] And player so rational, normal player two will accept and a crazy player two will fight.
+[00:15:05] And instead of these two string Nash equilibria,
+[00:15:09] OFA and OFF, which are nothing but non credible threats.
+[00:15:14] And by the way, I'm not always saying that
+[00:15:16] the only equilibrium is EAF.
+[00:15:19] This actually depends on the value because you see,
+[00:15:22] because we chose P equal to two thirds,
+[00:15:24] we get these numbers.
+[00:15:26] But if you try changing the number here,
+[00:15:28] we derive this matrix with full numbers.
+[00:15:30] If we compute what numbers, I mean,
+[00:15:32] here you always have 0-2, but here you can even have a negative number. So if you get a negative
+[00:15:37] number, and this happens if P is lower, so a low P might lead the crazy player 2 to be more likely
+[00:15:45] than a normal player 1, a normal player 2. So if player 2 is more likely to be crazy,
+[00:15:51] it's more likely player 2 will fight, and therefore the payoff of player 1 can be negative
+[00:15:56] if entering.
+[00:15:58] So in that case, the best response of player one
+[00:16:01] won't be this anymore.
+[00:16:04] It will switch to this,
+[00:16:05] meaning this is the Nash equilibrium.
+[00:16:08] So the Nash equilibrium can be OAF
+[00:16:09] depending on the value of P.
+[00:16:12] So shortly put, we have represented
+[00:16:14] that the only decision making criteria for player one
+[00:16:19] is to check the prior.
+[00:16:21] If according to the prior,
+[00:16:23] player one is more likely
+[00:16:24] to encounter a welcoming player two, player one will enter.
+[00:16:29] If, according to the prior, player one is more likely
+[00:16:32] to encounter a crazy player two, player one will stay out.
+[00:16:37] But this is based on the assumption
+[00:16:39] that player two will always play AF
+[00:16:41] because that is the rational action
+[00:16:45] that player two makes, depending on his type.
+[00:16:48] So if the type is normal, player two will accept,
+[00:16:51] if crazy will fight.
+[00:16:52] that. So we see that in this case, subgame perfect equilibrium works very well. In that
+[00:17:00] we don't need an extension, we can use the subgame perfect equilibrium as a solution
+[00:17:05] concept. Because we say, well, we eliminate non credible threats, more specifically like
+[00:17:11] OFF is like OF in the non Bayesian case, meaning player two is threatening to fight,
+[00:17:18] Even when it's illogical, in particular, it is illogical that normal player 2 fights.
+[00:17:24] Because for crazy, player 2 is sensible to fight, but for normal player 1 is not.
+[00:17:30] And so OFF or OFA, where a normal player 2 fights, these have credibility issues.
+[00:17:36] Okay, and shortly put, the solution of this game is, well, two always plays AF, but actually
+[00:17:42] one plays either O or E depending on the prior. So if the prior suggests, it's more
+[00:17:51] likely player two is crazy and not really, it does not depend only on the likelihood
+[00:17:56] of crazy versus normal. It also depends on the payoff because if the payoff when
+[00:18:01] fighting is very negative the payoffs are identical plus one or negative one
+[00:18:06] but if the payoff for fighting is very negative maybe player one is scared
+[00:18:11] even of a small probability of encountering a crazy player okay so here
+[00:18:17] is simply a matter whether it's more likely that player two is normal versus
+[00:18:22] crazy but if the payoffs are changed and they're not one versus negative one
+[00:18:27] but maybe the payoff of fighting is very negative.
+[00:18:30] It might be that even with a small likelihood
+[00:18:33] of encountering a crazy player you don't enter,
+[00:18:37] which makes sense once again.
+[00:18:38] I mean, if the probability of encountering
+[00:18:41] a crazy person is very low,
+[00:18:44] but the damage this crazy person can make is very high,
+[00:18:48] you might want to stay out anyways.
+[00:18:50] So all of this is perfectly sensible.
+[00:18:52] Okay, now let's see another version.
+[00:18:56] So another entry game with types,
+[00:18:59] but let's call it number two,
+[00:19:00] because this is an entirely different game.
+[00:19:03] What happens if we claim that the entrant,
+[00:19:06] this player one has two types
+[00:19:08] with probably this B and one minus B?
+[00:19:11] Well, this can be once again,
+[00:19:14] let's say a market where the entrant is a new enterprise.
+[00:19:19] So you, I don't know,
+[00:19:20] you build a startup and you want to enter the market,
+[00:19:23] but there is this incumbent,
+[00:19:24] which is Apple, Google, any technological giant that is incumbent on the market
+[00:19:30] and you want to compete with that. Well it might be that you are really
+[00:19:34] competitive so you can stand a fight with this colossus or it might be you
+[00:19:41] are weak so you don't really have the technology to compete. So in this
+[00:19:45] case the outsider one does not really want to enter because entering
+[00:19:49] will be very bad. Regardless of whether the incumbent fights or accepts, you cannot
+[00:19:57] sustain your economy. So once again, to set some numbers, let's assume that the
+[00:20:03] two types are equally likely and this can be relaxed just to fix the ideas, to
+[00:20:06] fix some numbers. So P is equal to 1 half. So with 50-50 probability, the
+[00:20:11] entrant now has a type and can be, well, competitive or weak. And the game
+[00:20:17] goes like this. So the nature chooses the type of player one. Now player one is no longer on the
+[00:20:26] side between these two nodes. Player one is perfectly able to distinguish because player one
+[00:20:30] knows the type. So it's like player one can observe nature's choice. And player one can
+[00:20:35] really tell whether nature chose this side, which is the side where player one is competitive,
+[00:20:42] or this side where player one is weak. And where the difference shows is here. If player one is
+[00:20:49] competitive, fighting gives minus one and accepting a competitor gives one. Once again,
+[00:20:57] if one is competitive, accepting a competitor that is competitive splits the revenue, or
+[00:21:03] instead of two you get one and one goes to player one. Okay, instead if player one is weak,
+[00:21:11] Player 1 can't really survive in this market, so Player 1 gets a negative payoff anyways.
+[00:21:17] If Player 1 is accepted, he gets minus 1.
+[00:21:20] But if Player 1 is fought, well, he gets negative 2.
+[00:21:25] So still, Player 1 does not get a positive payoff.
+[00:21:28] And it's even worse if Player 2 fights.
+[00:21:31] And once again, Player 2, when fighting, always gets, well in this case, we can
+[00:21:35] say Player 2 gets 1 if accepting, because the revenue is split.
+[00:21:39] but if player 2 decides to fight, I mean, player 2 is really weak, so instead of minus 1, player 2 gets 0, which is still worse than 1, but not so negative as before.
+[00:21:53] Okay, so you see that if player 1 decides to stay out, the payoff is always 0-2.
+[00:21:59] So now instead of Player 1 wondering whether he will encounter when entering a strong or, sorry, a crazy or normal Player 2, Player 1 can rely on more information because Player 1 is aware whether he's strong or weak.
+[00:22:19] Player 1 does not know what Player 2 will do, but Player 1 knows, for example, if Player 1 is weak, Player 1 knows, can anticipate, is better, and we'll see how it works, but Player 1 can anticipate it is better to stay out, because staying out guarantees to get 0, but entering can get either minus 2 or minus 1.
+[00:22:46] So player one is always better in staying out.
+[00:22:50] This is what's represented by the weak type player one.
+[00:22:54] Okay, so let's investigate this game.
+[00:22:58] How can we model it?
+[00:23:00] Well, now the situation is reversed from before.
+[00:23:04] Now the player with types is one
+[00:23:06] and player two has only one choice
+[00:23:08] because you see player two has a single information set
+[00:23:12] because player two is not able to distinguish
+[00:23:14] between these two points. Well if play one stays out the game ends so there is no need for player
+[00:23:19] two to do anything. If play one enters player two does not really know if the entrant is
+[00:23:25] competitive or weak. So player two is undecided between these two nodes and player two must make
+[00:23:31] a counter move to this entry with fighting or accepting that is valid anyways. It cannot be
+[00:23:39] player two says well if the entrant is strong I'll fight and if the entrant is weak I accept.
+[00:23:46] There is no such distinction because player two does not know the type. Player one does
+[00:23:50] know his own type but player two does not. So there is no way to apply such a distinction.
+[00:23:56] Player two must decide to do always the same thing. So if player one enters of course
+[00:24:01] player two must decide whether to fight or accept regardless of type. Of course player two
+[00:24:05] can make some inference because the probability that play one is strong or
+[00:24:11] weak is actually known in advance so player two maybe can consider that it's
+[00:24:17] more likely depending on P that play one is strong or weak who knows let's
+[00:24:22] see how it goes really but let's formalize this as before in reality
+[00:24:27] here the number of strategies is reversed from before because now play
+[00:24:32] Player one has two types and therefore player one has four strategies. One per each of his
+[00:24:38] types so it is double O or OE or EO or double E meaning well player one always stay out
+[00:24:46] or OE means I stay out if I'm competitive and enter if I'm weak and EO is the opposite
+[00:24:52] and double E means I enter anyways. Player two instead can only accept a fight so strategy
+[00:24:58] is binary, okay, because there is only one action to choose
+[00:25:02] in only one circumstance,
+[00:25:03] but seeing an entrance of player one.
+[00:25:07] Okay, the problem is that now,
+[00:25:09] first of all, we remark an inconvenient truth,
+[00:25:12] which is we cannot apply backward induction here, right?
+[00:25:16] Because there is no node to apply,
+[00:25:19] I mean, we cannot say, well, player two,
+[00:25:21] of course player two would be better in playing A here,
+[00:25:26] and in also playing A here,
+[00:25:30] because player two will be better off in accepting,
+[00:25:34] but we cannot really say that this is convenient
+[00:25:39] depending on, because we cannot distinguish
+[00:25:41] between these two nodes.
+[00:25:42] So we cannot really imagine what happens
+[00:25:43] if player two accepts.
+[00:25:44] Is the payoff minus one plus one or plus one for both?
+[00:25:49] We don't know because we cannot distinguish
+[00:25:50] between these two nodes.
+[00:25:51] So we cannot really apply backward induction.
+[00:25:54] And the thing we can do is to represent this in the static form.
+[00:25:59] So to draw the normal form, as if it was a static game, where both players make the
+[00:26:06] choice beforehand.
+[00:26:07] So before even knowing how the game is played, player 1 plans a strategy, which
+[00:26:12] can be, for example, say it's E-O, meaning enter if I'm competitive, staying out if
+[00:26:17] weak.
+[00:26:17] Or maybe double E, I enter anyways.
+[00:26:20] and player 2 sees what to do to stay out, to fight or to accept depending on a binary choice.
+[00:26:28] This is planned beforehand. Then the strategies are revealed and the game is actually played.
+[00:26:33] So this is like an automatic game in which they foresaw every single aspect of the game on a piece of paper.
+[00:26:43] And remember, for this reason, the strategy must be complete in every single possibility, in every single aspect.
+[00:26:48] they write down on paper, again, hidden from each other,
+[00:26:52] unbeknownst to each other,
+[00:26:53] then they turn off the piece of paper
+[00:26:57] and they see what they predicted to play.
+[00:27:01] And that is the game plays then is mechanic, okay?
+[00:27:04] Then this is one way of playing.
+[00:27:06] So if we do so, we can model the game in a table
+[00:27:10] and we need to compute every single possibility.
+[00:27:13] Like for example, what happens
+[00:27:15] when the choice of strategy is O, E, A.
+[00:27:19] This means that we need to compute the expected value
+[00:27:21] of player one and the expected value of player two
+[00:27:24] and this requires a bit of computation, why?
+[00:27:27] Because if, let's say we play O, E and A,
+[00:27:31] this means that player one stays out if competitive.
+[00:27:36] So in this branch he goes here
+[00:27:39] and instead in this branch he enters.
+[00:27:41] Player two decides to always accept
+[00:27:43] So the final payoff is zero with probability P
+[00:27:48] and minus one with probability one minus P.
+[00:27:52] And for player two is actually the same as two
+[00:27:55] with probability P and one with probability one minus P.
+[00:27:59] So we can write this down and this leads to
+[00:28:02] minus one half for player one
+[00:28:04] and sorry, three halves for player two.
+[00:28:09] And so we fill the table as usual and we get this.
+[00:28:12] Okay this is what we get and we see that this is apparently a standard game in matrix form
+[00:28:21] but if we highlight the best responses we see we have two Nash equilibria actually
+[00:28:25] this is just impure strategies we also have a mixed Nash equilibrium but it doesn't
+[00:28:29] really matter for now. We have two cases where they both play a best response to
+[00:28:35] other. One is double O F and the other one is E O A. So double O F is a situation where the
+[00:28:43] incumbent threatens to fight and as a result play one stays out. The other version is E O A.
+[00:28:52] So only if play one is strong, is competitive, if play one enters otherwise stays out and
+[00:29:00] Player 2 accepts that because, well, this makes sense,
+[00:29:03] this makes much sense,
+[00:29:05] because the competitive outsider enters,
+[00:29:09] and only the competitive outsider.
+[00:29:12] So Player 2 realizes that in this situation,
+[00:29:16] well, what should I do?
+[00:29:17] Well, if I see entrance of Player 1,
+[00:29:22] and I see entrance of Player 1
+[00:29:23] only if Player 1 is competitive, so I better accept.
+[00:29:27] In that case, well, it's always better to accept actually
+[00:29:30] for player two, but even so you see that A is always
+[00:29:34] the best response anyways in every situation.
+[00:29:38] In double O is actually identical to playing F
+[00:29:41] because if play one plays all the payoff is zero
+[00:29:45] to anyways.
+[00:29:46] Also, you might notice that O E and double E
+[00:29:50] are strictly dominated strategies.
+[00:29:53] You see that for example, O E is dominated
+[00:29:56] by double O. And also EE is strictly dominated by double O. So meaning that there is no reasonable
+[00:30:06] case in which a weak player one enters. Because remember this is what the strong player one
+[00:30:13] does and this is what the weak player one does. The weak player one never enters
+[00:30:18] because these and these are strictly dominated. And as a result we have two Nash equilibrium.
+[00:30:23] Okay and this two Nashib Liber are kind of familiar because shortly put it means
+[00:30:28] that one is well I enter but only if I'm competitive otherwise stay out so
+[00:30:33] there is this addition but it's kind of relevant the equilibrium is like
+[00:30:37] before entrance followed by acceptance and this instead is the one with some
+[00:30:43] problems the equilibrium that is kind of problematic where the player two
+[00:30:49] Kinda threatens to fight and player 1 buys it, even though player 1 should really realize this is a non credible threat, because player 2 will never fight.
+[00:31:01] Fighting is never a good choice for player 1, for player 2, sorry, unless player 1 stays out, in which case it is indifferent, but still accepting is another good choice.
+[00:31:11] So reasonably we should expect a player
+[00:31:15] to always accept in reality.
+[00:31:17] And knowing that player one decides to enter
+[00:31:19] only when it's convenient,
+[00:31:21] that is when player one is competitive.
+[00:31:23] So again, E or A.
+[00:31:27] Okay, so we understand that double OF
+[00:31:29] has some credibility problems.
+[00:31:31] It's a non-credible threat,
+[00:31:34] it's a non Nash equilibrium in the situation
+[00:31:36] where player one enters
+[00:31:39] because it's always illogical to fight, it would be more logical to accept, to surrender and avoid
+[00:31:46] fighting. In other words this is a non-sequentially rational behavior in that it does not respect the
+[00:31:54] intuition of rationality. Now we wonder is this subgame perfect equilibrium? We would expect no,
+[00:32:01] it's not because there is some illogical behavior involved. In some circumstances player
+[00:32:05] two behaves irrationally. There is a problem though. According to the definition, this is
+[00:32:12] a sub-game perfecting because how many sub-games does this game have? Well there is only one sub-game
+[00:32:20] you see because there is no sub-tree. Remember the rule for being a sub-game is not only to be
+[00:32:26] a sub-tree but also to not to have any information set that goes outside into another
+[00:32:35] part of the tree so this subtree is not a subgame because this node is joined with this other node
+[00:32:43] that belongs to another subtree so in other words there is only one subgame here because of this
+[00:32:50] conjunction between these two nodes because of this blob because these two nodes belong to
+[00:32:55] the same information set there is no way to separate them into different subgames because
+[00:33:00] once again, player two must do the same thing here and there, because player two is not
+[00:33:05] able to distinguish between those two nodes. So we cannot claim these to be a subgame
+[00:33:09] as before. And as a result, if you look carefully here only have one big subgame,
+[00:33:15] which is the game itself. Meaning our Nash equilibrium, double O F, we found is a
+[00:33:21] Nash equilibrium. It is also a subgame perfect equilibrium, because there is only
+[00:33:25] one game. And in that game, this is a Nash equilibrium. So this Nash equilibrium in
+[00:33:30] every possible subgame, the only one that there is.
+[00:33:32] So therefore we cannot use subgame perfect equilibrium
+[00:33:36] because it does, in this special case,
+[00:33:39] it does not tell us anything more
+[00:33:42] than the plain Nash equilibrium.
+[00:33:45] And we already noticed that Nash equilibrium
+[00:33:47] sometimes illogical or insufficient
+[00:33:49] to explain the behavior.
+[00:33:51] So this is a very big issue because in short,
+[00:33:55] we have something that is a Nash equilibrium,
+[00:33:57] It's also subgame perfect, but the perfection is kind of questionable because it does not
+[00:34:04] really look perfect.
+[00:34:06] It actually looks, I mean, deficient because it does not describe a fully rational behavior.
+[00:34:11] It has some irrational element, meaning that player two fights, player two shouldn't
+[00:34:17] be fighting in this situation.
+[00:34:19] You see, fighting is always a bad choice for player two.
+[00:34:22] Fighting is always worse than accepting.
+[00:34:25] is negative one or zero versus one,
+[00:34:28] which is always better.
+[00:34:30] But how to represent this?
+[00:34:32] We cannot separate these two set trees.
+[00:34:35] So we can say, even though in this choice A is better,
+[00:34:39] in this choice A is better,
+[00:34:41] but the point is, well, we don't do,
+[00:34:45] we don't make any choice.
+[00:34:47] We don't make this choice,
+[00:34:49] nor do we make this because we stay out.
+[00:34:52] We never reach either of these nodes.
+[00:34:54] So there is no way of telling,
+[00:34:57] well, this is a Nash equilibrium in this subgame,
+[00:34:59] there is no subgame actually.
+[00:35:01] So this is a serious problem.
+[00:35:03] And to avoid that, there is a standard solution,
+[00:35:07] which is called perfect Bayesian Nash equilibrium,
+[00:35:11] or PBE for short.
+[00:35:13] The perfect Bayesian equilibrium is an effort,
+[00:35:18] is defining the effort of mimicking what happened
+[00:35:21] in subgame perfect equilibrium.
+[00:35:23] Recall why we define sub-game perfect equilibrium.
+[00:35:27] Well, we said that Nash equilibrium
+[00:35:30] is played rationally on the equilibrium path.
+[00:35:34] If you remember, there might be situations
+[00:35:36] off the equilibrium path,
+[00:35:39] and we want our players to play rationally
+[00:35:41] even off the equilibrium path.
+[00:35:44] And the reason is when we wanna see
+[00:35:46] if there is a sensible deviation,
+[00:35:49] we deviate, we change the equilibrium path
+[00:35:51] something else we want still the players play rational because if we deviate
+[00:35:57] from the equilibrium path and we go off the equilibrium path and the strategies
+[00:36:03] that we planned were not rationally were not rational of the equilibrium
+[00:36:08] path we are committing a big mistake because we are not playing
+[00:36:12] rationally and therefore the deviation we are considering does not
+[00:36:16] make much sense.
+[00:36:18] So we want to recover the situation
+[00:36:21] where we have to play rationally
+[00:36:23] both on and off the equilibrium path.
+[00:36:26] So a Nash equilibrium just means
+[00:36:28] we play rationally on the equilibrium path.
+[00:36:30] A sub game perfect equilibrium meant
+[00:36:33] we play rationally on and off the equilibrium path.
+[00:36:37] The problem here is that
+[00:36:38] how to define in this situation the equilibrium path.
+[00:36:42] Because if we play double O, this is the equilibrium path, we go out.
+[00:36:49] So off the equilibrium path, here we are for sure off the equilibrium path.
+[00:36:54] What to do there?
+[00:36:56] Well, we can say, well, since we are off the equilibrium path, we fight.
+[00:37:00] Well, no, that would be dumb.
+[00:37:01] How can we prove that it is dumb to fight off the equilibrium path?
+[00:37:06] How can I convince anybody that accepting is the right thing to do?
+[00:37:12] Well, I should say, well, of course, it's kind of evident that accepting is the right thing to do for player two, because accepting gives one, or fighting gives either negative one or zero.
+[00:37:22] So, of course, one is always better.
+[00:37:24] but how can I prove this numerically?
+[00:37:28] Because I can conclude in the end that I won't play,
+[00:37:31] I won't get either one nor negative one or zero
+[00:37:37] because I never reach these notes.
+[00:37:39] Okay, so the catch here is the definition
+[00:37:44] of a perfect Bayesian equilibrium,
+[00:37:46] which is a further extension of the Nash equilibrium
+[00:37:48] concept and then for now, let me stop this video
+[00:37:52] and we define the perfect Bayesian equilibrium
+[00:37:55] in the next video.

@@ -1,0 +1,711 @@
+[00:00:01] Welcome back to this lecture of game theory.
+[00:00:03] I'm Leonardo Badia, the lecturer of this course.
+[00:00:06] And in this third and last example slash exercise,
+[00:00:10] we discuss the TAF Negotiator,
+[00:00:12] which is another Bayesian game
+[00:00:14] in which we use the type of a player
+[00:00:16] to represent the buildup of reputation
+[00:00:19] over subsequent steps.
+[00:00:22] And this interaction makes things more interesting,
+[00:00:24] as we will see.
+[00:00:26] So the setup is that of the Ultimatum game.
+[00:00:28] So basically, we are considering a Bayesian version of the ultimatum game, which we already discussed in dynamic games.
+[00:00:34] It's a very interesting problem in itself.
+[00:00:37] In the ultimatum game, just to recall, there is a proposer and a responder.
+[00:00:41] Player 1 proposes how to, for example, split some sum of money, some sum of candies, a cake in general.
+[00:00:50] And the proposer tells the responder, I want to keep this for myself and give this to you.
+[00:00:56] and the responder can say yes or no, can accept or refuse.
+[00:01:00] In this simplified version, we keep it simple
+[00:01:02] because the game is gonna become pretty complicated soon.
+[00:01:05] We just consider two possible offers.
+[00:01:08] The proposer can propose to keep a high share
+[00:01:11] for himself or herself or to keep a moderate share
+[00:01:15] and the responder can accept or refuse.
+[00:01:17] So in this example, the entire pie,
+[00:01:19] the entire cake is three, so in the high proposal,
+[00:01:23] the proposer proposes two for himself or herself
+[00:01:26] and one for the responder otherwise in the moderate share is one two so it's a more generous offer
+[00:01:31] and the responder can say yes or no to either of them but well the responder only has one
+[00:01:37] say but the strategy of the responder comes after observing what the proposer offers
+[00:01:45] so if the proposer offers i mean they ideally you think okay the responder can say
+[00:01:51] well, you know what?
+[00:01:52] I want to accept only the offer that is good for me.
+[00:01:57] Okay, we already discussed this, right?
+[00:01:59] Because the game has three Nash equilibria,
+[00:02:02] but only one of them is subgame perfect.
+[00:02:05] The only one that is subgame perfect is HAA.
+[00:02:08] So in short, in this setup, two always accepts.
+[00:02:12] And once again, this AA stands for
+[00:02:15] what to answer to the high offer
+[00:02:17] and what to answer to the moderate offer.
+[00:02:19] and the responder should say yes to both.
+[00:02:23] And there are actually some Nash equilibria
+[00:02:25] that are non-sub-game perfect.
+[00:02:27] One is HAR, which apparently is the same as HAA,
+[00:02:32] because in short, the proposer says,
+[00:02:36] well, I give you very little,
+[00:02:37] I keep the best for myself,
+[00:02:39] and the responder says yes.
+[00:02:41] But the difference here is what the responder
+[00:02:44] has planned to answer is the offer is moderate.
+[00:02:48] And here is kind of paradoxical
+[00:02:50] because the responder apparently says AR,
+[00:02:55] meaning I say yes to the bad offer,
+[00:02:58] but I say no to the good offer,
+[00:02:59] which is kind of irrational.
+[00:03:01] This only works as an ash equilibrium
+[00:03:03] because the outcome where the proposer
+[00:03:07] says the moderate offer never happens.
+[00:03:10] So in that case, you don't notice
+[00:03:12] that the responder is saying something dumb.
+[00:03:16] And the other version is MRA, this is more raffinate,
+[00:03:21] because in that case, and more refined,
+[00:03:23] because in this case, the proposer is saying
+[00:03:27] the moderate offer, which is something generous,
+[00:03:29] and the responder is saying no to the bad offer
+[00:03:32] and yes to the moderate offer.
+[00:03:34] So in that case, this is like the proposer
+[00:03:38] is anticipating that the responder will only
+[00:03:42] accept the model offer.
+[00:03:44] And therefore, he's scared and makes the model offer.
+[00:03:47] Otherwise, the responder will refuse.
+[00:03:49] Well, this is a non-credible fact
+[00:03:51] because it kind of suggests that if the responder faces
+[00:03:56] a bad offer, he will say or she will say no.
+[00:03:59] But if you see the tree of the game,
+[00:04:01] the responder will never say no to the high offer
+[00:04:04] because it is a self-hurting behavior, the responder is not supposed to refuse the offer
+[00:04:10] even though it is bad because one is always better than nothing. So in short, this is the
+[00:04:17] outcome for the game and the result is like the proposer should give a very good offer for
+[00:04:24] himself or herself and a very bad offer to the responder because the responder is going to
+[00:04:29] yes anyways. Now let's introduce types in the game. So what we discussed when we discussed the
+[00:04:36] Ultimatum game is that people in real life do not always behave rationally. Sometimes they say well
+[00:04:43] you know what if you don't give me the model offer I'll say no to you. So I don't accept
+[00:04:49] this because I feel hurt, I feel harmed and especially this is something that men often do
+[00:04:54] because of testosterone, it makes them say no,
+[00:05:00] I say yes only to a good offer for me,
+[00:05:01] otherwise, well, you can go and screw yourself.
+[00:05:05] So if this is the case, well, to model this,
+[00:05:10] we assume that player two can either be a normal player,
+[00:05:14] and by normal, I mean a rational player
+[00:05:16] that behaves as previous said,
+[00:05:18] or it can be a jerk, because the behavior of saying,
+[00:05:21] well, if you don't give me a good offer,
+[00:05:23] are spitting your face and say no. I mean I don't care if I don't get anything. I'll say no. This
+[00:05:28] is a jerky behavior and this must justify by changing the payoffs because this means that
+[00:05:34] if you offer high H to the jerk, the jerk says this is worse than nothing because if it's
+[00:05:43] better than nothing as it is actually, they will select accept. So the probability of player
+[00:05:48] the two being a jerk is assumed to be P
+[00:05:50] and as usual, this is common knowledge.
+[00:05:52] So how do we modify the game?
+[00:05:54] Well, player one moves first without knowing
+[00:05:57] whether the player two is a jerk or not.
+[00:05:59] And now we change this part of the tree,
+[00:06:01] this only value.
+[00:06:02] So if a player one offers H,
+[00:06:05] but the player two is a jerk,
+[00:06:07] player two will prefer to refuse over accept
+[00:06:10] because player two will evaluate accepting as offensive.
+[00:06:13] So this is two minus one instead of two, one.
+[00:06:16] So since zero is better than negative one,
+[00:06:20] player two will refuse this offer.
+[00:06:23] Which is, I mean, in this case,
+[00:06:24] this becomes the rational behavior
+[00:06:26] just because we change the payoffs, you see.
+[00:06:28] Well, the payoffs do not represent
+[00:06:29] the actual value of what comes out of interaction,
+[00:06:32] but how player two perceives it.
+[00:06:34] So the utility of what comes out of the interaction.
+[00:06:38] So if player two really considers an offer of H,
+[00:06:41] which gives one to player two to be offensive,
+[00:06:45] player two will evaluate this as having utility minus one
+[00:06:48] for him or herself.
+[00:06:50] So this is logical.
+[00:06:51] And as a result, if player two is a jerk,
+[00:06:54] if presented an offer H, player two will say R.
+[00:06:58] Okay, now, this is a standard game in reality,
+[00:07:02] because here we have all the characteristics
+[00:07:04] of a screening game.
+[00:07:06] It's like a previous example we made
+[00:07:07] about the entry game sort of,
+[00:07:09] because here, offering M is always accepted.
+[00:07:13] and both players know that and can anticipate it. So offering M is like an exit strategy. Offering
+[00:07:19] M means well I don't want to challenge you, I offer you M. And M is always the same whatever
+[00:07:24] player 2 is a jerk or normal, player 2 always accepts. Or player 1 can be more, can play a more
+[00:07:33] hazardous strategy to offer H. Well H only works if player 2 is not a jerk. So player 1
+[00:07:39] is considering the probability of player 2 being a jerk or not and weights the average utility
+[00:07:46] player 1 gets from proposing H based on that. So this is actually a screening game. So because player
+[00:07:53] 1 does not know if player 2 is a jerk or normal, it's like player 2 is behind the screen.
+[00:07:58] Player 1 is anticipating he can be a jerk with probability p or a normal with probability 1
+[00:08:03] minus p but nothing more than that because player 1 has no more than the prior. So basically
+[00:08:08] player one is considering what is more likely. Player two is a jerk or not and thinks about that
+[00:08:13] and decides accordingly. So in this new version if we seek for a perfect Bayesian equilibrium
+[00:08:20] and remember if we claim this is a perfect Bayesian equilibrium not only we say the
+[00:08:25] strategies which I just said basically but we also need to compute their beliefs because the
+[00:08:30] justification in a PDE for this being a Nash equilibrium where all the players react in the
+[00:08:36] the best response way to their beliefs,
+[00:08:39] well, we also need to compute them.
+[00:08:41] They are not so trivial.
+[00:08:42] So in this specific case, actually they are,
+[00:08:45] because if player one is the first to move,
+[00:08:48] his or her beliefs are equal to the prior.
+[00:08:51] There is no further information player one can get.
+[00:08:53] So simply put, the belief of player one
+[00:08:55] is that the player two is a jerk with row ATP
+[00:08:58] and normal with row ATP one minus B.
+[00:09:00] So the computation that player one can make,
+[00:09:03] player one always make the same action,
+[00:09:05] Because remember, player 1 only has one action.
+[00:09:07] There is no distinction between these two nodes.
+[00:09:09] So player 1 always plays H or M. I mean, player 1
+[00:09:12] is not affected by the type of player 2
+[00:09:14] that one doesn't even know, and therefore cannot distinguish
+[00:09:17] between these two nodes.
+[00:09:18] So the action planned in this node
+[00:09:20] must be the same that the one planned here,
+[00:09:22] and can be H or M. So what's better?
+[00:09:25] H or M?
+[00:09:26] Well, player 1 computes it based on the expected utility.
+[00:09:30] And this means that if P is less than 1 half,
+[00:09:34] So the player 2 is more likely to be normal than being a jerk. It's convenient to
+[00:09:40] challenge and make a high offer, high for himself, rather than a moderate offer. Why? Because the utility of
+[00:09:48] playing H is 2 if the type of player 2 is normal, but 0 if the type of player 2 is a jerk.
+[00:09:54] So because player 2 will refuse this offer. So
+[00:09:57] instead if you offer M, whatever you offer it to a jerk or to normal, you always get 1.
+[00:10:02] So is it better to get always one for sure or sometimes two or sometimes zero?
+[00:10:07] Well, it depends on what is a probability of getting two. If the probability of getting two is more than one half
+[00:10:12] This is better. So the probability of being a jerk for player two must be less than one half
+[00:10:17] Okay, this is very easy and standard. So far there is nothing and this is a simple screening game
+[00:10:25] So this can be even I mean a simple exercise to solve almost immediately
+[00:10:30] you just change the result for the perfect Bayesian equilibrium, you see that here, even though you have many Nash equilibria,
+[00:10:41] because of course there are also equilibria where the player two is making a non-credible threat as before,
+[00:10:47] this can be proven to be a non-perfect Bayesian equilibrium.
+[00:10:52] Like, the key point here is that this is a screening game, so every possibility for
+[00:10:57] player 2.
+[00:10:58] So player 1 does not distinguish between these two nodes, but player 2 distinguishes among
+[00:11:02] all these nodes, right, because player 2 knows the author made by player 1, and also
+[00:11:07] knows whether he's a Jericho normal.
+[00:11:09] So all this sub-game can have a sub-game perfect equilibrium, which is also a PBE.
+[00:11:14] You don't really need to introduce a PBE here, it doesn't really need to be introduced
+[00:11:19] to solve the game and to understand
+[00:11:20] that there are non-credible threat.
+[00:11:22] And after all, what player 1 does
+[00:11:24] is to compare the likelihood of facing,
+[00:11:26] after the screen, a jerk or a normal player 2.
+[00:11:30] But now we want to make the game even more interesting.
+[00:11:33] So we added one layer of Christianity, let's say,
+[00:11:37] which didn't change much because we didn't need really
+[00:11:41] to introduce PBE because PBEs are easy to compute here.
+[00:11:44] There's only one, which is the only sub-game perfect equilibrium.
+[00:11:48] But what happens if we have a second round of bargaining?
+[00:11:51] So this is very interesting,
+[00:11:52] and is the most complicated example we will see,
+[00:11:55] because we also combine the impact of bargaining
+[00:11:57] that we have.
+[00:11:59] So we saw bargaining when there are multiple interactions.
+[00:12:02] So now to keep it simple, we say, okay,
+[00:12:04] then we keep another Bayesian game
+[00:12:06] in which if the first offer is rejected,
+[00:12:09] the game does not end.
+[00:12:11] But one can make another offer to player two.
+[00:12:14] And player two can again accept or refuse.
+[00:12:17] And to keep things more precise,
+[00:12:19] we assume that after round two, the game already ends.
+[00:12:21] We can go on, but the game becomes already complicated,
+[00:12:24] as you will see.
+[00:12:24] And also we include a discount delta.
+[00:12:27] This is for several reasons.
+[00:12:28] I will discuss them in a while.
+[00:12:30] So the point is, notice that now,
+[00:12:33] player one is making the second offer.
+[00:12:34] So it's not like in the beginning
+[00:12:36] where they take a turn in making an offer.
+[00:12:38] This is like, okay, player one makes an offer.
+[00:12:40] Player two can't say no,
+[00:12:42] and player one is allowed to make another offer.
+[00:12:44] If player two refuses this second offer,
+[00:12:47] the game ends with no transition made.
+[00:12:50] If player two can accept the second offer,
+[00:12:53] or can accept the first offer,
+[00:12:54] if player one accepts the first,
+[00:12:55] player two accepts the first offer,
+[00:12:57] so round one ends with acceptance,
+[00:12:58] the game ends immediately.
+[00:13:01] And we include a discount factor
+[00:13:02] because otherwise, logically,
+[00:13:05] player two always refuses in the first round.
+[00:13:08] Because, well, not really always,
+[00:13:10] but player two can always say,
+[00:13:12] well, let me see, can you offer me better
+[00:13:14] and player one can only repeat the same offers. Maybe it would make sense if player one can have
+[00:13:20] different offers in the second round, but in the second round we want to keep the same offer for
+[00:13:24] player one. So for player two it would be more convenient to accept an offer in the first round
+[00:13:29] rather than to refuse it and then accept it identically in the second round. So if I say
+[00:13:35] well do you sell me your house for you know 10 000 euros? No, I don't. And then I come to
+[00:13:41] after one year and say, well, you send it to me
+[00:13:43] for 1,000, for 10,000 euros, then you say,
+[00:13:47] well, the same amount as before,
+[00:13:48] then you probably, if you say yes now,
+[00:13:50] you kinda waste your money, right?
+[00:13:52] Because it would have been more convenient
+[00:13:54] for you to set my first offer,
+[00:13:55] which was identical, but was one year before,
+[00:13:58] so it is more convenient.
+[00:13:59] So to avoid that, if you're really rational,
+[00:14:01] if you know that I'm gonna offer the same amount
+[00:14:04] in the two rounds, it is more convenient
+[00:14:06] for you to accept it immediately.
+[00:14:08] Makes more sense, okay?
+[00:14:09] and to model that we include the discount factor.
+[00:14:11] Okay, so the point here is that
+[00:14:14] if we draw the game in extensive form,
+[00:14:17] this is not really doable to be represented
+[00:14:19] in normal form because the game has very many strategies.
+[00:14:23] For example, player two has,
+[00:14:25] well, more than 4,000 strategies.
+[00:14:28] Why so?
+[00:14:29] Because we should plan a strategy for player two
+[00:14:32] in the first round and in the second round,
+[00:14:35] and in the first round,
+[00:14:36] we can have two offers from player one.
+[00:14:39] In the second round, we should plan what player 2 that has offered H in the first round, he said no, and then receives an offer of H in the first round, or he's offered H in the first round, he said yes, and what does he do in the second round.
+[00:14:58] So there are a lot of combinations, and of course in this last situation in which player 2 accepted the offer in the first round, the choice in the second round doesn't really matter.
+[00:15:07] but we should plan it. Remember that we should plan what player 2 does in the second round,
+[00:15:12] even if the first offer is accepted, because we want the strategy of player 2 to be fully
+[00:15:17] rational in every single aspect. So a situation where player 2, let's say, a strategy where player
+[00:15:22] 2 says yes to a high offer in the first round and says no to a moderate offer in the
+[00:15:30] second round, this is stupid, this is crazy, it's not rational, right? Because if a moderate
+[00:15:36] offer is made in the second round, if you reach the second round, player 2 always accepts. It's
+[00:15:40] the best offer he can get or she can get, but he will or she will never say no. Nevertheless,
+[00:15:46] if we say that player 2 accepts the high offer and maybe even the low offer in the first
+[00:15:53] round, we don't even play the second round, so we don't see that player 2 has planned
+[00:15:57] something irrational. So this is to say that we need to specify every single detail,
+[00:16:02] And since there are a binary choice for 12 possible cases,
+[00:16:06] we have more than 4,000 strategies.
+[00:16:09] Well, two to the power of 12,
+[00:16:11] which is impossible to compute by hand in a slide, at least.
+[00:16:14] You can do it with a computer, of course.
+[00:16:15] But for graphical representation,
+[00:16:17] let's represent what happens here.
+[00:16:18] So first of all, let's see the first part of the tree.
+[00:16:21] That's not all of the tree.
+[00:16:23] If, so nature chooses if player two is a jerk or not.
+[00:16:25] And player one doesn't know it,
+[00:16:27] player one can make a high offer or a moderate offer.
+[00:16:29] And then we have further choices,
+[00:16:31] because if player 2 accepts then the game ends with this payoff we already know. If player 2
+[00:16:38] refuses we go to a second round but in the second round we have this signal from player
+[00:16:44] 2. Player 1 now has a single impact because player 2 sent a signal which is well I refuse
+[00:16:50] your offer and player 1 can infer an updated belief about player 2 being a jerk or normal.
+[00:16:59] It might be that player 1 believes that only a jerk would refute my offer. So now
+[00:17:05] he's convinced that the probability that player 2 is a jerk, which is this mu in
+[00:17:09] this case, is hundred percent. Or maybe he's convinced that a jerk never refuses
+[00:17:14] that offer, even a jerk. So they believe that the player is a jerk is
+[00:17:17] zero, or any other value. Maybe he has no clue about player 2 being a jerk or
+[00:17:21] not, and computes it again according to the prior. Who knows? So we define the
+[00:17:26] beliefs here, because these notes imply a move from player 1, player 1 has more information
+[00:17:33] than before because here the belief is clearly the prior, player 1 has no additional information.
+[00:17:39] Here player 1 in the yellow node and the green node, player 1 has more information
+[00:17:43] because now player 1 is aware that player 2 refuses his first offer and depending
+[00:17:49] on what he believes or she believes, he knows something about player 2.
+[00:17:52] So let's call the belief that in this information set
+[00:17:57] made of two nodes, we are in the left one,
+[00:17:59] we call it mu H, which is the probability
+[00:18:02] that player two is a jerk if he refuses a high offer.
+[00:18:09] And this is mu M, the probability that player two
+[00:18:12] refuses, is a jerk, sorry, if he refuses
+[00:18:16] a medium offer, a moderate offer, okay?
+[00:18:19] So after these two points, the game goes on
+[00:18:22] with further split between h and m and payoffs are computed and you can check the values are like
+[00:18:27] before but everything is discounted so even if so if even the second offer is refused then
+[00:18:34] the payoffs are zero zero so there is no need for discount here because zero times delta is
+[00:18:38] equal delta but if the offer is accepted the payoffs are again two one one two uh two
+[00:18:44] minus one and so on but they're all discounted so you see it's multiplied times
+[00:18:49] delta. Okay now this is clearly not not tractable it's very difficult to analyze
+[00:18:55] such a game but we can exploit some tricks in particular the move of player
+[00:19:00] two in the last round is predictable. What do I mean by that? Well what
+[00:19:05] should player two do in the last round? Remember this is now a standard
+[00:19:09] ultimatum game so player two is theoretically knowing that and accepting
+[00:19:15] everything unless player two is a jerk because if player two is a jerk, a jerk refuses the high
+[00:19:21] offer but we already know that. Now the catch here is that well you are tempted to say well
+[00:19:26] so even in the first round a normal player will accept everything not really because in
+[00:19:32] the first round player two is might be considering of refusing the offer to see if player one
+[00:19:38] makes a better one in the second round even if it's normal right a normal player two might
+[00:19:43] know that player one can increase the offer.
+[00:19:46] Let's discuss a bit the interpretation of this very complicated game.
+[00:19:51] The structure of this game needs to be so complex
+[00:19:54] for a reason. If we want to model multiple offers
+[00:19:58] made to a rational player, so there is no jerk type, probability p is equal
+[00:20:03] zero, it's easy to see that the rational
+[00:20:06] player accepts everything. Well, if you have two rounds, you
+[00:20:10] might be tempted to say, well, maybe,
+[00:20:12] even if we have a rational player two,
+[00:20:15] maybe player two says no in the first round
+[00:20:17] in the hope to get a better offer in the second one.
+[00:20:20] Well, this is not going to happen.
+[00:20:22] What is the best strategy for player one
+[00:20:24] if they play for two rounds
+[00:20:26] and player two is always a normal player,
+[00:20:29] so there is no gel tie?
+[00:20:31] Well, the best strategy for player one
+[00:20:32] is to offer always H, even in the first round.
+[00:20:36] So do not end in the second round as well,
+[00:20:38] because in the second round, player one knows
+[00:20:41] that player two will accept everything,
+[00:20:42] because this is a standard automatic game.
+[00:20:44] Player two will accept everything, even H.
+[00:20:47] So it is more convenient for player one to offer H, H,
+[00:20:51] because the idea would be, okay,
+[00:20:52] maybe player one can consider starting offering H,
+[00:20:55] and if this is rejected, he increases the offer,
+[00:20:58] giving M, which is better for player two.
+[00:21:00] Well, there is no need for that,
+[00:21:02] because in the second round,
+[00:21:03] player two will accept everything.
+[00:21:05] And actually, player one even anticipates
+[00:21:07] that player 2 will say yes to H in the first round. Why so? Because in the second round player
+[00:21:13] 2 will say yes to H. In the first round he will be offered, player 2 will be offered only H.
+[00:21:20] So it is convenient to say yes already because this way player 2 avoids paying the discount.
+[00:21:25] I mean so player 2 will always say yes and player 1 will only offer the minimum, the bare
+[00:21:30] minimum, so H-H in both rounds. But if there is a jerk type things get different. Why? Because
+[00:21:37] Because player one can be scared that player two is a jerk and might refuse the offer.
+[00:21:42] But in this situation with two rounds, there is an opportunity for player one to probe
+[00:21:48] player two a bit and say, well, you know what, I'll try with a high offer.
+[00:21:52] Because I know you can refuse, but maybe I'll increase it afterwards.
+[00:21:55] And this gives also the opportunity to a normal player two to refuse the first offer
+[00:22:01] of H.
+[00:22:01] Because if the first offer is H, maybe player two can hope that in the second round he will be offered M instead of H, even if he's going to accept everything.
+[00:22:13] So player two can be bluffing, sort of, pretending being a jerk, and this is possible if there is a probability that player two is a jerk, it's not zero.
+[00:22:21] But maybe even when player two is not a jerk, he will bluff and refuse the first offer, even though it is more convenient for player two to accept everything.
+[00:22:29] Okay, let's simplify things a bit then
+[00:22:32] because this is what we want to model.
+[00:22:34] So as a consequence, we clearly see
+[00:22:37] that there is no rational behavior
+[00:22:40] where player two says no to offer M.
+[00:22:45] Offer M is always accepted.
+[00:22:47] Why?
+[00:22:48] Because if you get offer M,
+[00:22:50] there is nothing better you can get.
+[00:22:52] So we can simplify the tree a bit
+[00:22:55] by observing that M is always accepted.
+[00:22:58] Okay, so this is a common knowledge that you cannot get any better than M. So for completeness
+[00:23:07] we put even the branch R after M, but in reality we can eliminate it because of sequential
+[00:23:14] rationality. We did something similar in previous games, we kind of shaded, so actually
+[00:23:19] I'm going to remove this from the tree. This is kind of imprecise because this is
+[00:23:23] actually changing the game. I'm like changing the game so there is no actual action. There
+[00:23:28] is an action but it's always accept after offer M. So player 1 can anticipate this and knows whenever
+[00:23:34] player 1 offers M, the game ends with player 2 saying accept. And this, remember this because
+[00:23:41] if you want to keep a full formalization of the strategy of player 2, we also need to say
+[00:23:46] well kind of trivial but if player 2 is presented an offer to M at any moment, he will
+[00:23:51] say yes. In the first round this will terminate the game, in the second round this will also end
+[00:23:56] the game with acceptors. So we cancel out these parts of the tree where player 2 says
+[00:24:04] no to offer M, but also we can eliminate these parts where a jerk accepts and a normal
+[00:24:12] player refuses any offer. So we simplify the game like this, so there is no actual
+[00:24:17] last move of player 2. After the last move of player 1, the game immediately ends
+[00:24:23] because the moves of player 2 are all automatic. You see that this simplifies
+[00:24:28] the game a bit even though we need to tell to the solution okay also keep in
+[00:24:34] mind that here is not the end node is really there is a strategy of player 2
+[00:24:38] afterwards but the game immediately ends and the action played by player 2 is
+[00:24:43] always the same. If it's something different that's in a non-Neche
+[00:24:46] equilibrium, non-rational strategy so this is something we don't want to
+[00:24:50] Okay, also, we want to account for M always being accepted,
+[00:24:55] so this entire tree never happens,
+[00:24:57] and this entire tree doesn't happen either,
+[00:25:00] because here it means that player two refuses M.
+[00:25:05] So in reality, this acceptance dominates
+[00:25:07] whatever can come out of it,
+[00:25:09] because here player two gets one, two,
+[00:25:12] and here player two gets one, two,
+[00:25:14] which is always better than when player two gets here.
+[00:25:17] Of course, this is not always the case.
+[00:25:20] maybe, after M, player one can offer H,
+[00:25:23] but this is kind of illogical.
+[00:25:25] So we simplify the game a bit.
+[00:25:27] Notice that we are changing the game a bit.
+[00:25:29] So we need to say what player two does here.
+[00:25:31] And this is even more complicated
+[00:25:33] because there are further nodes for player one.
+[00:25:34] But for the sake of simplicity,
+[00:25:36] let's simplify the game like this.
+[00:25:38] Now the game is tractable now
+[00:25:39] because player one has two choices to make,
+[00:25:43] what to do in this upper node
+[00:25:45] and what to do in this lower node.
+[00:25:46] There is no further choice for player one.
+[00:25:48] So player one choices is two binary choices.
+[00:25:52] And player two choice is what to do here and what to do there.
+[00:25:57] So what to do if presenting with an H offer
+[00:25:59] goes with the name of the player to always accept.
+[00:26:03] And what to do with an H offer
+[00:26:05] can be A or R, depending on player two being a jerk
+[00:26:09] or normal.
+[00:26:11] And of course, there is one belief only,
+[00:26:13] because we simplified the game a bit.
+[00:26:14] There is this belief mu H. What is the belief
+[00:26:17] that player two is a jerk if he refused an author of H.
+[00:26:23] Okay, this is the only belief we need.
+[00:26:24] Well, there would be the belief mu M,
+[00:26:27] which I removed from the tree
+[00:26:28] because I simplified the game a bit,
+[00:26:29] so we'll discuss this later.
+[00:26:31] Okay, so now the game can be represented
+[00:26:34] in a matrix of four times four,
+[00:26:36] but player one has four strategies
+[00:26:37] and player two also has four strategies,
+[00:26:39] but for a different reason.
+[00:26:41] For player one, there is no type,
+[00:26:43] so the strategies are four because there are two choices
+[00:26:46] to making two different steps. Well, the first one is always made, actually. The second one
+[00:26:51] maybe is not even made, but must be planned anyways, because player one wants to plan
+[00:26:56] every possible circumstance that happens in the game. Player two instead has two
+[00:27:00] choices to make, but they relate to the two different types that player two has.
+[00:27:05] So player two must decide what to do when presenting with an off age, and he or
+[00:27:11] she is a jerk or he or she is normal.
+[00:27:16] The choice what to do when he or she is presented
+[00:27:19] with an alpha m is never discussed
+[00:27:21] because it's always accepted if the player's rushing.
+[00:27:24] So as a result, we keep it simple with a four times four
+[00:27:28] and we get these numbers.
+[00:27:30] Just to keep these numbers, I mean,
+[00:27:32] this depends of course on delta and p,
+[00:27:34] you see because they are in three,
+[00:27:36] but we keep like this choice, p is equal to 10%.
+[00:27:41] So jerks are kind of rare.
+[00:27:42] There are sometimes jerks in the game,
+[00:27:44] but the likelihood of facing a jerk is not so high.
+[00:27:48] And delta is equal to 0.9, meaning, well,
+[00:27:51] the future still matters.
+[00:27:52] Because, of course, if the future does not matter,
+[00:27:54] we can have some immediate result in that, OK,
+[00:27:58] then if the future does not matter,
+[00:28:00] there is no need to send the game to the second round.
+[00:28:03] So this is a more strong incentive for player
+[00:28:06] to not to go to the second round
+[00:28:07] anyways, because second round, you get very little payoff.
+[00:28:11] So if this is the case, which is the most meaningful case,
+[00:28:13] you can, I mean, if you want, you can, as an exercise,
+[00:28:16] try to consider what happens if delta is very low
+[00:28:18] or the probability of facing a jerk is very high.
+[00:28:21] This is the most interesting case.
+[00:28:22] In this specific case, you get this matrix.
+[00:28:24] And you immediately see that m, h, and m, m
+[00:28:27] are dominated strategies.
+[00:28:29] So this, you can't see them, m, h, and m, m.
+[00:28:33] You don't need to consider them,
+[00:28:34] because you get always worse than double H or HM. So this means that for player 1,
+[00:28:42] to offer M in the first round is kind of stupid because M is accepted anyways, but it is more
+[00:28:49] convenient to try H first and see if player 2 accepts, which is a gain for player 1. If not,
+[00:28:56] you can always offer M in the second round. You always have the second opportunity to offer
+[00:29:01] a better author for player two.
+[00:29:03] So this happens if jerks are rare
+[00:29:05] and the future still matters
+[00:29:07] because if this is not the case,
+[00:29:09] well, it's no longer true that MH and M
+[00:29:11] are dominated strategy
+[00:29:13] because it might be not the case
+[00:29:15] that it is worth for player one
+[00:29:17] to wait the second round worth M.
+[00:29:19] But if this is the case with these numbers,
+[00:29:20] with these charged numbers,
+[00:29:21] it is never convenient for player one
+[00:29:23] to give a generous offer.
+[00:29:25] So player one always bargains,
+[00:29:26] always gives some probing to player two.
+[00:29:29] And as a result,
+[00:29:30] you get, well, you see that double H, for example,
+[00:29:35] dominates M, M, or M, H.
+[00:29:37] Why?
+[00:29:38] Because it is convenient to, so in short,
+[00:29:43] if you say, well, double H and M, M, or M, H,
+[00:29:48] well, if you say M, this always offered and accepted,
+[00:29:52] and player one knows that.
+[00:29:53] Since we have two rounds, and it's count factor
+[00:29:56] is close to one, and two is unlikely to be a jerk,
+[00:29:58] work, it is convenient to try h first and see if player two accepts. If player two does
+[00:30:03] not accept, well, let's try giving, I mean, in the worst case, we will give m in the
+[00:30:07] second round, okay? Okay, so after that, we have, after eliminating this, so we say
+[00:30:17] these two are eliminated, then we can also eliminate these two. Why so? Because double
+[00:30:23] AA and AR are always dominated because they imply
+[00:30:28] that player two accepts when he's a jerk
+[00:30:33] accept the high offer.
+[00:30:35] This is never the case, but to eliminate them,
+[00:30:38] we cannot do so in the first iteration.
+[00:30:41] Like in the immediate iteration,
+[00:30:43] if you take the initial table,
+[00:30:45] AA and AR are surely damn strategy.
+[00:30:48] It's kind of intuitive.
+[00:30:49] Probably you thought, okay,
+[00:30:50] why can't I eliminate immediately, AA or AR? AA or AR means that player 2
+[00:30:57] accepts when he's a jerk, accepts the bad offer. This is never the case, right? Yeah, the problem
+[00:31:02] is it is not strictly dominated, it's just dominated. You see that the payoff is the same
+[00:31:07] if player 1 accepts M in the first round. So here there is no strict domination,
+[00:31:12] 2-2-2-2, so you cannot really eliminate them because you're at risk of missing some
+[00:31:17] Nash equilibrium.
+[00:31:17] But after you eliminate this,
+[00:31:19] luckily you can also eliminate this
+[00:31:20] because now the domination is strict.
+[00:31:23] Now you are left with this smaller table
+[00:31:25] which you are able to solve.
+[00:31:26] The problem is there is no pure strategy
+[00:31:27] Nash equilibrium.
+[00:31:28] As usual, you need to highlight the best responses
+[00:31:31] and here the game, I mean, keeps alternating.
+[00:31:34] There is no pure Nash equilibrium.
+[00:31:36] Well, not a problem.
+[00:31:37] We know the answer, we know from the Nash theorem
+[00:31:39] it must mean there is a mixed strategy Nash equilibrium.
+[00:31:42] So the Nash equilibrium, the only one,
+[00:31:44] is found as having the probability double H
+[00:31:47] equal to the probability of R8, that's a numerical coincidence,
+[00:31:50] of eight out of nine. So this is the unique
+[00:31:54] Bayesian Nash equilibrium, and it can be seen this is also perfect, as we will
+[00:31:57] see, because all the information sets are
+[00:32:00] reached with positive probability. So this is the only Nash equilibrium, it is
+[00:32:04] Bayesian, and it's also perfect because you just need to see what R
+[00:32:07] in this kind of tree, this specific tree, that
+[00:32:10] all nodes are reached, because player one
+[00:32:13] is alternating between double H,
+[00:32:16] so mixing between double H and HM,
+[00:32:19] meaning with, for sure in the first round he offers H,
+[00:32:22] in the second round he's randomizing between H and M.
+[00:32:26] And this is logical, as you will see,
+[00:32:29] because if player one always plays H in the first round
+[00:32:33] but always plays M in the second one,
+[00:32:35] well then the responder will always say no
+[00:32:38] to the first proposal, because he anticipates
+[00:32:40] that in the second round, he will get a better proposal.
+[00:32:43] So player 1 is forced to say, well, in the first round,
+[00:32:45] they always offer H. In the second round, I don't know.
+[00:32:48] I probably keep offering H. So you better accept now.
+[00:32:50] But maybe sometimes player 1 is offering M
+[00:32:53] in the second round.
+[00:32:54] So he's mixing.
+[00:32:55] And player 2 is also mixing in that player 2 is always
+[00:33:00] rejecting the first offer.
+[00:33:01] He's a jerk, of course, because jerk always reject H.
+[00:33:05] They don't like H.
+[00:33:06] But even a normal player 2 sometimes refuses H.
+[00:33:13] And this is kind of irrational, it might seem, because you might think that a rational player 2 will always accept H.
+[00:33:20] Well, not so, because player 2 anticipates that maybe there is a small probability that in the second round player 2 will get a better offer.
+[00:33:29] So it is convenient to try and refuse the offer.
+[00:33:31] not always suffuse the offer, because if they always
+[00:33:33] suffuse the offer, then player one will always
+[00:33:36] offer H in the second round.
+[00:33:38] The trick here is that by playing this mix of strategy,
+[00:33:41] which is this is played with probability 8-9,
+[00:33:45] and this is probability 1-9, and this is also
+[00:33:47] played with probability 8-9, and this is played
+[00:33:49] with probability 1-9, that is to always suffuse.
+[00:33:51] Well, this means that player two is kind of pretending,
+[00:33:56] being a jerk, when it is not.
+[00:33:58] And the only belief is found as 50-50.
+[00:34:00] So player two plays so as to make the belief of player one of facing a jerk equally likely.
+[00:34:07] Even so, if you remember, the real probability of facing a jerk was 10%, right? But player
+[00:34:14] two can manipulate the strategy in a very clever manner and convince player one that
+[00:34:19] is facing a jerk. Well, a jerk or a normal with equal probability, because player one
+[00:34:24] is made indifferent between proposing M or H in the second round. This means that the
+[00:34:29] belief must be the same for player one to face a jerk or a normal player. And as a result,
+[00:34:34] player one sometimes offers M more than when it is supposed to be due, because player
+[00:34:40] one is never supposed to offer M in the second round. Why so? Because player one
+[00:34:46] should always offer H all the time, because the probability of facing a jerk is very low.
+[00:34:52] It is more likely you are facing a normal player, and a normal player will say yes to everything.
+[00:34:56] But thanks to this bluff, player two is able to make player one, offering M sometimes.
+[00:35:04] Because player one, when reaching the second round, player one is sometimes convinced he's facing a jerk.
+[00:35:10] More than the actual occurrence of jerks in real life, which is just 10%.
+[00:35:15] So thanks to the sequence rationality, we compressed the game a bit.
+[00:35:21] So if we want to really say what is the perfect Bayesian equilibrium, keep in mind,
+[00:35:24] we need to tell all the specifics and I'm skipping through them because they're very boring
+[00:35:29] but we also so that's not a perfect Bayesian equilibrium only. The perfect Bayesian equilibrium is
+[00:35:33] the strategy is double H for player 1 with probability 8 none. So this is a
+[00:35:39] mixed strategy. Double H with probability 8 out of 9 and H M with probability 1 out of 9.
+[00:35:46] The two types are semi-separating for the
+[00:35:49] responder, because the responder is not always making different, planning different strategies
+[00:35:55] if different actions, if it's a jerk or normal, but it's not pulling either. But sometimes
+[00:36:01] he's behaving like a jerk, even if it is normal. And also you need to prove many
+[00:36:06] things. So ideally, the H is always offered first, the jerk always rejected, but normal
+[00:36:13] sometimes reject the first offer because player two hopes to get a better offer in the second round.
+[00:36:21] In the second round player one has still eight out of nine probability of sticking to this
+[00:36:26] offer H and one ninth to change to M. And actually one ninth of the times player two
+[00:36:32] the normal player accepts the offer and H is treated as before because once again player
+[00:36:39] player two can accept or reject the offer,
+[00:36:43] depending whether it's a jerk or not, now we know it.
+[00:36:45] And m is always accepted.
+[00:36:47] So the belief is now mu h is equal to 0.5.
+[00:36:51] Mu m, I didn't compute it because I skipped out
+[00:36:54] of the game, but if you compute mu m,
+[00:36:56] this is indeterminate because you never
+[00:36:58] reach the parallel tree.
+[00:36:59] But similar to the previous reasoning,
+[00:37:00] we cannot just say, well, you cannot compute it.
+[00:37:02] There are some values that are kind of unreasonable for mu m.
+[00:37:06] So let's go back to the original game.
+[00:37:07] What's the probability of mu m?
+[00:37:08] So, mu m here means that if you are here,
+[00:37:14] it cannot be more likely that you're facing a jerk.
+[00:37:18] Because if you face a jerk,
+[00:37:20] if jerks are so likely that it's more likely
+[00:37:23] that the play is a jerk or not,
+[00:37:24] then you don't play after seeing rejection of m,
+[00:37:28] well, you don't know what to play,
+[00:37:30] you offer, I mean, that's not logical.
+[00:37:32] So you can see that it must be that mu m,
+[00:37:36] If M is rejected, you must be facing a jerk
+[00:37:40] with high probability,
+[00:37:41] but this must be between zero and 0.5, okay?
+[00:37:46] So this is a semi-separating PBE,
+[00:37:50] which is very interesting.
+[00:37:51] And you can prove that this basically means
+[00:37:54] that the normal player sometimes copies
+[00:37:57] the jerk's behavior.
+[00:37:58] This is kinda interesting and kinda irrational
+[00:38:02] because, well, kinda unexpected, let's say.
+[00:38:04] No, it's very rational, but it's kind of unexpected,
+[00:38:07] because if the player was pulling or fully separating,
+[00:38:12] this would be inconvenient.
+[00:38:13] But in reality, the action taken by the player
+[00:38:19] two by the responder sometimes is revealing the tie.
+[00:38:22] And in that case, player one knows what to do.
+[00:38:24] Some other times, he's not knowing about that.
+[00:38:27] So the trick here is that if player two pulls on accept,
+[00:38:32] this would be bad for the jerk,
+[00:38:33] because the jerk doesn't want to respond to acceptance
+[00:38:37] to a bad offer.
+[00:38:39] If player one pulls some reject,
+[00:38:41] well, player one is only using the prior,
+[00:38:47] so player one knows that jerks are rare,
+[00:38:49] so in the second round he will never make a good offer
+[00:38:52] and separating is not convenient either
+[00:38:54] because then player one is aware
+[00:38:57] that he's facing a jerk or a normal type
+[00:39:00] and makes the best offer to both of them
+[00:39:02] but the best offer is to offer H to the weak tie to the normal tie.
+[00:39:07] So the key point here is that player two is able very cleverly to pretend to disguise himself as a jerk better
+[00:39:14] by playing the semi-separating strategy. If it's fully separating, he's not pretending anyway.
+[00:39:19] But if it's pulling, this is too harsh for the proposer. So he makes the exact same right bluff.
+[00:39:26] I mean, he never bluffs entirely. Sometimes he's revealing. This way, this anticipates the
+[00:39:31] or player one, that when he see a rejection,
+[00:39:35] this is probably a jerk, so I better make him happy.
+[00:39:38] And this must mean that the behavior
+[00:39:39] must lead to a belief new age to be 50-50.
+[00:39:43] Okay, so this concludes the exercise.
+[00:39:46] I mean, gave this very brain explanation
+[00:39:48] and I hope you were able to follow them.
+[00:39:50] Otherwise you can, I suggest more than watching
+[00:39:53] the videos, but I suggest you try to think for yourself
+[00:39:55] why this is probably the most complicated interaction
+[00:39:58] we're gonna see in this course.
+[00:39:59] and it's very interesting because, in reality,
+[00:40:03] you can model like this to be a tough negotiator
+[00:40:06] even though you are a rational type.
+[00:40:08] So in the end, you accept everything,
+[00:40:09] but making, so this is the reason for this game,
+[00:40:12] making a refusal of the first offer
+[00:40:14] convinces the proposer that you are tough
+[00:40:17] and hard to convince.
+[00:40:19] And this might be useful in many engineering contexts
+[00:40:22] where you don't need to negotiate a resource, really,
+[00:40:25] but you want to get a service or get a connection,
+[00:40:28] so you might want to pretend being in need of a high service, high quality service, even if you're
+[00:40:35] happy with a bad quality service because this way you get a better quality but you must do it
+[00:40:40] properly. So you see there are many applications where this can be useful and this is a nice
+[00:40:45] exercise I think that concludes the present lecture.

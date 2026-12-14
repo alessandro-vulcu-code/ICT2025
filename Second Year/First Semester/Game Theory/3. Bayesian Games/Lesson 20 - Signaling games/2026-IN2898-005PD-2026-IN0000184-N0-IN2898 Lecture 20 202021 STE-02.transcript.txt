@@ -1,0 +1,1193 @@
+[00:00:01] So welcome back to this third video in this lecture of game theory.
+[00:00:05] My name is Leonardo Badia and I'm the lecturer for the course.
+[00:00:08] This video we discuss signaling games.
+[00:00:12] Signaling games are interesting because it's a way of sending a message through some interaction.
+[00:00:19] And it's actually very well connected with communications.
+[00:00:23] This is why we started this under ICD.
+[00:00:25] Well, first of all, there is a classification that we can make.
+[00:00:28] we saw a two-player entry game and we saw two ways of making Bayesian. Well you can generalize this
+[00:00:35] actually to all the situations where well there is an entrance of one player so one player moving
+[00:00:41] first another player moving second so one is the entrance two is the incumbent or one is the
+[00:00:47] first to move and two is the second to move and you can make a Bayesian in two ways you can
+[00:00:53] say that the first way, the first Bayesian way,
+[00:00:57] is that you assume that player two has a type,
+[00:01:03] and player one has no type.
+[00:01:05] So player one is the first to move,
+[00:01:07] but he has no further information
+[00:01:08] because nobody moved yet.
+[00:01:10] So the only information player one can use
+[00:01:12] is the prior, as we discussed.
+[00:01:15] So this is often called a screening game.
+[00:01:17] And the reason is, well, think of it
+[00:01:19] like a game you play, you see many quiz shows.
+[00:01:22] There is a price hidden from a screen.
+[00:01:27] So behind the screen, there is a price,
+[00:01:29] but you don't know what the price is.
+[00:01:31] You only can assume some prior
+[00:01:32] and you make some actions.
+[00:01:35] And after you made the actions,
+[00:01:37] the screen is removed and the price is revealed.
+[00:01:40] So this is exactly what player one does here
+[00:01:43] in the entry game version one,
+[00:01:45] because in the entry game version one,
+[00:01:47] player one cannot decide between these two.
+[00:01:51] player one cannot distinguish.
+[00:01:53] Player two knows the type, but here there is a screen.
+[00:01:55] So player one must decide to enter or stay out
+[00:01:59] depending on what he expects will be beyond the screen.
+[00:02:03] So player two, after player one decides to enter
+[00:02:06] or stay out, the screen is revealed, it is removed,
+[00:02:08] and the type of player two is revealed,
+[00:02:10] and player one knows if he made a good choice or not.
+[00:02:13] So what can player one use to make a good decision?
+[00:02:18] Well, player one can actually use the prior.
+[00:02:20] Actually, it's the only thing player one can use,
+[00:02:22] because the prior is the only available value
+[00:02:25] to tell if player one should enter or not.
+[00:02:28] Remember, we said this example,
+[00:02:30] when player one wants to decide whether to enter or not,
+[00:02:33] basically player one considers
+[00:02:34] whether he expects it to be more likely
+[00:02:37] that player two is normal or crazy.
+[00:02:40] If he assumes that player two is more likely to be crazy,
+[00:02:43] player one better stays out and so on.
+[00:02:45] So this is a very simple game where it is Bayesian,
+[00:02:49] but you really don't need the PB.
+[00:02:51] You can be well enough with just the subgame perfectly.
+[00:02:56] Okay, well, the other game is a signaling game
+[00:03:01] where the type player is player one.
+[00:03:04] So player one has a type and player one knows the type.
+[00:03:07] But player one is not communicating the type
+[00:03:11] to player two directly.
+[00:03:13] Player one can make some actions
+[00:03:15] and player two can infer the type of player one
+[00:03:19] based on the action.
+[00:03:21] So the action made by player one
+[00:03:23] can be interpreted as a signal
+[00:03:25] that player one sends to player two
+[00:03:29] that can or cannot lead to revealing the type.
+[00:03:34] So more formally, the definition of a signaling game
+[00:03:37] is a Bayesian dynamic game where you have two players.
+[00:03:41] One is the first move
+[00:03:42] and two observes the move of player one.
+[00:03:46] One has many possible types,
+[00:03:49] but nature chooses one of those.
+[00:03:52] And also player one has at least as many actions as types.
+[00:03:57] So player two does not know player one's type,
+[00:04:00] but important, player two must be influenced
+[00:04:04] by player one's type.
+[00:04:06] So the game is common values.
+[00:04:07] This is something we define.
+[00:04:08] So the utility of player two must be influenced by player one type.
+[00:04:15] So player one type must matter to player two, but player two does not know the type directly.
+[00:04:21] Also, the key aspect is that after seeing player one's move, player two updates their beliefs.
+[00:04:29] Okay, so this is why in this kind of game perfect Bayesian equilibrium are important.
+[00:04:34] First of all, because you have a single unique sub-gain,
+[00:04:39] so you cannot apply sub-gain, perfect equilibrium,
+[00:04:41] but given that the signal leads to a re-evaluation
+[00:04:45] of the beliefs, you can apply PV.
+[00:04:49] Most often, a signaling gain is represented
+[00:04:53] as this version, in this diagram,
+[00:04:57] with this butterfly-like structure.
+[00:05:00] Okay, let's read it carefully.
+[00:05:02] nature is the starting point.
+[00:05:04] So actually you can see this as a tree seen from above.
+[00:05:08] Nature is the first to move
+[00:05:09] and chooses between P or one minus P
+[00:05:11] if we keep it binary.
+[00:05:13] I mean, the simplest possibilities
+[00:05:14] that everything is binary.
+[00:05:16] Remember that keeping things binary
+[00:05:17] even in your project is a good idea.
+[00:05:19] Otherwise the complexity can explode.
+[00:05:21] So if everything is binary,
+[00:05:23] then player one has two types
+[00:05:25] and each player has two possible actions.
+[00:05:27] So nature chooses what is the type of player one.
+[00:05:32] So there are two possible types, one with probability P
+[00:05:35] and the other one with probability one minus P.
+[00:05:37] Player one knows, so these two nodes are singletons
+[00:05:40] because player one knows his own type.
+[00:05:43] Now, player one can send a signal
+[00:05:47] that can be either A or B.
+[00:05:49] And this is possible, I mean, it is possible
+[00:05:52] that player one sends signal A when it is of this type
+[00:05:57] and B when it is of this other type.
+[00:05:59] Oh, it's also possible that player one
+[00:06:00] always sends signals A, who knows?
+[00:06:04] I mean, player one is free to choose different signals.
+[00:06:08] I mean, A in every case or A in one case
+[00:06:11] and B in another case and so on.
+[00:06:14] Now, we put very important these dashed lines
+[00:06:17] to tell that if player two sees signal A,
+[00:06:23] player two does not really know
+[00:06:24] or if it was this type of player one sending A
+[00:06:27] or this type of player one sending A.
+[00:06:30] And same for type, for signal.
+[00:06:32] Player two is able to distinguish between the two cases,
+[00:06:36] that is the signal was A or the signal was B,
+[00:06:39] but is not able to distinguish
+[00:06:41] what type of player one sent that signal.
+[00:06:45] After that, player two has his own choice
+[00:06:47] between X and Y, and finally the payoffs are computed.
+[00:06:50] And this is true for every node.
+[00:06:51] So at this point, you eventually compute the payoffs
+[00:06:55] and therefore player two only after the move
+[00:06:58] knows what was the type of player one.
+[00:07:02] So actually, there are very different kind of equilibria
+[00:07:06] that you can have.
+[00:07:07] And this depends on the choice made by player one.
+[00:07:11] So for example, player one can choose
+[00:07:14] to play always the same thing.
+[00:07:16] So you have an equilibrium where player one
+[00:07:18] plays the same thing,
+[00:07:19] or a situation where the type of player 1, the different types of player 1 play a different
+[00:07:25] thing. Remember, player 1 has as many actions as types, so every single type can play a different
+[00:07:31] action. In this specific case, well the most common case, there are two types and two
+[00:07:35] possible actions. So if we have different types of player 1 choosing different actions,
+[00:07:42] we can say we have a separating equilibrium.
+[00:07:46] In that situation, it works like, okay,
+[00:07:49] every different type chooses a different action,
+[00:07:52] and therefore the action is revealing
+[00:07:55] the type to player two.
+[00:07:57] So player two plays knowing, like,
+[00:08:00] if there is no dashed line,
+[00:08:02] because player two is able to tell
+[00:08:03] what is the type of player one,
+[00:08:05] before just observing the signal.
+[00:08:09] Or there can be a pooling equilibrium.
+[00:08:12] In a pooling equilibrium,
+[00:08:13] all types of player one choose the same action.
+[00:08:16] That is, there is no clue for player two about the type
+[00:08:19] because regardless of the type,
+[00:08:21] player one always plays the same action.
+[00:08:23] So remember what happens here?
+[00:08:24] If let's say both types play A,
+[00:08:27] what is the system of a list of player two?
+[00:08:30] Well, it's simply the prior
+[00:08:32] because A doesn't really tell anything to player two.
+[00:08:35] Like, if player 1 plays A in this case and B in this other case, upon observing A, player
+[00:08:43] 2 knows that he's at this specific node with 100% probability and this node with 0% probability
+[00:08:49] and conversely this is 0% and this is 100%, correct?
+[00:08:54] So the system of beliefs is updated, like this, and it's very easy and follows straightforwardly
+[00:08:59] from BSE's rule, if the equilibrium is separated.
+[00:09:02] And what if the equilibrium is pooling,
+[00:09:05] meaning all types play A, for example,
+[00:09:07] or all types play B?
+[00:09:09] Well, this is a bit messy,
+[00:09:11] because if player two observes A,
+[00:09:14] well, we know what to do.
+[00:09:16] The belief of player two is simply the prior,
+[00:09:19] because player two knows that everything,
+[00:09:22] every type of player one plays A,
+[00:09:23] so it's logical he ended here,
+[00:09:26] but the probability is actually this node is B,
+[00:09:28] and the probability is this node is one minus B.
+[00:09:32] And what about these two nodes?
+[00:09:35] Well, these are off the equilibrium path,
+[00:09:37] so they are a bit more complicated
+[00:09:38] because they're arbitrary.
+[00:09:40] Remember, so it must be this is some value mu
+[00:09:43] and this is some value one minus mu,
+[00:09:45] but we don't know what is mu.
+[00:09:47] We can infer some conditions, some further conditions.
+[00:09:50] Finally, there can be intermediate cases
+[00:09:52] and they have several names.
+[00:09:55] Some authors call them hybrid equilibria,
+[00:09:58] some other authors call them semi-separating
+[00:10:01] or partially pooling, whatever, I mean,
+[00:10:03] it's a compromise between pooling and separating.
+[00:10:06] It means that sometimes play one is pooling,
+[00:10:09] some other times separating,
+[00:10:11] and this generally means it's playing
+[00:10:12] some mixture of equilibria, okay?
+[00:10:15] It can be both.
+[00:10:17] Actually, it can be that certain types are pooled
+[00:10:20] and other types are separated,
+[00:10:23] and can also be, but in this case,
+[00:10:25] this binary case is not possible,
+[00:10:27] because in the binary case,
+[00:10:28] you either play the same thing among two things,
+[00:10:31] or different things, but you can play a mixture.
+[00:10:35] So you can play a mixture strategy,
+[00:10:37] meaning you don't play always A or B.
+[00:10:41] Sometimes you play A, some other times you play B.
+[00:10:44] So really, A and B tell you something,
+[00:10:47] but not everything, but still you can update the beliefs.
+[00:10:50] So what is easy to solve of these three?
+[00:10:53] What do you think?
+[00:10:54] Well, clearly, the easy evolution of the system of beliefs is when you have a separate equilibrium.
+[00:11:01] Because when you have a separate equilibrium, it's very easy to tell what is the system of beliefs associated with that equilibrium.
+[00:11:06] It's very easy to find a system of beliefs that sustains the national equilibrium.
+[00:11:11] So it's very easy, if you have a separate equilibrium, it's very easy to say this is perfect.
+[00:11:16] because your system of belief is one, probability one,
+[00:11:20] for the action played under that type,
+[00:11:24] and probability zero for all other nodes
+[00:11:27] that imply that that another type played adoption,
+[00:11:31] because that's impossible.
+[00:11:34] And then, pooling equilibria are a bit more complicated
+[00:11:36] because, again, you can use a prior,
+[00:11:39] but you have arbitrary beliefs in some part of the tree,
+[00:11:42] and intermediate cases are even more messy.
+[00:11:44] So let's see an example.
+[00:11:47] And I'll start with example,
+[00:11:49] probably the video will be too long,
+[00:11:51] so I will stop in the middle
+[00:11:53] and that will be like a teaser for the next lecture.
+[00:11:57] The example I made it myself,
+[00:11:58] so you cannot find it in any book,
+[00:12:00] but hopefully this is useful because then this way,
+[00:12:03] if you find a study step-by-step of another problem
+[00:12:06] in another book,
+[00:12:07] you can follow that and have more redundancy.
+[00:12:10] So the problem is called a coffee for Brian.
+[00:12:12] And again, uses our two friends, Anne and Brian.
+[00:12:16] But now Brian has an attractive colleague named Zoe.
+[00:12:20] And Zoe invited Brian to a coffee.
+[00:12:23] And Brian is casually mentioning that Zoe told him
+[00:12:28] that she would like to get a coffee with him.
+[00:12:32] And Anne is mumbling because Anne
+[00:12:35] doesn't really like this, of course.
+[00:12:38] But Anne can be of two types.
+[00:12:39] and can be jealous or easygoing.
+[00:12:42] And the probability of Anne's type is 0.8 for jealous
+[00:12:47] and 0.2 for easygoing for sum to one.
+[00:12:50] And this is common knowledge.
+[00:12:52] So Anne knows this probability,
+[00:12:54] but more importantly, Brian knows the probability.
+[00:12:56] Of course, Anne also knows
+[00:12:57] if she's really jealous or easygoing.
+[00:13:00] So after learning of this, which is the prerequisite,
+[00:13:06] Anne is the first to move.
+[00:13:07] So Anne can send a signal to Brian, and the signal is a typical female signal that's sent to the boyfriend.
+[00:13:15] So Anne can stay silent, say nothing, or can say bad words about Zoe.
+[00:13:22] I don't like Zoe, you shouldn't go out with her, where she is really ugly, she is bad, she is not nice, and so on.
+[00:13:30] So Anne can choose what to do.
+[00:13:32] And Brian observes, Brian being a man is a bit more stupid.
+[00:13:37] So Brian observes the signal sent by Anne
+[00:13:40] and decides whether he wants to go grab a coffee
+[00:13:43] or kindly tells Zoe he declines the offer.
+[00:13:47] He's appreciated the offer, but well, he's very busy.
+[00:13:50] So maybe another time, okay.
+[00:13:52] So what is the result of this?
+[00:13:55] So this is the proposal for the tree.
+[00:13:58] So you see, NATO chooses Anne's time.
+[00:14:01] So this is jealous with priority 0.8,
+[00:14:04] this is easy going with priority 0.2.
+[00:14:08] Now, the payoffs are written here
+[00:14:10] and they need to require some bit of explanation.
+[00:14:13] So if Ann, so what's the payoff of Ann?
+[00:14:18] Well, if Brian goes grab a coffee with Zoe,
+[00:14:22] well, Ann is very angry.
+[00:14:23] Well, Ann is more angry if she's jealous.
+[00:14:26] So if Ann is jealous, the payoff is very negative,
+[00:14:29] minus six.
+[00:14:30] Of course, when I said Anne is easygoing, it means that if Brian goes out with Zoe, well,
+[00:14:38] she is still offended, just not so much. So I never said that easygoing means Anne is
+[00:14:44] happy if Brian goes out with Zoe. Anne is still angry, but not as angry as a jealous
+[00:14:50] Anne would be. Okay, this is important. I mean, that's, I think it's realistic.
+[00:14:54] If instead, sorry, Brian declines the offer, Anne is happier.
+[00:15:01] So Anne gets a positive payoff, but of course,
+[00:15:05] like having to say bad words about Zoey
+[00:15:11] is not something that Anne's like.
+[00:15:14] So if Brian goes, declines the offer
+[00:15:19] without the need for Anne to get mad,
+[00:15:22] Anne is very happy, Anne gets three. Otherwise Anne gets one. She's still happy, but well, she has to tell explicitly to Brian that Zoe is a bad girl, she's a scoundrel, whatever.
+[00:15:35] Well, what for Brian? Well, if Brian doesn't go out with Zoe, his payoff is zero.
+[00:15:43] Clearly.
+[00:15:44] If Brian goes out with Zoe,
+[00:15:47] the payoff is two if his girlfriend is easy going
+[00:15:52] and minus three if his girlfriend is jealous
+[00:15:54] because I suppose that after that,
+[00:15:56] a jealous and we also plan some revenge.
+[00:15:59] So Brian will regret going out with Zoe.
+[00:16:03] Okay, so you see the, it works.
+[00:16:07] It's kind of payoffs
+[00:16:08] and let's see what are the equilibrium of the system.
+[00:16:10] So this can be useful to understand what should Brian do should Brian go out with so you're not
+[00:16:15] well it's just coffee just an innocent coffee of course. Well you can stop here the video
+[00:16:22] and I'll leave some pause because if the video is going to be too long we can stop here and you
+[00:16:27] can think of it in the next week and then we'll see the solution in step-by-step solution
+[00:16:32] in the next lecture but if I can give the solution this can be it so let me give you
+[00:16:40] the solution which is going to be longer but and also goes step by step there are many equilibria
+[00:16:45] in this problem and finding all of them is a bit tricky. So let's remark first of all this
+[00:16:52] issue about the solution. First of all to solve the game we have said that every player has
+[00:16:57] four strategies but for different reasons. Well of course Anne has four strategies because
+[00:17:03] Anne is the first to move so there is no history of play when Anne moves but Anne has
+[00:17:07] two types. So Anne can choose whether to play S or T and this decision can be made for each
+[00:17:13] of Anne's types. So Anne is a type agent and Anne can plan a strategy which is to
+[00:17:21] play for example S when she's jealous and T when she's easygoing or she can plan to
+[00:17:30] play T when she's jealous and also T when she's easygoing. So that would be a pair
+[00:17:36] of ST values. So it's SS, ST, TS and TT. Ann has these four strategies. Also Brian has four
+[00:17:45] strategies but not for this reason because Brian has no type. But Brian, remember, observes what
+[00:17:52] Ann does. So Brian can play two different things depending on his replay. If you see this
+[00:18:01] as a tree, there are two information sets where Brian plans a strategy, this one and this one.
+[00:18:07] Also there are two nodes where Anne plays a strategy, plays a move, this and this,
+[00:18:12] and they are separated because Anne can distinguish between this node and this node.
+[00:18:16] So shortly put, Anne must plan whether to choose S or T here, and whether to choose S
+[00:18:22] or T here, and Brian should plan whether to choose C or D here, and notice Brian chooses
+[00:18:28] the same thing here, because these two points are connected by a dashed line. So Brian can choose C
+[00:18:33] in the upper part or D in the upper part. So C here and C here and D here and D here. Brian
+[00:18:39] cannot choose C here and D here. So Brian cannot say, well, I go out with Zoe only if my
+[00:18:47] girlfriend is easygoing, not jealous, because Brian does not know. Brian can only observe the
+[00:18:52] signal, but the signal doesn't necessarily mean Anne is jealous or easygoing. I mean,
+[00:18:58] this is something to interpret. And again, this is common in a girlfriend-boyfriend relationship.
+[00:19:03] Yeah, the girlfriend just sends some signals and the boyfriend is supposed to interpret them.
+[00:19:09] So once again, Brian should choose C or D, but Brian is a stupid man. He cannot tell
+[00:19:15] whether precisely he's here or there. So Brian plans the same action for both nodes.
+[00:19:21] But there are two such information sets.
+[00:19:25] So Brian plans an action here,
+[00:19:27] the same action in these two nodes,
+[00:19:28] and another action here,
+[00:19:30] the same action in these two nodes.
+[00:19:32] So simply put, the first action planned by Brian
+[00:19:35] is how to answer when Anne plays S.
+[00:19:40] And the second action is what to answer
+[00:19:42] when Anne plays T.
+[00:19:44] So after observing S, Brian chooses C or D,
+[00:19:48] and after observing T,
+[00:19:50] Brian chooses C or D.
+[00:19:52] So for example, CD means if Anne is silent,
+[00:19:57] Brian goes out for a coffee.
+[00:19:59] If Anne talks bad words about Zoe,
+[00:20:04] he declines the offer.
+[00:20:08] So, and for example, TS means, and CD means that,
+[00:20:14] so CD is basically Brian following the signal.
+[00:20:17] signal. It means that if Anne is silent, he goes for a coffee. And if Anne instead says
+[00:20:26] bad words about Zoe, he declines them. And TS instead means that Anne says bad words
+[00:20:34] about Zoe only if she's jealous. Otherwise, if she's easygoing, she's silent. So this
+[00:20:39] is a separating strategy. And this means that Brian follows the signal. So the first
+[00:20:48] part to solve this game is to find a Nash equilibrium
+[00:20:51] because before claiming these are perfect
+[00:20:53] Bayesian equilibrium, they must be Nash equilibrium.
+[00:20:57] So first of all, we need to find the equilibrium.
+[00:21:00] And now there are several procedures
+[00:21:02] I found in different textbooks.
+[00:21:04] To me, the easiest one is what
+[00:21:06] was in the Tadelis, in Tadelis' book.
+[00:21:10] He always proposes to fall back to the normal form,
+[00:21:13] which I think is actually a practical engineering way.
+[00:21:16] It works well.
+[00:21:17] It's not the only way there are other ways.
+[00:21:19] Maybe you can immediately spot without resorting
+[00:21:22] to the normal form, but to me is a very practical way.
+[00:21:25] The only problem here is that the matrix is very big
+[00:21:27] and it's very easy to make mistakes.
+[00:21:29] So let me see how the matrix can be filled.
+[00:21:31] First, let's fill it with simple values.
+[00:21:34] These are the simple values.
+[00:21:35] Why?
+[00:21:36] Well, let's see.
+[00:21:37] For example, SSCC, that's the simplest one, right?
+[00:21:42] Because in SSCC, it means Anne always plays S
+[00:21:46] and B always plays C.
+[00:21:48] So it is minus six, minus three,
+[00:21:52] or negative six, negative three, or negative one, two.
+[00:21:56] So this depends on the prior, right?
+[00:22:00] So with 80% of the times Anne gets minus six,
+[00:22:05] and 20% of the times she gets minus one.
+[00:22:08] Similar, Brian gets 80% of the times negative three
+[00:22:11] and 20% of the times plus two.
+[00:22:14] So the answer is the expectation is minus 4.8 minus 0.2.
+[00:22:23] So the result is minus five.
+[00:22:26] And for Brian is minus 2.4 plus 0.4, so minus two.
+[00:22:32] And this is why you get this minus five minus two.
+[00:22:35] Now, let's see what happens if Brian plays double C.
+[00:22:40] Double C means that whatever Anne chooses,
+[00:22:44] Brian always plays C.
+[00:22:46] Because double C is actually, I mean, don't get confused.
+[00:22:49] Double C, double S, double C,
+[00:22:52] means that Brian always plays C,
+[00:22:54] but even CD means so.
+[00:22:57] Because these two values are,
+[00:22:59] the first one is the answer to S,
+[00:23:01] the second one is the answer to T.
+[00:23:03] And T is never played.
+[00:23:04] So the payoff is always the same,
+[00:23:06] and the equilibrium path is always the same.
+[00:23:08] Ann always chooses S, and Brian always chooses C.
+[00:23:13] I mean, D is never chosen because D would be chosen
+[00:23:15] as an answer to T, but T is never played.
+[00:23:18] So remember, this is very delicate
+[00:23:20] because Brian's strategies are different.
+[00:23:23] Brian's strategies are responses to what Ann does.
+[00:23:26] And if Ann never plays T, for example,
+[00:23:29] the second part is pointless, it doesn't matter.
+[00:23:32] You only look at the first one.
+[00:23:33] And this is also why SSDC or DD,
+[00:23:37] Again, the second letter doesn't matter because Anne never plays D, it's 3-0. Why? Let's check
+[00:23:42] the 3 again. Well, Brian always plays D and here it's even more evident that the payoffs is 3-0.
+[00:23:49] It's 3-0 anyways, so regardless of the type of Anne. Good, so we reach that conclusion. Now,
+[00:23:56] let's see this column here. S-T, for example, implies that Anne plays S when jealous and T
+[00:24:05] when is he going?
+[00:24:07] Well, here, the numbers are the same
+[00:24:08] just because this part of the tree is always the same.
+[00:24:11] Minus S minus three, minus one plus two.
+[00:24:15] And here's the same value here and here.
+[00:24:17] So whenever Brian plays C,
+[00:24:19] it only depends on the type of Anne.
+[00:24:22] So once again, the value are five,
+[00:24:25] sorry, negative five, negative two for this entire column.
+[00:24:28] Now, when we reach this bottom line,
+[00:24:31] things get already more complicated.
+[00:24:33] So clearly double T double D, I wrote one zero.
+[00:24:37] Let's see, double T double D means we are always below
+[00:24:41] and Brian always plays D, so of course it's one zero.
+[00:24:45] Now, the catch here is that the second letter matters
+[00:24:47] because Anne always plays D, so what matters here,
+[00:24:52] what's highlighted in red is the second letter.
+[00:24:55] So notably, TTCD has the same payoff of DD.
+[00:24:59] You might get confused and say, well, no,
+[00:25:01] because in the TTCD Brian plays C sometimes and D sometimes. No, Brian always plays D because the
+[00:25:11] first letter is the response to S, the second letter is the response to T and Anne always
+[00:25:17] plays T. So here it's like saying in this number, it's like always saying Brian is only playing D
+[00:25:23] and this is why the payoff is the same as here. And DC instead is equal to this because
+[00:25:29] because here is like saying Brian always plays C
+[00:25:32] and therefore the payoffs are negative five, negative two.
+[00:25:36] And finally check what happens in the swap cell.
+[00:25:39] Here is really swapped and it's really messy.
+[00:25:42] Let me get some dedicated slides to compute this.
+[00:25:45] Okay, let's see what happens for STCD and STDC.
+[00:25:50] I put them on same figure.
+[00:25:51] One is in red, the other one is in green.
+[00:25:54] So you see the equilibrium path.
+[00:25:55] So ST means Anne plays S when she's jealous
+[00:26:00] and T when she's easygoing.
+[00:26:03] So Anne goes here and Anne goes there in these two types.
+[00:26:08] And then in the red case, so ST CD,
+[00:26:13] Brian chooses these two outcomes.
+[00:26:15] Because remember, Brian response,
+[00:26:17] the first letter is the response to S,
+[00:26:19] the second letter is the response to D.
+[00:26:21] So it's just casual here that they're all the same
+[00:26:24] because and really plays s and t. So this is the response to the first one, this is the response to
+[00:26:30] the second one. Okay, and the same happens here. So here, d is the response to s, so d is the
+[00:26:37] first one to be chosen, and c is the response to t. Okay, so this is what you have here,
+[00:26:44] and you can compute the values from before. So you get 80% of the times you get the numbers
+[00:26:49] here, and 20% of the times you get the number here in the right case. In the green case,
+[00:26:53] you get 80% of times the number you have written here,
+[00:26:56] and 20% of times the number you get written here.
+[00:26:59] Very good, so things get messy for TS, CD, and TS, DC,
+[00:27:05] because here you need to swap.
+[00:27:07] You see, there is a temptation that you can tell me,
+[00:27:10] and I'm sure some of you are not following me
+[00:27:13] and they need to rewatch the video,
+[00:27:14] well, just check to be sure that I'm telling the truth.
+[00:27:18] Like, TS, CD is the right one,
+[00:27:19] and say, no, this is wrong,
+[00:27:20] because this is, well, TS, we agree,
+[00:27:23] but you wrote D, C, isn't it C, D?
+[00:27:27] Yeah, what does C, D mean?
+[00:27:29] C, D means C is the answer to S, played by Anne,
+[00:27:33] and D is the answer to T, played by Anne.
+[00:27:36] So D is the answer to T, and here Anne plays D.
+[00:27:39] This is why the red one, here is D, okay?
+[00:27:43] And similarly, in the green one, T, S, D, C,
+[00:27:46] it means that when Anne plays D,
+[00:27:49] Brian answers with C, so don't look at the order.
+[00:27:52] This is just the, the first letter is the answer to S,
+[00:27:56] the second letter is the answer to T.
+[00:27:59] And since Anne is playing T, S, these letters are swapped.
+[00:28:03] So in the left-hand case, Brian plays C in the green one
+[00:28:06] and in the right-hand case, Brian plays D
+[00:28:10] because it's the answer to S.
+[00:28:13] Very well.
+[00:28:14] So now that we sorted this out, we can fill the metrics
+[00:28:17] and see this is the full metrics with all the numbers.
+[00:28:20] And now we can play a bit and compute the best responses.
+[00:28:25] So some eliminations are possible.
+[00:28:26] For example, you can notice for sure that I think
+[00:28:32] strategy double C for Brian is kind of stupid.
+[00:28:35] And of course, like ignoring any signal by Anne
+[00:28:40] and saying, well, I go to get a coffee anyway,
+[00:28:42] is not a good idea for Brian in this case.
+[00:28:44] And you can notice Brian always gets
+[00:28:46] a very negative payoff.
+[00:28:47] well, at least avoiding Zoe would be wiser.
+[00:28:51] So DD dominates, strictly dominates CC.
+[00:28:55] So CC can be removed,
+[00:28:56] and you can restrict this game a little bit,
+[00:28:59] but in short, you get some Nash equilibria.
+[00:29:02] Well, you actually get three Nash equilibria
+[00:29:04] in pure strategies, which is easily visible.
+[00:29:07] And plus you get other two Nash equilibria
+[00:29:11] in mixed strategies.
+[00:29:12] And I will discuss them later
+[00:29:14] because they are even more complicated.
+[00:29:16] And to be honest, to find them, to check them,
+[00:29:19] I mean, I know the way of this two Nash equilibria,
+[00:29:22] but to medically find them, I use some simulator
+[00:29:24] because they are complicated to find.
+[00:29:27] We can explicitly find them,
+[00:29:29] but the computations are a bit ugly.
+[00:29:31] So in this case, there is nothing wrong
+[00:29:33] with using some calculator to finding them.
+[00:29:36] But this is just to tell you
+[00:29:38] that computing them exactly is a bit hard.
+[00:29:41] So let's discuss this Nash equilibria.
+[00:29:42] First of all, it would be nice to have some separating Nash equilibrium here, like, especially Brian would like to know if Ann is jealous or not, because based on that, he can decide a better his move.
+[00:29:57] But, unfortunately, you can immediately see there is no separating Nash equilibrium, which is too bad for boys.
+[00:30:05] Well, you would like to that your girlfriend sends you a clear signal and tells, well, I want I don't want you to go out with Zoe.
+[00:30:16] I am fine if you go out with Zoe.
+[00:30:18] But yeah, it's actually most of the times your girlfriend is pulling.
+[00:30:23] So your girlfriend is just silent and say well, no, it's perfectly fine when it's not or yeah
+[00:30:30] She's always angry at me. So there are these three Nash equilibria. Let's discuss them
+[00:30:34] They are all pooling plus there are two mixed Nash equilibria, which are even more interesting
+[00:30:39] well
+[00:30:40] First of all in every case these are the Nash equilibria
+[00:30:44] But if we want to claim these are perfect Bayesian equilibria, we are not done
+[00:30:49] We need to tell what are the system of beliefs?
+[00:30:52] So remember, without any value of mu,
+[00:30:56] which are the probabilities of being in a given node,
+[00:30:58] we are not done.
+[00:30:59] So our answer is incomplete, important.
+[00:31:02] So here, how many system of beliefs we have?
+[00:31:05] Well, Anne has a clear system of belief.
+[00:31:07] Anne perfectly knows whether she's jealous or not.
+[00:31:09] So Anne doesn't have any problem.
+[00:31:11] It's poor Brian that has some need for beliefs.
+[00:31:13] So especially, well, here.
+[00:31:16] So Brian has two information set made of two nodes.
+[00:31:19] So poor Brian needs to know whether he's here or there
+[00:31:23] and he's here or there, which is basically the probability
+[00:31:26] that Anne is jealous after observing S or after observing
+[00:31:30] T. So for the sake of notation,
+[00:31:33] let's call them mu S and mu T. So mu S is the probability
+[00:31:37] that Anne is jealous given that the signal was S,
+[00:31:41] so Anne stayed silent, or mu T is the probability
+[00:31:44] that Anne is jealous given that she talks.
+[00:31:47] And this is once again, like the,
+[00:31:52] some concept, some mathematical concept introduced
+[00:31:55] to mimic the probability of reaching a given node
+[00:31:59] of the equilibrium path.
+[00:32:01] So you see, these are Brian beliefs.
+[00:32:04] In yellow, they, well, the two are connected.
+[00:32:07] So once you know mu s, you also know one minus mu s.
+[00:32:10] So the probability of Anne being jealous
+[00:32:13] if she played this.
+[00:32:14] And so if Brian observes S, Brian doesn't know
+[00:32:20] if it was jealous N playing S or is he going N playing S.
+[00:32:25] He just knows that N played S.
+[00:32:27] So he reached this information set.
+[00:32:30] And he wonders, according to the beliefs,
+[00:32:33] whether what is the value of mu i
+[00:32:34] is the probability of being here
+[00:32:35] versus the probability of being here.
+[00:32:37] Similarly, if Brian observes T,
+[00:32:39] observes that N complains a lot about Zoe,
+[00:32:42] whether it is because Anne is jealous or not.
+[00:32:47] Brian only observes T and has to infer mu T.
+[00:32:51] Okay, so if we had a separating PBE,
+[00:32:55] it would be very easy to compute the system of beliefs,
+[00:32:58] right?
+[00:32:59] For example, if A plays ST, so S when jealous
+[00:33:03] and T when not jealous, when easy going,
+[00:33:06] well, it's very easy to say mu S is one
+[00:33:08] and mu T is zero, right?
+[00:33:10] Well, too bad, we don't have any separating PBL,
+[00:33:15] because we only have pooling equilibrium in pure strategies
+[00:33:19] and pure equilibrium are more complex.
+[00:33:20] Why?
+[00:33:21] Because, well, we don't have zero one beliefs.
+[00:33:24] We have some blurred beliefs,
+[00:33:25] especially we had a situation where Anne plays double S.
+[00:33:30] So what can Brian think of the jealousy?
+[00:33:32] Well, Brian can only think,
+[00:33:34] well, Anne is always silent.
+[00:33:37] So I can only infer that she's jealous
+[00:33:39] the same probability that I knew before observing the signal.
+[00:33:42] The signal tells me nothing
+[00:33:43] because I always see the same signal.
+[00:33:45] And also this is connected to information theory.
+[00:33:48] If an event is probability one,
+[00:33:49] the information associated is zero.
+[00:33:51] So Brian doesn't get any information
+[00:33:53] by observing the signal.
+[00:33:54] And therefore Brian can keep just a prior
+[00:33:57] that he had before observing the signal.
+[00:34:01] So simply put, if Brian observes s, mu s is equal p
+[00:34:06] and one minus mu s is one minus p.
+[00:34:09] And this is still reasonable, but there is a problem.
+[00:34:13] What can we say about mu t?
+[00:34:15] Well, mu t is arbitrary.
+[00:34:17] Remember, we have no way of quantifying mu t
+[00:34:20] because M never tells t, and this makes sense.
+[00:34:23] I mean, if we are making observations,
+[00:34:25] experimental observation in a scientific field,
+[00:34:28] whenever we observe S,
+[00:34:29] we compute how many times M is jealous,
+[00:34:31] and it turns out it's exactly as the prior
+[00:34:34] because M always plays S.
+[00:34:35] So this kind of independent of,
+[00:34:38] I mean, n always plays s, so the probability of n being jealous is still p.
+[00:34:42] p percent of the times we see a jealous n, and 1 minus p,
+[00:34:45] we see an easy going n. But we never observe t.
+[00:34:48] So how can we tell whether n is jealous or not if you observe t?
+[00:34:53] We don't have any experimental basis for that.
+[00:34:55] So our belief is kind of arbitrary. Only
+[00:34:58] we need to have this mu t and this must be 1 minus mu t. They can't be both
+[00:35:02] 0. So these are arbitrary beliefs,
+[00:35:06] but whatever they are,
+[00:35:09] they must imply that we have a rational choice.
+[00:35:11] And this is key to sort out the Bayesian rational equilibrium.
+[00:35:15] Let's see.
+[00:35:16] Let's see the first Bayesian equilibrium,
+[00:35:18] double S, double D.
+[00:35:19] We found this one.
+[00:35:21] So Brian is clearly playing rational
+[00:35:23] because Brian has no clue.
+[00:35:25] Brian only observes S, so Brian uses the prior.
+[00:35:28] So Brian must decide, I only observe S.
+[00:35:33] So is it a good choice to play D?
+[00:35:35] Of course, playing double D gives me zero, actually.
+[00:35:39] But the alternative would be still zero or minus two,
+[00:35:42] minus two.
+[00:35:42] So I'm doing a good thing in choosing double D.
+[00:35:46] The problem is that Ann also doesn't want to deviate,
+[00:35:50] because check the tree again.
+[00:35:53] So Brian is always playing double D,
+[00:35:56] so even by staying silent.
+[00:35:58] And see, if you remember, Ann has a little penalty
+[00:36:02] when playing T.
+[00:36:04] So her payoff is a bit lower if she has to tell Brian to stay away from Zoey.
+[00:36:11] If Brian is staying on his own, she's happier.
+[00:36:14] So you see this reflected by the payoff for Anne being one here and three here.
+[00:36:20] So since Brian is playing double D anyways while Anne is silent, Anne doesn't feel any need to deviate, right?
+[00:36:27] And you can also see this on the matrix.
+[00:36:28] Well, here, Ann doesn't want to change,
+[00:36:31] because any deviation will lead to a lower payoff.
+[00:36:34] So Ann is happier with three, zero.
+[00:36:37] Now, we still have a problem here,
+[00:36:39] because we want to see what happens
+[00:36:41] off the equilibrium path.
+[00:36:43] So here, this just tells, I mean, this deviation,
+[00:36:47] this corner cell being not subject
+[00:36:51] to any unilateral deviation by Ann and Brian,
+[00:36:54] just tells us this is a Nash equilibrium.
+[00:36:55] It does not tell us it is a perfect Bayesian equilibrium.
+[00:36:59] To see this perfect, we need to see something else,
+[00:37:03] something extra.
+[00:37:04] And the extra is what happens off the equilibrium path.
+[00:37:07] Off the equilibrium path here means when Anne plays T,
+[00:37:11] because T is never played.
+[00:37:13] So we need to plan B's response to T.
+[00:37:16] And when B is supposedly playing a response to T
+[00:37:19] and B is never playing a best response to T,
+[00:37:22] but I mean, B must plan it anyways.
+[00:37:24] So if D happened, B would be in this situation.
+[00:37:28] B must choose between C and D,
+[00:37:29] and they give these payoffs.
+[00:37:31] So Brian is actually playing D, currently playing D,
+[00:37:35] right, because Brian's playing D, D.
+[00:37:37] So not only he always play D when Anne is playing S,
+[00:37:41] but also Brian is playing D when Anne is playing T,
+[00:37:44] which is never, but Brian planned D anyways.
+[00:37:49] So D is not always the best response.
+[00:37:51] You see, d leads to zero.
+[00:37:54] But it might be that c is better.
+[00:37:58] So to be sure that d is better,
+[00:37:59] it must mean that zero is greater than
+[00:38:02] or equal to the expected payoff you get by playing c.
+[00:38:06] When playing c, it depends on mu t.
+[00:38:08] If mu t is very low,
+[00:38:10] the probability that n is jealous is very low,
+[00:38:13] you see that this might be better.
+[00:38:16] So zero must be bigger than minus three mu t
+[00:38:20] plus two times one minus mu t.
+[00:38:23] This is the expected payoff that Brian gets on plane C.
+[00:38:26] It actually depends on mu t.
+[00:38:28] So mu t can be any number, but not really any number,
+[00:38:31] because to justify that Brian wants to play D,
+[00:38:34] it must be the zeros bigger than this number.
+[00:38:36] So the system of beliefs must be mu s equal to 0.8.
+[00:38:40] This is the prior.
+[00:38:42] And mu t must be greater than or equal than 0.4.
+[00:38:45] So Brian must still be believing
+[00:38:47] that Anne is at least, well, even not very likely
+[00:38:53] but with higher likelihood than 0.4, Anne is jealous
+[00:38:59] because if Brian really believes Anne is not very jealous,
+[00:39:03] well, Brian would consider C in this case
+[00:39:05] because C is better for him.
+[00:39:08] You see why?
+[00:39:09] Because in this case, if this part of the tree
+[00:39:13] is more likely, is very likely,
+[00:39:15] when playing C, Brian gets a positive payoff.
+[00:39:17] So that would compensate this mindset.
+[00:39:21] Okay, so the system of beliefs that we derived this,
+[00:39:24] and you see we have a range here of beliefs.
+[00:39:26] All beliefs with where mu t is bigger than
+[00:39:29] or equal to 0.4, sustain this equilibrium.
+[00:39:32] Because in this case, plane D is also best response.
+[00:39:36] Well, these counteract the other case of SSDC,
+[00:39:41] which is also a Nash equilibrium.
+[00:39:43] And this might seem strange because here,
+[00:39:45] And Brian is considering going out with Zoe,
+[00:39:48] which is something that Brian should be afraid of.
+[00:39:51] Well, not so easy, not so fast, because Brian is actually
+[00:39:56] planning to play C only as a response to T.
+[00:40:01] And Brian knows that Anne will never play T.
+[00:40:05] And Brian is believing that Anne is playing double S.
+[00:40:09] So Anne is always silent about Zoe.
+[00:40:12] So if Anne was trashing Zoe, Brian
+[00:40:16] can consider going out with her, which is kind of strange.
+[00:40:21] Well, this is because this is supported
+[00:40:25] by a different system of beliefs.
+[00:40:27] What system of beliefs?
+[00:40:28] Well, once again, mu s is also equal to 0.8,
+[00:40:31] because Anne always plays s.
+[00:40:33] So by definition, mu s must be 0.8.
+[00:40:36] But now you see that if mu t is less than 0.4,
+[00:40:40] we are liking the case of before with the same computation,
+[00:40:44] but now C would be the best response after T.
+[00:40:48] And of course this, I mean,
+[00:40:51] does not justify the equilibrium per se.
+[00:40:57] It's really arguable.
+[00:40:58] I mean, this is room for engineering manipulation.
+[00:41:01] So what is the value of mu T in case T is never played?
+[00:41:06] This is an open point.
+[00:41:07] So if we really think that it is sustainable
+[00:41:11] to believe that Anne is not very jealous
+[00:41:15] when she plays D, maybe this doesn't make sense,
+[00:41:18] but in theory, in principle,
+[00:41:20] it can be that Anne plays D
+[00:41:23] only when she's not very jealous.
+[00:41:25] So Brian can think so, at least this,
+[00:41:27] I mean, sometimes boys can give weird interpretation
+[00:41:31] to their girlfriend's behavior, right?
+[00:41:33] So if for some, and by the way,
+[00:41:35] this is still a perfect Bayesian equilibrium
+[00:41:37] because Brian never goes out of the story in all actuality.
+[00:41:43] Brian always plays D in this case,
+[00:41:45] but Brian is possibly considering C
+[00:41:48] if he believes that Anne is not jealous
+[00:41:51] when she plays D, okay?
+[00:41:54] You can argue, okay, but maybe if Brian does not see T
+[00:41:58] he should also use the prior,
+[00:42:00] maybe that would be a refinement of,
+[00:42:02] because this is again a weak perfect Bayesian equilibrium
+[00:42:05] in which the beliefs are arbitrary of the equilibrium path.
+[00:42:08] Okay, maybe we can want to put,
+[00:42:10] we might want to put some more restrictions
+[00:42:12] on the beliefs of the equilibrium path.
+[00:42:14] That's an open point.
+[00:42:15] But claim here is that now we can call
+[00:42:19] the Nash equilibria, Ne1 and Ne2,
+[00:42:23] we can call perfect Bayesian equilibria
+[00:42:24] if we define this golden box with the beliefs.
+[00:42:29] Without these beliefs, these are not perfect Bayesian.
+[00:42:32] They're just Nash equilibria, collection of strategies.
+[00:42:34] But if we also add the beliefs, we can say, okay,
+[00:42:36] now this system of beliefs sustains the equilibrium.
+[00:42:39] So the equilibrium can be sustained, it is perfect.
+[00:42:42] Okay, now let's see the other cases.
+[00:42:45] Well, there is another case in the table,
+[00:42:46] which is double T CD.
+[00:42:49] Once again, this is analogous to before.
+[00:42:50] So once again, Brian doesn't go out for a coffee.
+[00:42:53] Remember in the end, Brian is very at very risk
+[00:42:57] if he goes out for a coffee with Zoe.
+[00:42:59] So the message here is that don't go out
+[00:43:02] with attractive female colleague if you have a girlfriend.
+[00:43:06] But in this other case,
+[00:43:08] Anne is actually very vocal, very talkative.
+[00:43:11] She tells in every case, she speaks ill of Zoe.
+[00:43:17] The consequence is that new T is now 0.8, same numbers,
+[00:43:21] but now the equilibrium is CD.
+[00:43:25] So Brian is considering going out if Anne is silent.
+[00:43:29] But to do so, it must also imply that his belief,
+[00:43:34] when Anne is silent,
+[00:43:36] is that she's jealous with very low probability.
+[00:43:39] So mu s must be less than 0.4.
+[00:43:42] It's the same numbers as before, only reverse,
+[00:43:44] because the tree is the same as before.
+[00:43:46] You see, it's not this tree,
+[00:43:47] but the numbers would be the same.
+[00:43:50] And now we have also other two Nash equilibria,
+[00:43:53] which I will briefly discuss.
+[00:43:55] The fourth Nash equilibrium is a mixed one.
+[00:43:57] So it's still actually a pooling equilibrium
+[00:44:01] because Anne is also playing double T.
+[00:44:04] But it's kind of weirder because now B is not playing CD,
+[00:44:09] but a mixture of CD and DD.
+[00:44:12] So B must be indifferent between these two
+[00:44:14] because remember the indifference theorem.
+[00:44:16] When you play a mixture strategy,
+[00:44:18] you must be indifferent to all the strategies
+[00:44:21] in the support.
+[00:44:22] Because if you favor one over the other,
+[00:44:24] why you combine them linearly?
+[00:44:25] why don't you increase the weight of the favored one, right?
+[00:44:29] So actually the solution comes easy
+[00:44:32] if you just eliminate in this table,
+[00:44:35] and let's go back to the table,
+[00:44:36] you can eliminate dominating strategies like double C,
+[00:44:39] and you see you have this situation here
+[00:44:42] where you get like these corners of the table.
+[00:44:46] So especially you're actually missing these two numbers,
+[00:44:50] TS, TT, CD, and DB.
+[00:44:53] The point is that when you get a mixture of this,
+[00:44:56] very weirdly, if you mix like here,
+[00:45:00] the key point is that to compute the probability of Brian,
+[00:45:05] you have to set indifference in Anne's strategies.
+[00:45:09] And to compute the probabilities of Anne,
+[00:45:11] you have to set indifference between Brian's strategy.
+[00:45:14] It turns out the solution,
+[00:45:17] the set indifference between Brian's strategy
+[00:45:18] is that Anne chooses TT equal one and TS equals zero,
+[00:45:23] because this way Brian is indifferent, he always gets zero.
+[00:45:26] So you see why TT is played with probability one.
+[00:45:29] So this is kind of weird, but is kind of the conclusion
+[00:45:32] that Anne still plays a pooling strategy.
+[00:45:36] So too bad, no way for Brian to infer anything
+[00:45:39] from Anne behavior.
+[00:45:42] Anne will, if we are in this Nash equilibrium,
+[00:45:45] Brian always observes Anne getting very mad
+[00:45:48] and he does not infer whether she's really jealous or not.
+[00:45:53] Well, we can say more because what is the belief?
+[00:45:57] I mean, this is the equilibrium,
+[00:45:59] but what is the system of beliefs?
+[00:46:01] Without the system of beliefs, once again,
+[00:46:02] we don't have a PBE, so we want the system of beliefs.
+[00:46:05] Well, what is B belief when the signal is T?
+[00:46:10] Well, this is the prior, once again,
+[00:46:11] because this is a police strategy.
+[00:46:12] Mu s is difficult because mu s is off the equilibrium path.
+[00:46:17] But we have an advantage here.
+[00:46:19] Whenever we have a mixed strategy,
+[00:46:21] we have something more complicated.
+[00:46:23] So this is a trick to find a system of beliefs
+[00:46:26] when you have mixed strategies.
+[00:46:27] You can exploit the indifference theorem.
+[00:46:30] We are in this situation.
+[00:46:32] We need to check what is mu s
+[00:46:34] and we can manipulate the beliefs.
+[00:46:36] So some values of mu s will result
+[00:46:38] in the required indifference.
+[00:46:41] And B must be indifferent between CD and DD.
+[00:46:45] And by the way, it means that B always answers to T
+[00:46:51] with D because the second letter is always D,
+[00:46:53] but the first letter is half of the time C,
+[00:46:56] half of the time B.
+[00:46:57] So it means that in the upper part of the tree,
+[00:46:59] which is scoped here,
+[00:47:01] B is indifferent between this choice of C or D.
+[00:47:05] When choosing D, the payoff is always zero
+[00:47:07] and the payoff must be the same when choosing C,
+[00:47:10] which result in mu s equal to 0.4,
+[00:47:12] which is nothing but the same conclusion as before.
+[00:47:15] This was for greater than, sorry,
+[00:47:18] less than or equal to 0.4.
+[00:47:20] When it's actually equal to 0.4,
+[00:47:22] also mixed strategies become sustainable.
+[00:47:25] But wait a minute.
+[00:47:27] If mu s is equal to 0.4, this is sustainable,
+[00:47:32] but also this is sustainable, right?
+[00:47:34] So CD is sustainable.
+[00:47:35] Also this specific mixture is sustainable,
+[00:47:37] but in this computation,
+[00:47:39] we didn't say this specific mixture.
+[00:47:40] We said any mixture,
+[00:47:42] because we are indifferent between any mixture.
+[00:47:44] So can we really say any mixed strategy
+[00:47:46] is a Nash equilibrium?
+[00:47:48] Well, you can get this wrong impression
+[00:47:51] that if UIS is equal to 0.4,
+[00:47:53] any mixture between CD and double D can be sustained.
+[00:47:56] This is not true,
+[00:47:57] because you can see that TTDD
+[00:47:59] is not a Bayesian Nash equilibrium,
+[00:48:01] not a PBE, but not even a Nash equilibrium.
+[00:48:03] Let's go back to the table.
+[00:48:05] If you get TTDD, this is not a Nash equilibrium,
+[00:48:08] because Anne has an incentive.
+[00:48:11] Remember with double D,
+[00:48:12] the best choice for Anne is to stay silent
+[00:48:13] because Brian is a good boyfriend
+[00:48:16] that never goes out with Zoe.
+[00:48:19] So there is no need to say anything bad about Zoe.
+[00:48:23] Brian already knows he shouldn't look at other girls.
+[00:48:27] So in other words, if TTDD is considered,
+[00:48:30] Anne has a unilateral deviation,
+[00:48:32] which is to play double S
+[00:48:34] or even any other choice would be better.
+[00:48:36] So double T double D is not a Nash equilibrium.
+[00:48:40] And therefore it's not even a perfect Bayesian equilibrium.
+[00:48:43] So why can we have mixtures though?
+[00:48:47] Well, we can have mixtures
+[00:48:49] as long as this is the best response.
+[00:48:53] So the balanced mixture, one half CD,
+[00:48:56] one half TD is a Nash equilibrium.
+[00:48:58] Also only playing CD is a Nash equilibrium.
+[00:49:01] And even playing anything intermediate
+[00:49:02] is a Nash equilibrium.
+[00:49:03] So in reality, what we can say
+[00:49:06] is the fourth perfect Bayesian equilibrium
+[00:49:07] is actually a collection
+[00:49:09] of mixed perfect Bayesian equilibria
+[00:49:11] in which, first of all, A chooses T anyways.
+[00:49:15] So whatever happens, always T, whatever the time.
+[00:49:20] B uses the prior mu T equal to 0.8
+[00:49:23] and replies with D.
+[00:49:25] This is what happens on the equilibrium path.
+[00:49:28] Off the equilibrium path,
+[00:49:29] B believes mu S is equal to 0.4
+[00:49:31] and can sustain a mixture qc plus one minus qd,
+[00:49:37] where q is bigger than one half.
+[00:49:39] Whenever this is true,
+[00:49:41] any of these combinations is sustainable.
+[00:49:43] And notice, this is because whenever you have
+[00:49:47] mu s equal to 0.4,
+[00:49:49] b is indifferent between cd and dd,
+[00:49:52] but it must also be that this mixture
+[00:49:55] is the best response.
+[00:49:56] So this is only true as long as the weight of dd
+[00:50:01] is not bigger than one half.
+[00:50:03] The moment it becomes bigger than one half,
+[00:50:05] you can check on the table.
+[00:50:06] This is no longer a best response.
+[00:50:09] Let's see table, what is it here?
+[00:50:11] If you play this with bigger probability that,
+[00:50:15] so DD is played with bigger probability than one half,
+[00:50:18] then this becomes a deviation, TS becomes a deviation,
+[00:50:23] but it makes more sense, okay?
+[00:50:25] So the only, if instead you play the balanced mixture,
+[00:50:32] So this one half of this, one half of this,
+[00:50:35] the payoff is one, which is identical.
+[00:50:37] If you give a bigger way to CD,
+[00:50:40] well, you don't want to deviate to TS
+[00:50:42] because then the result is less than one.
+[00:50:46] Okay, good.
+[00:50:48] There is the last one,
+[00:50:49] which is this very interesting Nash equilibrium.
+[00:50:53] It's a bit complicated, but it's actually the nicest,
+[00:50:56] most interesting because it's least expected, right?
+[00:50:59] is actually a semi-separating PB, so it's really interesting because A is always silent when
+[00:51:07] he's going, so when A is when Anne is easy going there is no need for her to say anything,
+[00:51:12] but when she's jealous sometimes she speaks, she uses T, only five out of six times,
+[00:51:21] not every time, one sixth of the times she's playing double S, meaning she's always silent,
+[00:51:27] And the reason is that she believes Brian is planning to see Zoe sometimes. So S is not
+[00:51:35] always good to be played because when playing S sometimes Brian responds to C with C. You see
+[00:51:42] Brian is playing this mixture of C D and double D and C D is sometimes played with
+[00:51:48] what low probability two ninth but it's 22 percent of the times. So sometimes Brian
+[00:51:53] plans to play C also, in response to S, because Brian interprets, okay, it makes sense. Brian
+[00:52:00] says, well, you are silent, you said nothing, so I went out with Zoe, I thought you were okay
+[00:52:04] with that. Bad choice for Brian, but yeah, Brian interpreted like this. So as a response,
+[00:52:12] Anne tries to prevent this by sometimes playing D, especially when she's jealous.
+[00:52:17] So this makes sense, but we are not done, because we need a system of beliefs,
+[00:52:22] And this is very complicated
+[00:52:24] because it requires to use Bayes' rule
+[00:52:26] and now this is not trivial
+[00:52:28] because we only saw up to now cases
+[00:52:30] where either the beliefs is one or zero,
+[00:52:34] or the belief follows the prior,
+[00:52:36] or the belief is arbitrary
+[00:52:37] because you cannot apply Bayes' rule.
+[00:52:40] Now let's see what happens
+[00:52:41] if instead we have Bayes' rule with different numbers.
+[00:52:46] Now, the easy part is when we assert T,
+[00:52:50] t, what is mu t? Well, this is the equilibrium path. You see Anne, when jealous, sometimes plays
+[00:52:57] s, some other times plays d. When Anne is easy going, she always plays s. So mu t must be one,
+[00:53:04] because only jealous Anne can play t. And remember that to t, Brian responds with d.
+[00:53:12] So the response is, you see, the response to t is always d, in the second letter. The
+[00:53:20] responding to T with D is to S that Brian sometimes responds with C and some other
+[00:53:26] times responds with D. So Brian always plays D even when easygoing Anne plays D but
+[00:53:35] easygoing Anne never plays D. So this is why I mean best response for Brian is to play D anyways
+[00:53:42] which is a good idea. Remember this important because if Anne knows easygoing Anne
+[00:53:50] and plays D sometimes, then D would be a good choice.
+[00:53:53] Well, no, C would be better.
+[00:53:55] But the point is, Brian knows that Anne never plays T.
+[00:54:00] Okay, so this is the justification
+[00:54:04] why D is played down here.
+[00:54:07] Okay, very good.
+[00:54:08] So what instead about mu S?
+[00:54:11] Mu S is tricky because depending on mu S,
+[00:54:15] Brian might prefer to play C or D.
+[00:54:17] Remember, Brian plays a mixture actually of C and D
+[00:54:21] in response to S.
+[00:54:23] So it means, once again,
+[00:54:25] that Brian must be indifferent between C and D.
+[00:54:30] And this requires mu S to be 0.4.
+[00:54:33] We already made this computation.
+[00:54:35] So we are lucky because we already made the number here
+[00:54:38] but in general, we might want to rederive the number
+[00:54:41] for any semi-separating equilibrium.
+[00:54:44] So for this semi-separating equilibrium,
+[00:54:46] and we compute mu s once again as equal to 0.4.
+[00:54:50] And the catch here is that mu s 0.4 is not the prior.
+[00:54:54] So you see that if we always played s,
+[00:54:59] we would have mu s 0.8 and 0.2.
+[00:55:02] Instead we have 0.4 and 0.6 here.
+[00:55:06] So this means that easygoing a,
+[00:55:10] so an, the easygoing type of an,
+[00:55:13] must play S more often than the jealous type.
+[00:55:17] Because if they play the same,
+[00:55:19] with the same probability they play S,
+[00:55:21] then we have the prior as the belief.
+[00:55:24] But instead, and the prior is more balanced
+[00:55:26] versus Anne is jealous.
+[00:55:28] But now the belief instead is more balanced
+[00:55:31] versus Anne, towards Anne is easygoing.
+[00:55:35] So it must be that easygoing Anne plays S more often.
+[00:55:39] And actually we know that easygoing Anne always plays S.
+[00:55:42] So we need to compute the probability that jealous n plays S.
+[00:55:48] We know that easygoing n plays S with probability one.
+[00:55:50] We don't know what is the probability that easygoing,
+[00:55:53] that sorry, that jealous n plays S.
+[00:55:55] This must be less than one.
+[00:55:57] And to compute it, we use Bayes' rule.
+[00:56:00] So now is the turn to use Bayes' in a Bayesian game.
+[00:56:04] So how to do that?
+[00:56:05] Well, remember the formula.
+[00:56:07] We denote with q, or one minus q,
+[00:56:10] the probability that jealous A plays S or T.
+[00:56:13] So S with probability Q, T with probability one minus Q.
+[00:56:16] And remember the rule is like the value mu S
+[00:56:20] means the probability of being jealous
+[00:56:21] given that you serve S.
+[00:56:23] And the Bayes' rule detects this is probability of S
+[00:56:26] and jealous divided by the probability of S,
+[00:56:29] which is the condition, right?
+[00:56:30] Well, probability of S and jealous is PQ, right?
+[00:56:34] Because P is the probability is jealous
+[00:56:35] and when jealous plays S with probability Q,
+[00:56:38] So p times q.
+[00:56:40] The total probability of s, as before,
+[00:56:42] is p times q, because Jellis plays s with probability q,
+[00:56:48] plus 1 minus p times 1, because this
+[00:56:51] is the probability of being easygoing, and the easygoing
+[00:56:53] type plays s with probability 1.
+[00:56:56] So this is times 1.
+[00:56:57] And if you solve this equation, you exactly
+[00:57:00] find q equal to 1-sixth, which is what we found earlier.
+[00:57:03] So 1-sixth is consistent with the value.
+[00:57:06] So we can justify a mean.
+[00:57:07] we can find this in two ways.
+[00:57:09] Either we solve the metrics
+[00:57:10] and we use some automatic solver
+[00:57:13] to tell us that this is an equilibrium,
+[00:57:15] or we say, okay, let's see if there is semi-separating
+[00:57:20] in which Brian plays a mixture strategy.
+[00:57:22] And if Brian plays a mixture strategy,
+[00:57:24] it must be that also Anne plays a mixture strategy
+[00:57:27] and the mixture strategy is actually
+[00:57:29] for a mixture for jealous Anne.
+[00:57:33] So the jealous type mixes with one sixth,
+[00:57:35] she plays s and five six she plays d while the easygoing type always plays s.
+[00:57:42] And we are not done because we need the last computation. The last computation is this
+[00:57:47] justifies, so this justifies that Anne gives this mixture, but what about b's mixture?
+[00:57:53] b's mixture was found as two ninths of c d and seven ninths of double d,
+[00:57:57] which means that B always chooses D after T,
+[00:58:02] okay, good, but plays mixed set after observing S.
+[00:58:07] Well, why does B mix S when playing in response to S?
+[00:58:14] Well, this is because B knows
+[00:58:17] that Anne plays a mixed strategy.
+[00:58:20] So this way allows B to make Anne indifferent
+[00:58:24] when jealous between S and T.
+[00:58:28] Because Anne can sustain a mixed strategy,
+[00:58:31] I mean jealous Anne can play a mixed strategy
+[00:58:33] between S and T only if she's indifferent between S and T
+[00:58:37] and Anne can be indifferent between S and T
+[00:58:40] if Brian makes her indifferent.
+[00:58:44] So we can further manipulate these probabilities,
+[00:58:48] the probability that Brian plays C,
+[00:58:51] we find it's two ninths because this is the only
+[00:58:53] choice that makes jealous and indifferent. Why? Let's see the matrix again. It's kind of here,
+[00:59:02] let's see here. So if we have, let's see this matrix, the original matrix. If we have jealous
+[00:59:11] and we want, so we just look at this left hand side because we want this side, this type
+[00:59:18] of Anne to be indifferent between going up and down.
+[00:59:21] When Anne goes down, remember Brian plays D.
+[00:59:25] So T always get one,
+[00:59:28] while S instead doesn't always get one
+[00:59:31] because S gets minus six or three.
+[00:59:36] And this is why B plays a mixture strategy.
+[00:59:40] Well, you can see it in two ways.
+[00:59:41] To support that Anne plays a mixture,
+[00:59:44] Brian must also mix so as to make A indifferent
+[00:59:48] between S and T. Another way of seeing it is more from the female point of view is that knowing that
+[00:59:54] Anne gets one here, B sees some margin to meet Zoe on the side because if B stays out from Zoe,
+[01:00:06] Anne gets three which is too much because Anne is also happy with one. So Brian thinks okay I
+[01:00:13] can see that evil Zoe anyways, not too often, but so that the average payoff of Anne is one.
+[01:00:22] So if Anne still gets one, she will be indifferent between S and T. And so this will
+[01:00:27] support a mixture between S and T for Anne. So let's make the math here. What is this mixture?
+[01:00:34] This mixture is this one here.
+[01:00:39] With T, jealous n gets one.
+[01:00:41] And with S, jealous n gets minus six or plus three.
+[01:00:45] So the probability to place C would be minus six
+[01:00:49] times probability of playing C,
+[01:00:51] plus three times one minus the probability of playing C.
+[01:00:54] This must be equal to one,
+[01:00:55] which results in the probability of playing C
+[01:00:57] equal to two divided by nine, so 0.22 periodic.
+[01:01:01] Okay, so this concludes the computation.
+[01:01:04] You see, it's very cumbersome,
+[01:01:06] but actually as a comment,
+[01:01:08] you can operate in different ways.
+[01:01:12] There are, we basically saw two ways
+[01:01:14] of spotting all the perturbation equilibria.
+[01:01:16] And this problem had very many
+[01:01:18] because I wanted to be very general.
+[01:01:20] But in principle, you have two ways.
+[01:01:25] One is what was on the analysis book,
+[01:01:26] which I find it to very, very effective,
+[01:01:28] which is to boil down the system to a normal form.
+[01:01:32] So to drive this matrix.
+[01:01:33] With the matrix already,
+[01:01:34] you have already the strategy probabilities.
+[01:01:38] So you identify the strategy pairs
+[01:01:40] and you are halfway through.
+[01:01:42] You just need to compute the system of beliefs.
+[01:01:45] Those, if you don't,
+[01:01:47] you just spotted the Nash equilibria,
+[01:01:49] the Bayesian equilibria,
+[01:01:49] but not the perfect Bayesian equilibria.
+[01:01:52] If you want them to be perfect,
+[01:01:53] you also have to compute the system of beliefs
+[01:01:55] and to see that they are consistent.
+[01:01:57] But I mean, to find the numbers is very easy.
+[01:02:01] On the other hand, another way that many authors
+[01:02:03] propose is, okay, don't care about the normal form,
+[01:02:07] just look for a specific equilibrium.
+[01:02:12] For example, in this problem, one possible question,
+[01:02:14] simple question could be,
+[01:02:15] find a possible separate equilibrium answer.
+[01:02:18] There is none.
+[01:02:19] And to find that, you can either see it on the metrics
+[01:02:23] or you can compute it on the table.
+[01:02:25] like here you check, okay, is it possible
+[01:02:28] that Anne plays different for different types?
+[01:02:32] So there are two choices, ST or TS.
+[01:02:35] And you basically see that in both cases,
+[01:02:38] there is an incentive for new lateral deviation.
+[01:02:42] Because, well, if, for example, let's see,
+[01:02:45] if Anne plays ST, so she plays S when jealous
+[01:02:48] and T when easy going.
+[01:02:50] Well, as a result, Brian has full system of beliefs, so mu s is equal one, and mu t is
+[01:02:58] equal zero, because only jealous Anne plays s, and only easygoing Anne plays d. So as
+[01:03:04] a result, here Brian knows Anne is jealous, and as a result, he plays d. Instead, in
+[01:03:12] this case, Brian knows that Anne is easygoing,
+[01:03:17] and therefore Brian goes for C.
+[01:03:20] So, in Brian plays D in response to S
+[01:03:23] and C in response to B.
+[01:03:26] Well, this is not a good situation for Anne
+[01:03:30] because you see, for example, that here,
+[01:03:35] well, here is a good thing that Brian plays D,
+[01:03:38] but Anne doesn't like that Brian plays C here.
+[01:03:41] and the situation is because Anne always chose T
+[01:03:45] when is he going?
+[01:03:47] And this allows Brian to infer Brian is here.
+[01:03:50] So it would be more convenient for Brian
+[01:03:52] to increase the probability of T, for example.
+[01:03:55] In this way, Brian does not know any longer he is here,
+[01:03:59] he can have a different system of beliefs
+[01:04:01] and therefore it cannot be convenient to place C anymore.
+[01:04:05] This kind of reasoning can be immediately done
+[01:04:08] without deriving the metrics,
+[01:04:09] but still it's hard, so it's easy to find,
+[01:04:12] there is no separating equilibrium like this,
+[01:04:14] but to find all the equilibria can be very challenging.
+[01:04:18] It requires a very exhaustive list
+[01:04:20] and probably some automatic procedures anyway.
+[01:04:24] Anyways, this was the example I wanted to show you
+[01:04:26] and this actually shows how complicated it can get,
+[01:04:32] but once again, there are some nice equilibria
+[01:04:35] and this concludes this video for now.

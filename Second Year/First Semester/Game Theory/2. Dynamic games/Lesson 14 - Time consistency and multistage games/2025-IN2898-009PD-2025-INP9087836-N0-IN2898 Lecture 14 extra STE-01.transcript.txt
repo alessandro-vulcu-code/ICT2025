@@ -1,0 +1,1111 @@
+[00:00:01] Welcome to the second part of this lecture on Game Theory.
+[00:00:04] I'm Leonardo Badia, the lecturer of the course.
+[00:00:07] So in this lecture, we see this main topic,
+[00:00:10] which is multi-stage games,
+[00:00:12] which shortly put is a situation where
+[00:00:15] we have the same players playing multiple games,
+[00:00:19] multiple possibly different games.
+[00:00:21] So let's see why this is relevant.
+[00:00:23] Well, first of all,
+[00:00:24] let's remark that we saw so far
+[00:00:26] a general framework for dynamic games
+[00:00:28] And a generic dynamic game simply means
+[00:00:31] somebody moves first and somebody else moves second, okay?
+[00:00:36] So there are different dynamics
+[00:00:38] in the taking moves for the players.
+[00:00:41] But actually, we saw static games
+[00:00:44] which are very well represented in normal form,
+[00:00:47] where you have all the players acting simultaneously.
+[00:00:51] On the other hand,
+[00:00:52] extensive form is another representation
+[00:00:55] where you really see the dynamic evolution of the game,
+[00:00:59] but there is a problem.
+[00:01:00] You only see the payoff at the end.
+[00:01:03] So nice normal form games,
+[00:01:07] no extensive form games are really good representations
+[00:01:10] of many kinds of games.
+[00:01:12] Because in reality, you're often able to evaluate
+[00:01:17] how things are going so far, right?
+[00:01:21] Like many games in the real world have some intermediate steps, some checkpoints where
+[00:01:27] you evaluate how things are going.
+[00:01:29] And this can be just evaluations, periodic evaluations do like in a project you do a
+[00:01:35] review of the project halfway of it maybe, or it can really be that the game really
+[00:01:42] results in different games being played.
+[00:01:46] so the game itself consists of multiple sub parts like a tournament or a round of cards or
+[00:01:54] well an example that should be familiar with you an exam. I mean I mentioned that in this exam
+[00:02:00] you might have to do the written exam then the project so these are two different parts of a
+[00:02:07] game and you take one before and then the other so by the end of the first part you know
+[00:02:14] something about the result. You're not totally
+[00:02:16] in the dark about what the result is going to be because maybe you know that
+[00:02:19] in the first partial exam you did very well so this
+[00:02:23] reassures you and you expect that you can get a very
+[00:02:26] good result in the end or maybe you did not so well it won't happen
+[00:02:30] don't worry but yeah just for the sake of discussion
+[00:02:32] maybe you didn't do so well and you know and so you you know you have
+[00:02:36] to recover somehow in the second part.
+[00:02:38] So the question is can we see a game resulting from the combination
+[00:02:42] of different smaller games as a single grand game.
+[00:02:48] Well, in general, we define multi-stage games
+[00:02:51] exactly this way.
+[00:02:53] They are a finite sequence of T normal form stage games.
+[00:02:58] Generally, the stage games is the round
+[00:03:00] of the tournament or something like that,
+[00:03:03] and it is commonly represented as a normal form game.
+[00:03:07] It does not have to be so,
+[00:03:09] but it makes for an easy representation.
+[00:03:11] So the stage games are usually independent of each other.
+[00:03:16] And it always include the same set of players, okay?
+[00:03:20] So generally they are complete
+[00:03:22] but imperfect information games.
+[00:03:24] These are, well, static games, simultaneous mode games.
+[00:03:27] And they can, this framework can be extended
+[00:03:31] to an infinite horizon,
+[00:03:33] meaning you have infinitely many games
+[00:03:37] to be played in a sequence.
+[00:03:39] But this seems kind of odd.
+[00:03:40] how can I define it? Well, we'll see special cases where this can happen, not in general,
+[00:03:45] because of course if I'm saying well you have like you can say well Serie A is the result of
+[00:03:51] 38 matches of football. So there are 38 days let's say 38 rounds and every round you have
+[00:04:00] some players play against each other but actually they all play only who is matched
+[00:04:05] with whomever else is a matter according to the schedule of the of the matches but in general you
+[00:04:11] have all the teams playing every round and the final payoff is not computed at the end
+[00:04:17] it's computed i mean you have a partial ranking intermediate right so you know how it
+[00:04:23] works and same for any partial exam you always have the same players i mean for the
+[00:04:27] sake of simplicity but it's hard to say okay it's enough to say the exam is two rounds first
+[00:04:33] written exam and then the project or the football league is 38 matches. First is this team A against
+[00:04:41] team B and team C against team B and so on and so forth and round number two is team A against
+[00:04:47] team C maybe and team B against team F or whatever and so you define how it is but seems
+[00:04:54] kind of harsh to define this infinitely many times how to do that. Well we will see some
+[00:04:59] extensions in this sense, but for now let's consider a finite, a finite dynamic. Okay, so
+[00:05:07] the final requirement for multi-stage games is that the total payoffs are evaluated somehow
+[00:05:14] from the sequence of outcomes of the stage games. So if, shortly put, you must be able
+[00:05:22] to compute the final outcome
+[00:05:26] just by combining the partial outcomes of the stage games.
+[00:05:31] The usual way, I mean, if you check the textbooks,
+[00:05:35] most of them say, well,
+[00:05:37] the final outcome is the sum of the partial outcomes.
+[00:05:40] That is kind of wrong because in reality,
+[00:05:44] the requirement is that they are an aggregate,
+[00:05:48] not necessarily the sum.
+[00:05:49] the sum is a much more stringent property,
+[00:05:52] meaning that the individual payoffs
+[00:05:55] you get in the stage games are additive.
+[00:05:58] So this is to say, if you get five points
+[00:06:01] in the first stage game,
+[00:06:02] zero points in the second stage game,
+[00:06:04] and two points in the third stage game,
+[00:06:06] it is the same as getting, I don't know,
+[00:06:09] three, one, and three, the sum is the same.
+[00:06:12] So also if you revert the order,
+[00:06:14] so you get five, zero, two, or zero, two, five,
+[00:06:17] it's actually the same. Well this is only true if you sum the individual payoffs. More in general,
+[00:06:24] you might want to aggregate them with some other rule that is not the sum. So this is to clarify
+[00:06:31] because in all the examples we will actually see the sum. So this is the same as to say
+[00:06:36] when you, I don't know, do routing algorithms the total cost is an aggregate. The professor
+[00:06:42] explains it is an aggregate of the individual cost and most of the times it is the sum but
+[00:06:47] sometimes it's not a sum.
+[00:06:48] Like it can be the success probability,
+[00:06:51] and the success probability is not summed.
+[00:06:54] Like if you have 50% success probability
+[00:06:56] and 70% success probability,
+[00:06:59] you don't sum them.
+[00:07:00] You don't have 120% success probability, right?
+[00:07:02] You do the product actually.
+[00:07:03] So you have 35% success probability
+[00:07:05] if the two events are independent.
+[00:07:07] So in reality, it must be some aggregate.
+[00:07:11] Most of the times,
+[00:07:12] it's easy to see this aggregate as the sum.
+[00:07:15] And by the way, if you have a product,
+[00:07:18] you can switch to logarithm
+[00:07:20] and the logarithm changes the product into a sum.
+[00:07:22] So that would make the aggregate still additive.
+[00:07:25] So in most of the cases,
+[00:07:27] you can transform the values so that they sum up,
+[00:07:30] even if they didn't sum up before.
+[00:07:32] But this is just a disclaimer
+[00:07:34] that I made for the sake of nitpicking
+[00:07:36] that when I say it's an aggregate,
+[00:07:39] you evaluate these from the sequence,
+[00:07:41] I do not necessarily mean you sum them.
+[00:07:43] So in theory, you can identify a different problem.
+[00:07:46] You can invent your own multi-stage game
+[00:07:49] where you don't sum the two.
+[00:07:51] You just make a product or another aggregate.
+[00:07:53] Maybe you just take the maximum, for example,
+[00:07:55] which is also another way of aggregating them.
+[00:07:58] But the most common is actually to sum them.
+[00:08:01] Well, not just to sum them, but to apply a discount.
+[00:08:06] Because remember, we are assuming
+[00:08:08] that the events that are taking place in the future,
+[00:08:12] and if you play a multi-stage game, you surely play the second stage after the first one,
+[00:08:18] then you have a discount. So this is an example, this is actually the most common example. So 99%
+[00:08:26] of the times when I speak of multi-stage games, you actually refer to this framework,
+[00:08:32] but the definition is more general. This is why I'm just taking this very long to explain,
+[00:08:36] because I can simply say well a multi-stage game is a sequence of two
+[00:08:42] stage games with two players and yeah you play like this so maybe you find
+[00:08:47] another multi-stage game where you have three stage games and then you are
+[00:08:51] confused because didn't I say it's two stage games no it's not that's
+[00:08:55] that that's just an example and most of the times we will see that and
+[00:08:58] in most of the situations that's enough to get the feeling of the multi-stage
+[00:09:03] games but in general you can have more stage games, multiple players or some rules on the
+[00:09:09] action sets. Well, let's see this example which is something that I've already hinted
+[00:09:14] in the past. Probably you remember I mentioned a two-night battle of sexes like Anne and
+[00:09:21] Brian go to see movies for two consecutive nights so that would be something similar.
+[00:09:26] In the first night they go see the romance movie and the second night maybe they go
+[00:09:30] to see the sci-fi movie, something similar.
+[00:09:32] So let's see this example.
+[00:09:34] We can see that a sequence of two-stage games
+[00:09:36] where the players are the same, of course,
+[00:09:39] always Anne and Brian in that example.
+[00:09:40] But in general, they might have different action sets.
+[00:09:43] So that would be a difference because in the two
+[00:09:45] Night Battle of Sexes, we actually have the same movies.
+[00:09:47] Maybe you can have two nights,
+[00:09:49] and the movies are different in the second night.
+[00:09:50] Who knows?
+[00:09:51] So the actions chosen in each game
+[00:09:54] lead to a partial outcome for the game.
+[00:09:56] So you always can compute the partial payoff
+[00:09:59] specific to that game.
+[00:10:00] that was a property also of our battle of sexes in two nights because well in the first night
+[00:10:05] Brian and Ann go see the romance movie, Ann is very happy, Brian is happy not so happy but still
+[00:10:10] happy and that's the payoff you can compute without knowing what happens in the second night
+[00:10:14] it's actually independent of what happens in the second night and the second night they go
+[00:10:19] see another movie and they they compute the payoffs and the payoffs are aggregated from
+[00:10:23] there the two individual payoffs of the two nights are separate well the payoffs you get in
+[00:10:29] the future stage in the second stage do not depend on what you've gotten in the first game.
+[00:10:36] So this rules out situations where okay then in the first night maybe Brian jumps out of the
+[00:10:42] window because he doesn't want to see that movie and so in the second night Brian is not there
+[00:10:46] so the payoff is well negative even I mean in the second night Brian is dead so in the
+[00:10:52] second night even if they both see the sci-fi movie Brian doesn't really appreciate it. No,
+[00:10:56] No, this is out of discussion.
+[00:10:58] This is not in the definition.
+[00:10:59] So the payoffs you get in the second night
+[00:11:01] are independent of what happened in the first night
+[00:11:03] and vice versa.
+[00:11:04] And the total payoffs are summed.
+[00:11:07] But actually, we want a discounted sum
+[00:11:11] of partial payoffs.
+[00:11:13] So in general, we would say that if we had just two,
+[00:11:16] it's just the sum of utility in stage one
+[00:11:18] plus delta utility in stage two.
+[00:11:21] And if you have t stages, we say that the utility of play
+[00:11:24] i is the sum for j going from 1 to t of delta to the power of j
+[00:11:30] ui of j, where ui of j is the partial payoff you get on the j,
+[00:11:35] on stage j.
+[00:11:36] Actually, you can put j minus 1 here.
+[00:11:38] It would be the same, because everything will be rescaled
+[00:11:40] down by delta.
+[00:11:42] And once again, this is true if we
+[00:11:44] apply the exponential discount, you see.
+[00:11:47] And the preliminary discussion we had
+[00:11:49] in the first part of this lecture
+[00:11:50] justifies why we're using this delta.
+[00:11:52] Okay, very well.
+[00:11:55] This is an example taken from Tedelis' book.
+[00:11:58] I'm hoping his example because it's a very good example
+[00:12:00] from the teaching form.
+[00:12:02] It's actually an example that gives you
+[00:12:05] the entire understanding of the multistage games.
+[00:12:08] And then we can specify this better in other cases,
+[00:12:11] but you get the main principle.
+[00:12:15] This example is called the prisoner revenge.
+[00:12:17] And this prisoner revenge goes like this.
+[00:12:19] We have Alan Bob.
+[00:12:22] Again, these are our usual friends, the two thieves
+[00:12:25] that were caught in a robbery.
+[00:12:27] So they play the prisoner's dilemma, as we define it.
+[00:12:30] But after that, they eventually go out of jail.
+[00:12:34] It can take them, well, six months, one month, whatever.
+[00:12:36] They can even go free immediately.
+[00:12:38] In the end, they go out to jail.
+[00:12:40] In reality, we expect something.
+[00:12:41] Because remember, we expect they confess to each other.
+[00:12:43] So they confess and they accuse each other.
+[00:12:45] So they spend some time in jail.
+[00:12:47] But we will see what happens for a year here.
+[00:12:50] After they go out of jail, they have their second stage.
+[00:12:53] The second stage is their decision.
+[00:12:55] And once again, this is a starting decision.
+[00:12:57] So they make this simultaneously, let's say,
+[00:13:00] which is better to say they make it without consulting
+[00:13:04] with each other.
+[00:13:05] I mean, they decide on their own whether to join a gang
+[00:13:09] or remain a loner.
+[00:13:11] So remain a loner will basically mean, well,
+[00:13:13] you know what?
+[00:13:14] I don't want to have anything to do with crime.
+[00:13:18] Maybe they still do criminal activities,
+[00:13:20] but on their own, or they join another gang,
+[00:13:23] a criminal gang, of course.
+[00:13:25] So if they both stay alone, they retire, sort of,
+[00:13:29] so they never meet again,
+[00:13:31] and they get in the second stage, they get beyond zero.
+[00:13:34] If they both join a gang,
+[00:13:36] they sooner or later meet with their gangs,
+[00:13:39] and they want to enact revenge on each other.
+[00:13:42] So they fight, and they get a negative payoff, actually,
+[00:13:45] because we are against violence.
+[00:13:47] So if they fight, we know that it
+[00:13:48] would have been better for them to stay out of violence,
+[00:13:51] to stay a loner.
+[00:13:52] But if they both join a gang, they get a negative payoff.
+[00:13:56] But similar to what happens in the, well,
+[00:13:59] Hawk and Dart game is not actually the same, because here
+[00:14:02] is, well, join a gang is not
+[00:14:05] degenerating in a nuclear fight.
+[00:14:06] so but the thing is if we have one of them joining a gang and the other is a loner when they meet
+[00:14:16] in the future well the one with a gang has more assistance in well kicking the the ass of the
+[00:14:24] other so the one with the gang to support him still gets a loss because he gets some bruises
+[00:14:31] in the fight but is a small loss and the other is beaten severely by the gang of the first
+[00:14:38] so the other gets a very heavy loss. So that's the scenario. It's a bit convoluted but the
+[00:14:43] idea is that it results in these two matrices. So the first stage is the prisoner, the second
+[00:14:48] stage is the revenge. In the prisoner we have the usual payoffs and well actually not
+[00:14:52] the usual ones just for the sake of having some numbers let me put these different numbers.
+[00:14:58] As we said, it does not really matter that much, at least,
+[00:15:01] because we have nothing random here,
+[00:15:03] so we can use these numbers.
+[00:15:05] If they both mum, they get plus four.
+[00:15:07] If one of them thinks he gets five
+[00:15:11] and the other gets minus one,
+[00:15:12] if they both think they get one,
+[00:15:16] which is worse than when they both stay stunned.
+[00:15:19] Okay, so the second stage instead goes like this.
+[00:15:22] If they both stay a loner, they both get nothing, zero,
+[00:15:25] which is actually the best outcome they can get.
+[00:15:28] If they both join a gang,
+[00:15:29] they both get minus three, a negative payoff.
+[00:15:31] If one joins a gang, still has a negative
+[00:15:34] and the other does not.
+[00:15:35] So Al in this case, GL means Al joins a gang
+[00:15:38] and Bob does not, Bob stays loner.
+[00:15:40] Well, Al gets minus one and Bob gets minus four,
+[00:15:44] worse than before because he gets really beaten.
+[00:15:48] Okay, so we assume finally that they are aggregated.
+[00:15:52] And as before, my aggregate means we sum them
+[00:15:55] And we discount times delta, the second stage.
+[00:15:59] OK, so we can map this in an extensive form.
+[00:16:03] The extensive form is very involuted.
+[00:16:05] And if you don't believe me, just stop the video,
+[00:16:08] check that these are the computations to make.
+[00:16:11] But shortly put, how to analyze this.
+[00:16:13] In the first part of the tree, we have the first stage.
+[00:16:17] You see A moves, and B is actually
+[00:16:19] confused between these two nodes,
+[00:16:21] because B does not know, really,
+[00:16:24] whether Al memed or finked.
+[00:16:27] So B actually has these two nodes
+[00:16:29] in the same information set,
+[00:16:31] meaning this part of the game
+[00:16:32] is played simultaneously by Al and Bob.
+[00:16:34] They both choose between M and F.
+[00:16:37] After that, Al knows the result,
+[00:16:39] and also Bob knows the result of the game,
+[00:16:41] so these four nodes are instead singletons.
+[00:16:45] They belong to different information sets
+[00:16:47] because after the outcome of the first game is revealed
+[00:16:50] and Al knows what happened in the first stage.
+[00:16:54] Especially Al already knows what he did,
+[00:16:57] but also now Al learns what Bob did.
+[00:17:00] So you see Al has to plan an action
+[00:17:03] for this initial node
+[00:17:05] and an action for each of these four nodes.
+[00:17:08] Similarly, Bob plans an action,
+[00:17:11] but you can't think that Bob has eight nodes,
+[00:17:14] but actually only four information sets
+[00:17:16] because Bob knows Al's first move,
+[00:17:19] but not the second one.
+[00:17:20] So Bob is too confused on whether Al did L or G
+[00:17:23] in the second stage.
+[00:17:25] And as before, this means this part of the game
+[00:17:27] is actually a simultaneous move game by Al and Bob.
+[00:17:30] So they play, again, a static game here.
+[00:17:34] And this results in four possible outcomes.
+[00:17:37] And then you compute all of the payoffs as the sum.
+[00:17:40] So you see the difference.
+[00:17:42] The extensive form basically does not tell you
+[00:17:45] what happens in the partial payoffs.
+[00:17:46] you have to see in the end the leaf nodes. If you look more carefully you can write down here
+[00:17:53] I know in red because it's not official the partial payoffs because but really you have
+[00:17:59] to see for yourself it's not really evident so the extensive form I mean it's clearly dynamic
+[00:18:05] in the representation but fails to convey that these payoffs are always the sum of what
+[00:18:10] happens here first layer and what happens here second layer you have to check manually because
+[00:18:15] I mean this four four is because if they mum mum in the first round and they stay loner loner
+[00:18:21] They get four four and zero zero sum is four four if one joins a gang like Bob Johnson
+[00:18:26] So the payoff will be minus one in the second round for me and minus four for Al
+[00:18:32] So it's four minus four Delta four minus Delta
+[00:18:35] So you see that this is true for every single note
+[00:18:38] But you have to check them individually to verify that this actually the sum the discounted sum between the first and the second round
+[00:18:45] Okay, this is the, well, weak spot of the representation.
+[00:18:49] It's very nice and letting you see the dynamics,
+[00:18:51] but you have to be creative if you want to represent
+[00:18:53] here you have partial payoffs
+[00:18:55] that you can compute actually.
+[00:18:58] Okay, nevertheless, this is a perfectly legitimate
+[00:19:00] representation because it's not really wrong.
+[00:19:03] I mean, here the values are exactly
+[00:19:05] what I said they would be, very well.
+[00:19:08] So now what is a strategy in a multistage game?
+[00:19:12] Well, in this specific example,
+[00:19:13] you see that a strategy for AL must specify what to play here in this node,
+[00:19:18] what to play here, here, here, and here. So there are
+[00:19:21] five choices to specify and each of them is binary. So AL has
+[00:19:26] 32 possible strategies. And same holds for Bob, also for similar reasons, but
+[00:19:30] you see Bob has two nodes but only one
+[00:19:32] information set. So Bob plans an action here, an action here, an action
+[00:19:35] here, and so on. So again 32 strategies. They are
+[00:19:39] already many. So you see that if the game, and the
+[00:19:42] The gain is very small.
+[00:19:43] I mean, it's a 2 times 2 gain in the first round
+[00:19:45] and another 2 times 2 gain in the second round.
+[00:19:48] If we had a bigger gain in the first round,
+[00:19:50] the number of surges would be increasing a lot immediately.
+[00:19:54] So this is also another suggestion
+[00:19:55] why you should keep the number of actions limited,
+[00:19:59] even if it might be tempting to say, OK, I plan a gain
+[00:20:01] because I really need three different actions or four
+[00:20:04] different actions, actually five.
+[00:20:05] Well, this might grow up beyond your expectations
+[00:20:09] very soon.
+[00:20:09] So be careful.
+[00:20:11] Anyways, every strategy has the shape of,
+[00:20:15] in the first round I play this
+[00:20:17] and there is no prior condition to that
+[00:20:19] because prior to the first round there's nothing.
+[00:20:22] So in the first round,
+[00:20:23] the two players really go and play something
+[00:20:26] and then they plan what to do in the second round,
+[00:20:29] depending on what happened in the first round.
+[00:20:32] Remember, we said this, we stressed this a lot.
+[00:20:35] You need to plan everything in the second round,
+[00:20:37] also including things that well probably won't happen because they don't look consistent with
+[00:20:44] your choice in the first round. Nevertheless, you want to plan them and you now see the reason
+[00:20:49] because you want to see if the choice you make in every possible subgame is a Nash equilibrium.
+[00:20:55] So to see that your plan of action is really rational, you don't do anything stupid
+[00:21:00] and you say well so just to clarify this with an example. I have a younger brother and my
+[00:21:07] younger brother is actually a medical doctor in infectious diseases.
+[00:21:10] So now it's very easy. But prior to that, he used to be kind of,
+[00:21:14] and now he's a very serious and respected doctor,
+[00:21:16] but prior to that he used to be kind of a reckless youngster.
+[00:21:19] And so he was saying, well, uh,
+[00:21:22] I draw and he was reaching, I don't know,
+[00:21:25] our mom's home and he will reach our mom's home very
+[00:21:30] fast. And I said, how come? I mean,
+[00:21:33] it would take 30 minutes to reach my home.
+[00:21:36] And my brother used to say, well, you know,
+[00:21:39] like in pop fiction, it takes 30 minutes,
+[00:21:41] but I made it in 20 or in 15.
+[00:21:44] So it means he sped up.
+[00:21:46] And my mom said, well, that's a stupid thing to do.
+[00:21:49] It's not a very rational thing to do.
+[00:21:50] It's a risky thing to do.
+[00:21:52] And my brother used to reply, well, nothing happened.
+[00:21:56] So it was not so stupid after all.
+[00:21:58] You see the flow in the reasoning.
+[00:22:00] Just because it didn't happen that he had an accident,
+[00:22:04] It doesn't mean his action was rational, was smart. His action was still stupid. He was
+[00:22:12] just lucky that nothing bad happened. So when you want to see if a plan of action
+[00:22:18] is rational, is a good subgame perfect equilibrium, you shouldn't just compare with what happened
+[00:22:24] and say, well, it was a good strategy considering what happened. You should also
+[00:22:29] see if this was a good strategy for what did not happen, but could have happened.
+[00:22:36] Very well, so we remember now this concept of sub-game perfect equilibrium, but in multi-stage
+[00:22:42] games we have a very simple way of implementing a sub-game perfect equilibrium,
+[00:22:48] because the stage games are independent. And therefore, if we have a strategy profile
+[00:22:57] that is a Nash equilibrium for the jth stage game,
+[00:23:00] we denote it as SJ star,
+[00:23:03] this is a joint strategy for every player.
+[00:23:05] So player one plays SJ one
+[00:23:07] and player two plays SJ two in the jth stage.
+[00:23:10] And this is a Nash equilibrium for the jth game.
+[00:23:13] Well, if we collect all of the strategy profiles,
+[00:23:16] then we have a subgame perfect equilibrium.
+[00:23:19] So we have a very simple way
+[00:23:22] of finding subgame perfect equilibria
+[00:23:24] by simply collecting the Nash equilibria
+[00:23:27] of every stage game.
+[00:23:30] Every stage game must have a Nash equilibrium.
+[00:23:33] So if we say, well, in stage one,
+[00:23:35] we play one Nash equilibrium of stage game one.
+[00:23:39] Then there must exist a Nash equilibrium by Nash theorem.
+[00:23:41] So we just collect them.
+[00:23:43] And this is actually resulting
+[00:23:46] in a subgame perfect equilibrium,
+[00:23:49] meaning a Nash equilibrium in every possible subgame.
+[00:23:52] Let's see why.
+[00:23:53] well, what are the possible sub-games of this game? Well, there is one possible sub-game is
+[00:23:58] this sub-tree. You see, starting from this node, node A here, you have one sub-tree that does not
+[00:24:05] contain other nodes from the same information set. So this is a sub-game. This one is not
+[00:24:10] because it contains another node in the same information set which does not belong to the
+[00:24:14] same sub-tree. So this is not a sub-game. This one is from A below. So there are four sub-games
+[00:24:22] proper I mean strict sub games plus there is the big game itself this I mean a sub game of itself
+[00:24:28] so there are five possible sub games obviously so there is the initial game which is a game and
+[00:24:34] there are four possible games depending on the outcome which are the possible the four possible
+[00:24:38] games two depending on the choice in the first game but these four games are all independent
+[00:24:45] meaning the payoff is just accumulated you already ensure the payoff in the first game
+[00:24:51] and you cannot change it.
+[00:24:53] So you can only increase on top of that
+[00:24:55] based on what you get in the second round.
+[00:24:57] So if you get a Nash equilibrium,
+[00:24:59] it means you don't want to deviate
+[00:25:01] from there in the second stage.
+[00:25:03] Therefore, simply put,
+[00:25:05] one way of obtaining a subgame perfect equilibrium
+[00:25:08] in a multistage game is simply to collect
+[00:25:11] the Nash equilibria,
+[00:25:13] some Nash equilibria in the possible stage games.
+[00:25:17] So if there are possible,
+[00:25:20] multiple Nash equilibria in the different stage games,
+[00:25:24] then you have more choices.
+[00:25:25] But in general, your SP looks nothing but a list
+[00:25:29] of Nash equilibria that you play in every possible,
+[00:25:31] so again, independent of each other.
+[00:25:34] So in this example, we say FF is a Nash equilibrium
+[00:25:38] in the first stage, remember that, I mean,
+[00:25:40] from the theory.
+[00:25:41] Also, you can see that, let's go to this version,
+[00:25:45] you see that the second stage has LL,
+[00:25:48] that is a Nash equilibrium. If you play LL, nobody wants to deviate. This means that playing F
+[00:25:53] in the first round and playing L in the second round no matter what is the strategy that if
+[00:25:59] adopted by both players is a Nash equilibrium. In other words, as the slide says, A playing
+[00:26:05] F L L L and B playing F L L L L, this is a sub game perfect equilibrium. Why? Because
+[00:26:12] double L is a Nash equilibrium at the second stage. This strategy means I start by playing F
+[00:26:17] And in the other four notes, I always
+[00:26:19] play F, no matter what happened in the first round.
+[00:26:22] OK, very good.
+[00:26:24] So similarly, we also have another subgame perfect,
+[00:26:28] because also double G is a Nash equilibrium.
+[00:26:30] We see that if you play double G,
+[00:26:32] nobody wants to deviate.
+[00:26:33] So also, playing F and G is a Nash equilibrium.
+[00:26:37] But if you want to specify the subgame perfect equilibrium,
+[00:26:41] remember, you have to tell what the players do
+[00:26:45] in every possible strategy. So the strategy must be defined entirely, not just in the equilibrium
+[00:26:52] path. So a mistake would be as a game perfect equilibrium is FG. FG is part of a Nash equilibrium.
+[00:26:59] So every strategy where they play F and G, they both play F in the first round, they both play
+[00:27:04] G in the second round, that's a Nash equilibrium. But you must specify the strategy completely.
+[00:27:09] And for example, F, so F, this is the, let's say,
+[00:27:15] this is the outcome when they play double M. M, F, F, M,
+[00:27:20] and F, F. So F, G, G, G, G, G is a Nash equilibrium
+[00:27:25] for both, if played by both.
+[00:27:27] But even F, L, G, G, G, and F, G, G, G, G,
+[00:27:33] would be a Nash equilibrium.
+[00:27:35] only thing is that the first combination of LG is never played. That is not a Nash equilibrium.
+[00:27:42] So this is a Nash equilibrium, but not a sub game perfect equilibrium. You see why?
+[00:27:48] Because to be a sub game perfect equilibrium, it must be first of all a Nash equilibrium.
+[00:27:52] And every time you play F in the first letter and G in the second letter, this
+[00:27:56] Nash equilibrium, because it results in playing double F, double G Nash equilibrium
+[00:28:00] in every single round, but there are sub-games
+[00:28:05] in which you are not playing a Nash equilibrium.
+[00:28:08] So it's not sub-game perfect.
+[00:28:11] Okay, and finally, besides these remarks,
+[00:28:14] it seems that we removed the strategy
+[00:28:18] because actually this is a multistage game,
+[00:28:21] but there is no, let's say,
+[00:28:23] strategic connection between the two stages.
+[00:28:25] Every stage is played independently.
+[00:28:28] You decide what to do in the first stage
+[00:28:30] and you decide what to do in the second stage,
+[00:28:32] simply based on reaching an equilibrium
+[00:28:34] in each individual stage.
+[00:28:37] So it's really not very planning ahead.
+[00:28:39] Like you decide what to do today.
+[00:28:42] Well, I try to maximize my utility
+[00:28:45] depending on what the other players do.
+[00:28:46] So we try to reach an agreement, which is an equilibrium.
+[00:28:50] Second stage, well, we will see tomorrow
+[00:28:51] because you can't think of it tomorrow.
+[00:28:53] There is no need to connect the two stages.
+[00:28:56] Well, is there a way to connect them?
+[00:28:58] Well, there are actually two theorems
+[00:29:02] that are important to mention.
+[00:29:04] And the other way to look at this problem
+[00:29:06] is to apply backward induction.
+[00:29:09] We did something similar,
+[00:29:10] I mean, not really backward induction,
+[00:29:12] but we did something similar to backward induction
+[00:29:14] by starting from the end.
+[00:29:17] Because we kinda got the inspiration
+[00:29:20] when studying backward induction
+[00:29:21] that when we have a dynamic game,
+[00:29:23] it's better to analyze it starting from the end.
+[00:29:27] because the end is a simpler game than the beginning.
+[00:29:30] You'll see why, because if you have this kind of game,
+[00:29:33] it's really easy to see what to do in this subgame,
+[00:29:36] because this subgame is just a static game.
+[00:29:38] It's very hard to see what to do in the grand game.
+[00:29:42] You may wonder, yeah, but I can see
+[00:29:44] what to do in this first stage.
+[00:29:45] Yeah, too bad, because you don't, in the tree,
+[00:29:48] you don't really see the first stage.
+[00:29:50] The first stage is kinda hidden from the fact
+[00:29:53] the first stage is not a final game.
+[00:29:55] The second stage is.
+[00:29:56] So it's much easier to know what to do in the last and final stage.
+[00:30:01] In the last and final stage, there is no question that you must play a Nash equilibrium.
+[00:30:06] And the reason for that is why?
+[00:30:08] Because in the last stage you play a Nash equilibrium because there is no consequence after.
+[00:30:15] Whatever happened in the past is already established, so you play a Nash equilibrium.
+[00:30:20] This results in these two theorems.
+[00:30:21] First of all, if you have a Nash equilibrium, a star, even if it's no subgame perfect, so
+[00:30:31] you just have a Nash equilibrium of a multistage game, must have a Nash equilibrium in the
+[00:30:38] last stage. So just to be a Nash equilibrium, not even a subgame perfect, meaning in the
+[00:30:45] end you must play a Nash equilibrium. The reason for that is pretty clear. The last
+[00:30:50] stage is like, well, now after that, I don't have any future.
+[00:30:56] So after this game ends, we compute the final payoffs.
+[00:31:00] I cannot change what's in the past.
+[00:31:02] That's a payoff I've already matured.
+[00:31:05] That's mine.
+[00:31:06] Nobody can take it from me.
+[00:31:08] I can only take, I can only increase more,
+[00:31:11] depending on what I make in this last round.
+[00:31:13] So in the last round, I must try to maximize my own kill.
+[00:31:16] And therefore, I get a Nash equilibrium.
+[00:31:19] So this kind of result makes the assumption
+[00:31:26] that in the last stage, the two players really don't care
+[00:31:28] about any strategic interaction.
+[00:31:31] The idea behind this is that, I mean,
+[00:31:33] just to understand the result, the meaning of the result.
+[00:31:34] I mean, the result's mathematically correct.
+[00:31:36] But in the first stage, you might really think,
+[00:31:39] well, I want to maximize my payoff.
+[00:31:42] But also, I might want to play it smart.
+[00:31:46] Because remember what happened in the prisoner dilemma,
+[00:31:49] for example, I played, I betrayed the other thief just because there is no consequence. I mean,
+[00:31:57] that's what's best for me. But ideally, this game of prisoner revenge somehow suggests that
+[00:32:03] if you betray your opponent, they can enact their, I mean, the other player, they can
+[00:32:09] enact revenge on you. So maybe you have a strategic connection there. That can be exploited
+[00:32:14] in the first stage. In the second stage you cannot exploit any strategic
+[00:32:20] connection because if you had a plan to make the other player collaborate with
+[00:32:27] you that's too late. That's the final stage. There is no tomorrow. So whatever
+[00:32:32] you do now you better maximize your payoff. So this is really like saying
+[00:32:36] well YOLO you leave only once so maximize your payoff. In the final
+[00:32:41] stage, the players play like there's no tomorrow,
+[00:32:45] really, literally, because they have no future.
+[00:32:47] They know it's the last stage.
+[00:32:48] I mean, this is the last stage, and they also
+[00:32:50] know it's the last stage because this
+[00:32:51] is common knowledge.
+[00:32:53] So theorem two states that it's
+[00:32:56] important to observe that the players in the last stage
+[00:33:01] game, GT, they will always play a Nash equilibrium,
+[00:33:05] no matter what.
+[00:33:06] As a consequence, a kind of a corollary,
+[00:33:10] Theorem number three states that
+[00:33:12] if the games only have a unique Nash equilibrium,
+[00:33:15] and this depends on the property,
+[00:33:17] then there is a unique sub-game perfect equilibrium,
+[00:33:20] which is just to play that Nash equilibrium.
+[00:33:24] Why so?
+[00:33:25] I mean, we can see this with a subtle reasoning.
+[00:33:27] Let's say, in the last stage,
+[00:33:29] we can choose a Nash equilibrium.
+[00:33:31] We must choose a Nash equilibrium,
+[00:33:33] but there is only one.
+[00:33:34] So the choice is already made for us.
+[00:33:37] We know it must be a Nash equilibrium.
+[00:33:38] We also know there is only one,
+[00:33:40] so we can safely remove same as we did
+[00:33:43] with backward induction,
+[00:33:44] we can safely remove the last stage.
+[00:33:47] It's a result we already discussed
+[00:33:48] in the previous, in two lectures ago,
+[00:33:51] or in one of the previous lectures anyways.
+[00:33:53] So if you have a single Nash equilibrium in the last stage
+[00:33:56] you can simply forget about the last stage.
+[00:33:58] You can anticipate that the players
+[00:34:00] will play that Nash equilibrium.
+[00:34:02] And this makes the penultimate stage
+[00:34:04] to be the really last stage.
+[00:34:06] But if this also has only one Nash equilibrium, then you can remove it as well, and in the end you find there's only one way to play this game, according to backward induction.
+[00:34:15] That would be the subgame perfect equilibrium, the only subgame perfect equilibrium of the game, which is to play the only Nash equilibrium in every stage.
+[00:34:24] Well, this is not very interesting though, because it looks like we don't have any strategic connection then.
+[00:34:29] because there is nothing we can do.
+[00:34:32] The game is very dull.
+[00:34:33] We only play the only Nash equilibrium we have.
+[00:34:36] But surprise, what happens if the last stage,
+[00:34:39] the t-th stage, has multiple Nash equilibria?
+[00:34:43] Well, this surprisingly enable more stage connection.
+[00:34:47] Even more so, you can play something
+[00:34:49] that is not a Nash equilibrium.
+[00:34:51] Well, of course, you play a non-Nash equilibrium,
+[00:34:54] not in the last stage, where according to the theorem,
+[00:34:56] you must play a Nash equilibrium,
+[00:34:58] But you can play a non Nash equilibrium in the previous stages.
+[00:35:02] So the basic idea is this.
+[00:35:04] You can build a subgame perfect equilibrium.
+[00:35:07] So a plan of actions where nobody wants to deviate because of Nash equilibrium.
+[00:35:11] And that results in Nash equilibrium being played in every possible subgame.
+[00:35:17] So in every possibility you play the most rational thing you can do.
+[00:35:20] But you play some strategies that do not belong to the Nash equilibrium of the stage game.
+[00:35:28] And the connection here is difficult to see, because I am surely convinced that some of
+[00:35:33] you think, oh, why can't, I mean, if I play something that is not Nash equilibrium, this
+[00:35:37] does not result in Nash equilibrium. Well, the thing is very subtle. If you have
+[00:35:41] a dynamic game like this, in the last stage, of course, you play Nash equilibrium.
+[00:35:44] So I don't say, I'm not saying you play something that does not belong to Nash
+[00:35:49] limit here but before that you can play something that does not belong to a Nash equilibrium or
+[00:35:55] this stage game and you say well but this would make the Nash equilibrium not to be sub game
+[00:36:02] perfect because I don't play a Nash equilibrium in every sub game wrong because this part
+[00:36:07] this part is not sub game the entire game is this is but not entire game remember the entire
+[00:36:14] the entire sorry not the first level the first level is the stage game but it's not a sub game
+[00:36:19] there are five sub-games here. Every sub-tree and the main tree. But cutting off the tail
+[00:36:26] on this tree and just taking the top is not a sub-tree. It's actually, I don't know, a top tree,
+[00:36:31] but not a sub-tree. Very well. So we can discover this again. The principle goes like this.
+[00:36:39] If I have multiple Nash equilibria, I can plan my strategy better. If I have multiple
+[00:36:46] Nash equilibria in the last stage, because in the last stage I can steer the game towards the good
+[00:36:53] Nash equilibrium or the bad Nash equilibrium. Surprisingly, here the game is thought to have
+[00:36:58] two different Nash equilibria. You see, double L is a better Nash equilibrium than double G.
+[00:37:02] So I can plan something like this. Well, I would like to get double L in the first,
+[00:37:08] in the last game, in the last stage game. So implicitly, I can think of a strategy that
+[00:37:14] goes like this. You want the better Nash equilibrium in the last stage. Well, you better collaborate
+[00:37:20] with me in the first stage. If you don't, you will get the bad Nash equilibrium in
+[00:37:26] the second stage. This is like more or less Santa Claus. Like you say, well, if
+[00:37:31] you behave, I bring you gifts. If you don't behave, I'll bring you coal or nothing.
+[00:37:35] So I will punish you. Okay. Very well. Let's see how this plays out. In this prisoner
+[00:37:42] revenge game. We have two Nash equilibria in the second stage. Let's say we have a friendly
+[00:37:47] Nash equilibrium, which is we stay lonely, we don't harm each other, or we have the
+[00:37:52] double G Nash equilibrium, which is the gang Nash equilibrium. We both join a gang,
+[00:37:56] we both punish each other. Also, the first stage only has one Nash equilibrium. But
+[00:38:02] there is double M, which is an outcome of the first game, that is not a Nash equilibrium
+[00:38:07] of the first stage? Well, if you play a static prisoner game, you don't get double m. Why?
+[00:38:15] Because m is dominated, so you never get to play m. You play f instead. However, the crazy thing
+[00:38:22] is that in this new version of the game where we make it dynamic, we can introduce a strategic
+[00:38:27] connection so that double m is actually the good thing to play. But this happens only if
+[00:38:34] the discount factor is high enough.
+[00:38:36] So every result must always underline this property.
+[00:38:41] So every time we say something for dynamic games,
+[00:38:44] especially multi-stage games,
+[00:38:45] we say if the discount factor is high enough,
+[00:38:48] something can happen.
+[00:38:49] And the thing that can happen here
+[00:38:50] is that we can enforce a strategy
+[00:38:54] that does not contain, does not result
+[00:38:57] in a local Nash equilibrium of the stage game
+[00:38:59] to be played within a subgame perfect equilibrium,
+[00:39:03] which is kind of strange.
+[00:39:04] but let's see that I'm right. We say this strategy MLGGG for play A and similarly we have same lower
+[00:39:11] case for play B. This is just saying, I mean let's interpret what's the meaning of this
+[00:39:17] entropy. We say we play M in the first round and then in the second round if the outcome of
+[00:39:26] The first round was double M, I play loner.
+[00:39:30] Otherwise, I play game.
+[00:39:31] You see, L is the move to make only if the outcome is double
+[00:39:35] M. For M, F, F, M, double F, you play G.
+[00:39:40] OK, this you can prove it's a subgame perfect equilibrium,
+[00:39:43] which is kind of strange because, well,
+[00:39:46] if you pair the results one by one,
+[00:39:48] you see in the second stage, you play double L or double G.
+[00:39:52] And they are both Nash equilibria, so good.
+[00:39:54] the theorem number two is respected.
+[00:39:56] But in the first round, you play double M,
+[00:39:59] which is kind of strange.
+[00:40:01] Well, we see this as a sub-game perfect equilibrium
+[00:40:03] if Delta is high enough.
+[00:40:06] Let's see the truth.
+[00:40:08] Well, clearly in the second stage,
+[00:40:10] we play a natural equilibrium.
+[00:40:12] So in the second stage, nobody wants to dominate.
+[00:40:15] Also, the second stage is a sub-game.
+[00:40:18] I mean, there are four possible sub-games
+[00:40:19] depending on the different ways
+[00:40:21] of playing the second stage.
+[00:40:22] but they are independent of the first stage.
+[00:40:25] The important thing is that no matter what,
+[00:40:27] in all the four possible subtrees that are also
+[00:40:29] subgames, you play a Nash equilibrium.
+[00:40:32] So we just need to check the main game.
+[00:40:36] If the whole game, in the whole game
+[00:40:38] we play a Nash equilibrium, then we
+[00:40:42] have obtained a subgame perfect equilibrium.
+[00:40:45] And when I say we need to check in the main game,
+[00:40:49] in the whole game, we play a Nash equilibrium,
+[00:40:51] I don't mean stage one, because the whole game
+[00:40:53] is made of stage one and stage two.
+[00:40:55] So the point is, we are playing this strategy S1 and S2.
+[00:40:58] We just need to see without the same strategy, actually,
+[00:41:00] but just different notation.
+[00:41:02] We need to see if S2 is the best response to S1
+[00:41:04] and vice versa, actually, for symmetry reasons,
+[00:41:06] it's the same thing.
+[00:41:07] Let's check if S1 is the best response to S2,
+[00:41:10] which means that in stage one,
+[00:41:13] playing M is the right thing to do,
+[00:41:16] given that the other player is playing S2.
+[00:41:19] Okay, so we just see if the best response, I mean, in stage one, we can choose M or F,
+[00:41:24] and S1 dictates we play M. That's it, because whatever is implied by strategy S1 does not
+[00:41:32] matter for the second stage. I mean, we are just looking at the first, at the whole
+[00:41:37] game, right? So if you play M in the first round, well, the other only deviation would
+[00:41:44] B to play F. So we need to see if M is a good thing to do,
+[00:41:48] or unilaterally deviating to play F is better.
+[00:41:51] In the second round, so for the other four values,
+[00:41:54] so this L, this G, this G, we don't want to deviate.
+[00:41:57] Because deviating from them would decrease our utility,
+[00:41:59] for sure.
+[00:42:00] But we might want to deviate in the first part.
+[00:42:02] So let's see if M is the right thing to choose,
+[00:42:05] or F could be better.
+[00:42:06] And so let's see if the utility of player 1,
+[00:42:08] when choosing M in the first round, against S2,
+[00:42:11] is bigger or smaller than the utility of play one
+[00:42:14] when choosing F against S2.
+[00:42:17] So what's U1 of M, S2?
+[00:42:19] Well, in the first round, you get four, you see?
+[00:42:23] And in the second round, you get zero.
+[00:42:26] See here, first round when playing M,
+[00:42:29] Bob is playing M, L, G, G, G.
+[00:42:31] So M and then M, Bob's play M,
+[00:42:34] so four in the first round.
+[00:42:36] In the second round, since the outcome is double M,
+[00:42:39] then Bob plays L, we also play L, so zero.
+[00:42:43] So four plus zero delta.
+[00:42:45] If we deviate to F, we indeed get five in the first round,
+[00:42:50] so better than four, but in the second round,
+[00:42:53] we don't get to play double L
+[00:42:55] because now also Bob changes to G.
+[00:42:59] So in the second round,
+[00:43:00] we anticipate that Bob will play G.
+[00:43:03] The best we can do is to play G as well,
+[00:43:06] because if Bob plays G,
+[00:43:07] I mean we can get either four or minus four or minus three, it's better to get minus three. So
+[00:43:12] we anticipate that in the second round we switch to g. Anyways we know that we betrayed Bob and
+[00:43:18] so we better play g in the second round because our strategy is m l g g g. So in the
+[00:43:24] second round we also play g. So this gives us five minus three delta. So m is really the
+[00:43:30] best response if four is bigger than five minus three delta. So you see why delta must be big
+[00:43:36] enough because if delta is equal zero it's not true that four is bigger than
+[00:43:39] five but if delta is bigger than one-third
+[00:43:43] then we have this inequality is true four
+[00:43:46] is better than this second move so really you don't want to deviate from
+[00:43:51] playing m okay this must be can also be equal
+[00:43:54] because m is the best response even if they are equal
+[00:43:57] but anyways you don't want to deviate as long as delta
+[00:44:01] is greater than or equal to one third.
+[00:44:04] Okay, so comment here.
+[00:44:07] These strange connections, strategic connection
+[00:44:10] that we made between the stages,
+[00:44:12] we can achieve them only if we have two Nash equilibria.
+[00:44:17] And the two Nash equilibria must be different somehow.
+[00:44:20] So we can call them a stick and a carrot.
+[00:44:24] We use a stick and carrot strategy,
+[00:44:26] which is the carrot is that's, I mean,
+[00:44:29] an inside joke about the way, I mean, now I don't want to get in trouble with mistreat on animals,
+[00:44:36] but the old saying is that to make a donkey run, you need stick and carrot,
+[00:44:41] meaning you need to alternate between punishment and prize.
+[00:44:45] So ideally, you can figure out that you have a stick and a carrot,
+[00:44:48] you might want to attach the carrot to the stick and put it in front of the donkey,
+[00:44:54] so the donkey runs because he wants to eat the carrot,
+[00:44:57] or use the stick to flog the poor animal. Don't do that, that's wrong, but this will also make
+[00:45:03] the donkey run. Well, here we have these two alternatives. We punish the other player or we
+[00:45:09] give him a reward. So, the subgame perfect equilibrium that we reach in these scenarios
+[00:45:16] is created, basically is crafted by our hands as follows. We say, well, we want to obtain
+[00:45:24] some action in the first stage, which might not be a Nash equilibrium.
+[00:45:30] Never mind. We want to play that anyways.
+[00:45:32] So we say, if the other player helps us in playing that strategy in the first round,
+[00:45:39] then we give a reward. So we give the carrot.
+[00:45:42] Otherwise, we threaten them, the opponents, to give them the stick.
+[00:45:48] Well, for this to work, you need two criteria.
+[00:45:51] First of all, you need a different carrot and stick situation because if they are very much alike, this doesn't work because you say, well, if you, this is like saying to my kids, if you behave, I'll bring you to see, I don't know, the PJ mask cartoon or whatever.
+[00:46:11] And if you don't behave, I will let you see the cartoons anyway. So what's the punishment here? There is no way for them to behave.
+[00:46:18] if they, of course, don't behave in their reward anyways.
+[00:46:21] So the characteristic must be considerably different.
+[00:46:24] One must give a higher reward, the other a lower reward.
+[00:46:28] Also, for this to have an impact,
+[00:46:31] it must be that delta must be high enough.
+[00:46:34] And now you see the reason,
+[00:46:35] because the desire to deviate from the Nash equilibrium,
+[00:46:40] like the desire to deviate from double M
+[00:46:42] and get five is in the present.
+[00:46:45] You see, in the present, you get five instead of four.
+[00:46:47] But you are deciding to stick to double m
+[00:46:51] because you want to avoid the punishment of minus 3.
+[00:46:54] But the punishment of minus 3 is in the future.
+[00:46:57] It's discounted.
+[00:46:58] So if the discount, so here you have a difference of plus 1
+[00:47:01] and here they have a difference of minus 3.
+[00:47:03] So you prefer not to deviate and to stick with double m
+[00:47:07] only if the punishment is really effective.
+[00:47:10] The punishment is effective if the discount factor
+[00:47:12] is bigger than 1 third, as we derived.
+[00:47:15] Because if the discount factor is less than 1 third,
+[00:47:18] I mean, you can think of discount factor tending to 0,
+[00:47:21] it means you don't care about the future.
+[00:47:22] And the punishment is in the future.
+[00:47:24] So if you don't see the punishment as likely
+[00:47:28] because you don't feel it because it's
+[00:47:29] too far in the future, you don't care.
+[00:47:32] This is why it's similar to Greta Thunberg considerations.
+[00:47:35] We pollute our world because we
+[00:47:37] won't care about the future.
+[00:47:38] We see it as a very far and something we won't experience.
+[00:47:43] OK.
+[00:47:43] So if delta is equal to zero,
+[00:47:47] you really don't care about the future.
+[00:47:49] And this somehow relates to the credibility of the threats.
+[00:47:52] Remember what we said about the credible threats
+[00:47:55] in dynamic games.
+[00:47:56] Well, threatening an opponent with a stick,
+[00:47:59] which is too low in value,
+[00:48:00] or the discount factor is too low,
+[00:48:03] means that you are making a non-credible threat.
+[00:48:07] So this means that you want a short-term gain
+[00:48:13] that is not worth to pursue because it's still not compensated by the losses you will have in
+[00:48:21] long term so this is like saying well let's make some moral example because this has actually
+[00:48:27] some implications some morality so you might think okay i have a wife or a partner a steady
+[00:48:34] partner but i see a very attractive individual male female depends on your tastes
+[00:48:41] Well, why don't you cheat? Because they, of course, cheating would be good in terms
+[00:48:47] of immediate reward, right? Yet the immediate reward is not worth the long term losses you're
+[00:48:54] going to experience because you'll probably break up with your partner afterwards. So
+[00:48:58] you probably don't want to do that. And this, that was, I mean, in surface terms,
+[00:49:02] I agree. This would seem to imply, but I don't endorse that. In mathematical terms,
+[00:49:08] if you don't face the consequences because you don't
+[00:49:12] get caught, it would be good for you
+[00:49:14] to cheat on your partner.
+[00:49:15] Well, of course, I'm including that you
+[00:49:16] have moral consequences on your own consciousness.
+[00:49:19] You will feel guilty and so on.
+[00:49:20] So don't cheat on your partner anyways.
+[00:49:23] But anyways, the example I showed about the prisoner gang
+[00:49:28] game, prisoner revenge game, is
+[00:49:31] complex enough to apply the theorems because it
+[00:49:33] has all the properties we want.
+[00:49:34] So of course, the theorem can be
+[00:49:36] applied in more complicated scenarios,
+[00:49:39] like a game with three-stage games
+[00:49:41] or a game with more equilibria.
+[00:49:44] But the principle is you need multiple equilibria
+[00:49:46] in the end to enact this characteristic strategy.
+[00:49:51] Well, this strategic connection can also
+[00:49:53] be improved in other ways.
+[00:49:55] Because why do we need to apply
+[00:49:57] double M in the first round?
+[00:49:59] Maybe in the first round, we want to apply another
+[00:50:02] strategy, so another choice of action strategy.
+[00:50:05] So let's see that the characteristic
+[00:50:08] enables other sub-game perfect equilibria,
+[00:50:11] not just the one that I showed,
+[00:50:13] but even a sub-game perfect equilibria
+[00:50:15] where we support a different initial play.
+[00:50:17] In this case, we can show to support
+[00:50:20] the initial play of FM.
+[00:50:22] FM is very good for Al
+[00:50:23] because Al gets a very good play of a five,
+[00:50:26] but Bob is not happy.
+[00:50:27] Bob gets minus one, if I remember correctly, let's see.
+[00:50:30] Yeah, Bob gets minus one with FM.
+[00:50:32] him. So still, we can have FM played in the first round, because once again, we say, Al
+[00:50:40] claims he wants to play FM. If Bob complies with that, Bob will be rewarded by double
+[00:50:47] L. If not, Bob will be punished with double G, with the second worst Nash equilibrium.
+[00:50:53] Okay, can we do that? First of all, a side remark. Every time I say Al is planning
+[00:50:59] in announcing this to play, like before Al
+[00:51:02] was announcing to play double M, and Bob was also
+[00:51:05] considering to comply.
+[00:51:06] Well, remember, there is no real communication
+[00:51:09] among the players.
+[00:51:10] It's all in their head.
+[00:51:11] But the thing is, they are very smart players.
+[00:51:13] They are paranoid.
+[00:51:14] So they can figure out, well, what if this happens?
+[00:51:16] That would be a good strategy.
+[00:51:17] So I don't want to deviate from that.
+[00:51:20] So once again, we consider that.
+[00:51:22] They consider mutually, nobody knows why,
+[00:51:25] they consider to play FM.
+[00:51:26] Well, FM, not only FM, but also a complicated strategy where Al is playing F, assuming Bob's
+[00:51:34] playing M, and then if the outcome is FM in the first round, then Al plays L, otherwise
+[00:51:39] Al plays G. And knowing that, anticipating that, Bob plays M in the first round, and
+[00:51:46] then L if and only if the outcome was FM in the first round, otherwise Bob plays
+[00:51:51] G too, because that's the best thing to do to answer to counteract Al's move
+[00:51:54] of G.
+[00:51:55] Okay, is this a Nash equilibrium? Well, it depends. Here is like saying Al is threatening
+[00:52:01] Bob to punish Bob with a bad Nash equilibrium if Bob does not agree of taking the blame in
+[00:52:09] the robbery in the first round. And Bob might disagree. So Bob might consider this threat to
+[00:52:14] be empty. So if the threat is empty, non-credible, then Bob won't comply with
+[00:52:20] to this Fm in the first round, because Bob
+[00:52:22] doesn't really like to take all the blame in the first round.
+[00:52:25] Well, the strategy goes like this.
+[00:52:28] If Bob deviates, Bob wants to get a better payoff
+[00:52:32] in the first round, of course, because if Bob deviates
+[00:52:36] from Fm, Bob can deviate to double F.
+[00:52:40] And deviating to double F means instead of minus 1,
+[00:52:42] Bob gets plus 1.
+[00:52:45] And this is an improvement for Bob.
+[00:52:47] But of course, Bob knows he will be punished
+[00:52:50] in the second round.
+[00:52:51] So Bob likes keeping fm if u2 of s1, m,
+[00:52:56] so m is the choice of Bob in the first round
+[00:52:58] and s1 is what I'll place.
+[00:53:00] So the utility of player two, which is Bob,
+[00:53:02] is minus one plus zero, that's why.
+[00:53:05] Because in the first round, Bob indeed gets minus one.
+[00:53:07] But in the second round,
+[00:53:09] he gets the double L equilibrium, so zero.
+[00:53:12] If Bob deviates, Bob gets one in the first round,
+[00:53:14] but he knows he will get minus three in the second.
+[00:53:16] So the theory is 1 minus 3 delta.
+[00:53:19] Well, you discover that this works, so this is better,
+[00:53:23] minus 1 is better, if delta is bigger,
+[00:53:26] is greater than or equal to 2 thirds.
+[00:53:29] So now you need a higher discount factor
+[00:53:31] because Bob must digest this tougher strategy for him.
+[00:53:37] But still, Bob approves it if delta is big enough.
+[00:53:42] But you need a bigger discount factor.
+[00:53:44] So the trade is credible as long as delta
+[00:53:47] is closer to 1 than before.
+[00:53:50] Because if the penalty, the punishment,
+[00:53:52] is too far in the future, Bob does not consider it credible.
+[00:53:57] OK, final discussion we need to make
+[00:54:00] is the deviation principle.
+[00:54:01] Because the question is, I claim,
+[00:54:04] well, the book claims, actually,
+[00:54:05] that the prisoner revenge game captures everything.
+[00:54:08] But I will share, because we said, well,
+[00:54:11] Well, you don't want to deviate from the Nash equilibrium.
+[00:54:14] So from the subgame perfect equilibrium,
+[00:54:16] this proves we play a Nash equilibrium
+[00:54:18] in every possible subgame.
+[00:54:20] Well, in reality, this is kind of cheesy
+[00:54:23] because in the second stage, we never
+[00:54:26] deviate because we are already
+[00:54:27] playing a Nash equilibrium.
+[00:54:28] In the first stage, we just check this.
+[00:54:31] So we say, OK, yeah, the only possible deviation
+[00:54:35] would be in stage one.
+[00:54:35] We showed it's not effective.
+[00:54:38] So we say this is a subgame perfect equilibrium.
+[00:54:40] But one might wonder, this is just
+[00:54:43] because you have two stages.
+[00:54:45] So in stage one, you don't deviate.
+[00:54:46] In stage two, you get the final result.
+[00:54:49] But maybe you have a game with five stages.
+[00:54:52] And so you really don't want to deviate at stage one.
+[00:54:56] You don't want to deviate at stage three.
+[00:54:58] I mean, the individual deviation can be compensated.
+[00:55:03] Like, you deviate at stage one,
+[00:55:04] but then you deviate at stage three again,
+[00:55:06] and you go back on track.
+[00:55:07] So you resume that in the last stage,
+[00:55:09] you play an action. Well, this is not the case because we have the one stage deviation
+[00:55:14] principle. The one stage deviation principle is this idea. Actually, it's not a principle
+[00:55:27] for game theory, it's actually a principle of constraint optimization. But we saw that
+[00:55:32] backward induction is actually a special case of dynamic program or constraint optimization.
+[00:55:37] So the idea is, if you have a strategy, well, it doesn't need to be a multiple
+[00:55:43] player strategy. A strategy. You say it's optimal if there is no way whatsoever to
+[00:55:50] improve it. So you change something in the, so every move you make, remember you make
+[00:55:56] a move for every information set. So if you take an information set and you change
+[00:56:01] just the move you do there, you have no ways to improve it. Okay? So you can
+[00:56:08] say a strategy is optimal if there is no way whatsoever to improve it, no matter how many
+[00:56:14] changes you make to it. And you instead say a strategy is one stage unimprovable, that's
+[00:56:21] kind of a mouthful, a strategy is one stage unimprovable if there is no way to improve
+[00:56:25] it by changing one single action. You see the difference. Here you make any changes,
+[00:56:31] any number of changes, here you just make one change. Okay, of course if it is optimal
+[00:56:37] it is also one stage unapproachable because that's a special case if there is no change
+[00:56:42] whatsoever you can make to improve it also any individual change doesn't improve it but
+[00:56:48] so if you say that your strategy is not optimal you make so if you say that UI for
+[00:56:57] a different strategy is better than UI for the strategy you had before this implies
+[00:57:04] that if you change to another strategy, the strategy is optimal. If instead you just
+[00:57:11] change one action that you make in one specific information set, this means the strategy
+[00:57:17] is one stage unequal. And clearly, as I said, if it's optimum, it must also be one stage
+[00:57:24] and equal, but we have a nice theorem that states the opposite is also true. So
+[00:57:31] So to have the optimal strategy, you
+[00:57:34] must just prove that it is one stage unimprovable.
+[00:57:38] So the previous idea that, yeah, the problem
+[00:57:43] with your example of the prisoner of revenge
+[00:57:45] is that you just have two stages.
+[00:57:47] So in the last stage, you play a Nash equilibrium.
+[00:57:50] There is no discussion.
+[00:57:51] The only place where you can deviate
+[00:57:53] is, therefore, the first stage.
+[00:57:54] And you might have problems with that,
+[00:57:56] because you can say, well, maybe I have five stages.
+[00:57:58] In the last one, I play a Nash equilibrium.
+[00:58:00] No discussion.
+[00:58:02] But I deviate in stage one, but I also deviate in stage three.
+[00:58:06] So I return back on track.
+[00:58:08] So I make a loop in my deviation,
+[00:58:11] which does not prove anything, because you are back on track
+[00:58:15] and you don't experience the difference between carrot
+[00:58:18] and stick.
+[00:58:19] Because after the two deviations,
+[00:58:22] you are back on the same path as before.
+[00:58:25] Well, theorem four shows this cannot be.
+[00:58:28] And why?
+[00:58:29] Well, the reason is very simple.
+[00:58:30] You can prove it by contradiction.
+[00:58:32] So that's a very, I mean, before getting to the proof,
+[00:58:34] let me clarify this is analogous to the optimality
+[00:58:38] Bellman principle that exploiting routing.
+[00:58:41] If you, when you discuss Dijkstra algorithm,
+[00:58:45] you say the Dijkstra algorithm works
+[00:58:46] because once you have found the optimal path,
+[00:58:50] also the, from A to B, if C is an intermediate node,
+[00:58:54] then the optimal path from C to B
+[00:58:56] is to follow the same path, right?
+[00:58:59] That's a principle that you use to construct the Dijkstra
+[00:59:02] algorithm.
+[00:59:03] Because you keep growing on smaller optimal path,
+[00:59:07] you think, OK, I found the optimal path from A to B.
+[00:59:12] So the optimal path from A to C, which is a further node,
+[00:59:15] beyond B, must be first I reach B optimal.
+[00:59:18] And then I go optimally from B to C. That's a principle,
+[00:59:21] right?
+[00:59:22] Well, this principle is true.
+[00:59:24] And we can apply this in our tricks.
+[00:59:27] Why?
+[00:59:28] The proof is by contradiction.
+[00:59:31] So we say, if you have a strategy,
+[00:59:34] we assume it is one step un-improvable,
+[00:59:37] so there is no way to make it better
+[00:59:39] by changing only one action.
+[00:59:42] But it's not optimal,
+[00:59:43] meaning you can deviate in two points and improve it.
+[00:59:48] Well, there is a problem here,
+[00:59:50] because if you have two deviations,
+[00:59:52] there must be the last one of them.
+[00:59:55] The last one of them must be an improvement, right?
+[00:59:58] If you have two or more deviations.
+[01:00:00] So let's just take the last deviation
+[01:00:03] and we consider the sub game that starts at that point.
+[01:00:08] So even if you have, instead of this tree
+[01:00:11] with just two layers, say, well,
+[01:00:13] this is just because you have two layers.
+[01:00:14] No, I say, if you have 50 layers,
+[01:00:17] so these are just the last two.
+[01:00:18] So you say I deviate here
+[01:00:20] and I also deviate prior to that somewhere else.
+[01:00:23] And this gives an improvement.
+[01:00:24] OK, let's see.
+[01:00:25] If I deviate here, and then consider just this subgame.
+[01:00:28] This would be a subgame of the bigger game.
+[01:00:31] And I get an improvement by deviating here.
+[01:00:36] Since the stage games are independent of each other,
+[01:00:39] I get this improvement even if I keep not
+[01:00:42] deviating prior to that.
+[01:00:43] That's a trick.
+[01:00:44] So this deviation does not give me
+[01:00:47] an improvement, because I said that the strategy is one
+[01:00:51] stage unimprovable.
+[01:00:53] So I cannot improve it with a single deviation.
+[01:00:56] But as a consequence, if I'm saying that the strategy is
+[01:01:00] one step unimprovable, it's also two step unimprovable.
+[01:01:04] Because if I improve it by deviating in two points,
+[01:01:08] I can show that the last point of that, of those,
+[01:01:11] cannot bring to an improvement.
+[01:01:13] And so it cannot bring any improvement with any number of deviations, okay?
+[01:01:20] So a strategy that cannot be improved once cannot be improved even if I do multiple deviations.
+[01:01:27] And that shows that what I told you here is really the general condition.
+[01:01:32] So in principle, I don't have any loss of generality in the discussion that I made with this simple example.
+[01:01:40] because this has all the elements you want to see.
+[01:01:43] You can improve, you can obtain a subgame perfect equilibrium
+[01:01:46] only in these cases.
+[01:01:47] So basically you have two possibilities.
+[01:01:51] I said the multi-stage game is made of games
+[01:01:53] where there is a unique Nash equilibrium.
+[01:01:56] So boring, you just have the only subgame
+[01:01:58] perfect equilibrium where you do play
+[01:02:01] the unique Nash equilibrium every time.
+[01:02:03] So that's the only way of getting a subgame perfect.
+[01:02:06] If you have multiple Nash equilibria,
+[01:02:08] that things become interesting.
+[01:02:10] But remember that in the last stage,
+[01:02:12] you must play one Nash equilibrium.
+[01:02:14] In the prior stages, things can become more strategic.
+[01:02:23] And so, okay, this was the theorem
+[01:02:25] and this concludes the lecture for today.

@@ -1,0 +1,359 @@
+[00:00:01] Welcome to this lecture of game theory.
+[00:00:04] I'm Leonardo Badia, the lecturer of the course.
+[00:00:08] This first video is actually a retake of the original video
+[00:00:12] because in the original video, I
+[00:00:16] took an example from Tadelis' book.
+[00:00:20] But unfortunately, that example is wrong.
+[00:00:23] There are some wrong computations
+[00:00:25] and also some wrong conclusions drawn from there.
+[00:00:28] But I wanted to make that point
+[00:00:30] because I think it's interesting.
+[00:00:33] And so I redid the computations in the correct way.
+[00:00:38] And I re-took the video.
+[00:00:40] Keep in mind that this first video
+[00:00:42] is just a side consideration.
+[00:00:46] Okay, so the important part of this lecture
+[00:00:48] is going to be the next video.
+[00:00:51] But in this initial part,
+[00:00:53] I want to explain what is the right way of discounting.
+[00:00:58] Because in the next videos,
+[00:00:59] we will always give for granted that the discount that we apply to the payoffs which is according
+[00:01:07] to what we discussed in the very first lecture that is the future is less important than the
+[00:01:12] present therefore you apply a discount factor delta so whatever happens in the future has
+[00:01:18] utility that is multiplied times delta this is a general principle which is true but how to
+[00:01:23] apply this principle.
+[00:01:25] There is only one correct way of doing it,
+[00:01:28] at least only one consistent way of doing it.
+[00:01:30] And this is what I want to prove here.
+[00:01:32] So this is really not just a theoretical consideration
+[00:01:37] to nitpick, to say what happens
+[00:01:39] if you use a different way of discounting?
+[00:01:41] Well, you find some contradictions, that's the point.
+[00:01:45] And these explain why we're gonna use the way we do it.
+[00:01:49] Okay, let's justify this with an example.
+[00:01:51] consider you are a player and you have a fixed resource budget which is one let's say it's
+[00:01:57] hundred percent of something and you want to allocate it over n subsequent time steps which
+[00:02:03] can be three for simplicity i mean already with three the example is pretty complicated so
+[00:02:08] let's take n equal to three okay so this can be an example like you are spending three
+[00:02:15] days in quarantine you're spending n days in quarantine and you have some food you have to
+[00:02:20] decide how much to eat on day one, how much to eat on day two, and so on. Of course,
+[00:02:25] you assume a discount factor. That's for granted, because you know that the future
+[00:02:31] is less important than the present. So whatever happens in the future is discounted. So the
+[00:02:37] standard way of doing it, and we justify this as the only, well, consistent way is
+[00:02:44] to say the utility that you get at day one, depending on how much resource you allocate
+[00:02:49] on day one, x1, is weighted one, but the utility at day two is weighted delta, and the utility
+[00:02:55] at day three is weighted delta square. But that is a given discount factor. So your
+[00:03:02] idea is to maximize this total value. That's a so-called present day value. So at day
+[00:03:10] one, you see day one as the present, and future payoffs you see are discounted. But
+[00:03:16] Day two is discounted only once
+[00:03:19] and day three discounted twice.
+[00:03:21] So you multiply delta times delta, so delta squared.
+[00:03:25] So you want to maximize V
+[00:03:27] under the condition that the total budget is one.
+[00:03:29] So X one plus X two plus X three equal one.
+[00:03:32] Well, this has nothing to do with Gantt theory.
+[00:03:34] This is just a standard
+[00:03:36] single personal optimization problem.
+[00:03:37] So you can easily solve it, right?
+[00:03:39] You don't need to invoke any Nash equilibrium,
+[00:03:41] no nothing, because this is a very standard procedure.
+[00:03:46] How?
+[00:03:47] Well, for example, consider these original examples.
+[00:03:51] This is where I take a different function from Tadelesis
+[00:03:53] because Tadelesis makes some wrong computations
+[00:03:56] and also use a very odd function here.
+[00:03:58] So let me use u of x equal to log one plus x.
+[00:04:04] Okay, that's a reasonable function as utility
+[00:04:07] because it's increasing.
+[00:04:10] The more food you eat, the better you feel, of course,
+[00:04:13] but it's kind of saturating because it's concave.
+[00:04:17] So there is a saturation sort of,
+[00:04:18] I mean, it increases sublinearly
+[00:04:20] because if you eat twice the food
+[00:04:24] or you get twice the resource,
+[00:04:25] you don't feel twice as good.
+[00:04:29] You just feel better, but not this much.
+[00:04:32] So how to solve the problem?
+[00:04:34] Well, you take the first derivative of,
+[00:04:37] well, you can explore the constraint.
+[00:04:38] So X one can be written as one minus X two minus X three.
+[00:04:42] and so you have just two variables.
+[00:04:45] You take the first order derivative,
+[00:04:46] of course you have two derivatives in x two and x three,
+[00:04:49] you set them to zero and you get this solution.
+[00:04:52] So you see this solution, I mean,
+[00:04:54] I skipped the computations, but you can trust me,
+[00:04:57] if you don't believe me, just take this log one plus x,
+[00:05:00] you put into this function,
+[00:05:03] you take the derivative in x two and x three,
+[00:05:05] in x one you don't need it
+[00:05:06] because x one has been replaced with n,
+[00:05:09] with one minus X two minus X three.
+[00:05:12] And so you get the solution.
+[00:05:14] It's a bit tricky to derive,
+[00:05:16] but you can reach this conclusion.
+[00:05:18] This also justifies our intuition
+[00:05:20] because if Delta is equal to one,
+[00:05:22] you actually do an equal split,
+[00:05:24] which is consistent with the concavity of the function.
+[00:05:27] So it's better to do an equal split
+[00:05:29] because the maximum is achieved
+[00:05:31] when you give the same portion every day.
+[00:05:37] But if delta is less than one, you see that really you start consuming a lot in the first day and
+[00:05:46] you save less for the future. And you don't need in this function, you don't even need a very
+[00:05:51] low discount factor. So even delta equal to 0.8 means you care really little about the
+[00:05:57] future. And a side note in this example I made, you must have a condition on delta,
+[00:06:03] So delta can't be too low. If delta is below this value, well, you simply you see that X1 is even
+[00:06:11] bigger than one. So ideally you have the maximum on the border that is X1 equal to one. So you
+[00:06:17] don't save anything because the discount about the future is so heavy that you don't care
+[00:06:24] about the future at all. You just consume everything you have. And this is, I mean,
+[00:06:27] This can also be paraphrased in what
+[00:06:30] our generation is doing to our kids for the environment,
+[00:06:34] for example.
+[00:06:35] We don't care about the future,
+[00:06:36] so we consume all the natural resources.
+[00:06:39] But besides that, the question is, is this choice
+[00:06:42] consistent?
+[00:06:43] Or it might happen that the player regrets it later on.
+[00:06:50] Because the player will also play at day two,
+[00:06:52] So we wonder if after getting the split on day one,
+[00:06:58] at day two, the player agrees on split the remaining,
+[00:07:01] the remaining will be one minus this x one.
+[00:07:04] So the total sum will be x two plus x three,
+[00:07:07] but the player might think,
+[00:07:09] well, actually I don't like the split.
+[00:07:12] I want a different split between x two and x three.
+[00:07:15] So let's see what happens.
+[00:07:17] If a player already spent x two, x one, sorry,
+[00:07:19] Well, the player needs to split 1 minus x1 over time period 2
+[00:07:25] and time period 3.
+[00:07:27] So now, the choice at day 2 is to maximize w.
+[00:07:32] And if we keep that procedure of discounting the future
+[00:07:35] times delta, that would be to maximize u of x2
+[00:07:42] plus delta u of x3, which corresponds to maximize this,
+[00:07:46] if you want.
+[00:07:47] And now, x1 is a parameter because x1 is already decided,
+[00:07:51] so you can't change it.
+[00:07:52] The only variable here is x2.
+[00:07:54] So you need to decide x2, right?
+[00:07:57] And if you do this computation, you get this expression.
+[00:08:01] And again, the computation is a bit tricky.
+[00:08:03] I don't want to derive it entirely, but if you trust me,
+[00:08:07] I mean, I made a lot of computations to derive that.
+[00:08:10] So you get this value and you see that
+[00:08:14] if you put delta equal to one,
+[00:08:15] well, and X one equal to one third,
+[00:08:18] you get equal split as you should expect.
+[00:08:21] But also if you put different values like 0.8 as before,
+[00:08:26] you still get that at day two,
+[00:08:29] you agree on the choice that you made
+[00:08:31] at day one of the split.
+[00:08:34] So think, well, I give X one this value
+[00:08:38] because I expect that tomorrow
+[00:08:40] I will split my remaining resources
+[00:08:43] as this x2 and this x3, and on day two, you agree.
+[00:08:48] So you are behaving consistently over different time steps,
+[00:08:52] which is a very good property.
+[00:08:55] And to show that, I mean, you can formally prove
+[00:08:58] this is actually the only way of achieving consistency.
+[00:09:02] This is why it's important to apply this discount,
+[00:09:04] this way of discounting.
+[00:09:06] But to show that, let me show you a counter example.
+[00:09:09] because for example, assume you use this different
+[00:09:14] discounting procedure.
+[00:09:15] This should be also sensible because I'm using a discount.
+[00:09:21] So here I'm considering that the future is less important
+[00:09:25] than the present, but I'm not applying
+[00:09:28] the exponential discounting of the code.
+[00:09:30] So you see, it's very subtle.
+[00:09:32] The only difference here is that the square term
+[00:09:35] is missing here, but you can claim
+[00:09:37] that you are discounting the filter.
+[00:09:39] So maybe this is also a good choice.
+[00:09:42] So let's repeat the procedure.
+[00:09:44] Now, if we do the computation here,
+[00:09:47] we quite naturally get,
+[00:09:48] well, we get this solution as before,
+[00:09:51] but we quite naturally get that X2 and X3 are equal.
+[00:09:55] And why so?
+[00:09:55] Because they are equally important.
+[00:09:57] So at day one, you say,
+[00:10:00] I want the same allocation for X2 and X3
+[00:10:03] because they're equally important.
+[00:10:05] And they have the same discount.
+[00:10:07] which means that if Delta is equal to one,
+[00:10:11] now of course you do equal splits
+[00:10:13] because now even the present is equal to the future.
+[00:10:15] So you do one third, one third, one third.
+[00:10:17] So this is kinda obvious.
+[00:10:19] But if Delta is 0.8,
+[00:10:22] you do a different allocation from before.
+[00:10:24] And now you see that X one is a little bit lower
+[00:10:28] because the future is now, I mean,
+[00:10:30] now you have a future instant, which is day three,
+[00:10:33] which is more important.
+[00:10:35] It was very little important because it was weighted 0.64.
+[00:10:41] Now it's weighted 0.8, so it's more important.
+[00:10:43] And this leads to this different allocation
+[00:10:45] which X2 and X3 are equal,
+[00:10:47] but also X1 is lower than before.
+[00:10:49] So you consume less resources now.
+[00:10:53] You save more for the future
+[00:10:54] because the future is likely more important.
+[00:10:56] Well, it's not more important per se,
+[00:10:58] it's just that you have delta in all terms.
+[00:11:01] in the future, okay?
+[00:11:03] Well, now we have a consistency problem,
+[00:11:06] which is at time two, when you reach time two,
+[00:11:09] you don't agree with the choice you make, why?
+[00:11:12] Because you don't want X two equal to X three,
+[00:11:15] because now at day two, the day two is your present
+[00:11:19] and the present is more important than the future.
+[00:11:23] So when you were at day one,
+[00:11:24] you assume that day two and day three
+[00:11:26] were equally important because they were in the future.
+[00:11:29] But when you reach day two,
+[00:11:30] you realize that now day two is your present
+[00:11:32] and day three is still in the future.
+[00:11:34] So you might want to use this function W
+[00:11:38] where the utility of time two is weighted one,
+[00:11:42] but the utility of day three
+[00:11:43] is still discounted by Delta.
+[00:11:46] So future payoffs are again all discounted
+[00:11:50] without exponential stacking,
+[00:11:52] but I mean, this is what happens.
+[00:11:55] And we know what this leads to.
+[00:11:58] We already saw this leads to this split, right?
+[00:12:02] In the same split as before, but now you have X one,
+[00:12:06] which is not the value as before is this value
+[00:12:09] that you spent, which is 0.5385,
+[00:12:14] which leads to this different split,
+[00:12:16] which is inconsistent from before.
+[00:12:18] So we already found an inconsistency
+[00:12:20] and you can say, well, player two,
+[00:12:23] so at day two, the player has a different way
+[00:12:27] splitting from what he initially thought which is something not very rational. Actually it is
+[00:12:33] rational because at every time instant you maximize your utility but it's kind of inconsistent
+[00:12:40] which is something we don't want and there is another way to model this then which is well
+[00:12:47] since I mean I said the player is crazy because it changes function which is not what
+[00:12:52] a rational player will do, or it's like the player has a split mind.
+[00:12:57] So one way of representing this could be, I mean, this always made me think of this
+[00:13:02] video, which is very viral, was very funny.
+[00:13:05] I mean, if you want, just give the watch after the lecture is a very funny video
+[00:13:09] of this actress that shot a video where she explains the pandemic to the pastor.
+[00:13:15] So she imagines to go back in time to January 2020 when the pandemic was not even a thing.
+[00:13:22] And she asks her past self what she plans to do for 2020.
+[00:13:27] And she has a lot of dreams and hopes and travels to make for 2020.
+[00:13:32] And future self laughs at this because she says, oh, okay, okay, of course you want to travel.
+[00:13:39] You want to see a lot of people.
+[00:13:41] You want to party hard and celebrate.
+[00:13:43] well let's see if you will do this in the future. So the idea is actually we
+[00:13:49] can consider an interaction between two different players. Two different players
+[00:13:54] that are actually the same player but one is the present-day player and the
+[00:13:59] other is the future self. So when acting is like we have a contradictory
+[00:14:04] behavior between what I'm doing now or what I expect my future self will
+[00:14:09] do and what my future self can actually do or wants actually to do. So this is a way where
+[00:14:17] game theory can help to better understand why that inconsistency is an even bigger problem
+[00:14:24] and of course the solution okay let's don't do that don't be inconsistent then that's the
+[00:14:30] solution but what game theory suggests here well if you remember we saw backward induction
+[00:14:36] And we know that player one can actually anticipate
+[00:14:41] what player two will do.
+[00:14:42] So if player one is really, really rational,
+[00:14:46] it's not just a method of saying,
+[00:14:47] well, player one wants to do this
+[00:14:49] and player two wants to do a different thing.
+[00:14:50] So too bad, we are inconsistent.
+[00:14:53] Well, it's even worse than that
+[00:14:55] because player one still thinks
+[00:14:58] that day two and day three are equally important
+[00:15:00] because player one follows this utility, right?
+[00:15:03] This present day utility.
+[00:15:05] So the choice of player one would be this.
+[00:15:08] It was split between day two and day three.
+[00:15:10] But we know that player two wants this.
+[00:15:13] And player one can anticipate this
+[00:15:16] through backward induction.
+[00:15:18] So it's even worse than that.
+[00:15:20] Because player one, knowing that player two
+[00:15:23] will do the split, whatever x one is,
+[00:15:26] I mean, we derive this is the split
+[00:15:27] that player two wants to make, whatever x one is.
+[00:15:31] So player one simply tells, well,
+[00:15:32] So if I tell you X1, what would be your choice?
+[00:15:35] Well, player two says, my choice would be this.
+[00:15:38] And then player one can anticipate that
+[00:15:40] and maximize this.
+[00:15:42] So player one will maximize the utility of X1
+[00:15:46] plus the discounted utility of these two values.
+[00:15:49] And this is just a function of X1
+[00:15:50] before asked in the backward induction.
+[00:15:53] So player one can make a single-player optimization
+[00:15:58] anticipating what player two will play,
+[00:16:00] thanks to backward induction.
+[00:16:00] And the funny result is that player one will decide for x1 equal to one.
+[00:16:07] So player one will say, you know what, since you are not splitting the resources in the proper way,
+[00:16:14] I will do an even better thing for my present self, which is not to leave you any resources.
+[00:16:20] I will consume all by myself now because I don't trust the way you are going to split the resources later.
+[00:16:28] So this is kind of, well, rational, let's say behavior
+[00:16:33] that you do when you anticipate like you anticipate,
+[00:16:38] you know you have to study in one week from now,
+[00:16:41] you have to study hard from an exam.
+[00:16:44] And you know that there is, I don't know,
+[00:16:50] county fair in your town and this will be very well,
+[00:16:53] not during pandemic, of course, but there is some event
+[00:16:56] or you have, I don't know, let's say this would be a good example, there's going to
+[00:17:02] be a premiere of a Netflix series, okay, so you know that this will be something that
+[00:17:09] distracts you from studying, so you know what, at day one, you cancel your Netflix
+[00:17:16] subscription, maybe you're gonna regret this later, but for now, you say well let's
+[00:17:21] cancel my Netflix because this way I won't be tempted later of watching Netflix instead
+[00:17:27] of studying. So you avoid giving you the opportunity to misbehave in the future. This is something
+[00:17:33] that sometimes you do right. It shows you're not fully rational or better, you're not
+[00:17:39] fully consistent because when you go in the future, you start changing your priorities
+[00:17:45] because when you are at day one, I mean this is a very psychological phenomenon, can
+[00:17:50] and explain many things.
+[00:17:51] And this is also the reason why human beings
+[00:17:54] tend to procrastinate,
+[00:17:55] because they don't have a good perception of the future.
+[00:17:58] Okay, so in this specific case,
+[00:18:01] what player one does is, okay,
+[00:18:03] since player two will misuse the resources,
+[00:18:07] you know what?
+[00:18:07] I consume all the resources.
+[00:18:09] Now, this is even better for me,
+[00:18:11] even though it's not the best choice
+[00:18:13] if player two would behave,
+[00:18:14] but we know that we can't trust player two
+[00:18:18] in this kind of setup, in this kind of dynamic setup,
+[00:18:20] because player two has no,
+[00:18:22] I mean, we no longer have any leverage to player two
+[00:18:25] once we give them the round.
+[00:18:27] If we give our future self the opportunity to move,
+[00:18:30] we cannot go back in time or forward in time
+[00:18:32] and change what he did or she did.
+[00:18:35] The wrong thing done by our future self are unchangeable.
+[00:18:39] So let's best to avoid any mistake for our future self.
+[00:18:45] That could be a bit hard, but what happens?
+[00:18:48] So the message here is actually,
+[00:18:51] besides the psychological considerations are very funny.
+[00:18:54] Well, the reason is that in the next videos,
+[00:18:56] I mean, not only this lecture,
+[00:18:58] but from now on in the entire course,
+[00:19:00] we will always consider the exponential discounting.
+[00:19:02] And there is a very good reason for that.
+[00:19:04] So you see why, I mean,
+[00:19:06] that's the same reason why we do expected utilities.
+[00:19:09] We do expected utilities
+[00:19:10] because von Neumann and Morgenstern showed
+[00:19:13] that this is the only way of achieving consistent results and for the very same reason we will do
+[00:19:20] exponential discounting because we just showed that this is the only coherent way of applying
+[00:19:28] the principle that the future is less important than the present. Of course human beings can fail
+[00:19:34] at applying that they can be bad because they're not fully rational but when we program
+[00:19:39] an algorithm or a protocol to keep into account discounting we absolutely must utilize the
+[00:19:48] exponential discounting because that's the only way of achieving consistent results. At the same
+[00:19:53] time in the next analysis we will do in the course we will always consider when I say well
+[00:19:58] there is a discount at play here we need to consider discount it always means also in exam
+[00:20:03] of course it always means you apply the exponential discount so if you have multiple
+[00:20:07] time steps in the future, every future step is discounted with delta times delta times delta
+[00:20:15] as the number of steps to reach there. Okay, very good. So this concludes the first video
+[00:20:21] and this leads actually to the important topic of this lecture which is multi-stage games.
+[00:20:27] But let me take a pause here and the next videos are ready for this topic.

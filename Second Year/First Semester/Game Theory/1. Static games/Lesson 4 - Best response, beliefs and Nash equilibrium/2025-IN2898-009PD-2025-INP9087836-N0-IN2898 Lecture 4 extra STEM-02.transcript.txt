@@ -1,0 +1,185 @@
+[00:00:01] Okay, now we have a last short video which is used as an example. And actually this example was
+[00:00:08] cool when I used to teach this in the classroom and maybe I will do it but not really because it
+[00:00:15] involves people interacting and now with COVID-19 spread around people cannot interact directly
+[00:00:22] even in the classroom. So let's try to play it virtually and see how it goes. So this is a fun
+[00:00:26] game that you can play. And I modified a game existing data with an original twist. So it's
+[00:00:33] my idea. You won't find this anywhere. You won't find it in Delis' book. You won't find
+[00:00:38] it online. But it goes like this. In Italy, you know the Italian grading system goes
+[00:00:44] from 18 to 30. And actually, you can get honors if you are super cool. So there
+[00:00:49] is a crazy professor, maybe me, that decides that you are paired with a classmate in
+[00:00:54] project. And that's true, but that's not the rule of the game for the real exam of game theory. So
+[00:01:00] don't get me wrong, I have uploaded another video where I explain the real rules of the grading in
+[00:01:05] this exam. These are not the rules. This is just an example I'm making up, okay? Okay, in
+[00:01:10] this example there is this crazy professor in another class, maybe not ICT for instance,
+[00:01:14] I'll give you another problem. And this professor of game theory, well it's not even
+[00:01:18] be enough, don't worry. This professor says, in my class you are paired with another classmate,
+[00:01:26] you don't know him or her, so you cannot communicate, and this is because we want the
+[00:01:31] game to be static, right? So you don't communicate beforehand. If you communicate beforehand you
+[00:01:35] have multiple interactions, so it's no longer a static game. So the only rules you need to
+[00:01:42] know is that you are asked to decide your own mark.
+[00:01:46] Wonderful.
+[00:01:47] So you can go ahead and actually,
+[00:01:49] when I did this in practice, I did students
+[00:01:52] to write them on a post-it to write their number.
+[00:01:55] So you choose a number between 18 and 13,
+[00:01:58] and so does your classmate.
+[00:02:00] The point is that this is not your final score.
+[00:02:03] This is only your proposal.
+[00:02:05] But you know in Italy, grading is like bargaining.
+[00:02:08] So you propose a grade and then the professor checks the number. The professor is not a player actually, so it's automatic.
+[00:02:16] The numbers are checked. So if they match, if the two numbers are the same, this is the real mark to get.
+[00:02:25] If you both write 25, the professor takes your digital record and inserts 25 as your grade.
+[00:02:34] If you both write 30, then the professor grades you 30.
+[00:02:39] If you both write 18, the professor grades you 18.
+[00:02:42] However, if they don't match, the professor says,
+[00:02:47] OK, I see one of you is more generous,
+[00:02:50] is more arrogant, actually, is more bold,
+[00:02:53] and the other one is instead more humble.
+[00:02:56] I'm going to reward the humbler of you two.
+[00:02:59] So let's L be the lower number of the two.
+[00:03:02] So whoever wrote the lower number
+[00:03:05] was more modest compared to his classmate or her classmate.
+[00:03:10] So who proposed L gets L plus a reward, a reward R.
+[00:03:16] The other one gets L minus R. So it
+[00:03:21] doesn't matter what you wrote.
+[00:03:22] If you wrote something else, so I wrote 23,
+[00:03:26] and another student wrote 25.
+[00:03:27] r. So the one who wrote 23 actually gets 23 plus r. The other one who wrote 25, it
+[00:03:35] doesn't matter who's 25, he gets 23 minus r. Okay, that's the rule. And you can play
+[00:03:43] the game with r equal 2. So try to figure out what should you play and then I'll tell
+[00:03:51] you what is I'm trying to figure out what your opponent can have played. Okay so after
+[00:03:59] in the classroom usually I elect two students compare the numbers and many students write
+[00:04:05] 30 because they hope to write both 30 and they both get 30. Okay that is wishful thinking
+[00:04:13] and if they happen to get both 30 they're happy well not so happy they have regrets
+[00:04:20] Why? Because whoever wrote 30 thinks, oh, then I should have written what? You think?
+[00:04:29] 29. If I wrote 30 and you wrote 30, I'm immediately regretting it. I think, oh, I should have
+[00:04:38] written 29. Why? Because by writing 29, I actually get 29 plus 2, which means I
+[00:04:45] get 30 honors. You instead get 27. Well, I don't care what you get. I'm selfish, right?
+[00:04:51] So I don't care, but I would have gotten better. So double 30 is not a national equilibrium.
+[00:05:00] Okay, now, whatever you thought of writing, compare with my choice. Let's say you are
+[00:05:05] playing against me. So your number you have in mind, that's your proposal, but my
+[00:05:11] proposal is 18 now.
+[00:05:14] Do you have regrets?
+[00:05:16] Think carefully.
+[00:05:17] Maybe you thought 18.
+[00:05:21] Maybe you thought another number.
+[00:05:23] Actually, whatever you thought of, I mean,
+[00:05:25] if you didn't write 18, you write any number,
+[00:05:29] now you are rejected from the exam
+[00:05:31] because you get 18 minus 2.
+[00:05:35] So it's a non-pass.
+[00:05:38] So you have regrets, of course,
+[00:05:40] because you got rejected, I guess. If you wrote 18, you don't regret, right? If you
+[00:05:48] check with double 18, these are Nash equilibrium. So double 18 is the only Nash equilibrium,
+[00:05:55] actually, you can prove it. And now when we play the game in the classroom, sometimes
+[00:05:59] I make it play again, which is kind of cheating, because in reality, as I said,
+[00:06:03] you shouldn't play the game once again. So I changed the rule. So because if you
+[00:06:07] play the game twice then you start learning and training yourself and so
+[00:06:11] you have beliefs so it's not no longer a static game. But if you play the game
+[00:06:15] entirely from scratch but now you play with R equal to 10 what happens is
+[00:06:20] that it's very clear that players should play 18 because 18 is the only
+[00:06:27] Nash equilibrium so the prediction is 18. This actually gives shed some light on
+[00:06:32] on how rational you are.
+[00:06:34] Because I intentionally designed this setup according,
+[00:06:38] I mean, I asked even some psychologists
+[00:06:40] to have a clever setup.
+[00:06:41] But the solution of the game is written here.
+[00:06:43] For any r greater than 1, so 2 or 10 doesn't matter,
+[00:06:47] there is only one Nash equilibrium.
+[00:06:49] The only Nash equilibrium is to play 18 for both students.
+[00:06:52] And actually, playing 18 for both students
+[00:06:54] is not a very satisfactory choice
+[00:06:56] in terms of global efficiency.
+[00:06:58] Because you end up in double 18 when
+[00:07:00] and you could have done double 30.
+[00:07:03] Double 30 would lead you to double 30,
+[00:07:06] and it's clearly better that both students get 30
+[00:07:09] than both students get 18, right?
+[00:07:11] Still, double 30 is not a national equilibrium.
+[00:07:14] Double 18 is, so it's a situation
+[00:07:15] like the prisoner's dilemma.
+[00:07:17] And actually, I chose the setup carefully,
+[00:07:20] and the setup was very descriptive of two events
+[00:07:23] that you had in your life.
+[00:07:24] First of all, the professors are jerks.
+[00:07:27] Professors, sometimes they design the mechanism
+[00:07:29] of the exam to punish students because here a professor designed the exam so that
+[00:07:36] smart students, so dumb students, get punished of course because they don't get a good mark.
+[00:07:42] But smart students, I mean, get the Nashib-Librum but they only can reach up to 18. So that's
+[00:07:48] not really very rewarding. On the other hand, there is another element that is probably
+[00:07:52] coherent with your experience and this is why probably some of you thought of that the right
+[00:07:58] move of this play being 30. Because if you describe the setup as two students, two classmates,
+[00:08:05] two poor students coming from a poor background, coming to Italy to study against the evil
+[00:08:11] professor, it looks like the two students are supposed to collude, to collaborate
+[00:08:17] to beat the evil professor. You see this is not a game theoretic setup because in
+[00:08:22] game theory players are selfish. They don't care about each other. They don't care
+[00:08:27] they are they against the professor. They don't respect each other. I mean, if you play 30 and
+[00:08:33] the other guy plays 30 you are lucky because the other guy should have played 29 or maybe 28 even
+[00:08:41] because then 30 29 is not a national equilibrium either because now both players want to deviate
+[00:08:47] and they want to go down and down and you see that the only point where they don't have
+[00:08:57] the game you can play with some of your friends or try it yourself if you play with r equal to two
+[00:09:03] the punishment for uh i mean trying the idea is this if you try cheating the other player you
+[00:09:11] get a reward a reward r so r equal two is generally not enough to betray another student
+[00:09:19] so for some reason in your brain there is some hardwired idea that you should not betray
+[00:09:24] another student if are equal to so the reward you get
+[00:09:28] for betrayal is not very good you just get two points more
+[00:09:31] in your test but what if by betraying your student your fellow student
+[00:09:36] you get 10 more points in your mark this will basically change
+[00:09:41] an 18 which is a d to a 28 which is an a slash b
+[00:09:48] so you probably do it right so in reality
+[00:09:52] This is just to test, I mean, these kinds of problems are also used in psychology to
+[00:09:56] evaluate how good natured are people, and it shows that with the proper incentive you
+[00:10:03] always betray your other players.
+[00:10:06] That's actually a tricky question, in that we don't want to deal with these ethical
+[00:10:09] questions.
+[00:10:10] It's just for us, the players are not students, they're not even human beings.
+[00:10:14] So they don't care about betraying each other, they just do what they are programmed
+[00:10:19] to do.
+[00:10:20] And what they are programmed to do
+[00:10:21] is to optimize some problems.
+[00:10:23] So you shouldn't really feel ashamed for betraying
+[00:10:27] another cellular phone.
+[00:10:29] I mean, you have a phone designed
+[00:10:30] for optimizing transmission, you
+[00:10:32] want your transmission to be efficient,
+[00:10:34] and you don't care about the other cellular phones
+[00:10:35] or other brands or other users.
+[00:10:38] On the other hand, this also shows
+[00:10:41] that the Nash equilibrium constant is very difficult
+[00:10:43] to capture.
+[00:10:44] I mean, it's very mathematical,
+[00:10:45] so it shouldn't be so difficult.
+[00:10:46] But we often tend to think of some superstructure.
+[00:10:51] And so this is why, I mean, Nash invented it.
+[00:10:53] Nash was a diagnosed schizophrenic.
+[00:10:55] So Nash could really detach from reality.
+[00:10:58] And we should do the same, actually.
+[00:11:00] We should detach from any ethical implication.
+[00:11:03] And it can help that we deal with computer programs
+[00:11:06] or cellular phones, not human beings.
+[00:11:08] But in the end, our utility is what we want to maximize.
+[00:11:12] And to maximize your utility, you often
+[00:11:14] and end up in allocations or in outcomes
+[00:11:18] that are Nash equilibria, but not
+[00:11:21] of a very efficient kind in terms of quality efficiency.
+[00:11:25] Nothing wrong with that.
+[00:11:26] Actually, the task of the engineer can be twofold.
+[00:11:28] First of all, quantify the efficiency,
+[00:11:30] and that's why I gave this tricky definition
+[00:11:32] of price of anarchy, and sometimes to find a way
+[00:11:35] to improve it in a later stage.
+[00:11:37] So that's a very challenging scenario and a very good way
+[00:11:40] of applying engineering know-how.
+[00:11:43] So this is why I think, and again let me insist again,
+[00:11:46] that this course could be a very useful subject
+[00:11:49] for engineers, even though it is, I mean,
+[00:11:50] sometimes it deals with prisoners in jail
+[00:11:54] or boyfriend and girlfriend watching movies.
+[00:11:56] So what has this to do with, I mean,
+[00:11:58] engineers don't have a girlfriend or boyfriend,
+[00:12:00] engineers are forever alone.
+[00:12:01] So what has this to do with engineering?
+[00:12:05] Actually, very much, because by designing the solution
+[00:12:07] to this kind of problems, you can probably solve
+[00:12:10] the same the very same problem for your engineering setup, be it security, be it like
+[00:12:16] interaction of a network or any other kind of information technology. And this concludes the lecture.

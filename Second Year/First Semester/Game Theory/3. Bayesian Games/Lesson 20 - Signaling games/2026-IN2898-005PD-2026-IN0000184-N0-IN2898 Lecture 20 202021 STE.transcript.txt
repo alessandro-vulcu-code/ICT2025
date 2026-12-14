@@ -1,0 +1,570 @@
+[00:00:01] Welcome back to this lecture on game theory.
+[00:00:03] My name is Leonardo Badia.
+[00:00:05] In this second video,
+[00:00:06] we discuss the formal definition
+[00:00:08] of perfect Bayesian equilibrium,
+[00:00:10] which is to some extent,
+[00:00:12] similar to sub game perfect equilibrium.
+[00:00:14] In that sub game perfect equilibrium
+[00:00:16] was specifically defined for dynamic games
+[00:00:19] as a refinement of Nash equilibrium.
+[00:00:21] So first of all, we have a Nash equilibrium
+[00:00:24] and if it further satisfies certain properties,
+[00:00:27] we call it sub game perfect,
+[00:00:29] which is a better Nash equilibrium,
+[00:00:31] a more rational Nash equilibrium.
+[00:00:34] Is that not only it is rational on the equilibrium path,
+[00:00:38] but also off the equilibrium path.
+[00:00:40] Well, we would like to do the same for Bayesian games.
+[00:00:43] So we want to see what happens
+[00:00:45] if we have something that is smart and rational,
+[00:00:49] not only on the Nash equilibrium,
+[00:00:52] but also off the Nash equilibrium.
+[00:00:54] Only the concept of equilibrium in the Bayesian context
+[00:00:57] is a bit more tricky.
+[00:00:58] And for example, if we play double O F,
+[00:01:02] remember in this kind of tree,
+[00:01:05] then we have this set that is never reached
+[00:01:08] because we always play O no matter what the type.
+[00:01:12] So play one always plays O no matter what his type.
+[00:01:15] So the idea is that this information set
+[00:01:19] must be off the equilibrium path.
+[00:01:22] And we want to distinguish what happens on
+[00:01:24] and off the equilibrium path.
+[00:01:25] and we want to be rational in both situations.
+[00:01:28] So a plain Nash equilibrium would be rational
+[00:01:31] only on the equilibrium path.
+[00:01:34] But we would like to see if there are special
+[00:01:36] Nash equilibria that are also fully rational
+[00:01:40] of the equilibrium path.
+[00:01:42] If this is the case,
+[00:01:43] we call them perfect Bayesian equilibria.
+[00:01:46] And the problem is that we don't have
+[00:01:49] some clean cut concept as the sub game.
+[00:01:52] So to avoid this problem, in Bayesian context,
+[00:01:57] we define a system of belief,
+[00:02:00] which is usually noted by mu,
+[00:02:02] and it is a probability distribution
+[00:02:04] over the decision nodes for every information set.
+[00:02:08] And simply put, mu represents the probability
+[00:02:11] that given that we know we fall
+[00:02:14] within a given information set,
+[00:02:17] we have every specific node with probability mu.
+[00:02:20] so assume we have a node x1 that belongs to an information set with x2 and x3, so x1, x2 and x3
+[00:02:31] all belong to the same information set, let's call it h of x1, then mu of x1 is the probability
+[00:02:39] that given that we are in that information set and we don't know when we are in a given
+[00:02:44] information set, we don't know if we are specifically in x1, x2, x3. We can be in
+[00:02:50] any of them but mu of x1 is a probability that we specifically are in
+[00:02:56] x1 and so mu of x2 and mu of x3. So is the specific probability that we fall
+[00:03:03] in a single specific decision node given that we belong to the
+[00:03:09] information set of that node.
+[00:03:12] So of course, if we have a singleton information set,
+[00:03:15] so there is only one node,
+[00:03:17] the system of belief is one of that node
+[00:03:19] because the probability of being there is 100%.
+[00:03:23] If we are in that information set,
+[00:03:25] we also know what specific node we are.
+[00:03:28] And this is why if we have perfect information,
+[00:03:32] the things are simpler because we just know exactly
+[00:03:36] and precisely what node we are in.
+[00:03:38] but if we have multiple nodes belonging
+[00:03:42] to the same information set,
+[00:03:43] we wonder what specific node we are at
+[00:03:46] if we fall within that information set.
+[00:03:50] Well, the constraint that the system of belief
+[00:03:53] must satisfy is Bayes' rule
+[00:03:56] and this is why they're called Bayesian gates.
+[00:03:59] So in other words,
+[00:04:01] given that we are in a given information set,
+[00:04:04] the probability that we belong to that specific node
+[00:04:09] must follow, let's say, the definition
+[00:04:10] of conditional probability.
+[00:04:13] It can be taken as a definition or as a rule
+[00:04:16] or however you want to call it is Bayes property.
+[00:04:20] And it is that the probability
+[00:04:22] that you fall in a specific node,
+[00:04:25] given that you are in an informational set
+[00:04:27] that comprises that node,
+[00:04:29] is the probability of that specific node
+[00:04:31] divided by the probability of that information set.
+[00:04:34] this is the conditional probability definition.
+[00:04:37] Well, in our specific case,
+[00:04:40] if we have the entry game in version two,
+[00:04:44] like we saw before,
+[00:04:45] like we have an entry game where the entrant
+[00:04:48] can have multiple types,
+[00:04:50] the entrant knows its type.
+[00:04:53] So for player one, the system of belief is easy.
+[00:04:58] All the nodes of player one are singletons,
+[00:05:01] or have information sets that are singletons.
+[00:05:03] So player one knows precisely at what point of the tree he's at.
+[00:05:10] But player two does not know, because player two has different nodes in the same information set.
+[00:05:17] Because player two cannot distinguish between different types of player one.
+[00:05:22] So player two can gain some belief of being in a given node once player two knows that the game is entering a given information set.
+[00:05:36] So let's see what is the requirements that we claim for a perfect Bayesian equilibrium, which is also called sequential rationality.
+[00:05:45] We would like to have more or less the same thing as we had for subgame perfect equilibrium,
+[00:05:50] that is in every situation we behave rationally. Well, the rules for a Bayesian game are this.
+[00:05:57] First of all, we need to establish a system of beliefs. If we don't, we cannot claim this
+[00:06:03] is a perfect Bayesian equilibrium. So this is very important. It means that while in a
+[00:06:08] plain Nash equilibrium or even in a subgame perfect equilibrium, we just need to tell
+[00:06:13] the strategy and the strategy already is not very simple because it can be complicated
+[00:06:19] and sometimes students tend to forget some part of the strategy. So maybe in the exam
+[00:06:24] I'll say well this is an incomplete answer so I'm taking off some points because you
+[00:06:31] didn't give the full answer. You just gave the strategy on the equilibrium path
+[00:06:35] but you need to tell me what happens off the equilibrium path. Well if you are
+[00:06:39] claiming this is a perfect Bayesian equilibrium is not even enough to just say the strategies.
+[00:06:45] You also need to say what is the system of beliefs of each player,
+[00:06:49] otherwise the answer is incomplete and you are not really defining a perfect Bayesian equilibrium.
+[00:06:56] Then the second requirement is that on the equilibrium path the players must follow
+[00:07:02] basis rule. So every belief must be conditioned to basis rule. So the probability of being at a
+[00:07:12] given specific node must follow basis rule apply to the information set that node belongs to.
+[00:07:20] Off the equilibrium path they can be somehow arbitrary. So you can define some arbitrary
+[00:07:27] beliefs, but arbitrary doesn't mean any number because the beliefs is a
+[00:07:32] distribution, a probability distribution, so it must be a probability. I cannot say my
+[00:07:36] belief is five or negative three because it must be between zero and one
+[00:07:41] and also if I have two opposite beliefs, well the probabilities must be
+[00:07:47] complementary to one of one another. So if you have two nodes in
+[00:07:53] the same information set,
+[00:07:55] their probabilities must be mu and one minus mu.
+[00:08:01] So if two nodes are X one and X two,
+[00:08:04] the probabilities are mu of X one
+[00:08:05] and mu of X two, that is one minus mu of X one.
+[00:08:09] Finally, given the beliefs,
+[00:08:12] the players must be sequentially rational,
+[00:08:15] which is given the beliefs,
+[00:08:18] they must play a best response, okay?
+[00:08:21] So the catch here is that there might be situations that are off the equilibrium path
+[00:08:29] if these are reached with probability zero. Still you must define a belief for the nodes
+[00:08:37] even those who are reached with probability zero and therefore are off the equilibrium path.
+[00:08:42] Just to put things in context the equilibrium path in this situation like let's say we play
+[00:08:49] double O F.
+[00:08:51] So if we play double O for player one,
+[00:08:54] the equilibrium path goes like this.
+[00:08:56] Neither chooses P and then one chooses O,
+[00:08:58] or neither chooses one minus P,
+[00:09:00] so the type of weak player one,
+[00:09:03] and player one also goes out.
+[00:09:05] If player one enters, this node is reached,
+[00:09:08] but player one never enters.
+[00:09:10] Nevertheless, we always need to establish a belief
+[00:09:13] that player two is at this node or at this node.
+[00:09:18] So we define a belief mu of X one,
+[00:09:20] that is the probability of being at node X one
+[00:09:22] and mu of X two is the probability of being at node X two.
+[00:09:26] Well, note these are conditional probabilities.
+[00:09:28] The beliefs are conditioned
+[00:09:30] to the fact that we are at node X two,
+[00:09:32] because if we play double O,
+[00:09:34] you can say, well, easy.
+[00:09:36] The probability of being here is zero,
+[00:09:37] the probability of being here is zero
+[00:09:38] because the probability of entering
+[00:09:39] this entire information set is zero.
+[00:09:41] Wrong.
+[00:09:42] This is not the absolute probability
+[00:09:44] of being at this node, which is zero, true.
+[00:09:46] but is the conditional probability
+[00:09:49] that given that we are entering the information set,
+[00:09:54] that is this blob between these two nodes,
+[00:09:57] what is the probability that we are specifically here
+[00:09:59] versus the probability that we are here?
+[00:10:01] This probability can never be zero
+[00:10:03] because they must sum to one, you must be somewhere.
+[00:10:06] So if you play, for example, E O,
+[00:10:11] so if you are competitive, you enter,
+[00:10:14] if you are weak, you stay out,
+[00:10:15] then the probability of being here is one,
+[00:10:18] given that you are in this set,
+[00:10:20] because you never enter this node,
+[00:10:21] you always enter this node.
+[00:10:23] So the probability that you are at node X one,
+[00:10:25] given that you are inside here is 100%.
+[00:10:29] If you play O E, then new of X two is 100%.
+[00:10:36] And we wonder what happens if we play double E,
+[00:10:39] we will discuss this.
+[00:10:41] But if we play double O,
+[00:10:43] then we cannot apply Bayes' rule.
+[00:10:47] We can just say, we don't know,
+[00:10:50] these two knows are off the equilibrium path.
+[00:10:52] So the beliefs can be anything,
+[00:10:54] but the belief mu of X one must be equal
+[00:10:57] to one minus mu of X two and vice versa.
+[00:11:00] So to sum up, the strategy pair that we define
+[00:11:05] must be sustained by a system of beliefs.
+[00:11:08] And in this specific case,
+[00:11:10] the system of belief of player one is kind of trivial
+[00:11:12] because player one knows that he's here
+[00:11:15] with probably 100% if he's in this information set
+[00:11:19] and also here, the certainty is total for player one.
+[00:11:24] But player two is that it's uncertain,
+[00:11:25] might be uncertain depending on what player one does.
+[00:11:28] And if player one plays a mixed strategy, what happens?
+[00:11:32] Well, the rule still applies.
+[00:11:34] So if player one plays a mixed strategy,
+[00:11:37] and specifically we can define a mixed strategy
+[00:11:39] player one like okay i enter with probability qc if i'm competitive and i enter with probability
+[00:11:46] qw if i'm weak which is written here so probabilities are qc or qw these are the entry
+[00:11:51] probabilities probability of entrance given that you are competitive or weak
+[00:11:56] well what is mu of x1 mu of x1 is the probability of being specifically here given
+[00:12:01] that you entered because the probability of entering means you reach this block okay so mu
+[00:12:08] of X one is equal to the probability
+[00:12:10] that you specifically entered from here,
+[00:12:12] divided by the total probability that you entered.
+[00:12:15] And this again follows from BS's rule.
+[00:12:18] This is the probability that you are specifically
+[00:12:21] at node X one, given that you are inside the blob
+[00:12:25] and divided by the entire probability
+[00:12:27] of being inside the blob.
+[00:12:29] This way you get mu of X one,
+[00:12:30] which is nothing but the probability of being
+[00:12:33] at node x one, given that you are entered.
+[00:12:38] So this is a conditional probability.
+[00:12:40] This is a joint probability of being here.
+[00:12:43] And this actually is not summing to one to anything.
+[00:12:47] So this is the conditional probability state.
+[00:12:50] And by the way, here, there are many theorems.
+[00:12:53] I mean, you can see this as the definition
+[00:12:55] of conditional probability, plain and simple.
+[00:12:58] Or you can claim this basis rule.
+[00:13:00] Or you can claim why you have this denominator.
+[00:13:02] This I said is the probability of being inside this block,
+[00:13:06] this information set.
+[00:13:07] Why is this the probability of being inside here?
+[00:13:09] Because I applied what is called
+[00:13:11] the total probability theorem.
+[00:13:13] That is, I considered all the possibilities
+[00:13:15] that I entered here or I entered here.
+[00:13:18] The probability of entering here is P times Qc,
+[00:13:22] because Qc is the probability of going here.
+[00:13:24] And the probability of being here is one minus P times Qw,
+[00:13:28] because this is the probability of entering
+[00:13:29] when you're here.
+[00:13:30] Well, it's easy to see that the conditional probability is nothing like a splitting rule.
+[00:13:38] That is, I know the total probability of being here, and I want to know the probability
+[00:13:42] of being specifically here.
+[00:13:43] So I divide the probability of being here by the probability of being overall here.
+[00:13:47] And this gives me the conditional probability.
+[00:13:50] And by the way, I know this can look odd to some of you, but it's actually quite
+[00:13:55] natural.
+[00:13:56] And this very much depends on how well did you get the conditional probability when
+[00:14:00] you started a probability theory. So maybe you just learned, memorize the rule without
+[00:14:06] really understanding it. This is the moment where you can put to the test your understanding
+[00:14:10] of the conditional probability. This is very important because the concept in itself
+[00:14:15] is very easy. So if you have it very familiar, you're good. If you don't remember
+[00:14:20] what the conditional probability is, this is a good moment to stop the video, to re-listen
+[00:14:25] to the definition, to just look at the definition. But the definition is actually
+[00:14:28] Pretty simple.
+[00:14:29] You can even reinterpret it as a redefinition
+[00:14:32] of Bayes' rule.
+[00:14:33] It's just the conditional probability
+[00:14:36] of being at a given point, which is this,
+[00:14:39] is nothing but the probability,
+[00:14:42] the joint probability of being at that point
+[00:14:44] and that information set divided by the probability
+[00:14:47] of being at that information set,
+[00:14:48] because this is a conditional probability.
+[00:14:50] So you divide by the probability of the condition.
+[00:14:54] Okay, very good.
+[00:14:55] So if you understood this,
+[00:14:56] we can check why this definition works
+[00:14:59] for our entry game version number two,
+[00:15:02] which is the version where player one has types.
+[00:15:06] It works because in the good Bayesian equilibrium
+[00:15:10] that we identified,
+[00:15:11] which is what we wanted to be the best Nash equilibrium,
+[00:15:14] the useful Nash equilibrium, which is E or A,
+[00:15:17] we have a very clear system of belief.
+[00:15:20] The system of belief here is that
+[00:15:21] if you play E or for player one,
+[00:15:24] it means that once you reach this block,
+[00:15:26] you must be here.
+[00:15:27] So your belief mu of X one is hundred percent
+[00:15:30] and the belief mu of X two is zero
+[00:15:31] because you are surely here
+[00:15:34] and not in this other node once you reach this.
+[00:15:37] So the system of belief is mu X one equal to one.
+[00:15:41] And therefore in the under the system of belief,
+[00:15:45] you can claim that you play rationally
+[00:15:47] because every player plays a good thing.
+[00:15:50] Specifically player two plays something smart,
+[00:15:53] something rational, which is to play A.
+[00:15:56] By the way, A is always rational,
+[00:15:58] but it is even more so if you're sure to be here,
+[00:16:01] because when you're here, you will have to check
+[00:16:03] what should I play, F or A?
+[00:16:05] Well, let's see.
+[00:16:06] If I play A, I get plus one.
+[00:16:07] If I play F, I get negative one.
+[00:16:09] So one is better.
+[00:16:11] Therefore, I play A, no question.
+[00:16:13] Actually, it's always good to play A,
+[00:16:15] because you always get a better payoff,
+[00:16:16] but whatever your belief, system of belief is.
+[00:16:20] Even if this is not 100%, but it's zero,
+[00:16:23] and it's 100% to be here,
+[00:16:25] then A will still be a good choice.
+[00:16:28] But at the same time,
+[00:16:29] this is also the reason why the equilibrium,
+[00:16:32] double O F is a Bayesian Nash equilibrium,
+[00:16:34] but it's not perfect.
+[00:16:35] It's actually illogical.
+[00:16:37] Why?
+[00:16:38] Well, notice that you can't really apply Bayes' rule.
+[00:16:40] So you can't define mu of X one,
+[00:16:43] because if you use the rule, well, it fails.
+[00:16:45] It goes zero divided by zero,
+[00:16:47] which is something which is invalid in maths.
+[00:16:50] But if you check the definition at point three,
+[00:16:53] you say we are off the equilibrium path here.
+[00:16:55] So the values are arbitrary.
+[00:16:57] Well, arbitrary, as I said, doesn't mean any number.
+[00:16:59] It means that mu of H1 can be, in theory, whatever.
+[00:17:02] But whatever it is, either mu of H1 is zero
+[00:17:06] or mu of H2 is zero, but not both.
+[00:17:09] So either of them must be non-zero.
+[00:17:12] This means that either this node or this node,
+[00:17:16] or possibly both, have a belief that it's non-zero.
+[00:17:20] And under this belief, I can show that playing F
+[00:17:24] is always stupid.
+[00:17:25] Because if this is one and this is zero,
+[00:17:27] playing F is stupid.
+[00:17:28] Even if this is zero and this is one,
+[00:17:31] then playing F is stupid under this belief
+[00:17:33] and even worse if they're both not zero.
+[00:17:36] This means this makes the equilibrium of double or F
+[00:17:39] to be illogical.
+[00:17:41] And yeah, the only problem,
+[00:17:43] it requires this external addition of the values mu.
+[00:17:47] Once we have the values mu,
+[00:17:49] we are able to tell if an equilibrium is sensible or not
+[00:17:55] because there is a coherent system of belief
+[00:17:58] that can sustain it.
+[00:17:59] This is kinda similar to what we did
+[00:18:01] in subgame perfect equilibrium
+[00:18:03] because in subgame perfect equilibrium,
+[00:18:05] we wanted to check if there is a consistent rationality.
+[00:18:08] So not only you play rationally on the equilibrium path,
+[00:18:12] but also off the equilibrium path.
+[00:18:14] Well, the trick that we use in Bayesian games
+[00:18:18] is that of the equilibrium path,
+[00:18:20] the probabilities of reaching these nodes are zero.
+[00:18:23] Nevertheless, we define a system of belief that is,
+[00:18:27] well, even if that part of the tree is never reached,
+[00:18:30] what is your belief of being at that node
+[00:18:32] versus being at that node or this other node?
+[00:18:36] You must say, they cannot be all zero
+[00:18:38] because you must be somewhere.
+[00:18:42] Actually, this is kind of paradoxical
+[00:18:44] because you really never reach,
+[00:18:45] if you play double oh you never reach this but it doesn't matter remember what we said about
+[00:18:51] the notes of the equilibrium path these are situations that didn't turn out to be true in
+[00:18:58] practice nevertheless if you want to say my strategy is rational in every possible
+[00:19:04] circumstances you cannot say is rational just because I got lucky and this situation where I
+[00:19:11] have played stupidly never was true. So I was lucky. I'm not rational if I play like this.
+[00:19:19] I'm rational if I foresee a rational move in every possible circumstances, even those that
+[00:19:25] don't happen. And this is why a PBE is actually what we want to choose. Now at this point,
+[00:19:32] you can actually stop the video because the definition already ends here, but I have some
+[00:19:36] the first discussion that I took from the textbook
+[00:19:39] that shows that there is some criticism
+[00:19:41] in the literature about PBE.
+[00:19:43] And in reality, PBE are not the last brick in the wall
+[00:19:47] that you wanna add.
+[00:19:49] If you wanna add some bricks on top to be the high wall
+[00:19:52] and a more complicated definition,
+[00:19:55] you can see that the PBE is not really enough.
+[00:19:58] And the problem is this requirement three.
+[00:20:01] So sometimes this is called a weak perfect equilibrium
+[00:20:05] because the perfection is kind of limited to this condition
+[00:20:09] that of the equilibrium path, I can really take any value.
+[00:20:12] As long as I am consistent,
+[00:20:13] like I cannot give stupid numbers like minus seven,
+[00:20:17] because it must be a probability,
+[00:20:18] but the beliefs can really be any number
+[00:20:21] between zero and one,
+[00:20:22] given that they are between zero and one
+[00:20:24] and they sum to one.
+[00:20:26] Well, this is kinda a weak condition.
+[00:20:30] Some tractations add some restrictions to the choice
+[00:20:35] for new values for the beliefs well for example you can imply some continuity like if you have
+[00:20:42] a profile of mixed strategies and the system of belief that is induced must follow some limit
+[00:20:47] condition so well this is one possible refinement and also another refinement is that
+[00:20:54] you also another reason why if you don't really claim this to be a strong definition
+[00:21:02] is that the basis rule only involves nodes that are reached with positive
+[00:21:08] probability but it doesn't propagate further in the tree. So I don't want to
+[00:21:12] enter into details but the short story is that sometimes even a perfect
+[00:21:19] Bayesian equilibrium can look arguable. So there are some further refinements
+[00:21:25] and this is really the more or less the cutting edge, the state of the art
+[00:21:29] the literature so there is still some debate in the game theory community what is the proper
+[00:21:35] extension is the pbe enough as an extension or we need further extensions some authors claim well
+[00:21:41] i found the perfect equilibrium that is the divinely perfect equilibrium or some other
+[00:21:48] definitions of even more complicated i don't want to get into that because already pbe is
+[00:21:53] complicated enough, in my opinion,
+[00:21:56] is that the complicacy is that it requires
+[00:21:59] a further extension.
+[00:22:01] You don't just define, don't just list the strategies,
+[00:22:05] but you also need to evaluate these mu's
+[00:22:07] and we will see some examples.
+[00:22:09] But let's see another entry game
+[00:22:11] where the perfect Bayesian equilibrium is kind of weird.
+[00:22:14] Well, let's say you have this game
+[00:22:17] where it's an entry game, but both play one and two.
+[00:22:21] So there are two types drawn by nature,
+[00:22:24] but neither player one nor player two
+[00:22:26] are informed about the type.
+[00:22:29] So this is neither player one's type nor player two's type.
+[00:22:31] It's a Bayesian game because nature draws some type,
+[00:22:34] but player one and two are not informed.
+[00:22:36] And this type only affects this last value.
+[00:22:40] So you see, the game is actually pretty stupid
+[00:22:41] in that if player one, well, stays out,
+[00:22:45] which is called U here,
+[00:22:47] player one gets one and player two gets nothing.
+[00:22:49] If player one decides to enter,
+[00:22:52] it depends on what player two does.
+[00:22:54] And player two should go for this
+[00:22:57] because L gives two, two to both players.
+[00:23:01] But player two might be tempted that here,
+[00:23:05] if player two chooses R, he gets even better.
+[00:23:07] But player one chooses, gets nothing.
+[00:23:09] Now, what's the problem here?
+[00:23:12] If, since nobody knows about whether we are left or right
+[00:23:15] and NATO chooses left or right with equal probability.
+[00:23:20] So when you don't know what happened in the previous moves,
+[00:23:24] so for example, what is the type,
+[00:23:28] let's take the first version of the, yeah, this one.
+[00:23:36] So player one, no sorry, this one.
+[00:23:38] Player one does not know what's the type of player two.
+[00:23:41] Here the type is a player two,
+[00:23:42] the first entry game we had.
+[00:23:44] What is the system of belief of player one?
+[00:23:47] Well, there is no separation between these two nodes.
+[00:23:51] And there is no way for player one to tell
+[00:23:53] whether player one is at this node or this node.
+[00:23:55] So what is the system of beliefs of player one here?
+[00:23:58] Well, very easy, because the only instrument
+[00:24:01] that player one has to know
+[00:24:03] whether he's at this node or this node is the prior.
+[00:24:06] The prior is common knowledge, the prior P.
+[00:24:09] Well, player two knows if NATO chose this side
+[00:24:12] or this side.
+[00:24:13] Player one does not know.
+[00:24:14] Player one only knows that he can be here with probability p
+[00:24:18] and here with probability one minus p.
+[00:24:19] So this is clearly the belief of player one.
+[00:24:22] So when there is no further information
+[00:24:25] about possibility of discriminating between these nodes,
+[00:24:29] the only assumption that the rational player can make
+[00:24:31] is to get the trial.
+[00:24:33] And this, by the way, follows Bayes' rule
+[00:24:36] because what is the probability of entering this block
+[00:24:40] is one, because you enter here with probability p
+[00:24:42] and I end up here with probability 1 minus p.
+[00:24:44] What is the conditional probability here?
+[00:24:46] It's actually p, p divided by 1.
+[00:24:48] So it is following Bayes' rule.
+[00:24:51] So very well if you don't have any separation
+[00:24:54] on the nodes prior to the separation by nature.
+[00:24:58] So nature separates these two, but you
+[00:25:00] don't know how these two are separated because you cannot
+[00:25:03] distinguish between these two nodes.
+[00:25:05] Well, you can only use the prior.
+[00:25:07] Easy.
+[00:25:08] OK, let's get back to our problem here,
+[00:25:10] And let's see why it is weird.
+[00:25:13] Now player one cannot know whether it's here or here.
+[00:25:17] Player one cannot distinguish.
+[00:25:18] So player one assumes here probability one half
+[00:25:22] and here probability one half.
+[00:25:24] These two nodes are equally likely.
+[00:25:26] But player one must choose the same thing
+[00:25:28] because player one cannot distinguish here
+[00:25:30] so either player one always goes out, so player two,
+[00:25:34] or player one goes in, that is player D.
+[00:25:37] Okay, what if player one plays D?
+[00:25:40] well this tells nothing to player two because player two has no further information player
+[00:25:47] two knows that player one is unable to distinguish between these two nodes so he chose d and i mean
+[00:25:53] he has no further information and neither nor does player two have more information about
+[00:26:00] these two nodes so x1 and x2 have the same system of beliefs one half and one half right
+[00:26:07] So if player one enters, so place D,
+[00:26:12] then player two can easily assume mu of X one
+[00:26:15] equal to mu of X two equal to one half.
+[00:26:17] And given that, the best response is to play L
+[00:26:23] because you see, R is tempting
+[00:26:25] because R is better than L in this case,
+[00:26:29] but L is better than high in this case.
+[00:26:31] And if you make the weighted average here on average,
+[00:26:34] you get two, but you always get two by choosing l, because half of the time you get two and half
+[00:26:41] of the time you get two, so you always get two. If you choose r and notice two must choose the
+[00:26:47] same thing, so two can only choose r here and here, and since x1 and x2 are equally likely,
+[00:26:54] on average you get 1.5, and two is better than 1.5, so l is better. And this is true
+[00:27:01] if D is played with probability one,
+[00:27:03] and even if D is played sometimes,
+[00:27:06] because one can choose a mixed strategy,
+[00:27:08] where sometimes he plays U
+[00:27:10] and some other times he plays D.
+[00:27:12] Well, if this is the case,
+[00:27:13] whenever D is played,
+[00:27:15] two infers this and this have the same probability.
+[00:27:19] The problem is, what happens
+[00:27:20] if player one never plays D?
+[00:27:24] Then these two nodes become off the equilibrium path.
+[00:27:27] And by definition, by point number three,
+[00:27:30] we said before this have arbitrary beliefs so now it is admissible that mu of x1 is different from
+[00:27:38] one half for some reason so for example it is admissible that mu of x2 is bigger than two-thirds
+[00:27:45] so if this is the case so this is extremely likely then r is better than l you can check
+[00:27:51] that if this is bigger than two-thirds then r is the best response because on average you
+[00:27:56] Let's say, well, mu of X one is 0.9, so very high.
+[00:28:02] Well, then choosing R gives 2.7, which is better than two.
+[00:28:08] And therefore, in that situation, two will play R.
+[00:28:12] But this is kind of strange because then at this point,
+[00:28:15] one can anticipate that there are systems of beliefs
+[00:28:18] where two never plays R, so he better stays out
+[00:28:23] because if play one enters play two will play R
+[00:28:26] and R is very bad for player one.
+[00:28:28] So it's this actually self-sustainable.
+[00:28:30] I mean, it's self-enforcing because one can anticipate
+[00:28:34] two will play R given certain systems of beliefs.
+[00:28:37] So play one better stays out.
+[00:28:39] But in reality, playing R
+[00:28:42] looks like a non-credible threat to some extent.
+[00:28:45] It's not really an incredible threat
+[00:28:47] because player two can really have
+[00:28:50] this weird system of beliefs according to the finish.
+[00:28:52] So there can be better ways to solve this,
+[00:28:57] like the sequential equilibrium,
+[00:28:59] and I think that is the godlike equilibrium,
+[00:29:01] some more refinements,
+[00:29:02] but I don't want to delve into that
+[00:29:05] because the literature over there is very messy.
+[00:29:07] There are very competing proposals by different authors,
+[00:29:11] and there is no standardization
+[00:29:13] beyond the perfect Bayesian equilibrium.
+[00:29:15] The PBE is actually recognized to be still insufficient,
+[00:29:19] but so is probably any concept,
+[00:29:21] Like even the sequential equilibrium
+[00:29:22] is insufficient sometimes.
+[00:29:24] And also it's much harder to check.
+[00:29:26] So already, if you trust me,
+[00:29:28] we'll see in the next videos,
+[00:29:29] checking that a given solution
+[00:29:31] is the perfect Bayesian equilibrium is already hard.
+[00:29:33] So I don't want to go beyond that is enough if we,
+[00:29:38] and also very intuitive sometimes
+[00:29:40] to get into the perfect,
+[00:29:42] gives some, I mean, interesting conclusions.
+[00:29:44] So already we can stop in terms of theory
+[00:29:46] with the perfect Bayesian equilibrium.
+[00:29:48] And this actually concludes this second video,
+[00:29:51] where you can actually skip this as part,
+[00:29:54] it's just for meant as an extension,
+[00:29:57] as a compliment to the theory,
+[00:29:59] but the important part definition
+[00:30:00] of Peripheral Bayesian equilibrium,
+[00:30:02] in which you have to recall
+[00:30:03] these two important elements.
+[00:30:05] One is it's not a Peripheral Bayesian equilibrium
+[00:30:08] if beyond the set of strategies,
+[00:30:11] you don't tell also the system of beliefs.
+[00:30:14] And the system of beliefs must satisfy Bayes' rule.
+[00:30:16] hence the name of Bayesian equity.
+[00:30:20] And this concludes this video.

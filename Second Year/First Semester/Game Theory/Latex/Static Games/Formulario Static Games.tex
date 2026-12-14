@@ -1,0 +1,67 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,multicol,microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\columnsep}{7mm}
+\newcommand{\blocco}[1]{\par\medskip\textbf{#1}\par\nopagebreak}
+\newcommand{\E}{\mathbb E}
+\begin{document}
+{\Large\bfseries Static Games — formulario d'esame}\par
+{\small Handbook, cap.~1, esercizi 1.1–1.11. Le sigle in grassetto indicano cosa controllare.}\par
+\hrule
+\begin{multicols}{2}
+\blocco{1. Dal testo alla forma normale}
+Scrivi giocatori $i=1,\ldots,n$, azioni $S_i$ e payoff $u_i(s)$ per ogni profilo $s=(s_1,\ldots,s_n)$. I giocatori scelgono senza osservare la scelta altrui. Nel caso a due, ogni cella contiene \textbf{(payoff riga, payoff colonna)}. Con tre giocatori, fai una matrice per ogni azione del terzo e mantieni tre payoff per cella.
+
+Traduci le regole in termini distinti: beneficio, costo proprio e bonus condizionati all'esito. Se l'esito è aleatorio, usa $\E[u_i]=\sum_x\Pr(x)u_i(x)$ per la cella, con $x$ esito. Quando confronti due azioni, i termini che dipendono solo dagli altri si cancellano.
+
+\blocco{2. Migliori risposte e Nash puro}
+Una \textbf{best response} massimizza il payoff di $i$ tenendo fisso $s_{-i}$, ossia le scelte degli altri. Un profilo $s^*$ è Nash se per ogni $i$ e ogni alternativa $a\in S_i$ vale
+\[
+u_i(s_i^*,s_{-i}^*)\ge u_i(a,s_{-i}^*).
+\]
+Segna tutti i massimi, inclusi i pareggi. Per il giocatore di riga scorri in verticale, per quello di colonna in orizzontale. Con tre giocatori, verifica anche il terzo passando da una matrice all'altra nella stessa cella. Un solo miglioramento basta per scartare un profilo.
+
+\blocco{3. Dominanza e riduzione}
+$a$ domina \textbf{strettamente} $b$ se lo batte contro ogni profilo avversario. Domina \textbf{debolmente} se pareggia o vince sempre e vince almeno una volta. Elimina iterativamente le azioni strettamente dominate. Eliminare quelle debolmente dominate può far perdere equilibri.
+
+Una miscela può dominare un'azione che nessuna azione pura domina. Cerca pesi $w_a\ge0$, $\sum_a w_a=1$, per cui $\sum_a w_a u_i(a,s_{-i})>u_i(b,s_{-i})$ per \emph{ogni} colonna o profilo avversario. Con due azioni risolvi le disuguaglianze nel peso $w$ e interseca gli intervalli.
+
+\textbf{Insieme infinito (1.7).} Cerca un'azione che garantisce almeno $L$. Elimina ogni scelta il cui miglior payoff possibile è inferiore a $L$. Qui assumere $0$ addetti garantisce almeno $140$ e con $k\ge3$ si ottiene al più $350-100k\le50$, in migliaia di euro.
+
+\blocco{4. Nash misto: scegli il supporto}
+Il \textbf{supporto} contiene le azioni con probabilità positiva. Per ogni giocatore ipotizza un supporto, anche di una sola azione. Le miscele dei giocatori sono indipendenti. Il payoff di una deviazione pura $a$ è
+\[
+V_i(a)=\sum_{s_{-i}}u_i(a,s_{-i})\prod_{j\ne i} p_j(s_j).
+\]
+$p_j(s_j)$ è la probabilità che $j$ scelga $s_j$. Controllare deviazioni pure basta: una deviazione mista ne fa la media.
+
+\columnbreak
+\blocco{5. Risolvi e verifica ogni candidato}
+\textbf{Indifferenza.} Per ogni $i$, poni uguali i $V_i(a)$ delle azioni nel suo supporto. Le equazioni di $i$ determinano le probabilità \emph{degli altri}. Se $i$ gioca puro, basta verificare che la sua azione massimizzi $V_i$.
+
+\textbf{Fattibilità.} Le probabilità sommano a $1$ e sono positive nel supporto. Probabilità zero vuol dire supporto più piccolo.
+
+\textbf{Deviazioni.} Ogni azione fuori supporto deve dare un payoff minore o uguale al valore comune. Per trovare \emph{tutti} gli equilibri, prova anche combinazioni con supporti di dimensioni diverse. Se le equazioni lasciano una variabile libera, ricava l'intervallo ammesso dalle disuguaglianze.
+
+\blocco{6. Scorciatoia per il gioco \(2\times2\)}
+Per il giocatore di riga, sia la sua matrice dei payoff $\bigl(\begin{smallmatrix}a&b\\ c&d\end{smallmatrix}\bigr)$. Se $q$ è la probabilità della prima colonna, i payoff delle due righe sono
+\[
+aq+b(1-q),\qquad cq+d(1-q).
+\]
+Uguagliandoli, $q=(d-b)/(a-b-c+d)$. Per trovare la probabilità della prima riga, ripeti sui payoff del giocatore di colonna, scambiando i ruoli. Usa il segno della differenza per sapere quale risposta vince ai due lati della soglia.
+
+Se il denominatore è zero, la differenza è costante: o una scelta vince sempre o le due pareggiano per ogni miscela. Se la soluzione è $0$ o $1$, verifica il caso al bordo con le migliori risposte. Per più azioni usa il metodo dei supporti.
+
+\blocco{7. Tre giocatori: prodotti e pareggi}
+\textbf{Un volontario basta (1.10).} Sia $B$ il beneficio comune e $c$ il costo per chi interviene. Intervenire vale $B-c$. Aspettare vale $B[1-\prod_{j\ne i}(1-p_j)]$, dove $p_j$ è la probabilità che $j$ intervenga. Per mescolare, imponi $\prod_{j\ne i}(1-p_j)=c/B$. Se cerchi un equilibrio simmetrico tra $n$ giocatori, $p=1-(c/B)^{1/(n-1)}$. Con $B=4,c=1,n=3$, $p=1/2$. In puro, con $0<c<B$, interviene una sola persona.
+
+\textbf{Una scelta conta solo in una cella (1.11).} Siano $p,q$ le probabilità che i figli scelgano il giocattolo nuovo. La differenza di payoff della madre tra i due acquisti è $(7-5)pq=2pq$. Se $pq>0$, compra $D$; se $pq=0$, è indifferente. Controlla comunque le risposte dei figli. Con entrambi sul treno, qualsiasi miscela della madre funziona. Con $D$ e due figli che mescolano, $6q=3(1-q)$ e $p=3(1-p)$, quindi $(p,q)=(3/4,1/3)$.
+
+\blocco{Controllo finale}
+Dichiara ordine di azioni e payoff. Indica strategie, probabilità e payoff attesi separatamente. Una cella con payoff alto per entrambi può fallire il test di Nash: conta la convenienza di cambiare \emph{da soli}.
+\end{multicols}
+\end{document}

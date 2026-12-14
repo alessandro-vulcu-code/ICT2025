@@ -1,0 +1,1164 @@
+[00:00:02] Welcome to this lecture of game theory
+[00:00:04] and the lecturer, Leonardo Badia.
+[00:00:08] So in this lecture, we review some applications
+[00:00:12] of the Nash equilibrium concept.
+[00:00:14] And the applications I will cite can be found in,
+[00:00:20] well, let's say historical literature,
+[00:00:22] mostly about economics.
+[00:00:23] So the purpose of showing this is once again,
+[00:00:27] not to give you something to memorize and blindly copy on your notes because
+[00:00:36] you think at the exam there will be questions about it. There are two
+[00:00:40] purposes to mention this. One is that sometimes these applications are so
+[00:00:45] well known that you might find it quoted in some research papers even.
+[00:00:51] And we will see examples of these applications but I won't mention them
+[00:00:56] already but the main application of the tragedy of commons which is one of the central applications
+[00:01:02] we will see is often quoted in many problems of resource allocation even in engineering.
+[00:01:09] So knowing what we are talking about would be useful to well play smart when somebody quotes
+[00:01:16] it and the other reason is to give you inspiration because the example we discuss here
+[00:01:22] actually relate for the most to economic setups.
+[00:01:27] But in reality, there is nothing that prevents you
+[00:01:30] to apply this in an engineering context.
+[00:01:32] And to be honest, I can tell you that a good 50%,
+[00:01:37] at least of the papers that you see in engineering
+[00:01:41] who have game theory in the title,
+[00:01:43] they are nothing new.
+[00:01:45] They just take some economic scenario
+[00:01:46] and apply it to engineering.
+[00:01:49] So it's really a smart move that I often call the repaint.
+[00:01:54] It's like having an old chair or an old table
+[00:01:58] and you repaint it with a brand new color
+[00:02:00] and it seems like it's something new and original.
+[00:02:03] And since engineers are not very familiar with in theory,
+[00:02:06] every one of these application just transferred
+[00:02:09] to the engineering context looks something new.
+[00:02:12] But of course, this does not work
+[00:02:14] for all possible scenarios because we will discuss
+[00:02:17] about markets, about prices, and so maybe the concepts do not always fit but if you find the
+[00:02:24] proper translation it can work. And also this is even very useful to get a general understanding
+[00:02:32] of the Nash equilibrium concept because we reviewed some letters ago the definition
+[00:02:38] and we even gave some examples like the fun game but these were mathematics, they were
+[00:02:45] theoretical examples so and it was good. I hope you master the concept of Nash equilibrium as
+[00:02:54] a situation in which no one has regrets on what they did and well we will see this applied in
+[00:03:02] other contexts so we can reinforce our concept in our mind so we have it clear because there
+[00:03:09] are a lot of misconceptions about the Nash equilibrium
+[00:03:13] concept.
+[00:03:14] And so it's my intention that you have this clear in mind
+[00:03:16] and can apply it well in your application of choice.
+[00:03:21] Also, from a pure engineering perspective,
+[00:03:24] what is the purpose of the Nash equilibrium?
+[00:03:27] Well, Nash equilibrium is a prediction instrument,
+[00:03:30] because we would like to see, oh, this problem has
+[00:03:32] a Nash equilibrium, and this looks like a good solution
+[00:03:37] for the problem that we have in mind.
+[00:03:40] That is, if, I mean, it's not really a solution
+[00:03:43] in the classical sense, it's not really a procedure,
+[00:03:46] mathematical procedure on how to solve the problem,
+[00:03:49] but it's more like a prediction,
+[00:03:51] like you expect rational players
+[00:03:53] will play a Nash equilibrium.
+[00:03:54] So proving that there is a Nash equilibrium in a problem
+[00:03:59] is like saying, well, we can predict
+[00:04:02] how multiple players, multiple independent,
+[00:04:05] and sometimes even competing players will evolve.
+[00:04:10] Okay, there are some problems with that.
+[00:04:12] We discussed that some problems
+[00:04:15] look like they don't have a Nash equilibrium.
+[00:04:17] In reality, we can prove
+[00:04:19] that there always is a Nash equilibrium,
+[00:04:21] even when there seems to be none.
+[00:04:23] We will see how to extend the problems
+[00:04:25] so it always admit at least one Nash equilibrium.
+[00:04:29] Well, there are some further problems
+[00:04:31] like in the battle of sexes
+[00:04:33] where there are multiple Nash equilibriums.
+[00:04:35] So what to choose then? In this case, as I discussed, we would love to have some
+[00:04:41] engineering intervention. So to engineer the problem so that the distributed players choose
+[00:04:47] a specific Nash equilibrium among the possible ones. They are all equally good from the
+[00:04:52] economic perspective, but maybe one of them is better. And we also discussed that we can
+[00:04:57] quantify the price of anarchy or the price of stability. So the price of stability can be
+[00:05:02] lower because there is a better Nash equilibrium.
+[00:05:04] And so we want to enforce this as opposed
+[00:05:07] to the purely anarchical, very bad Nash equilibrium.
+[00:05:12] Finally, we can have, in general,
+[00:05:16] a non-efficient Pareto solution.
+[00:05:19] I mean, a non-Pareto efficient solution
+[00:05:21] as the Nash equilibrium, and this can be a problem.
+[00:05:24] So sometimes it's worth quantifying
+[00:05:26] how much do you lose because you allow this distributed
+[00:05:30] management.
+[00:05:30] and I mentioned some examples and we will see some today but in general I
+[00:05:37] mean I even published some papers in which I quantify the price of anarchy
+[00:05:41] well the caveat about the price of anarchy you have to remember there are
+[00:05:44] several ways of defining it. It all depends on how you define the
+[00:05:52] total wealth or the total cost for the society so there might be different
+[00:05:57] possibilities of defining it.
+[00:05:59] But saying that the price of anarchy
+[00:06:01] is like 2 or 1.5 or 10 is a shorthand
+[00:06:06] to say how much do you pay in terms of inefficiency
+[00:06:10] because you are not using the optimal allocation,
+[00:06:14] but you're using a Nash equilibrium.
+[00:06:16] So if you're able to prove that a certain scenario has
+[00:06:19] a price of anarchy, say, of 1.1,
+[00:06:23] it means that you just lose 10% of your efficiency
+[00:06:26] by allowing for distributed management.
+[00:06:28] And this is a very good result engineering-wise.
+[00:06:30] Of course, from the mathematical perspective,
+[00:06:32] that always sees a price of anarchy.
+[00:06:34] But engineers say, well, maybe a price of anarchy,
+[00:06:38] which is 5% more, I accept.
+[00:06:40] And the price of anarchy, which is 150% more, I don't.
+[00:06:45] So this is really an engineering judgment.
+[00:06:47] And this is why also evaluating the efficiency
+[00:06:50] of the Nash equilibrium is actually very important
+[00:06:53] for mathematicians, for engineers.
+[00:06:55] I mean, it does not, for applied mathematicians, I mean, it does not follow the realm of pure
+[00:07:01] mathematics. Okay, very good. Then we can see some examples that in the literature are related
+[00:07:09] to duopolies. So a reason why I mentioned in the introduction to the course that you should
+[00:07:13] be familiar with the concept of monopoly or oligopoly is that the classic economic application
+[00:07:19] is a duopoly. So you have two firms competing on the market, which happens to be often the
+[00:07:23] think of all the classic examples of Microsoft and Apple
+[00:07:27] or Coke and Pepsi or Burger King and McDonald's.
+[00:07:30] These are situations where you have two firms
+[00:07:34] competing on the market
+[00:07:35] and they want to gain as many customers as possible.
+[00:07:40] So the classic mathematic model is the Cournot duopoly,
+[00:07:45] which was proposed by the French mathematician Cournot
+[00:07:48] in 1838.
+[00:07:50] And this actually is often cited as one anticipation of Nash results, because Cournot identified
+[00:07:58] an equilibrium in his market that is actually the Nash equilibrium.
+[00:08:03] And he did so more than 100 years before Nash.
+[00:08:07] So the crazy part you have to understand about the Cournot duopoly is that it is
+[00:08:12] an entirely wrong model, I would say.
+[00:08:14] So it's a very abstract model.
+[00:08:15] And well, it's wrong in the sense
+[00:08:18] that no real world economy follows this model.
+[00:08:21] But from the mathematical perspective is a very good model.
+[00:08:25] And this is what I encourage you to do
+[00:08:27] in any of your game theoretic analysis.
+[00:08:30] That is, most of the times engineers strive
+[00:08:32] for a very accurate and very precise model
+[00:08:35] where the utility function is very complicated
+[00:08:38] and it gives a lot of factoring to account.
+[00:08:41] And this is often the criticism you receive
+[00:08:43] when you show game theory results to a conference,
+[00:08:47] you say, well, my utility is this simple function.
+[00:08:50] And this you did for the purpose
+[00:08:52] of having simple computations, which, by the way,
+[00:08:55] Cournot found this model, conceived this model in 1838.
+[00:09:00] So it was sensible for him to have a very simple model
+[00:09:03] because he didn't have any supercomputer back then.
+[00:09:05] So he did do all the computations by hand.
+[00:09:07] So it's a very smart idea to keep the model simple.
+[00:09:09] And even if you have a supercomputer,
+[00:09:11] It would be a good idea at the beginning, at least,
+[00:09:14] to use a very simple function in your model.
+[00:09:17] This is not wrong.
+[00:09:19] I mean, it's a very good first step of an engineer.
+[00:09:21] Then you can complicate as much as you want
+[00:09:24] your functions.
+[00:09:25] And then after that,
+[00:09:26] you rely on the computational power of your computers,
+[00:09:29] no more on the computations you do on pen and paper.
+[00:09:34] But keep in mind that the functions,
+[00:09:38] the mathematical functions,
+[00:09:39] We have seen so far, aside from very special cases
+[00:09:42] like there are some random elements involved,
+[00:09:44] if the problem is purely deterministic,
+[00:09:48] then the utility functions have no intrinsic value per se.
+[00:09:52] They are not important in terms of precision
+[00:09:55] and accuracy of the mathematical computation
+[00:09:57] because all that matters is that the bigger the utility,
+[00:10:01] the more preferred the outcome.
+[00:10:03] So you can really be a bit sloppy
+[00:10:05] in defining the utility
+[00:10:06] as long as you keep the order right.
+[00:10:09] This is very important.
+[00:10:11] And I'm sure that, well, when you will go to the model,
+[00:10:16] you will concede for your projects,
+[00:10:18] you will probably, the engineer in you
+[00:10:21] will overtake the spirit of mathematical modeling.
+[00:10:26] And we say, well, this model is not accurate enough.
+[00:10:28] And so you go for a model with 300 variables,
+[00:10:31] which is very complicated, but in the end,
+[00:10:34] just has the same order of a much simpler model.
+[00:10:38] This would be stupid of you.
+[00:10:40] So don't do that.
+[00:10:42] Keep the model simple.
+[00:10:43] And so Cournot model is both very wrong and very right.
+[00:10:47] It's very wrong in that it's very unrealistic
+[00:10:49] and I will discuss why.
+[00:10:50] But it's very right in that Cournot was smart
+[00:10:53] in keeping things simple.
+[00:10:55] So Cournot wanted to model a duopoly
+[00:10:57] in which there are two competing firms.
+[00:10:58] We call them one and two.
+[00:11:00] So there are two players in a game
+[00:11:01] and they want to produce some good of a quantity.
+[00:11:05] They are the sole producers.
+[00:11:06] So they produce, I don't know, carbonated soda
+[00:11:10] and they are the only producers in the entire world.
+[00:11:13] So customers either buy Coke or they buy Pepsi.
+[00:11:16] Either buy from producer one
+[00:11:18] or they buy from producer two.
+[00:11:21] Now, Cournot model is like,
+[00:11:23] they decide the quantity they want to produce.
+[00:11:26] So, firm number one produces quantity Q1 of that good,
+[00:11:31] and firm number two produces a quantity Q2.
+[00:11:34] The total quantity is BQ equal to Q1 plus Q2.
+[00:11:38] The cost to produce this quantity
+[00:11:40] is the same for both firms.
+[00:11:42] It's a function CQ, which is simple,
+[00:11:45] a simple proportionality law.
+[00:11:47] That is, there is a unit cost C,
+[00:11:49] and if you want to produce Q units,
+[00:11:52] your cost to produce them is C times Q, very simple.
+[00:11:55] And now, when the good is sold on the market,
+[00:11:58] you have a price on the market that is equal to A minus Q,
+[00:12:03] where A is a constant.
+[00:12:05] A minus BQ, you see, the function is here.
+[00:12:08] OK, now, more precisely, the price at which you sell
+[00:12:12] cannot be negative, because the lowest price you can give
+[00:12:17] is 0.
+[00:12:17] So you give the good out for free.
+[00:12:19] So let's say there is a Heaviside function.
+[00:12:21] This is a unit set.
+[00:12:22] But that's just mathematical nitpicking.
+[00:12:25] My point here is that every economist will laugh at you
+[00:12:28] if you say this is the model, because that is not correct.
+[00:12:32] That's not true.
+[00:12:33] I mean, demand and law offer are much more complicated.
+[00:12:36] There are Cobb-Douglas equations involved.
+[00:12:39] But is it really important to keep these functions
+[00:12:43] in account?
+[00:12:44] No, it's not, because all that we want to model here
+[00:12:47] is that the higher the price, the lower the quantity,
+[00:12:51] and vice versa.
+[00:12:53] Remember, there is this general, I mean,
+[00:12:54] holding for many, many goods, not for every good,
+[00:12:57] but almost for everyone.
+[00:12:59] But then that the higher the price,
+[00:13:02] the less you sell of this item.
+[00:13:06] So ideally, here, Kuno had this idea
+[00:13:09] to simplify the computation to reverse the perspective.
+[00:13:12] So companies decide how much to produce.
+[00:13:16] And if they produce too much, then they
+[00:13:19] know they expect the price will be lower.
+[00:13:20] This is true from a purely mathematical perspective,
+[00:13:24] from an abstract perspective.
+[00:13:25] It's very wrong if you ask an economist,
+[00:13:27] because companies do not decide how much to produce.
+[00:13:30] They produce the amount that their firm establishment
+[00:13:34] can allow.
+[00:13:35] I mean, they have machineries, they have workers,
+[00:13:38] and then they produce how much they can,
+[00:13:41] and then they decide the price afterwards, right?
+[00:13:43] So the real degree of freedom they have
+[00:13:45] is to decide what is their price.
+[00:13:47] and they will sell more or less of the quantity
+[00:13:51] they have produced, depending on the price they set.
+[00:13:53] Nevertheless, Cournot duopoly works like this.
+[00:13:56] Take it as a mathematical model, a very abstract one,
+[00:13:59] and is, I mean, very unrealistic in terms of accuracy,
+[00:14:03] but very precise in modeling the key aspect.
+[00:14:05] That is, there are two factors,
+[00:14:08] the price that you sell on the market
+[00:14:09] and the quantity you produce,
+[00:14:11] and they are in opposite direction.
+[00:14:15] So the more you produce, the lower the price.
+[00:14:18] This is correct.
+[00:14:19] So to us, from a mathematical perspective, we are happy.
+[00:14:23] And by the way, we are not economists, we are engineers,
+[00:14:24] so we're happy enough with this simple model.
+[00:14:28] Okay, so let's see how the Kuno duopoly works.
+[00:14:32] The key aspect of the game is that the two firms
+[00:14:35] choose Q1 and Q2 simultaneously
+[00:14:38] and unbeknownst to each other.
+[00:14:40] So it's like a static game of complete information.
+[00:14:43] And once again, this is also an obstruction
+[00:14:45] because in reality, who says the two firms
+[00:14:48] are not allowed to communicate with each other?
+[00:14:51] They're not like in the prisoner dilemma
+[00:14:52] put in separate cells.
+[00:14:54] But maybe this is also a valid assumption
+[00:14:56] because even if they communicate,
+[00:14:58] well, you know, I will produce a lot this year.
+[00:15:01] Maybe that's false.
+[00:15:03] Maybe that's the section
+[00:15:04] that your competing company will tell you.
+[00:15:06] So you don't trust them.
+[00:15:07] So actually it would be best for the two companies
+[00:15:10] to not communicate at all
+[00:15:11] and just decide the quantity, the production quantity,
+[00:15:15] independent of each other.
+[00:15:17] OK, so what is the Nash equilibrium?
+[00:15:20] How can we formalize this game mathematically?
+[00:15:24] So the strategy set of each player in the game
+[00:15:28] will be a single move strategy because a static game.
+[00:15:33] So your strategy is just your action, as usual.
+[00:15:36] So you can set any quantity in production
+[00:15:41] from zero to infinity, but you can discover there is no point in producing more than the constant A,
+[00:15:47] because if you produce more than A, you will be forced to give the good out for free, so that's
+[00:15:52] a stupid... you can prove it's a dominated strategy, so you can remove from the game already.
+[00:15:56] In reality, it's a strictly dominated strategy, so you can remove from the game already.
+[00:16:00] So you can say, well, it makes sense to simplify a bit the game and say the strategy set
+[00:16:05] It goes from zero to eight.
+[00:16:08] It's just a set of numbers, okay?
+[00:16:10] Now, if this is the case,
+[00:16:12] the profit that you make is your payoff.
+[00:16:16] And we assume again there is no risk involved,
+[00:16:20] so we simply take the utility of a company
+[00:16:23] as directly equal to its profit.
+[00:16:26] And the profit is just the revenue minus the cost.
+[00:16:29] This is very classical in economy.
+[00:16:31] So if you take any economics,
+[00:16:34] first year textbook, they tell you, okay,
+[00:16:38] you have the revenue,
+[00:16:39] which is the money you make from the market
+[00:16:41] and the cost, which is the money you have to pay
+[00:16:44] to go into the market.
+[00:16:46] And so the profit you make is revenue minus cost.
+[00:16:49] Simple.
+[00:16:50] Now, if we put all this equation into place,
+[00:16:53] we see that utility of player I
+[00:16:55] depends on Q1 and Q2.
+[00:16:57] And it is QI times the revenue,
+[00:17:00] which is the price made by selling.
+[00:17:03] and the price is a function of Q1 and Q2. This is very interesting because actually is what we wanted.
+[00:17:12] This is a real game in that the two companies combine the decision and in the market there is
+[00:17:19] this merging point. Remember the outcome must be depending on both actions or both strategy
+[00:17:26] of the players combined. Otherwise the problem is not very interesting, it's again a single player
+[00:17:31] optimization.
+[00:17:32] Now here, instead, you see that the cost is something
+[00:17:34] that only company i pays, but the revenue
+[00:17:37] depends on the price, which is a function of qi plus qj.
+[00:17:40] So even what the other player decided to produce
+[00:17:44] matter to you, because if the other player is producing
+[00:17:47] too much, the price would be very low,
+[00:17:50] and so you make less money.
+[00:17:52] So this is the function you get as a result.
+[00:17:56] If you substitute that the price is a minus total q,
+[00:18:00] a minus little q means a minus qi minus qj.
+[00:18:03] So this is for player i, and you can reverse for player j
+[00:18:06] easily.
+[00:18:09] Is there any Nash equilibrium?
+[00:18:12] How to compute a Nash equilibrium?
+[00:18:13] Remember, we discussed that the computation
+[00:18:16] of the Nash equilibrium can simply
+[00:18:18] be finding the best response.
+[00:18:21] So the only key difference from what we have seen,
+[00:18:25] And you might have noticed, I, well,
+[00:18:28] this previous slide can be like the normal form of the game
+[00:18:32] because I listed the strategy set and the activity functions.
+[00:18:35] However, I didn't give you any matters.
+[00:18:37] Why?
+[00:18:37] Because the strategy set is continuous and not discrete.
+[00:18:40] So this, we allow this one exception
+[00:18:44] to the reasoning we made about the strategy set
+[00:18:48] being usually discrete in theory,
+[00:18:50] at least for engineering problems.
+[00:18:51] And this problem is actually the first example
+[00:18:53] is a quite historical example,
+[00:18:54] And it is continuous, but it can be solved, so good for us.
+[00:18:58] But generally, continuous problems
+[00:19:00] have a lot of computational trouble,
+[00:19:01] and I will discuss this in a while.
+[00:19:03] For now, this can work, even if it is continuous.
+[00:19:06] So let's go with it.
+[00:19:08] However, I cannot draw any metrics.
+[00:19:09] That's the point.
+[00:19:11] OK, so to find a Nash equilibrium,
+[00:19:13] I should reason similar to what I did.
+[00:19:16] Only I cannot go column by column,
+[00:19:18] because there is no matrix, there is no column.
+[00:19:20] I can go for every choice of player 2
+[00:19:23] and look what is the best response of player one.
+[00:19:26] And also, for similar reason, this also works in reverse.
+[00:19:28] For every choice of player one,
+[00:19:29] I can identically find the best response of player two.
+[00:19:33] Let's see.
+[00:19:34] For each player i, you must satisfy
+[00:19:37] that the best, that Q i star is the best response.
+[00:19:39] Remember?
+[00:19:40] So it might be that Q i star
+[00:19:42] is the argmax of a Q i of U i Q i Q j star.
+[00:19:48] The Q j star can be written as Q minus i,
+[00:19:50] so it's the other player.
+[00:19:51] The other player is playing a Nash equilibrium
+[00:19:54] and you must play a best response.
+[00:19:56] Okay, that's by definition of Nash equilibrium.
+[00:19:58] So, seen otherwise, you say, okay,
+[00:20:00] I always compute my best response
+[00:20:03] for whatever choice of any QJ, not necessarily
+[00:20:06] a best response, but if there's a Nash equilibrium,
+[00:20:10] not only player I plays a best response to J,
+[00:20:13] but also this must be a best response to what I does.
+[00:20:17] This is why I put this in red, okay?
+[00:20:19] So in the blue and orange are the two values.
+[00:20:22] They are found as finding all the best responses
+[00:20:25] to all moves of the other players.
+[00:20:27] But the only condition I want is that they
+[00:20:29] are both best responses.
+[00:20:31] This one is, as written here, a best response.
+[00:20:34] But also, what I put inside here must be a best response.
+[00:20:37] So I can compute this for any value in the right place.
+[00:20:41] But I actually want to find not any green value
+[00:20:45] for any value in the right place,
+[00:20:47] but the specific blue value for which the red value is the orange value. That is, the
+[00:20:52] blue value is the best response to the orange value and vice versa.
+[00:20:56] Okay, so let's solve this equation. This is easy to find because if you want to compute
+[00:21:03] the QI, that is, the argmax of this, you know how to do that. Of course, you
+[00:21:08] are engineers, you have seen this, let's say, constrained optimization problem. It's
+[00:21:16] the first derivative, because it's
+[00:21:17] a very simple optimization of a single function.
+[00:21:20] Keep in mind that now, the concept of best response
+[00:21:24] allows me to transform the problem, which
+[00:21:27] in general is multi-player, to a single-player perspective.
+[00:21:31] Because the best response is a concept
+[00:21:33] that is relating to one player individually.
+[00:21:36] So I can take maximization.
+[00:21:38] And well, in a continuous setup,
+[00:21:40] it is first derivative equal to 0.
+[00:21:42] In a discrete setup, it's even simpler.
+[00:21:44] You just go and list all the alternatives
+[00:21:46] any peak the best. There is always the maximum in a discrete setup because you have a finite set,
+[00:21:51] you take the highest value, simple. In a continuous setup, things are a bit more complicated
+[00:21:56] because sometimes I don't have a maximum inside an interval. So sometimes this doesn't work,
+[00:22:02] but in this case it works because I can simply take first-order derivative and find qi star
+[00:22:07] as the solution of this equation. You see, I've taken the first-order derivative, which is,
+[00:22:13] Well, you take the derivative in qi, it makes a,
+[00:22:17] and here you have qi squared.
+[00:22:18] So it is 2qi star minus qj star minus c equals 0.
+[00:22:23] And the solution is kind of easy.
+[00:22:25] You can write this equation actually for qi and qj,
+[00:22:28] but for symmetry reasons, you can write it also
+[00:22:31] for qj and qi.
+[00:22:33] So you just swap the indices, and you find out
+[00:22:36] that the solution is q1 star is equal to q2 star
+[00:22:38] is equal to a minus c over 3.
+[00:22:41] So this is a number.
+[00:22:42] I mean, a and c, I kept them in literal expressions.
+[00:22:48] But you can put numbers.
+[00:22:51] And then you have your optimal quantity,
+[00:22:53] depending on the unit of measurement and everything.
+[00:22:56] In any event, you solve the problem,
+[00:22:57] and you find that it is optimal for them
+[00:23:00] to produce a minus c over 3.
+[00:23:04] And this also leads to a given profit,
+[00:23:07] which is the optimal utility, which is you can
+[00:23:09] put this into the equation.
+[00:23:10] you find it is a minus c squared over 9. If you don't believe me, just take the formula,
+[00:23:16] stop the video and take the formula I've given like previous slide and put inside the numbers,
+[00:23:22] you will see this is what you get, okay? And of course, a stupid remark, the problem
+[00:23:27] is symmetric for player one and two, so we expected that the Nash equilibrium is also
+[00:23:31] symmetric. That is kind of obvious consideration. The profit is also the same for
+[00:23:36] to place.
+[00:23:39] Now, there is a remark you can make.
+[00:23:41] This is for a duopoly case.
+[00:23:43] What would happen if you had a monopoly situation?
+[00:23:46] So for some reason, firm 2 disappears,
+[00:23:51] and the quantity they produce is 0.
+[00:23:54] So now you can say that player 1 is left alone
+[00:23:58] and can find the optimal monopoly quantity, which
+[00:24:02] is denoted as QM, which is this argmax, which
+[00:24:05] is not the same as before.
+[00:24:06] You see, Q2 now is equal to 0.
+[00:24:09] So just to clarify, Qi star is computed
+[00:24:12] as these are maps in which Qj star is present.
+[00:24:15] So this is the best response to this,
+[00:24:17] but this is also best response to this.
+[00:24:19] Qm won't be a Nash equilibrium,
+[00:24:21] because 0 is not the best response to Qm.
+[00:24:24] It's stupid for a company to produce 0,
+[00:24:27] because you sell for 0, and you get profit 0.
+[00:24:30] So this is surely a better option
+[00:24:33] in which you get a non-zero payoff. Also, the monopoly situation is interesting because it is
+[00:24:42] the secret desire of each company. So in from looking outside the mathematical perspective,
+[00:24:47] if you are a duopolist, so a firm was a competitor, which is identically strong,
+[00:24:54] what would be your desire? It would be that your company goes, the other company,
+[00:24:59] goes your opponent, goes bankrupt,
+[00:25:02] and you're left the only one on the market.
+[00:25:05] Maybe this is because you have a better situation.
+[00:25:09] Let's see if this is the case.
+[00:25:11] What happens if the other company disappears?
+[00:25:14] You have the option of maximizing your profit
+[00:25:18] by choosing this Qn quantity,
+[00:25:20] which maximizes your profit when Q2 is equal zero.
+[00:25:25] Okay, so this is easy, again, to compute.
+[00:25:28] And now the QM quantity is A minus C over 2.
+[00:25:32] And in which case, your profit is
+[00:25:34] UM A minus C squared over 4, which is higher than before.
+[00:25:39] Earlier it was QM, sorry, A minus C squared over 9.
+[00:25:44] Now A minus C squared over 4 is much better.
+[00:25:47] So good for you that you got rid of your pesky competitor
+[00:25:50] on the market.
+[00:25:51] You get a much higher profit.
+[00:25:53] But there is another remark you can make,
+[00:25:55] Which is, when you have the duopoly, the total production of the two firms combined is two thirds times A minus C.
+[00:26:06] Now that I have a single producer, the production is A minus C over 2.
+[00:26:12] So it is A minus C times 0.5, as opposed to A minus C times 0.6667.
+[00:26:19] So, in short, the production quantity when you have a monopoly is lower.
+[00:26:28] And why so?
+[00:26:29] Because remember that the world model with this crazy Cournot model was that the higher
+[00:26:35] the quantity, the lower the price.
+[00:26:37] So producing a bit less is a trick that the monopolist can do to increase the price
+[00:26:43] and increasing the price is very liked by the monopolist because they are the sole
+[00:26:48] producers so they can set a higher price.
+[00:26:50] Of course, they don't set an arbitrarily high price
+[00:26:53] because if they do, the production, the only way
+[00:26:57] to do so would be to produce zero in this model.
+[00:27:00] And so you still get a profit equal to zero.
+[00:27:04] So this is the maximum.
+[00:27:05] But still, the maximum profit is
+[00:27:07] achieved with a higher price than the dual-party situation.
+[00:27:10] And this kind of confirms the intuition
+[00:27:12] that competition is better for the customer
+[00:27:15] but worse for the producer.
+[00:27:17] because each producer would be best off when
+[00:27:21] being the monopolist.
+[00:27:23] Also, the monopoly solution is kind of strange
+[00:27:28] that the total utility is more than twice the combined
+[00:27:35] utility of the two duopolists.
+[00:27:38] You see, the duopoly here gave each one of them
+[00:27:42] A minus C squared over 9.
+[00:27:43] So the total welfare of the two players,
+[00:27:46] if we sum it, is 2 9ths.
+[00:27:50] And 2 9ths is a bit of times a minus square.
+[00:27:53] And 2 9ths is a bit less than 1 quarter,
+[00:27:57] because it's 0.22 versus 0.25.
+[00:28:01] So there is a loss in being in a competition for the two
+[00:28:04] producers, which reflects in a gain for the customers,
+[00:28:08] of course.
+[00:28:09] And this is why, in general, when there is a monopoly,
+[00:28:12] it is considered to be very bad by governments.
+[00:28:15] However, keep in mind that we call, so as I said, use this purple symbol QM and not Q1 star because it's a different allocation.
+[00:28:24] So a monopolist would behave differently from the duopolist. And why so? Why can't one company say, well, I'm a duopoly, but I don't care.
+[00:28:34] I will produce QM anyway.
+[00:28:37] Well, if they produce QM anyway, so A minus C half,
+[00:28:41] they get a much lower profit because they
+[00:28:43] are no longer alone.
+[00:28:44] There is another competitor.
+[00:28:45] And the other competitor will produce something more.
+[00:28:48] So this won't be optimal for in terms of revenue.
+[00:28:51] Actually, the revenue you can see, it will be much lower.
+[00:28:54] Still, they can.
+[00:28:57] So this is something that we already remarked.
+[00:28:59] The quantity in the monopoly case
+[00:29:00] is less than the duopoly production of the two firms
+[00:29:03] combined.
+[00:29:05] This is because if you have lower production,
+[00:29:07] you have higher price and profit as a consequence,
+[00:29:10] as South Park would tell you.
+[00:29:12] OK, now you still can have a question in your mind.
+[00:29:16] And if you don't, let me phrase it.
+[00:29:18] Why don't the two duopolists agree on a trust?
+[00:29:24] That would be a smart idea for them to do.
+[00:29:27] So the trust case would be like this.
+[00:29:29] Whatever I just said, like the monopoly case
+[00:29:32] is better for the producer, and it's already
+[00:29:37] available as an information to the two companies, right?
+[00:29:39] Because the two companies are assumed
+[00:29:41] to be rational and smart players,
+[00:29:43] so they can anticipate the result of them all.
+[00:29:47] And they can see, oh, too bad, I'm not a monopolist.
+[00:29:50] If I was a monopolist, I would
+[00:29:53] have gotten a better revenue.
+[00:29:57] However, well, a much better revenue.
+[00:29:59] actually even more than twice the revenue I'm getting now. So one smart idea that the the
+[00:30:05] two companies can conceive is okay why don't we pretend like being a monopoly? We are not because
+[00:30:12] we are a duopoly but if we pretend of being a being a monopoly that is we combine our moves
+[00:30:20] and of course we are two companies so we split the monopoly revenue in half.
+[00:30:25] We split the production quantities, we split the revenue, and so we split also the profit.
+[00:30:32] As a result, we get half of the monopoly profit.
+[00:30:36] Half of the monopoly profit is still higher than the duopolist profit.
+[00:30:40] So it would be convenient for us.
+[00:30:43] This would be like a collaboration.
+[00:30:44] We act like if we are a monopoly and we cheat the customers because we set a higher
+[00:30:52] price.
+[00:30:52] How would we do that?
+[00:30:53] we set a lower production company.
+[00:30:56] This would be similar to the prisoner's dilemma, right?
+[00:31:00] We have two bad individuals that
+[00:31:02] want to collaborate for their own sake
+[00:31:05] and, well, for the sake of injustice.
+[00:31:09] The two companies pretend being a monopoly,
+[00:31:11] so they form a cartel.
+[00:31:13] They form a trust.
+[00:31:14] And they agree in producing less than the equilibrium.
+[00:31:18] Their equilibrium production is A minus C over 3.
+[00:31:22] But they agree on producing A minus C over 4.
+[00:31:27] So that the total combined production
+[00:31:30] is A minus C over 2, which is Qn.
+[00:31:32] As a result, the total profit they can share
+[00:31:35] is A minus C squared over 4.
+[00:31:38] And they divide that as well.
+[00:31:40] They get A minus C squared over 8.
+[00:31:43] A minus C squared over 8 is better
+[00:31:46] than what they got in the previous situation, which
+[00:31:49] was A minus C squared over 9.
+[00:31:52] So why don't they do that?
+[00:31:54] That would be a good idea, at least
+[00:31:57] from their evil perspective.
+[00:32:00] And this, of course, is something
+[00:32:01] that the government would like to prevent to happen.
+[00:32:04] Well, good news.
+[00:32:06] From the perspective of Acornoduopoly,
+[00:32:08] the two companies don't act like that.
+[00:32:11] Similar to the prisoner dilemma.
+[00:32:13] Even in the prisoner dilemma, the two thieves
+[00:32:15] knew it was convenient for them
+[00:32:17] to cooperate in terms of social welfare.
+[00:32:20] But there is an incentive for unilateral deviation.
+[00:32:24] So the trust case is not a Nash equilibrium
+[00:32:27] because there is an incentive to deviate
+[00:32:30] from such a strategy, a unilateral deviation.
+[00:32:34] And this makes this a non-Nash equilibrium.
+[00:32:37] Because QM half is not the best response
+[00:32:40] to the other player playing QM half.
+[00:32:43] You can see that the only situation where
+[00:32:46] both players play a best response to each other
+[00:32:48] is exactly the solution of the equations I've written here.
+[00:32:52] So unless you play a minus c over 3,
+[00:32:55] and the other player is playing a minus c over 3
+[00:32:57] as well, you are playing something.
+[00:33:00] I mean, either of you is not playing a best
+[00:33:01] response to the other.
+[00:33:03] You can prove that this is the only Nash equilibrium
+[00:33:05] in this problem, because this equation where you maximize
+[00:33:08] the two conditions, I mean, you
+[00:33:11] find qi being the best response to qj,
+[00:33:13] and also qj being the best response to qi.
+[00:33:15] So you write another equation with i and j reversed.
+[00:33:19] You have a system of equations, and you
+[00:33:21] have this only solution.
+[00:33:22] It's two equations, first degree system of equations.
+[00:33:26] So you have only one solution.
+[00:33:29] OK, so very good.
+[00:33:31] As a result, we can say that if the two companies think
+[00:33:35] of it, by the way, they cannot agree because they don't
+[00:33:37] communicate.
+[00:33:38] You might start with a static game.
+[00:33:39] But they can sort of think, why
+[00:33:42] don't we do this instead? It's all in their mind again, there is no communication, right? Still
+[00:33:48] they can conceive this strategy and observe it is a better strategy from the societal
+[00:33:54] perspective point of view. It is Pareto dominating the Nash equilibrium because in this situation
+[00:34:01] both get better. Still in the Nash equilibrium they don't have an incentive for unilateral
+[00:34:07] deviation. No one of them wants to deviate from the Nash equilibrium by definition. Here instead
+[00:34:14] in the trust case they want to deviate because you can see that if one player plays Q and a half
+[00:34:19] which is a lower production quantity in order to keep the price higher the other player has
+[00:34:26] an incentive in producing more than Q and a half because the price is so high it will make
+[00:34:32] a bigger profit in increasing the quantity a bit and so does the other player as well. The other
+[00:34:37] player as well has an incentive in increasing the price of it so this is
+[00:34:42] actually similar to the game we played with the crazy professor and betraying
+[00:34:46] each other betray each other gives an advantage to you and a disadvantage to
+[00:34:51] the other player you don't care about that play and especially I mean
+[00:34:54] it might not be true when two students to poor students are played
+[00:34:58] the care of each other because they're nice and loving but the two
+[00:35:01] thieves do not have honor among them and the two firms for sure they don't
+[00:35:05] care about the profit of the other company.
+[00:35:07] They only care about their own profit.
+[00:35:09] So if you try keeping the production level low
+[00:35:13] because you want to keep the price high,
+[00:35:16] you will discover that the other company
+[00:35:18] will soon betray you and increase the production a bit
+[00:35:22] so to have a bigger profit.
+[00:35:23] So there is an incentive for unilateral deviation.
+[00:35:26] And this causes the production level
+[00:35:30] to be increased and increased and increased
+[00:35:31] until you see the equilibrium is actually reached
+[00:35:34] when you have Q, so you have A minus C over three,
+[00:35:38] which was Q star, the production level
+[00:35:41] at the Nash equilibrium.
+[00:35:43] So this concludes that, well, the Nash equilibrium
+[00:35:46] is the only sustainable point in the market.
+[00:35:50] The trust case would be more efficient
+[00:35:53] for the two companies, but not sustainable.
+[00:35:56] And that was interpreted by Cournot
+[00:35:59] as a good outcome of the free market.
+[00:36:02] This is also another reason why the company are self-punished
+[00:36:06] by their greed.
+[00:36:07] Because they act like the two prisoners
+[00:36:09] in The Prisoner's Dilemma, they betray each other
+[00:36:12] because it's a better strategy to do so.
+[00:36:14] And they end up in having a Nash equilibrium that
+[00:36:18] is Pareto inefficient to them.
+[00:36:21] However, you can argue, well, actually, I
+[00:36:25] don't see that companies are in such a bad condition
+[00:36:29] that the poor companies acting with competition,
+[00:36:32] they don't try to cheat the customers.
+[00:36:34] And you might be right.
+[00:36:35] One possible explanation was given by Bertrand.
+[00:36:38] Bertrand was another economist that said,
+[00:36:39] well, you know what, Cournot model is totally wrong.
+[00:36:43] Because the companies do not choose the price,
+[00:36:47] do not choose the quantities, they choose the price.
+[00:36:49] And this is a map we made already.
+[00:36:51] That would be a better model.
+[00:36:52] So what happens if the companies do not set Q,
+[00:36:56] but set the price and Q is the result of the price setting.
+[00:37:01] Well, in reality, this changes the game.
+[00:37:03] So now, who no model can be argued
+[00:37:06] if it's a good model or not,
+[00:37:08] but still is a mathematical model.
+[00:37:09] So as a mathematical model,
+[00:37:11] it works like I have explained.
+[00:37:13] So it's not wrong, mathematically.
+[00:37:15] Bertrand duopoly is another model.
+[00:37:17] So let's consider the Bertrand model.
+[00:37:19] Then you can argue what's more realistic or not,
+[00:37:21] but from the mathematical perspective,
+[00:37:22] they're both precise and correct, okay?
+[00:37:25] Still, the Tran model is entirely different. Now the strategies are the prices, so you set your
+[00:37:31] price and again you use the same function, the same two functions of Cournot model but in a
+[00:37:38] different perspective. That is, the price is the strategy and the quantity that you sell on the
+[00:37:45] market is the byproduct of the prices. But the function is similar in that the price that is
+[00:37:54] achieved on the market i mean you assume that if you the two companies set different prices
+[00:38:01] well people are not stupid they will buy from the producer with lower price so
+[00:38:08] the function is the same the quantity that you sell on the market is a minus the price but
+[00:38:15] this is true only for the cheaper price the quantity sold by the other company will be zero
+[00:38:20] So there is a flavor of the battle of sexes.
+[00:38:23] If they agree on the same price, they both sell.
+[00:38:26] If they don't agree, only the one with lower price
+[00:38:30] will gain some money.
+[00:38:32] The other one will sell nothing.
+[00:38:35] OK, so if the price are equal,
+[00:38:37] actually, they share the quantity on the market.
+[00:38:40] So they will sell a quantity A minus B, the same value of B.
+[00:38:45] But the quantity of firm one will be A minus B over half,
+[00:38:49] and so will be quantity Q2, because they split the market, okay. And once again, we say that
+[00:38:56] the cost for producing a good is unit cost is C, so that, and again, we assume the profit is the
+[00:39:03] same as before, is revenue minus cost. Okay, what do you expect to be the Nash equilibrium
+[00:39:09] of this game? If you have now the gist of the problem, you will see what will happen, right?
+[00:39:17] So the Nash equilibrium must be a situation where the prices are equal, first of all, because if the prices are not equal, someone will have regret.
+[00:39:27] Well, the one with higher price will have a regret. So this cannot be a Nash equilibrium.
+[00:39:31] OK, but every pair of prices set that is equal can still have some regrets for either firm, because let's say they agree on a very high price.
+[00:39:41] You know what? Every company has regret now because they regret not having set a slightly lower price and they would have won the entire market instead of just half, correct?
+[00:39:54] So there is a very old Uncle Scrooge McDuck tail in Donald Duck where he competes against Rocky Duck for a market.
+[00:40:07] And they sell, I don't remember, I think they sell beverages, because they compete to see
+[00:40:13] who is the best businessman, and they start selling, well, $10 a piece.
+[00:40:19] And then Uncle Scrooge decides to sell it for $9.99, so to gain the entire market.
+[00:40:26] But Rocket Dust sells to $9.98, and so on and so forth.
+[00:40:28] So they keep lowering the price until they reach a Nash equilibrium, right?
+[00:40:33] So the Nash equilibrium is actually
+[00:40:35] that you sell at production cost.
+[00:40:38] So your price is C. You cannot go below C,
+[00:40:42] because if you go below C, your revenue will be negative.
+[00:40:45] Well, with price equal to C, your revenue is zero.
+[00:40:48] So your profit is zero.
+[00:40:50] Your revenue is equal to the cost.
+[00:40:52] And so the profit is zero.
+[00:40:53] If you go below that, your profit will be even negative
+[00:40:56] and it's not something you like.
+[00:40:58] But this is also very strange.
+[00:41:00] It seems like the equilibrium in a more realistic setup
+[00:41:06] should be like, well, the price is just the cost.
+[00:41:10] The firms just work for the sake
+[00:41:12] of the goodness of their soul.
+[00:41:15] They have a given cost in producing, I don't know,
+[00:41:18] shoes or cars or whatever.
+[00:41:21] And they ask you money without any surcharge.
+[00:41:25] If there is a perfect competition,
+[00:41:27] they will sell you the price of what they just paid.
+[00:41:33] Well, this was plotted by Bertrand as a very good result
+[00:41:36] because it's clearly a bad outcome for the firms
+[00:41:41] and the customers are very happy
+[00:41:43] because they pay a very low price.
+[00:41:46] However, once again, let's look at this
+[00:41:48] from the perspective of the national equilibrium.
+[00:41:51] Well, the outcome is so bad for the companies
+[00:41:53] because they make zero profit,
+[00:41:54] But couldn't they agree on a very high price?
+[00:41:58] Well, yeah, if they agreed on a very high price,
+[00:42:01] and they say, well, I mean,
+[00:42:02] this would be the solution of the monopolist.
+[00:42:05] The monopolist does not have this competition.
+[00:42:07] So the monopolist can set a very high price.
+[00:42:10] There is no risk for the monopolist
+[00:42:11] to get the market stolen by a competitor
+[00:42:14] because there is no competitor.
+[00:42:16] So it would be maybe more convenient
+[00:42:17] for the two companies to agree on a high price,
+[00:42:20] more than C, and so make some profit.
+[00:42:24] However, well, they can push the price very high up to a certain level because if the
+[00:42:29] price is too high, they will sell nothing.
+[00:42:32] So if they, this is the value, so they can increase the price over C, you can find
+[00:42:36] that they cannot push the price beyond A plus C half, because if they go beyond
+[00:42:41] the value, the revenue will be zero anyways, because they sell nothing.
+[00:42:45] Because remember, the price they sell is the quantity they buy is A minus B. But nevertheless,
+[00:42:50] they can increase the price and make some revenue out of it.
+[00:42:54] However, this is not a Nash equilibrium
+[00:42:56] because the Nash equilibrium will imply
+[00:42:59] that no firm has regrets.
+[00:43:02] So if they agree on setting a much higher price,
+[00:43:06] there is an incentive for each one of them
+[00:43:08] to betray the other by setting a slightly lower price.
+[00:43:13] And so this can be argued as a criticism
+[00:43:16] of a Nash equilibrium in real situation.
+[00:43:17] You can say, well, probably the two firms
+[00:43:19] not rational or the customers are not rational because sometimes they buy things from a firm
+[00:43:25] when the price is higher. They don't buy only discount products. So of course this was
+[00:43:32] clouded as a very good result for the market economy because ideally the companies should go
+[00:43:38] for a very low price. Actually they shouldn't make any profit at all.
+[00:43:43] And this is kind of unrealistic by the way and we will discuss this in a while.
+[00:43:46] But let me remark that in the real world,
+[00:43:50] here is a consequence of the mathematical assumption.
+[00:43:52] I mean, if you see two companies selling,
+[00:43:56] I mean, if they are closed shelf by shelf,
+[00:43:59] you see two identical products.
+[00:44:01] One is sold at 10 euros.
+[00:44:03] And the other one is sold at 9.99 euros.
+[00:44:06] You buy the second one, of course.
+[00:44:08] But most of the times, you buy the one
+[00:44:10] that's most convenient for you.
+[00:44:12] We'll discuss this in a while.
+[00:44:13] However, let me make another remark,
+[00:44:15] which is
+[00:44:16] that in general you should have zero profit as a company in the Bertrand duopoly and
+[00:44:22] this is a consequence of the
+[00:44:25] rationality of the players. So the two players are perfectly rational and if they believe the other firm is
+[00:44:33] setting a given price, they should set a slightly lower price on this.
+[00:44:37] So the only way to counteract this is to set a price equal to C which prevents
+[00:44:41] the other company to set a lower price,
+[00:44:44] because as I mentioned, you don't set a price lower than C,
+[00:44:49] because that will cause you a negative profit.
+[00:44:52] By the way, if you set C,
+[00:44:55] or if you believe the other player is setting C,
+[00:44:59] what happens?
+[00:45:01] You say, well, my best response is anything,
+[00:45:05] because whatever I do, I get zero revenue anyway, right?
+[00:45:09] because either I sell again at price C,
+[00:45:13] in which case my revenue is zero
+[00:45:15] because it costs me CQ to produce it,
+[00:45:18] and I sell it for CQ.
+[00:45:20] So the revenue is equal to the cost.
+[00:45:23] Profit is zero.
+[00:45:24] Or I set a higher price than that,
+[00:45:27] but nobody buys for me, so my revenue is also zero.
+[00:45:33] Okay, well this is true as long as your price
+[00:45:35] is bigger than C, because if your price is lower than C,
+[00:45:37] you get a less than zero profit, which is undesirable.
+[00:45:41] But it means that if you believe the other player is playing
+[00:45:44] C, you're actually indifferent among any value of price
+[00:45:50] that is greater than or equal to C.
+[00:45:53] However, you might think, oh, then any situation
+[00:45:58] where the other firm is producing C
+[00:46:00] and I'm producing more than C is the Nash equilibrium
+[00:46:03] as well, because I'm playing another best response.
+[00:46:06] Remember, best responses are not unique.
+[00:46:08] So the best response to C is not just C.
+[00:46:13] It is also any C plus epsilon is also best response.
+[00:46:16] Well, the problem is this is not a Nash equilibrium
+[00:46:19] because C is not the best response to C plus epsilon.
+[00:46:23] Correct?
+[00:46:24] So if firm one increases the price,
+[00:46:27] the profit will be zero for them anyways.
+[00:46:30] But firm two will have a regret now.
+[00:46:33] Because firm two thinks, well,
+[00:46:34] I should have increased my price a bit
+[00:46:37] and I would make an even bigger profit.
+[00:46:40] The other guy will make zero anyways.
+[00:46:43] So you see there are some problems here
+[00:46:45] and they depend on this,
+[00:46:48] what, how much can you distinguish
+[00:46:50] between bigger and lower prices?
+[00:46:53] Especially there is a problem in,
+[00:46:56] I will discuss in a while about
+[00:46:57] the continuity of the space of the function.
+[00:47:01] But as I was discussing,
+[00:47:02] there is a problem of realism as well.
+[00:47:06] The usual explanation you see in economics is that,
+[00:47:09] well, if you have two perfectly identical goods
+[00:47:13] that are sold side by side in the supermarket
+[00:47:16] and you see the prices are different,
+[00:47:18] of course, you buy the lower one.
+[00:47:20] You will be stupid to buy the more expensive one.
+[00:47:23] But in reality, substitutes are never perfect.
+[00:47:27] The two goods are imperfect substitutes of each other.
+[00:47:30] So you can argue, well, I don't know,
+[00:47:32] I still prefer Coke over Pepsi.
+[00:47:35] So I don't care if Coke is a bit more expensive,
+[00:47:37] but I don't like the taste of Pepsi.
+[00:47:40] So I want to buy Coke anyways, or vice versa.
+[00:47:43] And this explains why there are sometimes
+[00:47:46] fake brands in the supermarket.
+[00:47:48] You see a very expensive brand of cookies,
+[00:47:54] and you see side by side on the shelf of the supermarket
+[00:47:57] a similar cookie with a much lower price.
+[00:47:59] Well, you don't buy it, maybe,
+[00:48:01] because you don't like it.
+[00:48:02] You know it's going to be, well, a lower quality code.
+[00:48:05] So this is explained by Bertrand
+[00:48:08] if you change the rules of the game.
+[00:48:10] So this is another game, but it's a better realistic model,
+[00:48:13] but also a more complicated one.
+[00:48:14] So again, do not consider the Bertrand model
+[00:48:17] as a very realistic explanation.
+[00:48:19] It's just a mathematical model.
+[00:48:20] And you, of course, can have
+[00:48:21] a better mathematical model, which is more realistic,
+[00:48:23] but also more complicated.
+[00:48:24] What happens if you have a parameter b
+[00:48:27] that is a sort of exchange rate between the goals?
+[00:48:30] And B, I mean, for some technical details
+[00:48:32] I won't explain to you, is this B must be less than 2.
+[00:48:36] But the computation goes like this.
+[00:48:38] The quantity that you buy of a good i
+[00:48:41] depends on the price of i.
+[00:48:43] So the higher the price, the less you buy of this good.
+[00:48:47] But it's also an increasing function of Pj.
+[00:48:52] What does this mean?
+[00:48:53] Remember, the two substitute goods
+[00:48:55] are related so that you buy more of a good
+[00:48:59] if the price of the other good increases, correct?
+[00:49:03] And this means that if you increase price Pj,
+[00:49:07] it's not like you buy zero of the one with higher price.
+[00:49:11] You buy a little bit of both,
+[00:49:13] but the quantity you buy of a good i
+[00:49:16] also depends on the price of the other good
+[00:49:22] in an increasing fashion.
+[00:49:24] So your quantity of i increases with Pi,
+[00:49:27] sorry, decreases with Pi but increases with Pj, correct?
+[00:49:33] So the point is here that we want to model
+[00:49:36] the substitute relationship in a better way.
+[00:49:40] If they are perfect substitute, you just buy the cheapest.
+[00:49:43] But if they are imperfect substitute,
+[00:49:46] you buy a bit of both and the share you buy
+[00:49:50] of one quantity or the other depends
+[00:49:52] on the exchange rate.
+[00:49:54] So B implies that the bigger is B,
+[00:49:59] it means the more difficult it is to substitute.
+[00:50:02] So every little spike in the price of good J
+[00:50:08] makes you buy almost exclusively user I. But B can be lower,
+[00:50:13] and so compensate for the two of them.
+[00:50:16] So you can show in this situation
+[00:50:18] that is a Nash equilibrium that is more familiar,
+[00:50:21] because it's A plus C divided by 2 minus B.
+[00:50:25] Remember, this was similar equation
+[00:50:28] that we saw in corno duopoly.
+[00:50:30] And now it depends on the value of B.
+[00:50:31] So B can even be negative.
+[00:50:33] And if you have B equal to minus 1,
+[00:50:35] you have A plus C over 3.
+[00:50:37] I mean, this is the price, actually, not the quantity.
+[00:50:40] But still, you have similar equations.
+[00:50:41] So I won't discuss this in more detail
+[00:50:44] because this is outside the scope of my interest here.
+[00:50:47] But I just want to mention that economists are not that
+[00:50:49] done to believe that the allocation on the market
+[00:50:53] is just zero revenue for the companies, zero
+[00:50:57] profit for the companies.
+[00:50:58] It's actually more realistic than that.
+[00:51:00] There are better models than that.
+[00:51:02] And of course, they take into account
+[00:51:03] that, well, maybe you can buy a service in two
+[00:51:06] different places, and you discover
+[00:51:08] that service place number one has a slightly more
+[00:51:12] expensive service.
+[00:51:14] But it is more convenient to go to service number one
+[00:51:17] any way, like a classic example is, I don't know, gas pump. If you go to a gas station and you see,
+[00:51:24] I mean, you have a cheaper price in another city. Well, you don't travel there because it
+[00:51:31] will cost you more in gas to travel there than the amount of gas you save by refuelling
+[00:51:38] in your town. So this is again a more complicated model and I'm not implying that
+[00:51:45] this is a realistic economic solution.
+[00:51:47] I'm just giving this to you to explain to you
+[00:51:50] the concept of looking theory, because you see now
+[00:51:52] how powerful is the idea that we
+[00:51:55] should look for an allocation where no one has regrets.
+[00:51:59] OK.
+[00:51:59] Another thing that is worth discussing
+[00:52:01] about return on monopoly is the case with different costs.
+[00:52:05] Because in the case with different costs,
+[00:52:07] you are in trouble for the company with a higher cost.
+[00:52:11] Actually, there is no way the other firm, in this case,
+[00:52:15] is C2 is higher, well, 1 has an advantage.
+[00:52:19] And there is no way that firm 2 can win.
+[00:52:22] Because in this simple situation,
+[00:52:25] firm number 1 can set the price any value lower,
+[00:52:30] strictly lower than C2, and they will win.
+[00:52:34] Because they will be the monopolist.
+[00:52:36] So this lies at one possible Nash equilibrium is 1.99 and 2.
+[00:52:41] Well, two is still the best response for player two,
+[00:52:45] because player two has cost equal to two.
+[00:52:47] So the best response for player two
+[00:52:49] is still to play the cost.
+[00:52:51] Playing the cost will not give them any profit.
+[00:52:54] However, if they set a lower price,
+[00:52:57] they get negative profit, which is even worse.
+[00:53:00] If they set a higher price, remember,
+[00:53:02] you will see that C1 can then have regrets.
+[00:53:05] So this cannot be a Nash equilibrium,
+[00:53:07] because C1 can push the price higher.
+[00:53:09] The key point here is this 1.99.
+[00:53:12] I should really write something like 2 minus epsilon,
+[00:53:15] where epsilon is the lowest granularity that
+[00:53:18] can allow in prices.
+[00:53:20] So I put 1.99, because the lowest granularity
+[00:53:22] you can have in Italy, at least, is euro cent.
+[00:53:26] You cannot say, well, my price can be 1.999,
+[00:53:30] because there is no sub-multipoles of 1 cent,
+[00:53:34] right?
+[00:53:36] So the key problem here is really this role of epsilon.
+[00:53:40] If your granularity tends to 0, so you
+[00:53:42] have a really continuous problem, you are in trouble.
+[00:53:46] Because then 2 and 2 is not a Nash equilibrium.
+[00:53:49] Because if you have 2 and 2, company number 1,
+[00:53:52] despite having a lower cost, and so the advantage
+[00:53:56] of possibly being a monopolist,
+[00:53:59] will not accept that.
+[00:54:00] So 2 and 2 implies the splitter market.
+[00:54:03] And why should firm one, who can be the monopolist,
+[00:54:07] want to split the market?
+[00:54:09] They don't want to.
+[00:54:09] So in two and two, firm number one has a regret.
+[00:54:13] So the Nash equilibrium should be 1.9 something
+[00:54:18] with lowest possible granularity.
+[00:54:20] But if the value is continuous,
+[00:54:21] this problem has no Nash equilibrium.
+[00:54:25] So this is also a very tricky problem.
+[00:54:28] And it's often the solution is to use discrete space values.
+[00:54:34] And again, I mentioned that we will concentrate only
+[00:54:37] on discrete space values from now on, more or less.
+[00:54:40] Because it's much easier to consider
+[00:54:42] discretized state spaces where you
+[00:54:45] don't have this kind of problem.
+[00:54:47] And that's also true in real world economy,
+[00:54:49] because prices cannot be continuously spread.
+[00:54:51] You cannot charge somebody, don't eat at the restaurant,
+[00:54:53] and they tell you, well, you know why?
+[00:54:56] you owe me 25 euros.
+[00:54:58] They must stop at the second decimal digit, right?
+[00:55:01] So they cannot go on in this industry.
+[00:55:03] So in reality, this is a national equilibrium
+[00:55:06] in the real world, where you have a finite granularity
+[00:55:08] of money.
+[00:55:09] But if you allow for a continuous price,
+[00:55:11] there is no national equilibrium.
+[00:55:12] So it's a bit tricky.
+[00:55:13] In a continuous space state, 2-2
+[00:55:16] is not a national equilibrium for sure,
+[00:55:17] because they split the market, and player 1 doesn't want that.
+[00:55:20] But 1.99 is no longer a national equilibrium,
+[00:55:22] because 1.999 would be a better unilateral deviation.
+[00:55:27] And 1.9999 will be an even better unilateral deviation.
+[00:55:32] So there is no real value that makes play one happen.
+[00:55:36] OK.
+[00:55:38] Another problem that is classical in game theory
+[00:55:40] is ekapac economics and also political systems
+[00:55:43] is the Hotelling model.
+[00:55:45] Hotelling is the name of the guy,
+[00:55:46] so it has nothing to do with hotels,
+[00:55:47] even though sometimes it's often confused,
+[00:55:48] because it has to do with, well, tourism and touristic services. So the model of
+[00:55:55] competition proposed by Hotelling can be adjusted like this. So one way to
+[00:56:00] rephrase it is the vendors of the ice cream stand. So assume you have a very
+[00:56:05] busy beach boulevard and there are two vendors of ice cream and the two
+[00:56:13] vendors of ice cream can set, well, either they have a trolley in some
+[00:56:17] set up so they can set the trolley somewhere
+[00:56:19] along the street.
+[00:56:20] Or they can open a shop, they can open a stand.
+[00:56:23] So it's not a trolley, they can be moved continuously.
+[00:56:25] So let's make it simple.
+[00:56:27] There are, for the sake of simplicity,
+[00:56:29] there are 100 or 101 possible location.
+[00:56:33] Maybe the boulevard is long one kilometer
+[00:56:36] and you can stand, can put your stand every 10 meters.
+[00:56:40] For the sake of modeling, we, I mean,
+[00:56:42] make all of the positions within 10 meter range
+[00:56:45] to coincide.
+[00:56:46] So what happens when you put your stand for ice cream cones on the boulevard?
+[00:56:52] The people will come to the nearest ice cream stand to buy an ice cream, right?
+[00:56:58] Because, I mean, people are lazy while catching sun on the beach, so they want a refreshment, they go to the nearest stand.
+[00:57:06] That's usual. I mean, it makes sense.
+[00:57:09] Also, we assume that the ice cream stands are perfect for each other, so they set the same price.
+[00:57:15] So, really, all that matters for the people buying ice cream is what is closer.
+[00:57:21] There is no real difference in quality or price.
+[00:57:24] Because this is very realistic, I would say, in ice cream parlors at the beach.
+[00:57:31] Really, there is no much difference in quality unless you compare Italian ice cream, of course, which is much better with American ice cream.
+[00:57:37] But if you are on the same beach, you have two ice cream parlors.
+[00:57:40] They have the same quality, probably, and also the same price.
+[00:57:43] Also, we assume the people distribution
+[00:57:45] of the street is uniform.
+[00:57:47] So you get the same, I mean, you
+[00:57:49] attract the same density of people,
+[00:57:51] but you stop attracting people when the other ice cream
+[00:57:55] parlor is nearer.
+[00:57:57] So for example, if vendor A chooses position 22
+[00:58:01] and vendor B chooses position 34,
+[00:58:05] well, vendor number one gets everything from 0 to 28.
+[00:58:08] And then from 29 on, parlor B is closer.
+[00:58:12] so vendor B gets the client.
+[00:58:16] This means that vendor A has an incentive
+[00:58:19] to move to the right,
+[00:58:20] because moving to the right will keep him or her
+[00:58:24] the left hand side, you see,
+[00:58:26] and he will attract more customers from player B.
+[00:58:31] Correct?
+[00:58:31] So what is the Nash equilibrium here?
+[00:58:34] The Nash equilibrium here,
+[00:58:35] actually player A can also change
+[00:58:37] If vendor B chooses 35, player A can choose 36, right?
+[00:58:42] Because the right-hand side of the street is bigger now.
+[00:58:45] So there is another incentive to debut.
+[00:58:47] So you see that the only national equilibrium
+[00:58:50] is that they both choose 50.
+[00:58:52] They both choose 50, so basically one gets
+[00:58:54] the left-hand side and the other one
+[00:58:56] gets the right-hand side.
+[00:58:58] So this is often used in political systems.
+[00:59:01] It's actually often dubbed as the reason
+[00:59:04] why the American political systems are very driven to the center. This ice cream model is often used
+[00:59:15] as a metaphor for the political compass, meaning there are people very far on the left side,
+[00:59:21] people very far on the right side, and a politician, well actually politicians are liars,
+[00:59:27] they just claim their views to attract more voters.
+[00:59:32] So if, according to political system theorists,
+[00:59:35] if a nation has a lot of the electorate that
+[00:59:39] is on the left side, and there is no politician claiming
+[00:59:43] the left side positions, well, there
+[00:59:46] will be one, because it's convenient for a politician
+[00:59:49] to position there and get some votes from that area.
+[00:59:54] The point is that American politics are often steered towards the center.
+[01:00:01] So if you see the debate, the presidential debate of the United States, they basically
+[01:00:06] say the same thing.
+[01:00:07] Well, nowadays they often talk over each other, but they say many similar things.
+[01:00:13] It doesn't look like one is the left candidate, the other one is the right candidate.
+[01:00:16] Maybe one is slightly more left.
+[01:00:18] So in position 49, the other one is position 51.
+[01:00:22] But they are not really separate by any difference,
+[01:00:27] any big difference.
+[01:00:28] And this is often explained, according to the Hotelling
+[01:00:31] model, by political system experts.
+[01:00:32] They say, well, the center is so attractive and so
+[01:00:35] powerful that when you have two ice cream vendors or two
+[01:00:39] politicians, two competitors for the role of the president,
+[01:00:42] there is a convergence toward the center.
+[01:00:45] This does not happen in many European systems
+[01:00:47] instead, where you have multiple parties, not just two parties. So they are in political systems,
+[01:00:54] the electoral systems that are designed to have a perfect bipartisan situation, where you have
+[01:01:01] two big parties are inspired by this desire of having a center-oriented political line.
+[01:01:08] Other countries like Italy, which in Italy is well known for having many, many parties.
+[01:01:13] So in Italy, you don't have the situation.
+[01:01:16] So you have sometimes some extremism in the position
+[01:01:19] because there are maybe three parties or four big parties.
+[01:01:24] And while two of the parties converge to the center,
+[01:01:27] the other are left to capture the extremists.
+[01:01:30] And this is often the case, actually, in Italy.
+[01:01:33] You can compare the situation.
+[01:01:34] I won't make any consideration.
+[01:01:36] But very often, when there are three or more big parties
+[01:01:40] in Italy at any time, you see some two parties governing,
+[01:01:46] and the third party making some very extremist claim
+[01:01:49] to capture the share of the population.
+[01:01:53] And then this third party goes to the government,
+[01:01:56] and suddenly another one is left out,
+[01:01:58] and suddenly the other one is left out,
+[01:02:00] becomes very extremist because of this theory.
+[01:02:04] OK, so this is actually very useful,
+[01:02:07] but has nothing to do with engineering.
+[01:02:09] Still, if you, instead of having ice cream parlors,
+[01:02:13] you want to, I don't know, make some coverage
+[01:02:16] of cellular systems of a city,
+[01:02:19] you can use a similar model, for example.
+[01:02:22] Or maybe you want to ensure service
+[01:02:25] throughout the entire day.
+[01:02:27] You can use a similar model.
+[01:02:28] So you see there are many similarities
+[01:02:30] that you can exploit for any product of yours.

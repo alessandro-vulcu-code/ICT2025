@@ -1,0 +1,470 @@
+[00:00:02] Welcome to this further video for this lecture in Game Theory. I'm Leonardo Padilla. In this part
+[00:00:11] we'll discuss the problem of commons which is a general perspective on all these competition
+[00:00:17] problems in the society and it is often considered from the perspective of good citizenship
+[00:00:25] but it's also a problem in many allocation problem in engineering. Let's
+[00:00:30] see what is the tragedy of commas. Many philosophers, even in the past, the first
+[00:00:35] one to formalize this was Hume, but even prior to that, the way other
+[00:00:40] philosopher and thinkers point into it, that people tend to misuse public
+[00:00:46] resources. And you see, well, environmental pollution, but even on a
+[00:00:51] smaller scale like garbage thrown on the street
+[00:00:53] is an example of that.
+[00:00:55] And there are several ways of formalizing this.
+[00:00:58] The classic version was formalized by Harding in 1968.
+[00:01:03] And the idea is that we have a population
+[00:01:07] of N farmers in a village.
+[00:01:10] They have goats.
+[00:01:11] They breed these goats and the goats can eat,
+[00:01:16] the forage can pasture on a common green area.
+[00:01:19] So each farmer owns GI goats, the total number of goats is big G and each goat costs C in
+[00:01:29] expenses for the stable and for cleaning the goat and carrying after her. So you
+[00:01:37] have a fixed cost of C per goat. Now the thing is the benefit instead is the use
+[00:01:46] the common green. The common green has a different value for per goat that depends on how many goat
+[00:01:52] uses use it and the bigger the total number of goats that pasture on the common green the lower
+[00:02:01] the individual value per goat because there will be less grass to eat let's say in short.
+[00:02:08] So we have an individual value which is a benefit of the foraging the goats on the common
+[00:02:14] green, that is VG decreasing with G.
+[00:02:17] So we can represent this with this function.
+[00:02:20] But let me remark, OK, why is this talking about goats
+[00:02:23] and farming and common green?
+[00:02:25] Well, you know, there are a lot of situations,
+[00:02:28] especially my mind comes to the Wi-Fi hotspots,
+[00:02:32] where the situation is exactly identical.
+[00:02:34] If I say, well, there is a common Wi-Fi at the university,
+[00:02:39] of course, the quality of the Wi-Fi
+[00:02:40] it depends on how many computers are attached to it.
+[00:02:45] So ideally, you would like to be the sole user of the Wi-Fi
+[00:02:48] so you have a very high bandwidth connection.
+[00:02:51] And it's not even a perfect share
+[00:02:54] because if you know a bit of interference,
+[00:02:57] well, the interference is even more damaging to you than,
+[00:03:01] I mean, if there are two users already,
+[00:03:03] sometimes you even get less than half the bandwidth.
+[00:03:06] So in general, there is a generic rule, VG,
+[00:03:09] according to which the value decreases.
+[00:03:12] So we can think of something like that.
+[00:03:14] Vg is decreasing in g and also has, well,
+[00:03:20] is a concave function.
+[00:03:21] So secondary derivative is also negative
+[00:03:23] and reaches a top value after which the value is zero.
+[00:03:27] So there are really too many connections or too many goals.
+[00:03:31] This is just an assumption that we can make.
+[00:03:35] Now, where the tragedy comes from,
+[00:03:38] The payoff that you get from, I mean, what is your choice?
+[00:03:41] The choice is how many goats to own for the farmer.
+[00:03:45] And if you are instead a Wi-Fi user,
+[00:03:50] how much bandwidth to request to the Wi-Fi hotspot?
+[00:03:53] OK, whatever.
+[00:03:54] The payoff is the number of goats
+[00:03:56] you have times the benefit minus the cost.
+[00:04:00] The benefit is the individual value of BG.
+[00:04:02] The cost is fixed and equal to C. So for brevity,
+[00:04:05] let's write g minus i as usual as the number of goats owned by the other farmers. I am
+[00:04:12] farmer i and the other farmers own g minus i goats. And let's find the Nash equilibrium.
+[00:04:18] The Nash equilibrium is I want to find the maximum gi given that the other players are
+[00:04:26] playing a best response. So it's the same function as before. Once again this is continuous
+[00:04:31] but it's easy to solve so we allow for it for probably the last time.
+[00:04:35] Now, how to find this gi?
+[00:04:38] Well, you find with a mark that gi
+[00:04:40] is involved in this maximization two times,
+[00:04:43] similar to the Cournot duopoly.
+[00:04:45] So it's a bit tricky that you cannot simply say,
+[00:04:47] well, you compare with the cost.
+[00:04:49] No, it's also depending on the value.
+[00:04:51] So if you increase gi, you see
+[00:04:54] that you increase your revenue because you have increased
+[00:04:58] your number of votes to increase the total gain,
+[00:05:01] but the unit gain can decrease.
+[00:05:03] So you don't push your number of goats too high, because if you have your own too many goats, this will increase, but this will decrease.
+[00:05:12] And so if the value is zero, you are left with a negative reward. So you don't want to do that.
+[00:05:18] Let's maximize this. And well, to do so, you need to get this with the tree.
+[00:05:26] Because this is a bit difficult to solve, because we don't have, differently from the Cournot duopoly, the exact expression.
+[00:05:32] from beginning. So what we do is like this. We exploit symmetry because remember in Cournot we
+[00:05:37] found out that there was a symmetry, two players they share the resources and so it's logical to
+[00:05:43] expect that if there are n farmers they will get an optimal quantity of goats that is equal
+[00:05:49] for every one. So g i star will be total g star divided by n. So let's put this inside
+[00:05:56] and this gives us a hint on how to solve it. Exploiting symmetry will allow us to solve this
+[00:06:01] equation.
+[00:06:02] Now, if we solve this, we want to maximize this function.
+[00:06:07] And note that this v, I mean, I don't know what the derivative
+[00:06:11] is, but when I take derivative here, I have.
+[00:06:15] First of all, I derive this g, and so I get this expression.
+[00:06:19] And second of all, I instead keep g constant, so it's
+[00:06:23] g star, but I derive this expression.
+[00:06:26] So I derive this expression, and I get v prime g star
+[00:06:29] divided by n.
+[00:06:30] Okay, so g star divided by n times b prime g star.
+[00:06:34] This is the derivative,
+[00:06:35] and this must be equal to zero, correct?
+[00:06:38] So we expect this to be solved in some way.
+[00:06:44] We don't know because we don't know the expression
+[00:06:45] for b and b prime, but we can derive this condition.
+[00:06:49] Now, the thing is,
+[00:06:50] we have this condition at the Nash equilibrium,
+[00:06:53] and the point is,
+[00:06:54] what happens instead if we consider the global welfare?
+[00:06:57] So, we consider, similar to the Chronoduopoly, like all the farmers agreeing on acting like
+[00:07:04] a monopolist.
+[00:07:05] Well, not really a monopolist, but a single player.
+[00:07:07] So they decide what is the best number of goats we should have.
+[00:07:13] The best number of goats has an optimum for which this holds, right?
+[00:07:17] Let's check this.
+[00:07:18] The total utility is the sum of all these quantities.
+[00:07:22] So you can find that this is the optimum quantity of goats,
+[00:07:28] total number of goats.
+[00:07:29] And this is also equal to 0, because the optimality
+[00:07:32] is found by maximizing the total welfare.
+[00:07:35] So this derivative must be equal to 0.
+[00:07:37] And since they're both equal to 0, let's equate them.
+[00:07:40] What do we find?
+[00:07:41] We find this situation, that gm is generally a lower
+[00:07:45] value than g star.
+[00:07:47] What's the reason?
+[00:07:48] The reason is that, well, at the Nash equilibrium,
+[00:07:51] this also. And the reason why we have this equation is that, assume you are a farmer
+[00:07:58] with G goals. You might consider to increase with an increment H. What happens is, well,
+[00:08:06] the cost of your possession is increased by a factor C. Also, you gain value because
+[00:08:14] you have more possessions, but the value of the possessions lose a bit of value.
+[00:08:19] How much?
+[00:08:20] Well, this vg plus h minus vg divided by h.
+[00:08:24] Well, this for h tending to zero,
+[00:08:26] this is nothing but incremental ratio.
+[00:08:28] So this is the reason why you have v prime of g.
+[00:08:31] This is the first order derivative.
+[00:08:34] And at the symmetry, all the users
+[00:08:36] have gi equal to g star divided by n.
+[00:08:38] This is something I remember.
+[00:08:40] Now, the key point is that you
+[00:08:42] can do the same reasoning for the total welfare.
+[00:08:46] So I say my welfare, if I consider buying one more goat,
+[00:08:52] or an incremental fraction of goats, goes like this.
+[00:08:55] This must be equal to zero, meaning,
+[00:08:57] this is the increased benefit I have from more goats,
+[00:09:02] must be equal to the decrease in benefit
+[00:09:06] I have from more goats.
+[00:09:07] I have higher costs, and also I have loss of value.
+[00:09:11] The loss of value I experience is divided by N.
+[00:09:14] This is very important.
+[00:09:15] It's divided by n because I incur a loss,
+[00:09:17] but everybody incurs a loss in my action to buy more golds.
+[00:09:24] Everybody is sharing my loss of value,
+[00:09:27] and everybody gets one nth of it.
+[00:09:31] If I consider the social welfare, the welfare
+[00:09:34] of the entire society, if any individual considers
+[00:09:38] increasing buying more golds, there
+[00:09:41] is an increase in value, identical to before,
+[00:09:43] I'm increasing cost, identical to before.
+[00:09:45] But there is a loss of value that is not divided by n,
+[00:09:47] because now I'm counting the loss of value
+[00:09:50] for the entire society.
+[00:09:51] So the fact that I'm missing this 1 over n term
+[00:09:55] implies that I stop later.
+[00:09:58] Because if I'm increasing and increasing,
+[00:10:01] accumulating votes and votes, I stop
+[00:10:03] when the benefits are compensated
+[00:10:05] by the loss of value.
+[00:10:07] The loss of value is lower.
+[00:10:08] So I keep increasing, increasing more.
+[00:10:10] And this is why you had the situation
+[00:10:12] that I showed you before.
+[00:10:14] That is you stop later.
+[00:10:16] And this is exactly the same as you experience
+[00:10:18] in public usage of resources.
+[00:10:20] Like if you have a public library
+[00:10:23] or a public transportation,
+[00:10:25] you see, I mean, a young uneducated people,
+[00:10:29] I hope it's not you, I don't know,
+[00:10:30] stomping their feet or vandalizing
+[00:10:32] the public transportation.
+[00:10:34] Why, why this show?
+[00:10:35] Because it's fun and they don't care
+[00:10:37] because they don't act like sales.
+[00:10:40] So maybe some old teacher of yours told you,
+[00:10:43] remember, public proprietors are also yours.
+[00:10:46] So if you ruin them, you ruin it also for yourself.
+[00:10:52] So in reality, there is no denial.
+[00:10:55] I mean, you don't, I don't know,
+[00:10:57] put your feet on an armchair at home
+[00:11:00] because you will ruin it.
+[00:11:01] But maybe you do so on the train
+[00:11:03] because, well, you don't care it
+[00:11:04] as much as your own proprietor.
+[00:11:06] You care exactly one nth of the public propriety,
+[00:11:11] of what you care for your own propriety.
+[00:11:13] So this is why public resources are misused,
+[00:11:17] because the damage you cause in exploiting them
+[00:11:22] is only one nth for you,
+[00:11:24] and n minus one over n for the entire society,
+[00:11:28] for the rest of the society, not you.
+[00:11:29] So you don't care.
+[00:11:30] It's again a consequence of your selfishness,
+[00:11:33] of the fact that you want to maximize your own utility,
+[00:11:36] And you don't care if the other players have a low utility.
+[00:11:39] OK, so this is a very important concept.
+[00:11:42] You can see this in a lot of resource allocation programs.
+[00:11:46] And thereby, I urge you to consider
+[00:11:48] any possible application.
+[00:11:50] Of course, there is no solution.
+[00:11:51] It's just a tragedy.
+[00:11:53] And you must establish some, I mean, it can be modeled.
+[00:11:56] And then you should figure out some way
+[00:11:58] of solving it external.
+[00:11:59] And that's where the engineer also comes to rest.
+[00:12:03] Okay, so once again, let's see a final topic, which is more engineering. I mentioned this
+[00:12:10] because it's also a nice application that is now very classic. When I started presenting
+[00:12:14] this was very new result because it was derived at the beginning of the 2000s. So
+[00:12:21] it's like a 15-year-old result. And nowadays it has become a bit of a classic.
+[00:12:27] So these slides have already, I mean, they deserve a place together with the other models.
+[00:12:31] but this is actually a very computer science model
+[00:12:34] and not an economic one.
+[00:12:36] Even though it has consequences on, well,
+[00:12:39] industrial engineering or, well, road traffic as well.
+[00:12:43] Let's see, it's called selfish routing.
+[00:12:45] And the idea is, what happens if you choose paths?
+[00:12:48] There was a result in 1920, made by people,
+[00:12:52] of this simple scenario.
+[00:12:53] You have two roads bringing you
+[00:12:56] from a source to destination.
+[00:12:57] And the two rows, I mean, in reality, if this is a graph,
+[00:13:02] generally graph theorists don't like graph
+[00:13:05] with multiple arcs.
+[00:13:06] So you can imagine this is not a simple arc,
+[00:13:08] but they are multiple arcs.
+[00:13:10] So they are two different paths.
+[00:13:11] Anyway, it doesn't matter.
+[00:13:12] But the cost on the orange route
+[00:13:15] depends on the congestion and the dependence is X.
+[00:13:19] X is the fraction of traffic that takes that route.
+[00:13:23] The blue route instead has a fixed weight equal to one.
+[00:13:28] So let's say one unit of traffic goes from S to D.
+[00:13:31] One unit means the entire traffic,
+[00:13:33] the 100% of the traffic that goes, for example,
+[00:13:36] to one city to another when commuting in the morning
+[00:13:40] at the rush hour.
+[00:13:41] So they decide what road to take.
+[00:13:44] Well, the point is, the orange road
+[00:13:47] is a dominant strategy.
+[00:13:49] So it is, in a sense, the Nash equilibrium.
+[00:13:52] Why?
+[00:13:52] because if you go with the blue route,
+[00:13:55] you are sure you take a cost equal to one.
+[00:13:58] If you go with the orange route,
+[00:14:00] you get a cost that is lower than or equal to one.
+[00:14:04] So it's that dominance that is not necessarily
+[00:14:06] strictly dominant because it can be one.
+[00:14:08] And actually it will be one
+[00:14:09] because from the perspective of every individual,
+[00:14:12] every single car, let's say moving in the morning,
+[00:14:15] the orange road is exactly identical.
+[00:14:18] Well, why don't you move to the blue one?
+[00:14:20] There is no incentive.
+[00:14:21] There is no unilateral incentive in doing so.
+[00:14:24] So 100% of the traffic will end up on the orange road,
+[00:14:29] and 0% of the traffic will be on the blue road.
+[00:14:35] Because this can be like saying,
+[00:14:36] the orange road is like high speed route, a highway,
+[00:14:40] and the blue road is a countryside road.
+[00:14:43] The countryside road has speed limits.
+[00:14:45] It passes through villages, so the cost is very fixed.
+[00:14:48] You cannot go very fast.
+[00:14:49] The orange road, if it's free, is very, very fast.
+[00:14:53] Cost is almost zero.
+[00:14:55] So the cost in this case would be the time
+[00:14:56] to reach the destination.
+[00:14:58] The cost is almost zero.
+[00:14:59] But if everybody's taking the highway,
+[00:15:02] there is a traffic jam.
+[00:15:03] So it takes really as much as the other road
+[00:15:06] to go to the destination.
+[00:15:08] Well, nevertheless, there is no unilateral incentive
+[00:15:10] in deviating, even if 100% of the people
+[00:15:14] take the orange road.
+[00:15:15] And this strange situation was noted by Peeble already.
+[00:15:19] So let's see if this is really a problem.
+[00:15:24] Is Pareto efficient or not?
+[00:15:26] Well, it is Pareto inefficient because you can do better.
+[00:15:29] You can do a better division of traffic.
+[00:15:32] You can split traffic 50-50 like this.
+[00:15:34] There is a nice animation.
+[00:15:37] If you split the traffic in half
+[00:15:39] and only half of the traffic goes to the orange road
+[00:15:41] and half of the traffic goes to the blue road,
+[00:15:45] this is an advantage because, well,
+[00:15:47] Well, actually, it's not an advantage for the cars
+[00:15:49] going on the blue road.
+[00:15:50] They are identical to before.
+[00:15:53] But the cars going on the orange road
+[00:15:54] only experience a cost equal to 1.5.
+[00:15:57] And they are themselves 1.5.
+[00:16:00] So 1.5 of the cars get cost 1.5.
+[00:16:04] 1.5 of the cars get cost 1.
+[00:16:06] So the average cost is 3 quarters.
+[00:16:09] You can prove this is the optimal allocation.
+[00:16:12] You can prove if you don't believe me,
+[00:16:14] you just take derivatives as we did before.
+[00:16:16] Like you say, let's say x is the split.
+[00:16:19] So x goes on top, 1 minus x goes below,
+[00:16:23] and you find out the optimal x is equal to 1.5.
+[00:16:27] So that would be the best possible solution, which
+[00:16:30] also means that this is a Pareto efficient situation,
+[00:16:34] because you can't do better.
+[00:16:36] Basically, there is no way of improving this,
+[00:16:39] because if you move cars from this location,
+[00:16:42] they always get worse.
+[00:16:44] So this is a way where cars cannot get any better. Still it is not a Nash equilibrium because there
+[00:16:53] is an incentive for cars in the blue road to move to the orange road. Unfortunately this makes some
+[00:17:01] cars in the orange road worse but they don't care. In the Nash equilibrium setup they don't care
+[00:17:06] about the global welfare. They only care about their own welfare. So every car that is in the blue
+[00:17:11] road has a unilateral incentive to deviate and go and take
+[00:17:15] the orange road instead.
+[00:17:17] This is done by every car in the end.
+[00:17:20] So they will reach a Nash equilibrium
+[00:17:22] where they all go through the orange road.
+[00:17:25] And at this point, the situation is very inefficient,
+[00:17:27] yet no car has unilateral incentive
+[00:17:30] to deviate because they will get the same cost anyways.
+[00:17:35] So you see, the total cost here was 3 quarters.
+[00:17:39] is in the Nash equilibrium, the cost is one.
+[00:17:42] So you can say the price of anarchy is 4 over 3.
+[00:17:45] So you pay 33% more by letting each driver
+[00:17:50] choosing their own preferred route.
+[00:17:52] So it would be ideal that cars are sent,
+[00:17:56] according to some program GPS, half of the cars
+[00:18:00] are sent to the country road.
+[00:18:01] This won't be beneficial for them,
+[00:18:03] but will be beneficial for the cars in the orange road
+[00:18:05] and will be the best social benefit.
+[00:18:10] OK, so this becomes even worse if the cost of the orange road
+[00:18:14] is nonlinear.
+[00:18:16] So instead of the previous situation
+[00:18:18] where the cost is equal to x, which
+[00:18:20] is proportional to the congestion,
+[00:18:22] let's consider a situation where the cost is x
+[00:18:24] to the power of a with very big a.
+[00:18:26] Remember, x is lower than 1.
+[00:18:28] So this means that as long as the congestion is lower
+[00:18:33] than 1, strictly lower than 1, the cost is very low
+[00:18:38] in general, because it's a number lower than 1
+[00:18:41] elevated to a very high power.
+[00:18:43] But when x approaches 1 is 0.999999,
+[00:18:48] it suddenly spikes and reaches almost 1.
+[00:18:51] So this would say, OK, the orange road
+[00:18:54] is a very good alternative.
+[00:18:56] And you get to destination in almost no time
+[00:18:58] unless you all take it.
+[00:19:01] When you all take it, it's very bad,
+[00:19:03] because it will be congested.
+[00:19:05] And well, you know what?
+[00:19:07] This is exactly what happens in the Nash equilibrium.
+[00:19:10] Because then people will split like this.
+[00:19:13] Even if you have a tiny fraction epsilon going below,
+[00:19:18] and 1 minus epsilon, this would be perfect.
+[00:19:21] The fraction 1 minus epsilon going on top
+[00:19:24] will have a cost that tends to 0.
+[00:19:27] And the fraction epsilon below will also go to 0.
+[00:19:32] Nevertheless, the top path is dominant.
+[00:19:34] So in the Nash equilibrium situation,
+[00:19:36] and everybody takes the orange roll.
+[00:19:38] So the total cost is 1.
+[00:19:39] You see, this situation has an infinite price of anarchy.
+[00:19:43] So really, this depends.
+[00:19:44] In the general case where you have a non-linear cost,
+[00:19:48] you can have a non-bounded price of anarchy.
+[00:19:50] So if you were thinking, well, in the linear cost,
+[00:19:53] the price of anarchy is 33% more.
+[00:19:55] So it's 1.33.
+[00:19:57] So meaning you pay 33% more than the best optimal case.
+[00:20:01] OK, I can accept that.
+[00:20:03] But you see, if you have a non-linear cost,
+[00:20:05] then the price of anarchy is unbounded.
+[00:20:08] You pay infinitely more for being anarchical,
+[00:20:11] which is not a pleasant result.
+[00:20:14] Okay, and a similar paradox that I mentioned
+[00:20:16] only for the sake of completeness
+[00:20:18] is another situation identified by Brets.
+[00:20:21] And this shows that sometimes
+[00:20:24] you can have a Nash equilibrium
+[00:20:26] that becomes worse, meaning less efficient,
+[00:20:30] if you try improving the network,
+[00:20:32] which is kind of strange.
+[00:20:33] Let's see this example.
+[00:20:34] So here's this network.
+[00:20:36] This network has two identical paths.
+[00:20:38] Well, not identical, but similar paths on top and below.
+[00:20:42] Because the optimal way of doing here
+[00:20:44] is to split half and half, right?
+[00:20:46] And the cost would be 3 halves, you can check.
+[00:20:48] Because the upper route and the lower route
+[00:20:51] are actually identical.
+[00:20:52] You get a total cost that is 1 plus x.
+[00:20:57] And if you split the traffic half and half,
+[00:20:59] this will be ideal.
+[00:21:01] But yet, let's say you arrange a connection
+[00:21:04] between these two green nodes. A connection that is even cost-free, that's the greatest stuff,
+[00:21:11] because you are adding a link without any cost. So you would think that transportation on this
+[00:21:18] network can only improve, right? Well, not even in the close, because now everyone wants to
+[00:21:24] take the orange road as before and the cost will be better, worse than before, cost will be
+[00:21:28] higher than before, it will be two,
+[00:21:30] despite you added a better route here.
+[00:21:34] So this often happens, and is also mentioned,
+[00:21:38] this paradox is mentioned by urbanists and urban planners
+[00:21:41] because sometimes, I don't know,
+[00:21:43] a new highway is added to a city
+[00:21:46] and they find out the traffic becomes worse.
+[00:21:49] There are more traffic jams than before.
+[00:21:50] What's the problem?
+[00:21:51] That they added a new very high speed highway
+[00:21:54] and everybody takes it, so the traffic gets worse.
+[00:21:56] So this just mentioned that graph theory and application
+[00:22:00] to game theory are not as simple as you think.
+[00:22:05] OK, and finally, I'm mentioning this result
+[00:22:07] because there is a theorem, which I won't prove here.
+[00:22:10] That is the result that was found at the beginning,
+[00:22:12] I think, in 2003.
+[00:22:14] There was a detailed analysis, which
+[00:22:17] is too complicated to report here,
+[00:22:19] to show that, in reality, you can prove
+[00:22:22] that if you have a network, not just the two node
+[00:22:24] of networks that we showed before for the PIGU situation.
+[00:22:28] But any network where latencies are linear,
+[00:22:31] you can find that the cost of a flow decided
+[00:22:35] as a Nash equilibrium is always 4 third
+[00:22:40] than the optimal flow cost.
+[00:22:41] So this to say the price of anarchy is 1.33.
+[00:22:46] This is always the case for any linear latency,
+[00:22:48] meaning that the case where you have PIGU situation
+[00:22:52] is the worst case.
+[00:22:54] Because in this case,
+[00:22:55] you have exactly this price of manatee.
+[00:22:57] So I'm ready to understand what's the problem
+[00:23:00] with a network like that.
+[00:23:02] You are happy enough with people case,
+[00:23:04] any more complicated case,
+[00:23:06] always falls down to people case.
+[00:23:10] And actually, the intuition is that
+[00:23:12] whenever you are confronted two choices,
+[00:23:15] well, selfish user take the better one,
+[00:23:17] which is good for them, but leads to overload.
+[00:23:20] So this does not depend on topology.
+[00:23:23] It's a very nice result, by the way,
+[00:23:25] because they found that the price of anarchy
+[00:23:28] is a characteristic of the selfishness in this situation.
+[00:23:31] And it can boil down to the two-way alternative
+[00:23:34] between the road with congestion cost
+[00:23:38] and the road that has fixed cost
+[00:23:39] with no dependence on congestion.
+[00:23:41] So the price of anarchy in this situation is intrinsic.
+[00:23:46] Okay, so this result of,
+[00:23:49] especially the constant of four thirds as the price of anarchy is something that shows up in
+[00:23:55] many similar situations. Like if you have instead of linear latencies, you have latencies
+[00:24:01] determined by cues with MM1 structure or there are other situations with linear costs.
+[00:24:09] Apparently there are some motivations that still have to be found for which there are
+[00:24:16] this constant always showing up and there are other scenarios in which the price of anarchy
+[00:24:20] might be different. So in general this can be a good idea for your project, well one possible
+[00:24:27] idea for your project if you're interested in it. It can be to study some routing-like problem
+[00:24:33] and to identify some selfish solution to it and quantify the price of anarchy in this scenario.
+[00:24:39] And more in general, I hope this lecture gave you the idea for your project.
+[00:24:46] You see there are many open problems and there are a lot of problems where engineers
+[00:24:52] can really contribute.
+[00:24:53] And so I hope there is a spark in your mind to have a good idea for your project
+[00:24:58] and bring research further with game theoretic instruments.
+[00:25:02] And this concludes the lecture of today.

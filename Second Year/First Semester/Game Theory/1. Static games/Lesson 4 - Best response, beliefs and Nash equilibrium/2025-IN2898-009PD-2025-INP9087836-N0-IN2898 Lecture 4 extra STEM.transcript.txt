@@ -1,0 +1,793 @@
+[00:00:01] Welcome to this fourth lecture of the course of game theory
+[00:00:06] for the master program in ICT for Internet and Multimedia
+[00:00:10] and the lecturer, Leonardo Badia.
+[00:00:13] In today's lecture, we will see how to apply
+[00:00:16] the principle of rationality to solving a game,
+[00:00:20] which will be a way to make reliable predictions
+[00:00:25] based on the assumption of rationality,
+[00:00:28] which both means that we are rational,
+[00:00:30] so we're smart, but also players are rational, so players can exploit the rational mind to find
+[00:00:38] the outcome of the game. Remember that the game contains the outcomes that are the result of the
+[00:00:46] combined selection of an action by the individual players, and we also know the individual
+[00:00:52] preferences of the players, so the outcomes where we put together the actions and we
+[00:00:58] come back to individuality and we evaluate the preferences. But since
+[00:01:04] everything in the game is known, at least so far, we can exploit this and
+[00:01:11] combine this with rationality to find a solution. This will lead to the key
+[00:01:15] concept of game theory which is known as Nash equilibrium, invented by
+[00:01:20] the very famous mathematician John Nash. And probably if you have told
+[00:01:25] anyone who, uh, that you are studying in theory, they've asked you, okay, so you have studied
+[00:01:31] Nash equilibrium now. So in popular culture, Nash equilibrium is the key concept of in
+[00:01:37] theory, which is true, but there are other concepts as well, but they are not as nearly
+[00:01:42] as famous as Nash equilibrium because of some picturesque aspects. If you have
+[00:01:46] watched the movie, a beautiful mind, you know that while John Nash was quite the character.
+[00:01:51] So there are some external reasons why the story
+[00:01:56] of the Nash plume is so popular.
+[00:01:58] But nevertheless, it's a very useful tool
+[00:02:00] and we will see today for the first time.
+[00:02:03] And we basically will devote the entire course
+[00:02:07] to exploring its variations in different scenarios.
+[00:02:11] Okay, so how can we rationalize a solution?
+[00:02:15] What does rationality means?
+[00:02:16] Well, remember that if you have a single agent problem,
+[00:02:21] Once you know the rules of the game,
+[00:02:23] you can start already solving it.
+[00:02:25] You can apply an optimization algorithm.
+[00:02:28] You can apply machine learning.
+[00:02:30] You can try a brute force approach
+[00:02:33] to finding the solution.
+[00:02:35] This is easy, as we said,
+[00:02:37] is conceptually easy in single player problems.
+[00:02:42] It's not so easy in multiplayer problems
+[00:02:45] because you have a difficulty in predicting
+[00:02:49] what the other players are doing. So it's not really easy to solve the problem in a
+[00:02:55] straightforward way, even with exhaustive search, because you really don't know everything
+[00:03:01] about the game. You don't know what the other players are going to play, even if
+[00:03:05] you know the basic rules. So the basic rules, the preferences of the players, the
+[00:03:10] actions available to them are known, but there is some unknown aspect that makes
+[00:03:17] the prediction difficult. So we already saw that sometimes exploiting rationality can help
+[00:03:24] and in the simplest version this is what leads to IESDS that is we simply remove stupid
+[00:03:31] strategies strategies that are irrational fully irrational so they must be strictly dominated
+[00:03:38] we remove them we don't consider them any longer and if this leaves with a single
+[00:03:44] or prediction, we are good.
+[00:03:45] The problem is that most of the times
+[00:03:47] you can check in many, many games,
+[00:03:49] this does not lead to a practical solution
+[00:03:52] because you cannot eliminate any single strategy
+[00:03:55] or maybe you eliminate some,
+[00:03:56] but you are still left with more than one.
+[00:03:59] Okay, so let's try to rationalize better,
+[00:04:03] what did we do?
+[00:04:04] So in IESDS, we eliminated the bad strategy,
+[00:04:08] but are there good strategies that we can focus on?
+[00:04:12] So let's define the best response. We say that a strategy Si is i's best response
+[00:04:21] to the moves of the opponent and the opponent is in general n minus one players that is S1 to Si
+[00:04:29] minus one then Si plus one till Sn. If it happens that Ui of S1 to Sn including Si now
+[00:04:39] is greater than or equal to Ui of any other n-tuple
+[00:04:44] in which Si is replaced by Si prime.
+[00:04:47] So every Si prime belonging to the set of strategies Si.
+[00:04:51] So the formula is very long to say,
+[00:04:54] but basically means that Si is the best response
+[00:04:58] to this red n minus one tuple.
+[00:05:01] If the utility of i, when you choose the n minus one
+[00:05:05] tuple written in red and Si, the utility of i is always greater than or equal to the utility of i
+[00:05:15] with another choice. So you keep the red and n minus one tuple unchanged, you just change
+[00:05:22] the move of player i. This means in short that strategy Si is the best choice that i can play
+[00:05:31] given the red minus one tuple.
+[00:05:35] This is often shortened since it is very long to write,
+[00:05:39] sometimes it's very common to find in many textbooks
+[00:05:41] to write it written as S minus I.
+[00:05:44] So S minus I is simply the strategy chosen
+[00:05:48] by all the other players.
+[00:05:49] So minus I is not really an index,
+[00:05:51] is all the indexes, but I.
+[00:05:55] So you can write that UI of SI S minus I
+[00:05:58] is greater than or equal to ui of s i prime s minus i. So s minus i does not change,
+[00:06:04] you keep always the same, and you say that s i is the best among the strategies of s i
+[00:06:11] for this particular s minus i. Of course, you change the right strategies of the opponent,
+[00:06:20] and then you have something else as the best response. So the best response is actually
+[00:06:25] an association from S minus I, the right element,
+[00:06:30] to the set S I.
+[00:06:34] And there is another problem with the best response.
+[00:06:36] I mean, the concept is pretty intuitive,
+[00:06:38] but there might be more than one best response
+[00:06:42] because the best response is not unique in general.
+[00:06:45] The condition we wanted is that utility
+[00:06:47] is greater than or equal to.
+[00:06:49] So you have some outcomes yielding the same utility.
+[00:06:53] sometimes you have multiple best responses.
+[00:06:57] Of course, the two strategies can be both
+[00:07:02] a best response to an S minus I, a right choice,
+[00:07:06] if they yield the same QT.
+[00:07:08] But you see, this is the case for example,
+[00:07:10] in this example, here, if you focus on player A,
+[00:07:14] let's say player B, which is the only opponent,
+[00:07:16] chooses L.
+[00:07:17] So S minus I is to play L.
+[00:07:20] What is A best response?
+[00:07:21] well, A best response is both M and D.
+[00:07:25] And same goes for if player B plays R.
+[00:07:30] There are two best responses.
+[00:07:32] They are U and D.
+[00:07:35] And you can say the same probably
+[00:07:37] for other choices in other problems.
+[00:07:39] So whenever you have identical utilities
+[00:07:43] for the same column, for example,
+[00:07:46] in the case of player A,
+[00:07:47] or for the same row for the case of player B,
+[00:07:49] then you might have multiple best responses.
+[00:07:52] Of course, this requires the utilities being equal
+[00:07:55] and also being the highest in that row or column.
+[00:08:00] Okay, and remember, just for the sake of notation,
+[00:08:02] the first element is utility of player A,
+[00:08:06] the second element is the utility of player B.
+[00:08:08] So you should look at rows and first element,
+[00:08:11] sorry, columns and first element.
+[00:08:13] This is meaning the choice of player B is L,
+[00:08:17] and the best responses are M and D,
+[00:08:20] because they give the same utility.
+[00:08:22] Okay?
+[00:08:23] Good.
+[00:08:25] Now, my claim is, well, I don't think I need to prove it,
+[00:08:30] but if I'm a rational player,
+[00:08:33] and for some reason I believe
+[00:08:35] that the opponents are playing a given S minus I,
+[00:08:40] then I will choose a best response to S minus I.
+[00:08:44] because rationality implies I want to get
+[00:08:48] the highest utility.
+[00:08:50] So this is not really a theorem.
+[00:08:52] It's just another way of putting it
+[00:08:54] according to the definition.
+[00:08:56] Given this definition of best response,
+[00:08:58] if for some reason I believe that my players,
+[00:09:02] my other players are playing S minus I,
+[00:09:06] I will choose a best response to S minus I.
+[00:09:10] Okay, I will discuss this in a while further, but now we can formulate this theorem, which
+[00:09:17] is kind of obvious. The theorem states that if Si is a strictly dominated strategy, it
+[00:09:23] cannot be a best response to any S minus i. That's kind of obvious, right? If Si
+[00:09:29] is a strictly dominated strategy, it means there is another strategy that is always
+[00:09:35] strictly better. So it cannot be that Si, the blue one, is the best response.
+[00:09:41] Because every time you think this is the best response, well, you look at the
+[00:09:46] one dominating it and it's even better. So it is immediate that if it is a
+[00:09:51] strictly dominant strategy, it cannot be a best response. So they are kinda
+[00:09:55] opposite concepts. A strictly dominant strategy is a strategy that is always bad.
+[00:10:00] A best response is sometimes the best thing to play. Something that is
+[00:10:04] always bad, it cannot be that this is sometimes the good thing to play. Okay, but I mentioned
+[00:10:13] a very strange word in the previous slide. I mentioned if I believe that my opponents
+[00:10:18] are playing this S minus R, what is a belief? So a belief in game theory has nothing to
+[00:10:23] do with faith or religion. A belief is just one possible profile of the opponent's
+[00:10:31] That's a rigorous definition.
+[00:10:33] So when I say, if I believe that opponents
+[00:10:36] are playing S minus I, I'm just assuming it.
+[00:10:40] So what if, for the sake of reasoning,
+[00:10:43] the opponents are playing this S minus I?
+[00:10:46] Then rationality imposes me to compute
+[00:10:49] the best response directly, because at this stage,
+[00:10:53] I don't need to do any more multiplayer maximization.
+[00:10:57] I say, if I am assuming that I know what the other players are going to play, and that's
+[00:11:02] my belief actually, if I believe this to be true, I can choose the best strategy among
+[00:11:10] my own strategies. This is again an easy problem because it's just my maximization.
+[00:11:16] I maximize my utility according to my choice. There is no choice of other players because
+[00:11:21] because I set them fixed.
+[00:11:24] So you see the point that beliefs and best responses
+[00:11:27] are connected.
+[00:11:28] You can formalize this rigorously
+[00:11:31] and can define a best response correspondence, which
+[00:11:34] we denote with br from set s minus i to the set of p
+[00:11:39] of si.
+[00:11:41] This is a bit complicated, but let me try to explain
+[00:11:43] the notation for those of you who are nitpicking.
+[00:11:46] I mean, if you already got the concept, that's good.
+[00:11:48] But if you want to be a rigorous mathematician,
+[00:11:50] then follow me out.
+[00:11:51] So first of all, I say this is a correspondence and not
+[00:11:54] a function.
+[00:11:56] So I use the symbol of functions,
+[00:11:57] but actually, in general, mathematicians
+[00:11:59] use two arrows here to denote that there are
+[00:12:03] multiple associations possible.
+[00:12:06] So BR, and also BR is a bad symbol.
+[00:12:08] It's two letters.
+[00:12:09] Why?
+[00:12:09] Because this is not a function.
+[00:12:12] BR is a correspondence.
+[00:12:14] And if you have studied, I don't know,
+[00:12:16] theory of functional operators, you
+[00:12:18] know that, first of all, you define correspondence,
+[00:12:21] meaning there is a generic association,
+[00:12:24] like a set of people and a set of their friends.
+[00:12:31] I have multiple friends.
+[00:12:32] So ideally, I can have multiple arrows going out
+[00:12:37] of my dot as an element in the graphical representation,
+[00:12:40] and they point to every different friend of mine.
+[00:12:43] Instead, if my correspondence is wife,
+[00:12:49] then assuming I'm not a bachelor,
+[00:12:51] or nor I am a polygonist,
+[00:12:55] then my arrow goes to only one other point.
+[00:12:58] So that's the difference
+[00:12:59] between correspondence and function.
+[00:13:02] Correspondence might point to multiple elements.
+[00:13:05] A function can only point to one element,
+[00:13:08] to one and only one.
+[00:13:09] Okay so for example it can be mother. Mother is a good function because you
+[00:13:15] only have one mother okay but the other way around instead if you want to
+[00:13:19] represent the function of children well you can have multiple children you can
+[00:13:23] have even no children at all so that's a correspondence. The thing is that
+[00:13:28] the best response always exists so it cannot happen that you have no best
+[00:13:34] process. There must be at least one, but there might be more than one. And this is why I used
+[00:13:41] this symbol. So this is correct if you want to keep it as a function. You have a single arrow,
+[00:13:46] but the arrow does not point to the set Si. That would be wrong. The function points to the
+[00:13:53] set of the parts of Si. This is another tricky mathematical notation that denotes all
+[00:14:00] the subsets of set Si. So if you have a set with two elements, say if you have a set
+[00:14:07] of zero and one, then you have four elements in the set of the parts. There are all the
+[00:14:14] subsets of this set, which is the singleton of zero, the singleton of one, and then
+[00:14:18] you have the whole set, zero and one, and also the empty set. That is P of Si.
+[00:14:25] i. So the association is not really between s minus i and s i, it is between s minus i
+[00:14:31] and the set of the parts of s i. In short, what I mean is that I'm associating a given
+[00:14:39] s minus i to a subset of s i that contains all the best responses. Most of the times
+[00:14:47] the best response will be unique, and so sometimes with a slip of the tongue we will
+[00:14:52] say, the best response.
+[00:14:54] But in reality, that's wrong, because there might
+[00:14:56] be multiple best responses.
+[00:14:58] If the best response is unique, then the best response set
+[00:15:02] is a singleton.
+[00:15:05] But it cannot be the empty set, because there always
+[00:15:08] is a best response.
+[00:15:10] OK.
+[00:15:12] Now, we are ready to define, eventually,
+[00:15:15] the Nash equilibrium.
+[00:15:17] And this is, as I said, the key tool
+[00:15:19] that we're going to see in this course.
+[00:15:21] The Nash equilibrium is a way, well, we can see it as a way to strengthen the idea of
+[00:15:27] dominated strategy. And the idea is that, well, we want to make predictions and our
+[00:15:33] players are rational. So one way to make predictions is to use dominated strategies,
+[00:15:38] strictly dominated strategies, actually. We remove them because we can predict very easily
+[00:15:43] that rational players won't play them. But why don't we push this further? Because
+[00:15:49] Because of course it's easy to say, rational players don't want to play bad strategies.
+[00:15:54] But on the other hand, rational players are willing to play good strategies.
+[00:16:01] The problem is that this is based on their prediction.
+[00:16:03] So they predict a strategy, they predict they have a certain belief, and they react
+[00:16:10] by playing the best response to that belief.
+[00:16:12] So the only key element that we need to make our prediction fulfilled is that their
+[00:16:18] belief is correct. So this is what is called a self-fulfilling prophecy. And it's very
+[00:16:25] common in the literature, in artistic literature, I mean, like if you have read Harry Potter,
+[00:16:32] you know there is a prophecy. Yeah, but the prophecy was written by the same author
+[00:16:36] of the books. So you can expect, and generally you expect always like that. I
+[00:16:40] mean, if I make a prophecy myself, like a prophecy on who is going to win the football
+[00:16:45] Championship. Well, I might be true or might be wrong, who knows. But if it's a book I'm
+[00:16:54] writing, I can make a prediction and I make my prediction to come out to be true by magic,
+[00:17:00] because in reality, I wrote it myself. In game theory, we are in an intermediate situation.
+[00:17:07] We would like to see whether, given that the players are smart enough, they can make a
+[00:17:12] self-enforcing prophecy, meaning a prophecy that turns out to be true because it follows
+[00:17:19] logically from the premises. We have certain premises and from this premise, the beliefs
+[00:17:26] about what the other players are going to play, from these beliefs I enforce the prophecy.
+[00:17:32] That is, I deduce what is the best strategy to play. Maybe, I'm very lucky, it can happen
+[00:17:39] that the deduction I make from the beliefs
+[00:17:42] to what the players are going to play
+[00:17:44] turns out to be coherent with the initial beliefs.
+[00:17:47] So I have a self-enforcing prophecy, or as it's said,
+[00:17:53] a strategically stable prediction.
+[00:17:57] So I want to choose not only the best response
+[00:18:01] to my beliefs, but I also want my beliefs to be true.
+[00:18:05] Let's see how to formalize this.
+[00:18:08] Let's say we have a game in normal form.
+[00:18:12] So remember that a game in normal form means
+[00:18:14] you list the strategies, you list the utilities,
+[00:18:16] and you have an employees, of course.
+[00:18:18] You say that an n-tuple of strategies,
+[00:18:21] which is usually denoted with s1 star to sn star,
+[00:18:25] these represent a Nash equilibrium if, for any i,
+[00:18:30] s i star is the best response to the others.
+[00:18:34] meaning that if you change s i star to some other s i,
+[00:18:40] there's not s i star or even s i star,
+[00:18:42] so is another element of set s i,
+[00:18:44] the utility of i is greater than or equal
+[00:18:48] if you choose s i star,
+[00:18:50] rather than you choose a generic element of s i.
+[00:18:54] So it is the same definition of best response,
+[00:18:57] but you see the trick.
+[00:18:59] I'm applying the best response in two ways.
+[00:19:01] First of all, of course, S i star is the best response
+[00:19:06] to the n minus one tuple of the other players.
+[00:19:09] So S one star to S i minus one star,
+[00:19:14] and then S i plus one star up to S n star,
+[00:19:17] this is my belief.
+[00:19:20] This is my n tuple for player i.
+[00:19:22] My n minus one tuple for player i.
+[00:19:25] But this is true for every player.
+[00:19:28] So every player has a belief,
+[00:19:31] made of the choice of the other players.
+[00:19:35] In the previous definition of best response,
+[00:19:37] I genetically said if you have any s minus i,
+[00:19:41] you take the best response.
+[00:19:43] In the Nash equilibrium,
+[00:19:44] you must have that you have a name tuple,
+[00:19:47] of which if you take one element on one side
+[00:19:50] and the other n minus one elements on the other,
+[00:19:53] then the one element you took aside
+[00:19:55] is the best response to the other n minus one.
+[00:19:57] And this must be true for every element you take away.
+[00:20:02] So s i, you can state that s i star
+[00:20:05] is the arg max of s of this function.
+[00:20:10] You see, it's important.
+[00:20:11] It's u i and the i-th position here.
+[00:20:14] So this is the way you see it.
+[00:20:17] You can replace only the i-th element,
+[00:20:19] or you maximize only the i-th element,
+[00:20:22] which is consistent with the index here of the utility.
+[00:20:24] And this must be true for every i.
+[00:20:28] So you choose another i.
+[00:20:31] This is still true.
+[00:20:32] This is the condition for a Nash equilibrium.
+[00:20:34] For any i, this must be true.
+[00:20:37] So there is a way of seeing it differently, which
+[00:20:40] is maybe better to understand.
+[00:20:42] Let's say you have a possible combination,
+[00:20:44] a generic possible combination.
+[00:20:46] We do not denote it in red.
+[00:20:47] We just write it in brown.
+[00:20:50] That is a candidate of being Nash equilibrium.
+[00:20:52] Maybe you want to disprove this is a Nash equilibrium.
+[00:20:56] Well, if this is not a Nash equilibrium,
+[00:20:59] there must be some player that is not
+[00:21:02] playing the best response to what the others do.
+[00:21:05] So this means that there must exist another SI second
+[00:21:11] for some player i such that i can increase its utility,
+[00:21:17] strictly increase, by changing it to SI second.
+[00:21:21] So, this is another way of seeing it and is sometimes better, sometimes easier to understand
+[00:21:28] because this is the negative way of seeing a Nash equilibrium. You say that something
+[00:21:34] is not a Nash equilibrium if there is anyone who has an incentive to deviate from the
+[00:21:40] present joint strategy. So, you have a joint strategy of all the players which
+[00:21:46] in turn determines an outcome, you want to know if this is a Nash equilibrium or not. Then you wonder,
+[00:21:52] maybe this is not a Nash equilibrium. Can I prove that this is not a Nash equilibrium? Well this is
+[00:21:57] not a Nash equilibrium if there is one player, at least one player, that has an incentive to
+[00:22:03] deviate. Meaning there is one player that wants to replace its strategy with a better one.
+[00:22:09] I bet the one, given that the others stay the same, okay?
+[00:22:14] So this is just meaning that s i prime,
+[00:22:20] in this example, is not i's best response.
+[00:22:23] Two, the s minus, the vector of s minus i prime.
+[00:22:27] That is s i one prime, s two prime, and so on and so forth.
+[00:22:30] So the others don't change,
+[00:22:32] but i notices that he's not playing the best response.
+[00:22:37] Okay, so another way of seeing this last formalization, I'm giving you different pictures, because
+[00:22:43] I really want your interiorization of the concept of Nashville Even to be complete.
+[00:22:48] And Nashville Even is actually a very difficult concept to digest. So let's try to see
+[00:22:52] it in another way. One thing that is important to remember is that this is a
+[00:22:58] game. Remember you played one shot. So you play and after playing you might have regrets
+[00:23:07] on your choice. Like you play rock, paper, scissors. I play rock and you play scissors
+[00:23:15] and immediately after playing but the game is already finished. Keep in mind this.
+[00:23:20] The game is finished and you regret having chosen scissors because because you lost.
+[00:23:26] So remember that the Nash equilibrium is not
+[00:23:30] a dynamic concept.
+[00:23:31] This might be very confusing because it
+[00:23:34] is called equilibrium.
+[00:23:36] So equilibrium often resembles something
+[00:23:38] that if you move away, you tend
+[00:23:41] to return back to there or something
+[00:23:43] like that as an attraction point in a dynamic fashion.
+[00:23:47] Nothing of the sort because the Nash equilibrium
+[00:23:49] is a static concept.
+[00:23:50] So, it's just meant as a prediction, as a forecast, and we will see that this is entirely
+[00:23:57] different in dynamic games where we have some way of making the game evolving over time.
+[00:24:04] So far, there is no evolution over time, so for example, the classic example where
+[00:24:08] this misconception is disproved is repeated games. In repeated games, you have a time
+[00:24:14] dimension added, so you play the game multiple times. Here instead, we play the
+[00:24:18] game only once, once and forever.
+[00:24:20] So already, if you play Rock Paper Scissors,
+[00:24:24] in our version, it's just one round of Rock Paper Scissors.
+[00:24:28] If you lose and you tell me, okay,
+[00:24:30] now give me the opportunity to make it even,
+[00:24:33] and then two out of three or something like that,
+[00:24:36] we play multiple rounds,
+[00:24:37] this is not a static game anymore.
+[00:24:40] We added the time dimension.
+[00:24:41] So the only way for static games to be working
+[00:24:44] in practice is that you play only once,
+[00:24:46] which is a bit weird.
+[00:24:47] It's like, OK, I play rapid versus with you,
+[00:24:50] and then we go away.
+[00:24:52] We never meet each other again.
+[00:24:54] We never met before, we never meet again.
+[00:24:57] This is what static game would imply.
+[00:25:00] But anyways, given that, the concept of regret
+[00:25:04] is important because you cannot change what you did in the game.
+[00:25:09] The only thing you can do is to regret that you
+[00:25:11] didn't play the best response.
+[00:25:13] So, one way of seeing the previous counter example, the previous negative definition
+[00:25:20] of Nash equilibrium, so the best way to show that some outcome is not a Nash equilibrium
+[00:25:28] is to ask if some players have regrets.
+[00:25:32] This is like going, I mean, if you have watched any sport, very often there are
+[00:25:39] journalists going to the athletes and they ask them, they make an interview, and they say are
+[00:25:45] you happy with the result? And that's a stupid question because maybe they won, so they're happy,
+[00:25:51] or maybe they lost, so of course they're not happy, so that's a dumb question.
+[00:25:55] But the idea you have in mind, I mean I'm citing this because it's similar to what we
+[00:26:00] are going to do in our game to verify the Nash equilibrium. We ask ourselves if we go post
+[00:26:05] match.
+[00:26:06] This must be done after the outcome is decided,
+[00:26:09] and it's therefore unchangeable.
+[00:26:12] We go to the players, and we ask them, do you have regrets?
+[00:26:17] Do you regret how you played?
+[00:26:20] And they will look at the outcome,
+[00:26:22] and they will know now, I mean,
+[00:26:23] they might have played something stupid,
+[00:26:27] and they might have done so because the other players,
+[00:26:31] I mean, they expected the other player to play differently.
+[00:26:34] I mean, they are rational.
+[00:26:35] If they did a wrong move, it's not
+[00:26:38] because they played stupid.
+[00:26:40] It's because they believed wrongly.
+[00:26:43] They had a wrong belief on what the other player was
+[00:26:46] going to play.
+[00:26:47] Like, let's say a goalkeeper dives right
+[00:26:51] and the kicker scores.
+[00:26:55] Well, the goalkeeper was thinking
+[00:26:57] that the kicker would have shot the ball in that direction.
+[00:27:02] And, unfortunately, this was wrong.
+[00:27:04] So he chose the wrong decision.
+[00:27:07] He chose the wrong direction.
+[00:27:10] So it's not like he made an irrational choice.
+[00:27:13] He made the rational choice given his belief.
+[00:27:16] He was under the impression that the kicker
+[00:27:19] will shock in that direction.
+[00:27:21] So it was smart to jump there,
+[00:27:23] only it was wrong that the kicker was
+[00:27:26] shooting in that direction.
+[00:27:28] Okay, so the goalkeeper has now regrets.
+[00:27:32] He thinks I should have dived in the other direction.
+[00:27:36] You see now the concept is clear, maybe.
+[00:27:40] So let's see what can we say in some examples.
+[00:27:45] First of all, let's consider this example.
+[00:27:47] This example was the first one we showed
+[00:27:48] and we already saw that we can predict
+[00:27:50] what happens in this game, thanks to IESDS.
+[00:27:54] If you remember, the ISDS predicts that the two players can look ahead and say that the
+[00:28:02] right thing to do is to play M for play A and R for play B. We can see also that M-R
+[00:28:08] is a Nash equilibrium. It satisfies the condition, meaning if you play M-R, no players
+[00:28:15] has regrets. Let's see, A plays M, so given that this is the outcome, does player A regret
+[00:28:24] this? Player A can think, well I should have played U maybe, no, if I played U I would have
+[00:28:30] gotten a worse result and even if I chose D. Instead player B can regret and think oh maybe
+[00:28:37] I should have played L, no, player B does not think so. So this M-R causes both players
+[00:28:43] to have no remorse. They're happy. Instead, UL, for example, you can show that player
+[00:28:51] A is very happy, but there is one other player, namely player B, that has regrets. So UL
+[00:28:58] cannot be a Nash equilibrium. And the thing is, to verify that MR is a Nash equilibrium
+[00:29:04] is relatively easy. You just prove it. But to prove it is the only one, it's a
+[00:29:09] difficult. The only way we can see so far is, well, you try every combination. And apparently
+[00:29:16] there is a connection with ISDS because MR was the logical conclusion and we found out that
+[00:29:24] this is also Nash equilibrium. So it kind of reinforces our feeling, our impression, that
+[00:29:30] Nash equilibrium is a sensible outcome of the game. While other non-Nash equilibria are
+[00:29:38] situations where someone has regrets,
+[00:29:41] and the only way to prove it for now
+[00:29:43] is to try every combination.
+[00:29:45] If the game is not too big, you can even do it.
+[00:29:48] Let's see another game,
+[00:29:51] which also shows another way of funding
+[00:29:54] the Nash equilibrium.
+[00:29:55] This is the second example.
+[00:29:56] In the second example, we kinda argued
+[00:29:59] that DR seemed a good outcome.
+[00:30:03] Nevertheless, it's not the result of ISDS,
+[00:30:05] simply because you cannot eliminate any dominated strategy.
+[00:30:10] There is no strictly dominated strategy here,
+[00:30:12] so you cannot eliminate that.
+[00:30:14] Okay, can we claim there is a Nash equilibrium?
+[00:30:19] Yes, you can try exhaustively,
+[00:30:22] but you can also do like this.
+[00:30:23] Consider the best responses of play A.
+[00:30:26] Play A is marked in blue.
+[00:30:28] So what are the best responses of play A?
+[00:30:30] Well, we highlight the biggest value
+[00:30:34] of every column, you see?
+[00:30:38] Because best responses are associated
+[00:30:42] to a choice of the other player, player B.
+[00:30:44] And player B chooses the column.
+[00:30:46] So for each column, we highlight the first element.
+[00:30:51] And player B instead chooses the biggest second element
+[00:30:56] of each row, and this is the highlight.
+[00:31:01] So now we have found that DR is the only entry in the metrics where both numbers are highlighted.
+[00:31:12] Which leads us to the conclusion that DR is the only situation where both players are
+[00:31:20] playing a best response.
+[00:31:22] So if it happens, player A believes that player B is playing R, and the best response
+[00:31:31] then to play D. And similarly, if player B believes that player A is playing D, the best
+[00:31:37] responses would be R. Now, I know what you're thinking. Maybe B is not believing that player
+[00:31:44] A is playing D. Maybe B is playing that M, player A is playing M. In that case, player
+[00:31:51] B's best response would be to play C. There is no guarantee that player B has the correct
+[00:31:57] belief. However, remember that we have very smart players and they know the rules of the
+[00:32:04] game. So whenever we noticed that player A and player B should play DR because this
+[00:32:12] way they won't have regrets, they can do the same reasoning because they are as smart
+[00:32:17] as us. I mean, we are not very smart, but we're not particularly smart. We are
+[00:32:21] as smart as every other rational player. So when I say we can derive this reasoning
+[00:32:26] and we can highlight this table.
+[00:32:30] Well, they can do it as well.
+[00:32:31] They have all the information to do it.
+[00:32:33] So John Nash assumption was that basically
+[00:32:37] whatever conclusion we can reach as external server
+[00:32:40] in this kind of games, also A and B can.
+[00:32:45] So player A and B can say,
+[00:32:47] okay, maybe my belief is wrong.
+[00:32:50] Maybe I'm believing as wishful thinking,
+[00:32:54] I'm believing player B is playing R
+[00:32:56] and he's actually not.
+[00:32:58] But I know player B is rational.
+[00:33:00] I know player B has maybe attended a course in game
+[00:33:03] theory, and he has this table.
+[00:33:05] And if I highlight the cells, he can do it too.
+[00:33:09] And maybe, hopefully, player B will
+[00:33:11] realize that if we choose DR, none of us will have
+[00:33:15] regrets.
+[00:33:16] How wonderful would that be?
+[00:33:19] So then let's play the situation
+[00:33:21] where no one has regrets.
+[00:33:23] So even without communication,
+[00:33:25] because player A and player B just chose independently
+[00:33:28] and without communicating, remember,
+[00:33:30] they play simultaneously.
+[00:33:32] Still, the underlying assumption,
+[00:33:34] which is, I mean, a strong assumption of game theory,
+[00:33:36] based on the fact that the two players are rational
+[00:33:39] and they can jump to the conclusion immediately.
+[00:33:43] So they realize that the best thing to do for them
+[00:33:46] is the R.
+[00:33:48] Now, besides the philosophical motivation for it,
+[00:33:51] let's discuss how to find it simply with this technical procedure.
+[00:33:55] Actually, I did this with highlighting things because it comes easier on the PowerPoint,
+[00:34:00] but you see other ways of highlighting or underlining things. Often in books, this
+[00:34:07] is not highlighted, but underlined or overlined. So some books like underline
+[00:34:13] once or underline twice, and they say the only entry cell, the only cell with
+[00:34:17] two entries with two underlines.
+[00:34:21] Another better way, Tadeli says, I think he does,
+[00:34:24] for play A, he overlines, and for play B, he underlines.
+[00:34:29] And a trick that I found useful is, well,
+[00:34:31] this is very difficult to write in PowerPoint,
+[00:34:33] but you don't write these two numbers aligned.
+[00:34:35] You write the two numbers really a bit different heights.
+[00:34:40] So the first number is a bit higher.
+[00:34:42] So you check that's a higher number of the, well,
+[00:34:45] of taller numbers, and you overline it.
+[00:34:48] And you just look at the low numbers,
+[00:34:51] at the numbers who are written a bit below,
+[00:34:52] and you underline them.
+[00:34:54] And you find if there is any cell which is both underlined
+[00:34:57] and overlined.
+[00:34:59] That would be the Nash equilibrium.
+[00:35:01] OK.
+[00:35:02] However, this magical procedure doesn't always work.
+[00:35:06] For example, if we try example number three, which already,
+[00:35:09] I mean, that's the odds and evens, in that game,
+[00:35:12] it was already difficult to find what's the outcome and here we don't have any Nash equilibrium.
+[00:35:19] That's a problem and that's even logical because there is no single outcome in which no player
+[00:35:24] has no regrets like in every of the four outcomes there is one winner and one loser
+[00:35:33] and the loser immediately realizes that he could have changed that choice he made and
+[00:35:38] and he would not be the winner.
+[00:35:40] So of course, there always is someone who has regrets.
+[00:35:45] So technically speaking here, there is no Nash equilibrium.
+[00:35:49] In reality, there is a Nash equilibrium here,
+[00:35:52] but to find it, we need to extend the game somehow.
+[00:35:55] So for now, we just say there is no Nash equilibrium.
+[00:36:01] Here is even worse, that's the battle of sexes,
+[00:36:04] because there are two Nash equilibria.
+[00:36:08] Here is not a problem of finding it,
+[00:36:09] we don't need to find, well, there is actually another Nash equilibrium, another extra Nash
+[00:36:14] equilibrium that we can find in some extended setup, but for now we already have two. So there
+[00:36:18] is no problem in finding it, that's the problem in interpreting it, because if we have multiple
+[00:36:24] Nash equilibria, it's more difficult to say, well, we predict that rational players will
+[00:36:30] play like this. So here, I mean, even before knowing the concept of Nash equilibrium,
+[00:36:35] room, we could predict that Anne and Brian would love to be at the same movie. They don't
+[00:36:41] have regrets. Think of it for a while. If they meet at the same movie, they happen
+[00:36:46] to be the same movie, maybe they meet at the romantic movie. So Anne's perfect choice
+[00:36:52] and Brian still is a good choice because Brian's primary objective is to meet Anne.
+[00:36:57] So I don't think that if you go with your girlfriend to a romantic movie, you say
+[00:37:03] oh, sorry, I leave the room because I have regrets
+[00:37:06] of being at the room with you.
+[00:37:08] Then you break up with the girlfriend immediately.
+[00:37:09] You don't regret it because you wanted
+[00:37:12] to go to the other room, okay?
+[00:37:14] Because your girlfriend is here,
+[00:37:15] so you better stay with her.
+[00:37:17] And the same happens if they end up
+[00:37:20] in seeing together the sci-fi movie.
+[00:37:24] Probably Anne won't say, I regret being here with you.
+[00:37:27] I want to go to see the romance movie.
+[00:37:30] I mean, I would like to go.
+[00:37:31] I mean, she cannot change
+[00:37:32] because she already made the decision, but she doesn't regret it. She's happy of being
+[00:37:36] with her boyfriend. So you see the Nash equilibrium concept is good, it works, it's coherent,
+[00:37:44] but here is not really useful to make predictions because we have two Nash equilibria.
+[00:37:48] So which one is it? We don't know. We can simply say that they both have no regrets
+[00:37:54] if they end up in seeing the same movie. If they end up in seeing different movie,
+[00:37:58] they both have regrets and they both are happy and they say, oh,
+[00:38:02] I should have gone to the other theater.
+[00:38:05] But if they see the same movie, they don't have regrets.
+[00:38:08] But there is no way of telling which is which.
+[00:38:11] So we cannot make predictions.
+[00:38:14] OK, and finally, if we go back to the prisoner's
+[00:38:17] dilemma, we see that double F, which was, if you remember,
+[00:38:21] also the outcome of ISDS, is a Nash equilibrium.
+[00:38:25] And no surprise here, well, kind of surprise,
+[00:38:28] because you might say well I don't I don't buy it I think if Al and Bob they go for 20 months
+[00:38:35] in jail they regret it oh really what else should they have done so let's say they both end up in
+[00:38:44] double f maybe they regret it yeah because they spend a long time in jail but that's not regret
+[00:38:50] the regret is I should have done something different not to end here so let's say that
+[00:38:57] they end up in double F, who should have regrets? Who do you think that regrets the present outcome?
+[00:39:04] No one actually, because if you ask Al, Al is now facing 20 months in jail. Maybe Al thinks
+[00:39:11] well I should have stayed silent but he knows that Bob confessed. So if had he stayed silent
+[00:39:21] Now, he should spend 21 months in jail instead of 20.
+[00:39:25] So Al does not regret to have confessed and accused that dirty traitor of Bob.
+[00:39:31] And by symmetry, Bob says the same.
+[00:39:35] Of course, if they end up in any other outcome, they have regrets.
+[00:39:42] For example, you might think, well, if we do MM, so we both get minus one, that's
+[00:39:47] best outcome sort of because we I mean we spent some time in jail but not too
+[00:39:52] much isn't it good well this would be good if they were thieves but remember I
+[00:39:57] said they were thieves to explicitly clarify they are selfish they
+[00:40:03] don't care about there is no honor among thieves so if they end up in
+[00:40:06] double M they do have regrets because they stay silent and they
+[00:40:11] discover it after after knowing the outcome they both have to spend one
+[00:40:16] month in jail because they stayed silent.
+[00:40:19] Well, at this point, Al will think, oh, come on.
+[00:40:24] I should have confessed.
+[00:40:25] If I confessed, knowing that Bob stayed silent,
+[00:40:30] he will spend 20 months in jail.
+[00:40:33] But I don't care, because that's not my utility.
+[00:40:36] But I will go free.
+[00:40:37] And I missed the chance to go free.
+[00:40:40] So I should have played F. So you see,
+[00:40:43] Whenever you play M, the one who played M
+[00:40:47] always regrets not to have played F.
+[00:40:49] And even if one plays M and the other plays F,
+[00:40:52] the one who plays M regrets not to have played F,
+[00:40:57] because in M, F, they end up all in jail for 21 months
+[00:41:02] and Bob in jail for nothing.
+[00:41:04] Bob goes free.
+[00:41:06] So all regrets not having accused Bob.
+[00:41:09] So you see, the regrets really work like this.
+[00:41:11] you want a unilateral deviation and I will comment this in a while but it
+[00:41:16] doesn't work like oh there is a way of making things better and we didn't take
+[00:41:21] it yeah but you couldn't because you cannot change to any arbitrary outcome
+[00:41:27] you are only concerned if you could have played different so if you wanted
+[00:41:33] a different outcome resulting from your deviation so there is no
+[00:41:41] incentive for unilateral deviation.
+[00:41:43] That's the definition of Nash equilibrium.
+[00:41:46] So this is a Nash equilibrium regardless of the fact
+[00:41:51] that there is a better outcome, which is double M.
+[00:41:55] But you cannot reach double M with a unilateral deviation.
+[00:41:58] We will discuss this in a while.
+[00:42:00] In double F, there is no incentive
+[00:42:02] for unilateral deviation.
+[00:42:05] Both players are, well, happy where they are.
+[00:42:07] They don't want to deviate.
+[00:42:09] it. If you go to jail, interview them and tell them, are you happy to have confessed?
+[00:42:14] They don't say, no, I regret it. They're happy. I mean, still they are in a bad condition,
+[00:42:20] but if they had stay silent, they would be worse. Okay. Finally, another remark
+[00:42:27] is that it seems that whenever we find a result with IESDS, this also turns out to
+[00:42:36] a Nash equilibrium. The opposite is not true because we also found some Nash equilibria
+[00:42:41] that were not the result of IESDS. But in the two cases, example number one and example number six,
+[00:42:48] where the IESDS procedure worked and find a single outcome, this also is a Nash equilibrium.
+[00:42:56] So there is a theorem actually that proves that. It's not just our intuition. The theorem
+[00:43:01] is that if an end to polar strategies
+[00:43:03] is the only survivor of IESDS
+[00:43:08] or the only rationalizable profile,
+[00:43:10] that's a more complicated way of saying the same thing.
+[00:43:14] A rationalizable profile,
+[00:43:15] I mean, I didn't even define what it is,
+[00:43:17] but sometimes you find the theorem quoted like this
+[00:43:19] because in our version,
+[00:43:23] the only way of applying rationality
+[00:43:25] is to remove bad things.
+[00:43:28] You can actually do something more complicated
+[00:43:30] that will become more clear when we extend
+[00:43:33] the concept of strategy.
+[00:43:36] There are other strategies that you can eliminate,
+[00:43:39] not because they're strictly dominated,
+[00:43:40] but because they are still dumb anyways.
+[00:43:44] So in general, the theorem can be, I mean,
+[00:43:47] you can say ISDS, if it works,
+[00:43:51] it gives a Nash equilibrium, or you can generalize it
+[00:43:55] somehow and say, if you just eliminate all that is dumb,
+[00:43:59] and you are left with a single outcome,
+[00:44:01] that single outcome is a Nash equilibrium.
+[00:44:05] There is a way to prove it,
+[00:44:07] and I don't want you to learn it,
+[00:44:10] but just to know that this is a theorem,
+[00:44:11] so you can prove this rigorously.
+[00:44:13] And the basic lemma for proving the theorem
+[00:44:16] is just to show that if you have a Nash equilibrium
+[00:44:19] and you start eliminating strictly dominated strategies,
+[00:44:23] the Nash equilibrium survives this elimination.
+[00:44:26] So the consequence then is trivial.
+[00:44:28] I mean, if you are able to prove the lemma,
+[00:44:29] you say if I keep eliminating and only one outcome survives, that only outcome should
+[00:44:36] be the only Nash equilibrium, because only Nash equilibria and only Nash equilibria
+[00:44:41] can survive elimination. Okay, at least Nash equilibria always survive the elimination
+[00:44:47] of strictly dominated strategies. So if there is only one thing left, this must be the
+[00:44:52] Nash equilibrium. Okay, so this is like saying Dragonborn and Targaryen in Game of Thrones,
+[00:45:00] they survived fire. So if you see a huge fire and there is only one person left alive,
+[00:45:05] this must be the Targaryen in the crowd. Okay, that is the theorem. And another result that
+[00:45:12] you can prove is ISDS is order irrelevant. Maybe someone has this doubt. There's always
+[00:45:18] somebody having this, I mean, pretty nitpicking doubt.
+[00:45:22] OK, but you said that if I go eliminating strategies,
+[00:45:26] I do elimination, I collectively strictly
+[00:45:29] dominate the strategy, I can end up with a Nash equilibrium.
+[00:45:33] But maybe I eliminate them in another order,
+[00:45:36] and then I find another Nash equilibrium, maybe.
+[00:45:38] No, that's not possible.
+[00:45:40] You can formally prove, you can trust me as well,
+[00:45:44] that the order in which you eliminate strictly dominated
+[00:45:46] strategy does not count.
+[00:45:48] And the reason is, in principle, you can even
+[00:45:50] think that there is a different order in which you
+[00:45:53] can eliminate.
+[00:45:54] But the point is, if it's dominated, it's still dominated.
+[00:45:57] That is, another strategy is strictly better.
+[00:45:59] So it doesn't matter when you eliminate it.
+[00:46:03] But before you reach the only solution,
+[00:46:06] you're going to eliminate it.
+[00:46:07] So this is not influenced by the order
+[00:46:11] in which you would eliminate it.
+[00:46:15] Very good.
+[00:46:15] So, just to sum up the findings,
+[00:46:20] we need two requirements for a Nash believer.
+[00:46:22] The first requirement is that you play,
+[00:46:25] I mean, every player,
+[00:46:26] plays a best response to their beliefs.
+[00:46:28] The second requirement is that the beliefs are correct.
+[00:46:31] And this is a very clever idea of Nash,
+[00:46:33] because it's kinda obvious
+[00:46:34] that everyone plays a best response to their beliefs,
+[00:46:38] but it's kinda difficult to formally prove
+[00:46:41] that the beliefs are correct.
+[00:46:43] So, mathematically speaking,
+[00:46:45] we can see that, because we can look at the problem from above. We see the metrics and
+[00:46:50] we can tell, okay, the beliefs are just arbitrary assumption on what the other players are going
+[00:46:55] to play. So the first requirement of everybody playing a best response is quite logical.
+[00:47:01] It's just application of rationality. The second requirement is very strict. In reality,
+[00:47:09] how, so what do players believe in a game? That's difficult to say. So sometimes you
+[00:47:15] I exploit some external information.
+[00:47:17] Like maybe there is one player in the game
+[00:47:23] who's, I don't know, maybe the game is played online
+[00:47:25] and one player chooses the nickname,
+[00:47:28] well, I always play rock with candle keys.
+[00:47:32] And then you play rock, paper, scissors
+[00:47:33] against him or her.
+[00:47:35] You don't know if it's a boy or a girl.
+[00:47:38] Well, what do you think?
+[00:47:40] The guy's name is I always play rock.
+[00:47:43] Maybe this gives you the idea of a belief that he's going to play rock.
+[00:47:49] But maybe this was a trick.
+[00:47:52] He said so in the hope that he played paper and he's actually playing scissors.
+[00:47:58] So he beats you. Who knows?
+[00:48:00] Okay, so you see that maybe you know for a fact this guy wrote this as the nickname and this guy is very dumb.
+[00:48:07] So he was not cheating. He's not playing any kind of game.
+[00:48:10] he really meant that he always played rock.
+[00:48:13] So it would be your best response to play paper
+[00:48:16] against him or her.
+[00:48:18] You see, there is some influence in the game.
+[00:48:21] And actually, I mentioned this Rock, Paper, Scissors game
+[00:48:24] because apparently, just as a side note
+[00:48:26] for your cultural information,
+[00:48:29] that the game of Rock, Paper, Scissors
+[00:48:32] seems to be arbitrary because whatever you choose,
+[00:48:34] there is one other move that beats you,
+[00:48:37] One other move that makes you win and one other move that rolls with you, whatever you choose.
+[00:48:44] In reality, there are some studies, some psychological studies that evaluate the effect of rock-paper-scissors.
+[00:48:51] Apparently, female players are better at playing than men.
+[00:48:56] Because for some reason, maybe it's a testosterone that goes in our brain,
+[00:49:01] but from some psychological studies showed that the players very often play rock, the male players,
+[00:49:08] very often play rock because rock is strong and I want to win, I want to crush you.
+[00:49:13] That depends on how alpha male you are.
+[00:49:15] So in that scenario, it might be a belief for a female player playing against a boy
+[00:49:21] that the boy is going to play rock.
+[00:49:23] So you might try this and tell me how it goes.
+[00:49:27] Also, another thing that goes into these psychological studies is that players tend to choose their
+[00:49:34] move according to what would have been the last winning move. And so this actually goes
+[00:49:41] through for if you play the game multiple times, which is not the scenario here.
+[00:49:44] But if you play the game multiple times, in the next round, you might believe that
+[00:49:50] the player is going to play what would have given him or her the win in the previous
+[00:49:56] game. In short, I play rock and you play scissors. So you think, you tend to think, oh man I
+[00:50:03] play scissors and I lost. I should have played paper, so next round I'm gonna play
+[00:50:08] paper. And this is why playing the game multiple times changes the rules. You see,
+[00:50:15] if you play the game one shot, you have no clue, you have no influence on your
+[00:50:26] belief and influences it in a wrong way because ideally you should have no clue on whether
+[00:50:31] I prefer rock, paper or scissors. You shouldn't know if I'm a boy or a girl and this is actually
+[00:50:36] something we will see in the last part of the course was the impact of the type of the player.
+[00:50:42] So far our players don't have any type, they are all of the same kind but if the players are
+[00:50:47] of different types knowing the type can give you side information and the game becomes more complicated.
+[00:50:53] Okay, this could be a good point where to stop or pause, and then we will discuss further
+[00:50:58] comparisons in a second video.

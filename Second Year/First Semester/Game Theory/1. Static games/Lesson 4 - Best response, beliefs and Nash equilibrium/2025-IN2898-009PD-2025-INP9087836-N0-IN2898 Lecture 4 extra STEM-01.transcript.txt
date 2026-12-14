@@ -1,0 +1,436 @@
+[00:00:01] So welcome back to the second part of the fourth lecture in the course of game theory. I'm
+[00:00:07] the lecturer, Leonardo Padilla. In this second part, we discuss further comparisons of
+[00:00:13] strategies, because if you remember, we have now two concepts,
+[00:00:18] dominated strategies and Nash equilibria, or best responses. And also we define something
+[00:00:23] alongside the lines of Pareto efficiency. Well, let's try to check all of them together.
+[00:00:30] For brevity, let's write once again S minus I for all the other players. So S minus I is a joint strategy of all the other players.
+[00:00:40] So if we recall the definitions, strictly domination means, well, S I' strictly dominates S I, so the orange one dominates the blue one.
+[00:00:51] If for every S minus I, the utility of I
+[00:00:55] is always strictly better.
+[00:00:57] It must always be strictly better
+[00:01:00] to have strictly domination.
+[00:01:03] You can have some weaker concepts
+[00:01:05] depending on the textbook.
+[00:01:07] I think Tadelis' book writes this as such,
+[00:01:11] but other textbooks might differ on some nuances.
+[00:01:15] So ideally, what's a weak domination?
+[00:01:17] Well, a weak domination does not
+[00:01:19] mean the inequality is weak.
+[00:01:21] It means the inequality is always at least weak,
+[00:01:25] and for some players, sorry, for some strategies
+[00:01:29] is strict.
+[00:01:31] So if you don't have it for all the players,
+[00:01:35] you say that SI prime dominates
+[00:01:39] without strict for weak.
+[00:01:40] So there are different nuances.
+[00:01:42] The key point is that we don't like weak dominance.
+[00:01:46] We like only strict dominance.
+[00:01:48] And this seems kind of strange, because you might think,
+[00:01:52] well, in the Nash equilibrium definition,
+[00:01:54] there was a weak inequality.
+[00:01:57] Remember, let's check.
+[00:01:58] The definition of Nash equilibrium
+[00:02:00] didn't have a strict inequality.
+[00:02:02] It was, you see, greater than or equal to.
+[00:02:06] So it seems like weak inequality worked, too.
+[00:02:08] Yeah, true, but really, we don't like weak dominance,
+[00:02:13] and for a reason.
+[00:02:14] But given that the Nash equilibrium definition
+[00:02:17] accepted only even weak inequalities,
+[00:02:22] we can say that if we have a strategy
+[00:02:26] that dominates all the others, this is dominant.
+[00:02:30] And this can be strictly dominant
+[00:02:33] if it strictly dominates all the others,
+[00:02:35] it can be weakly dominant
+[00:02:36] if it weakly dominates all the others,
+[00:02:38] or it can be simply dominant
+[00:02:40] if it dominates the others without strict or weak.
+[00:02:43] Well, there is a lemma.
+[00:02:45] That is, if every user has a dominant strategy, then the joint end to pole of dominant strategies
+[00:02:54] is a Nash equilibrium. That's very obvious. I mean, I don't need to prove that. It's
+[00:03:00] straightforward from the definition of Nash equilibrium, right? Because you have
+[00:03:04] one that is always greater than or equal than the others. So this is like saying
+[00:03:08] in this definition, you always have the same strategy for every player. So that must
+[00:03:14] be a Nash equilibrium, OK?
+[00:03:16] The opposite is not true, meaning
+[00:03:18] that you can have a Nash equilibrium where there is no,
+[00:03:25] well, the players don't always play a dominant strategy.
+[00:03:29] It just happens that this is the best strategy
+[00:03:32] when the others are playing the end-to-ball, but not
+[00:03:36] everywhere, OK?
+[00:03:38] So this is like saying, I don't know,
+[00:03:41] maybe I need to get dressed and I wonder if it's raining or there is sun shining outside.
+[00:03:51] Maybe I have the perfect clothes, the best clothes that is always the best clothes,
+[00:03:57] regardless where it is sunny or rainy outside. So I wear that. However, a Nash equilibrium
+[00:04:05] is also the scenario where you wear your best raincoat
+[00:04:10] and outside is rainy.
+[00:04:11] So that's your best choice.
+[00:04:13] Then if it had it being a sunny day,
+[00:04:17] that would be a bad choice.
+[00:04:18] But luckily for you,
+[00:04:20] the result is that it wasn't a rainy day.
+[00:04:23] So you did the right choice.
+[00:04:25] You believed it was rainy.
+[00:04:27] You chose the best strategy according to that.
+[00:04:29] And it turned out you were right.
+[00:04:31] So you have no regrets, okay?
+[00:04:34] So, having a dominant strategy for all the players is a sufficient condition for the
+[00:04:39] national equilibrium, but not necessary. However, I said we don't generally like weakly
+[00:04:44] dominated strategies. And why? Because there is a temptation of eliminating them. So,
+[00:04:50] they are good for finding national equilibrium. So, if you find that everyone has a weakly
+[00:04:56] dominated strategy, sorry, a weakly dominated strategy, then everyone, that leads immediately
+[00:05:02] to a Nash equilibrium, good.
+[00:05:03] But there is a temptation of applying IESDS
+[00:05:07] in the form of IEWS.
+[00:05:10] So you eliminate weakly-dominated strategy.
+[00:05:14] Well, this is wrong.
+[00:05:15] If you eliminate weakly-dominated strategies,
+[00:05:17] you might lose Nash equilibrium.
+[00:05:19] So if you do IESDS, the original version,
+[00:05:22] you don't lose any Nash equilibrium.
+[00:05:25] But if you eliminate also weakly-dominated strategy,
+[00:05:27] you might lose some Nash equilibrium.
+[00:05:29] Let's see this example.
+[00:05:30] So this is the game of odd and even
+[00:05:32] with a third strategy, which is punch the opponent.
+[00:05:36] Okay, maybe the idea is that when you toss your fist,
+[00:05:40] you can draw an even number, an odd number,
+[00:05:44] or just drive your fist in the mouth of your opponent.
+[00:05:48] Crazy game, right?
+[00:05:50] Well, the thing is, this is the payoff matrix
+[00:05:53] or the normal forming graphical version.
+[00:05:56] That's the matrix of the utility functions.
+[00:05:58] What happens is that if you punch the opponent, then the opponent reacts, and in the end,
+[00:06:03] no one wins. So we say that the third option, P, gives minus, here they bet five dollars
+[00:06:10] of five euros, so it's plus for whoever wins, minus whoever loses, and P always
+[00:06:17] gives minus five to both players. So the thing is, there is a Nash equilibrium.
+[00:06:22] The Nash equilibrium is double P. Double P is a Nash equilibrium. We see if they
+[00:06:28] both play double P, they don't have any regret.
+[00:06:32] Still, if you eliminate P because you say,
+[00:06:34] well, P is weakly dominated, so I can eliminate it,
+[00:06:36] you are back to the situation where
+[00:06:38] you have no Nash equilibrium.
+[00:06:40] Well, this is actually quite strange.
+[00:06:42] I mean, the example is just a textbook example.
+[00:06:45] I'm not claiming that P is a particularly smart strategy,
+[00:06:48] and double P is a very dumb Nash equilibrium.
+[00:06:50] It's a bit strange that you are predicting
+[00:06:53] that if you allow the players to punch each other,
+[00:06:56] they're going to punch each other.
+[00:06:57] Not true, they're not gonna do that, actually.
+[00:07:00] But to solve the odd-even game,
+[00:07:03] we need some extension we haven't seen yet.
+[00:07:06] Still, nevertheless, my point still stands.
+[00:07:08] That is, if you eliminate weakly-dominated strategy,
+[00:07:12] you risk to lose some Nash equilibrium.
+[00:07:15] And you don't wanna do that.
+[00:07:16] You want the Nash equilibrium.
+[00:07:17] So in your, especially in your written exam,
+[00:07:20] you're gonna solve some exercises
+[00:07:22] where the question is, okay,
+[00:07:24] find the Nash equilibrium of this problem.
+[00:07:25] and maybe you toss them out because you remove some weakly
+[00:07:30] dominated strategy.
+[00:07:30] So that would be wrong.
+[00:07:33] Very good.
+[00:07:34] So now that also, yeah, I mentioned
+[00:07:37] that this strange natural equilibrium will be useful.
+[00:07:41] I mean, not directly like this,
+[00:07:42] but something like that we will use later
+[00:07:45] in another similar example.
+[00:07:47] Now, there is something that is probably
+[00:07:49] bad in your mind, I'm guessing.
+[00:07:52] I mean, based on my experience, even though this
+[00:07:54] I recorded a lecture so I don't see you face to face, I'm expecting some of you are wondering,
+[00:07:58] well, I don't understand the difference between national equilibrium and parate efficiency.
+[00:08:02] They seem very general concepts and very similar concepts. Yeah, true, they are similar,
+[00:08:08] but there is one big difference. Parate efficiency means there is no way of improving
+[00:08:14] the situation in the whole game. So you want to change in the entire game to another outcome
+[00:08:21] that is strictly better for everyone.
+[00:08:24] That's Pareto efficiency.
+[00:08:26] So that's the aim of Pareto efficiency.
+[00:08:28] If you cannot find one such change,
+[00:08:31] you say this outcome is Pareto efficient.
+[00:08:35] Instead Nash equilibrium relates to unilateral changes.
+[00:08:39] So it's only one player that might want to change
+[00:08:42] and he or she wants to change for his or her own good.
+[00:08:46] They don't care about the others.
+[00:08:48] So it's a very different concept actually.
+[00:08:49] they all involve a change.
+[00:08:51] So if there is no way of changing and improving,
+[00:08:55] it means it's either parity-efficient or Nash equilibria.
+[00:08:58] But the change that you wanna make
+[00:09:00] and the improvement you seek for are different.
+[00:09:04] In parity-efficiency, you wanna make any change
+[00:09:06] and you seek for a change where everyone is better.
+[00:09:11] In Nash equilibria, you look for an individual change,
+[00:09:14] a unilateral change, where only one player becomes better.
+[00:09:17] Maybe the other becomes worse.
+[00:09:20] Let's see the example with the prisoner dilemma.
+[00:09:22] The prisoner dilemma is very clear
+[00:09:23] because there are three parity-efficient strategies
+[00:09:27] and only one Nash equilibrium.
+[00:09:28] And they differ.
+[00:09:29] That's the reason why it's called a dilemma.
+[00:09:31] Because double F is a Nash equilibrium.
+[00:09:33] It's the only one we showed that.
+[00:09:36] The other three outcomes are all parity-efficient,
+[00:09:39] meaning you cannot make them better in any way.
+[00:09:43] Like minus 1, minus 1, you cannot make it better.
+[00:09:46] But you can make it better for one player only.
+[00:09:50] But the other player becomes worse.
+[00:09:52] There is no way of making both players better
+[00:09:55] at the same time.
+[00:09:57] Strange enough, the only outcome
+[00:09:59] where both players can be made better
+[00:10:02] is the orange one, the double F, which
+[00:10:05] is the only Nash equilibrium.
+[00:10:06] But that's the only outcome where you can improve
+[00:10:09] both players at the same time,
+[00:10:10] but it does not involve a unilateral change.
+[00:10:13] It involves a change of both strategies
+[00:10:15] at the same time, which is not allowed.
+[00:10:16] I mean again you cannot change anything actually because the game is already played and it's a
+[00:10:22] static game so once you play you play you don't change it anymore but even I mean if you could
+[00:10:27] change it is the kind of change you're looking for are post match interviews remember you go to
+[00:10:34] an individual player and you ask him with the mic you sure you sure that you don't want to
+[00:10:39] change I mean they cannot change actually but do you regret what you did no they don't you
+[00:10:45] see, so there is no way of moving
+[00:10:46] from double f to double m in the setup of Nash equilibrium.
+[00:10:52] Very good.
+[00:10:54] So now it goes like this.
+[00:10:57] We can have Pareto-inefficient Nash
+[00:11:01] equilibrium, like in this dilemma.
+[00:11:03] And actually, this is a very interesting problem.
+[00:11:06] In many engineering applications,
+[00:11:08] you have players that are selfish.
+[00:11:10] I mean, not in a bad way.
+[00:11:11] They just care about themselves, as we argued.
+[00:11:13] And this results in an inefficient allocation, meaning there is another outcome where everyone
+[00:11:20] is better but you don't reach there because players don't want to go there. They're driven
+[00:11:27] by selfishness. So you can estimate the inefficiency of being selfish. Looks like an Oscar Wilde
+[00:11:34] title, but actually this is very interesting. And this is often called, well this is a
+[00:11:43] how inefficient it is to choose a Nash equilibrium, where
+[00:11:47] you have some assumption, some external assumption you
+[00:11:50] need to introduce.
+[00:11:51] So the point is, why do we feel that double M is
+[00:11:56] inherently better than double F?
+[00:12:00] Well, it might be because both players
+[00:12:03] can be better at the same time.
+[00:12:05] And what about MF?
+[00:12:08] Is it a better outcome than double F?
+[00:12:10] It seems so.
+[00:12:11] Well, it's not really so.
+[00:12:12] So MF is better for Bob, but worse for Al.
+[00:12:17] And you might say, well, who cares?
+[00:12:19] Overall, the total utility is better.
+[00:12:23] So the utility of the society is better.
+[00:12:26] And so in general, you need to rigorously define
+[00:12:28] this utility of the society.
+[00:12:29] Because actually, there is no clear cut definition
+[00:12:33] for the utility of a society.
+[00:12:35] Remember, the utilities are defined for individuals, not
+[00:12:38] for the society.
+[00:12:39] So you might say, well, of course,
+[00:12:41] but the utility of the society is the sum of all the utilities.
+[00:12:46] OK, that's one possible assumption,
+[00:12:48] but not necessarily the only one.
+[00:12:51] You can even assume that the utility of the society
+[00:12:53] is the minimum utility of the individuals.
+[00:12:57] This is often called the min-max utility,
+[00:13:00] meaning like you have multiple players
+[00:13:03] and you want them to be very good.
+[00:13:06] So, one way is to sum the abilities and, of course, if you have a bigger sum, on average,
+[00:13:14] the average individual is better, but this is not always true.
+[00:13:19] From the sociological point of view, this can be arguable.
+[00:13:23] It's like saying, well, we all have a lot of money, we have some bit of money, but
+[00:13:29] not a lot, so we are not very happy.
+[00:13:32] I think the average welfare of the society would be better if you all gave me your money.
+[00:13:39] That's actually the principle of many communist states. There is a dictator that, I mean,
+[00:13:44] collects all the money. And, of course, this is based on the principle that we argued that
+[00:13:50] if you deprive people of little money, deprive people of the little money they have,
+[00:13:56] you don't change the utility that much.
+[00:13:58] They are very poor.
+[00:13:59] Now they are very, very poor,
+[00:14:01] but still the utility is very bad.
+[00:14:02] But collecting this little money,
+[00:14:04] you can make one single guy rich.
+[00:14:06] Every single guy is happy.
+[00:14:08] So if you reason in terms of total utility,
+[00:14:11] total welfare, well,
+[00:14:13] the population where a single individual is very happy
+[00:14:16] and all the population is starving,
+[00:14:18] well, there's on average a happier population
+[00:14:21] where the situation where everyone is starving, of course.
+[00:14:25] On the other hand, so this would be a good reason
+[00:14:27] to quantify the welfare of the society,
+[00:14:30] not in terms of the average, but in terms of the minimum.
+[00:14:34] Like you don't want in this society
+[00:14:36] to have people who are starving.
+[00:14:38] That could be another perspective.
+[00:14:41] So my point here is that
+[00:14:42] these are two different definitions.
+[00:14:44] And these are actually the jargon of mathematics,
+[00:14:47] they are two different norms.
+[00:14:49] One is the average, the arithmetic mean.
+[00:14:55] Another one is the infinity mean.
+[00:14:57] You take the minimum.
+[00:14:59] There are several ways of combining them.
+[00:15:01] Those are not the only one.
+[00:15:02] You can even say, OK, let's do the geometric mean.
+[00:15:04] So the square root of the product.
+[00:15:06] That's also an alternative.
+[00:15:07] And you can make the harmonic mean any other mean.
+[00:15:12] Also, sometimes you find the welfare,
+[00:15:15] instead of summing the utility,
+[00:15:17] you want it to be negative.
+[00:15:18] Don't ask me, it depends on the setup.
+[00:15:20] But clearly, one thing is to say we have a utility.
+[00:15:24] And the bigger the utility, the better.
+[00:15:26] Or you can say you have a cost.
+[00:15:29] And the bigger the cost, the worse.
+[00:15:31] This is what happens in, well, for some reason,
+[00:15:34] can be convenient to take it like this.
+[00:15:35] It's like the dilemma between gain or attenuation
+[00:15:38] in circuits.
+[00:15:39] If you have a negative gain, sometimes
+[00:15:41] you want to use attenuation.
+[00:15:43] And the same thing you want to hear,
+[00:15:45] like in Al's and Bob's problem, the prison dilemma,
+[00:15:47] And the utilities are all negative,
+[00:15:49] because it's months they spend in jail.
+[00:15:52] So you might say, OK, let's quantify
+[00:15:54] the cost instead of the utility.
+[00:15:56] Of course, you can compute the social cost
+[00:15:59] as the sum of the cost of the individual cost,
+[00:16:02] or the average of the individual cost,
+[00:16:04] or the maximum of the individual cost.
+[00:16:07] And you want no people to pay a very high cost, for example.
+[00:16:10] Whatever it is, you can quantify the cost.
+[00:16:12] So either the welfare, which is a positive measure,
+[00:16:15] or the cost, the social cost, which is a negative measure,
+[00:16:19] or, I mean, a measure that you want to have it
+[00:16:22] as little as possible.
+[00:16:25] OK, this was very preliminary, but very needed,
+[00:16:27] because what we do usually in quantifying
+[00:16:30] the efficiency of a Nash equilibrium
+[00:16:32] is to quantify the price of anarchy.
+[00:16:35] The price of anarchy is a super cool name.
+[00:16:38] So it is very common nowadays to see many engineering papers
+[00:16:41] saying we quantify the price of anarchy.
+[00:16:44] And if you don't quantify the price of anarchy
+[00:16:47] in your gain theoretic analysis,
+[00:16:49] some reviewers will say,
+[00:16:50] oh, why didn't you quantify the price of anarchy?
+[00:16:54] Which might be or might not be relevant, it depends.
+[00:16:56] So I'm not saying that in your project,
+[00:16:59] you have to quantify a price of anarchy.
+[00:17:01] I'm just saying that if you do,
+[00:17:03] some engineers like this definition,
+[00:17:05] and so they like that you quantify this.
+[00:17:08] But actually, saying price of anarchy
+[00:17:10] is nothing but a quantification
+[00:17:12] of the rate efficiency of a Nash equilibrium.
+[00:17:15] Actually, the price of anarchy is
+[00:17:17] the ratio between the social costs
+[00:17:20] in the worst Nash equilibrium and the best
+[00:17:23] rate-efficient strategy.
+[00:17:25] The best rate-efficient strategy is,
+[00:17:27] among the rate-efficient strategies that you can have,
+[00:17:30] you see, remember, you have three here.
+[00:17:33] And the best one, what it is, it depends.
+[00:17:35] If you look at the total utility,
+[00:17:37] it's double M, because this has the best total utility, which
+[00:17:41] is negative, but the least negative, let's say,
+[00:17:45] is minus 2.
+[00:17:46] So that would be the social optimum, the best you can get,
+[00:17:49] if you assume that you want to minimize the social top
+[00:17:54] cost made as the sum of the costs
+[00:17:56] or the average of the costs.
+[00:17:59] So that would be the minimum possible social cost
+[00:18:03] would be the denominator of this.
+[00:18:06] And the numerator of this fraction
+[00:18:08] will be the social cost in the worst Nash equilibrium.
+[00:18:12] So if you have a bad Nash equilibrium,
+[00:18:15] you can end up there, like here.
+[00:18:17] You can end up in the orange Nash equilibrium.
+[00:18:19] Here, the social cost will be minus 40.
+[00:18:22] And the social cost, the best possible social cost
+[00:18:24] is minus 2.
+[00:18:25] So you have a ratio of 20.
+[00:18:27] And this shows that the situation is very inefficient.
+[00:18:31] If you end up in the Nash equilibrium,
+[00:18:34] you can end up in being 20 times less efficient
+[00:18:38] than the best rate-efficient solution.
+[00:18:40] What's the matter?
+[00:18:41] The matter is that you end up in the national equilibrium
+[00:18:43] because the players are selfish.
+[00:18:45] So the price you pay for allowing self-determination
+[00:18:48] to the players is to pay a cost that is 20 times
+[00:18:52] the minimum required.
+[00:18:54] You can solve the matter by saying,
+[00:18:56] sorry, I don't leave you free will.
+[00:18:58] You go and stay silent.
+[00:19:00] This is what the mafia does, right?
+[00:19:01] If you are a mafioso and you're caught by police,
+[00:19:04] you stay silent.
+[00:19:05] even if this goes against your best interest.
+[00:19:09] They are brainwashed to stay silent anytime.
+[00:19:13] So this is bad for them, but good for the society
+[00:19:18] intended as the mafia here.
+[00:19:21] Okay, so this ratio, you see, has many degrees
+[00:19:25] of freedom in that you can put the welfare
+[00:19:28] and it will be a good thing or the cost
+[00:19:31] and it will be a bad thing.
+[00:19:32] And you can make the ratio like this
+[00:19:35] and also you can make the cost defined in different ways.
+[00:19:39] And you can also do the opposite,
+[00:19:41] like instead of doing the worst cost
+[00:19:44] divided by the best cost,
+[00:19:46] you can do the best welfare
+[00:19:48] divided by the worst welfare.
+[00:19:50] It will give you the same meaning.
+[00:19:52] It's not the same number,
+[00:19:53] but will give you the same meaning.
+[00:19:55] So the point is,
+[00:19:57] whenever you want to compute the price of anarchy,
+[00:19:59] be advised that there is no general definition of the price of anarchy. That's my point here.
+[00:20:06] If you take a paper and see in this paper we compute the price of anarchy,
+[00:20:10] if it's a bad paper it gives for granted that the utilities must be summed and the price of
+[00:20:16] anarchy is defined like this. But if it's a good paper it says the price of anarchy is
+[00:20:20] defined as this because it might be that the utilities are summed or they might not be summed,
+[00:20:26] who knows. It depends on the problem. So if you find the concept cool and it is a cool concept
+[00:20:33] because it's very easy to show it in graphs or numerical you say well I find that in this
+[00:20:38] problem the price of anarchy is three. You are implicitly saying that if you allow your
+[00:20:43] management to be distributed in this problem you pay three times than a centralized allocation.
+[00:20:52] This is interesting. In other words, if you allow the individual players to decide by
+[00:21:00] themselves, you are inefficient and your inefficiency is three times the efficiency
+[00:21:04] of the best case. So a price of anarchy, these three, might imply some serious consequences
+[00:21:11] on whether you want to implement a distributed management or not. And the same goes for
+[00:21:16] well, then a low price of anarchy.
+[00:21:21] Like maybe you find, I mean, I started a problem once
+[00:21:24] in which I found out the price of anarchy was 1.1.
+[00:21:27] And the conclusion is that if you allow the players
+[00:21:31] to decide by themselves, of course you lose efficiency,
+[00:21:34] but you only lose 10% of efficiency.
+[00:21:36] So it might be worth doing.
+[00:21:39] Okay, there are variations on this.
+[00:21:41] If you consider, instead of the worst national equilibrium,
+[00:21:45] you consider the best Nash equilibrium,
+[00:21:48] this sometimes is called the price of stability.
+[00:21:52] Meaning that in both cases you pay a price,
+[00:21:54] but the price you pay for the best Nash equilibrium
+[00:21:56] is nowhere.
+[00:21:58] And the price of stability just aims
+[00:22:00] at make things stable.
+[00:22:02] So you reach an equilibrium.
+[00:22:04] So you are lucky and you reach
+[00:22:06] the best possible equilibrium, okay?
+[00:22:10] And the point is that if you see on the literature,
+[00:22:13] you find a lot of results on the price of anarchy.
+[00:22:16] We will mention some of them sometimes.
+[00:22:19] Keep in mind that whenever you wanna talk
+[00:22:20] about the price of anarchy,
+[00:22:21] you have to give a rigorous definition.
+[00:22:24] Okay, this also seems like a good point
+[00:22:28] where to stop with the second video.

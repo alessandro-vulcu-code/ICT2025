@@ -1,0 +1,403 @@
+[00:00:00] Welcome back to this lecture on game theory.
+[00:00:03] I'm Leonardo Badia, the lecturer for the course.
+[00:00:06] In this second part, in the second video,
+[00:00:08] we discuss another example of Bayesian game,
+[00:00:11] which gives us some more insight
+[00:00:12] into the matter of, well, collaboration, cooperation
+[00:00:16] among competing players, among selfish players.
+[00:00:20] Okay, this is called reputation building,
+[00:00:22] and it's actually a Bayesian version
+[00:00:24] of the prisoner dilemma.
+[00:00:26] How to, or that, let's just recall
+[00:00:28] what we discovered about the prison dilemma.
+[00:00:31] If we have a prison dilemma, the outcome
+[00:00:33] is very unpleasant, because it turns out
+[00:00:36] that the two players being selfish,
+[00:00:38] they end up accusing each other,
+[00:00:40] and they don't collaborate, even
+[00:00:42] though it would be more advantage for them
+[00:00:44] to collaborate.
+[00:00:46] Well, this is also the case where we have a finitely
+[00:00:50] repeated version.
+[00:00:51] The subgame perfect equilibrium is nobody cooperates.
+[00:00:54] Things get a bit better if we have either double
+[00:00:58] Nash equilibria, so we can play a carrot and stick,
+[00:01:00] or we have an infinitely repeated game
+[00:01:04] where we can count on establishing cooperation forever
+[00:01:08] as our carrot.
+[00:01:09] But if we have a final repetition,
+[00:01:12] so we know that the word is going to end in three days,
+[00:01:15] maybe, then you don't see any cooperation,
+[00:01:18] because there is no point in collaborating.
+[00:01:20] Because in the last round, we know we are not
+[00:01:22] collaborating, and we backward propagate this
+[00:01:24] to the previous stages.
+[00:01:26] This, unfortunately, is due to the full rationality.
+[00:01:29] So players are selfish and also very smart,
+[00:01:31] so they can anticipate that.
+[00:01:33] They can anticipate that they won't collaborate
+[00:01:35] in the last round, so they won't
+[00:01:37] collaborate in the penultimate round, either,
+[00:01:39] and so on and so forth.
+[00:01:41] Now, can we make this still a collaborative situation even
+[00:01:47] if we have a finite repetition?
+[00:01:48] Maybe.
+[00:01:49] There is a way to do so.
+[00:01:51] and this exploits the imperfect information
+[00:01:53] because after all, the idea that instead
+[00:01:56] we are playing this game forever
+[00:01:59] looks like, I mean, a bit topistic
+[00:02:02] in that we don't have to play this game forever.
+[00:02:05] It's very unlikely that we're gonna live forever
+[00:02:08] to play this game, right?
+[00:02:09] Okay, so what can we say is that in reality
+[00:02:12] there is a discount if we play the game
+[00:02:14] infinitely many times
+[00:02:15] and that discount reflects the uncertainty we have
+[00:02:18] that we will be there tomorrow to play the game too.
+[00:02:20] So if the uncertainty that we're going to be there tomorrow
+[00:02:23] is not so high, so the probability
+[00:02:25] that we keep playing, which would be reflected
+[00:02:28] by the discount factor, is close to 1,
+[00:02:30] then we establish collaboration.
+[00:02:32] OK, maybe we can play the same reasoning
+[00:02:36] without imposing an infinite repetition, which
+[00:02:38] is kind of unrealistic.
+[00:02:40] We still have a finite repetition,
+[00:02:43] but we assume we have an amount
+[00:02:44] of imperfect information.
+[00:02:46] Now, we established cooperation not because we know we are going to play forever and
+[00:02:52] collaborate forever, happily ever after, but because we are afraid of the punishment
+[00:02:57] of the other player.
+[00:02:59] And this was also the case in the infinite repetition, right?
+[00:03:03] In the infinite repetition, you really don't collaborate because you are a good friend
+[00:03:07] to the other player.
+[00:03:09] You collaborate because it is convenient for you to do so because after all you are
+[00:03:12] rational and selfish.
+[00:03:14] And your best interest is to keep collaborating, because if you don't do so, the other player is going to play a green trigger.
+[00:03:22] And the green trigger means they're going to punish you forever.
+[00:03:25] And this forever, since the game is infinitely repeated, is very harsh punishment.
+[00:03:30] Well, but if the game is just played like two or three rounds, this punishment is not so harsh, is it?
+[00:03:36] Because if you play the game just two times, well, what's the worst you can do?
+[00:03:40] Well, I betrayed you.
+[00:03:42] OK, that's punished me.
+[00:03:43] But I don't care, because I still get a Nash equilibrium
+[00:03:45] in the last round.
+[00:03:46] So let's assume now that the opponent might be vengeful.
+[00:03:52] So they might have a better way
+[00:03:54] to punish you in the next round.
+[00:03:57] So maybe they don't want to do that.
+[00:04:00] They want to avoid that, and they want to collaborate.
+[00:04:03] So let's rephrase the prison dilemma like this.
+[00:04:06] So for numerical representation, let's compute C as cooperation
+[00:04:10] and D as the effect.
+[00:04:11] This was the man and thing set up, more or less.
+[00:04:13] But let's say it's cooperating and defecting,
+[00:04:16] which would be the same thing.
+[00:04:17] And the payoffs are a bit different.
+[00:04:18] But again, this doesn't really matter too much.
+[00:04:22] I mean, it matters when we deal with the probabilities,
+[00:04:24] but the topological meaning is always the same.
+[00:04:27] Here, there is convenience in deviating,
+[00:04:29] in defecting, over collaborating,
+[00:04:31] over cooperating.
+[00:04:33] And the Nash equilibrium here is double D.
+[00:04:35] OK, now let's change the type of the players.
+[00:04:38] So let's say that B is a standard strategic player.
+[00:04:41] So the dominant strategy for player B is to defect,
+[00:04:45] and player B plays like Bob in the classification.
+[00:04:48] But now player A can be of two types.
+[00:04:52] So we add another type.
+[00:04:53] We call the standard type, rational player,
+[00:04:56] as a strategic player,
+[00:04:57] but let's also include another type of player A,
+[00:05:00] and this type is called green trigger.
+[00:05:03] So player A is of green trigger type with probability P,
+[00:05:05] and strategic with probability one minus P.
+[00:05:08] So the green trigger player always plays C,
+[00:05:11] so seems like a nice guy,
+[00:05:13] because instead of defecting like a strategic player,
+[00:05:17] player green trigger type starts with cooperation.
+[00:05:20] But if you betray this cooperation,
+[00:05:24] player green trigger player will play defect forever.
+[00:05:27] So this is not a rational behavior,
+[00:05:30] so I mean, it's not strategic behavior,
+[00:05:32] but so we are changing the utility
+[00:05:34] of the green trigger type,
+[00:05:36] Because if we leave as they are, clearly a rational player will play strategically, that is, to defect.
+[00:05:42] If we want to impose that a green trigger player plays differently, it means we change the activity values.
+[00:05:47] Okay, so you see the philosophical point here.
+[00:05:50] We change the numbers for one type of player A, for the other it's the same numbers as here,
+[00:05:55] so that their preferred choice is to start with collaboration, but then if you betray them, they will punish you forever.
+[00:06:03] So, if the game is played just once, well, of course, the green trigger has an imposed behavior.
+[00:06:09] They start with collaboration, okay? And if the game is only played once, in the only round they play,
+[00:06:15] play A collaborative green trigger. But what do the strategic player A and player B?
+[00:06:23] Player B is always strategic. So, it's like we have three players.
+[00:06:26] The green trigger, player A, the strategic player A, and player B, which is always strategic.
+[00:06:31] So, when we define a strategy, we say a pair for player A and just one value for player
+[00:06:36] B. This is because it's like we had three players. So, player A, remember, is a tight
+[00:06:41] agent, so player A has two minds, what to do when they are strategic and what to
+[00:06:46] do when they are going to trigger. So, if the game is played only once, we know
+[00:06:50] what the green trigger mind does in player A. We don't know what the strategic player
+[00:06:55] A and the strategic player B, which is the only player B we have, what they do.
+[00:07:00] Okay, so clearly if the game is played only once,
+[00:07:03] the best outcome for both of them is to defect
+[00:07:05] because their strategic is the standard vision dilemma.
+[00:07:08] So clearly there is not much to say.
+[00:07:10] But if we play the game in a repeated version,
+[00:07:13] things become more interesting.
+[00:07:15] Let's see why.
+[00:07:16] Let's start with a game repeated twice.
+[00:07:19] So we can prove that there is a unique PBE
+[00:07:23] in which at the second round,
+[00:07:25] the strategic player A and player B choose D.
+[00:07:27] Why?
+[00:07:28] Well, because the last round, that is the second round,
+[00:07:31] is the end of the world, as we know it.
+[00:07:33] So in the last round, the strategic player B
+[00:07:36] will always choose D, right?
+[00:07:39] Player B is strategic.
+[00:07:40] Player B only has one type.
+[00:07:41] So in the last round, player B
+[00:07:43] is bound to play D, which is his or her dominating
+[00:07:46] strategy.
+[00:07:47] Player A, when player A is strategic,
+[00:07:50] then player A can anticipate that, and player A
+[00:07:53] plays D in the last round, too.
+[00:07:55] So, what does player A do in the other rounds? Well, in the first round, the strategic player
+[00:08:03] A chooses D, but player B chooses C if P is bigger than one half. This is strange
+[00:08:11] because player B has only one time, player B is strategic, so player B is not supposed
+[00:08:18] to play C. Well, nevertheless, player B chooses C. This happens if P is bigger
+[00:08:23] than one half.
+[00:08:24] Why?
+[00:08:25] Well, let's see the proof.
+[00:08:27] Strategic players always play a Nash equilibrium
+[00:08:30] in the last round.
+[00:08:31] So in the last round, we know that they both play D.
+[00:08:36] Well, the green trigger actually
+[00:08:37] plays depending on his programming.
+[00:08:39] That is, the green trigger play A plays C
+[00:08:42] if they cooperate in the first round,
+[00:08:44] or D if they didn't cooperate in the first round.
+[00:08:47] That's automatic.
+[00:08:48] There is no setup to make it.
+[00:08:50] Well, now, player B does not know whether A is strategic or green trigger in the first
+[00:08:56] round, because player A has not really yet. We know that in the last round, player A
+[00:09:01] will always play D, and B will do the same. The strategic player A will play D. But
+[00:09:07] what happens in the first round? Player B is very smart. Player B is very strategic.
+[00:09:11] So player B can anticipate that, well, I don't know yet if I'm facing a green trigger
+[00:09:16] or a strategic player.
+[00:09:18] But it is more likely that I'm facing a green trigger
+[00:09:21] because P is bigger than one half, okay?
+[00:09:23] So if my belief is, so my belief is the prior
+[00:09:27] because I have no further information,
+[00:09:29] but my belief is therefore biased
+[00:09:33] towards facing a green trigger.
+[00:09:35] So if I'm really facing a green trigger,
+[00:09:37] it would be more convenient
+[00:09:39] to collaborate in the first round.
+[00:09:41] And then in the second round,
+[00:09:43] the green trigger will play C
+[00:09:44] because in the first round, we collaborated.
+[00:09:47] And this will lead me to betrayal, of course,
+[00:09:50] because player B always plays D in the last round.
+[00:09:52] But playing D in the last round against a green trigger
+[00:09:57] that plays C is more convenient.
+[00:09:59] You see why?
+[00:10:00] You get one in the first round
+[00:10:01] and two in the second round.
+[00:10:03] That's the best you can get.
+[00:10:04] Well, of course, the best would be to play D, C, D, C,
+[00:10:07] but you never get D, C, D, C, because if you get the,
+[00:10:10] sorry, C, D, C, D, because if you get C, D, C, D,
+[00:10:13] And after the first deviation, CD, player A will play,
+[00:10:16] if green trigger, will play D forever.
+[00:10:19] So in the second round.
+[00:10:20] And then you get zero in the second round, not one.
+[00:10:22] So the best outcome you can get
+[00:10:24] is to play double C in the first round.
+[00:10:26] And this is possible only if player A is green trigger.
+[00:10:28] And then CD, because you play A, thinks, oh, nice,
+[00:10:31] I found a collaborator.
+[00:10:33] Player B is collaborating, so I keep playing C.
+[00:10:35] But in the last round, bam, you betray player A.
+[00:10:39] That is the most convenient strategy for player B.
+[00:10:41] if the green trigger type is the most likely one.
+[00:10:45] But instead, if the green trigger type is not so likely,
+[00:10:48] then player A will start with defecting.
+[00:10:51] And therefore, collaborating is not a good idea.
+[00:10:52] You get minus 1.
+[00:10:54] So this very much depends on what.
+[00:10:55] And then in the second round, you play, once again, D, D.
+[00:10:58] Because now you discover that player A is not green trigger,
+[00:11:01] so you're not dumb.
+[00:11:02] You play double D. So instead of 3, you get minus 1, 0.
+[00:11:07] So is it more convenient to get 3 or, sorry,
+[00:11:10] Of course, it's more convenient to get 3 than minus 1.
+[00:11:13] But if you always defect, you get 0.
+[00:11:16] If you don't defect, if you play this kind
+[00:11:20] of strange strategy, like start with collaborating,
+[00:11:22] and then in the last round you always defect,
+[00:11:24] this will allow you to get 3 if the opponent is
+[00:11:29] been triggered, and minus 1 if the opponent is strategic.
+[00:11:33] So on average, you get 3p minus 1 plus p,
+[00:11:39] which means that you collaborate only if the other player is very likely to be
+[00:11:46] to be collaborate, to be green trigger.
+[00:11:49] Okay, so what happens instead if
+[00:11:52] so, let's see the proof. Player B chooses to defect at round two.
+[00:11:57] This happens that they get 4P minus 1. If player B chooses D instead, which was alternative,
+[00:12:03] then they would have gotten 2 if the other player is green trigger, but 0 if the other player is not green trigger,
+[00:12:09] so they get 2p.
+[00:12:10] So you can see that this is better,
+[00:12:12] this is more convenient, if p is bigger than 1 half.
+[00:12:16] So in the end, it's all about whether b
+[00:12:19] believes that a is more likely to be
+[00:12:21] going to trigger this vengeful or strategic.
+[00:12:24] So player b doesn't really play collaboration
+[00:12:27] in the first round because they love player a.
+[00:12:30] They do so because they fear that player a gets really mad,
+[00:12:33] and they will punish them.
+[00:12:35] Or, well, they start with collaborating
+[00:12:37] so they can exploit the trust of player A, but then they are also afraid that the player A will
+[00:12:42] punish them, so they betray a green trigger player A only in the last round when there is no room
+[00:12:46] for punishment because that's the last round. Now, what happens if the game is repeated over
+[00:12:52] three stages? Things get even weirder or more interesting. So, if B is bigger than one half
+[00:12:58] and you play this game three times, there is still a unique perfect Bayesian equilibrium in
+[00:13:03] which everybody, that is player B,
+[00:13:05] but also strategic play A starts again with cooperation.
+[00:13:08] Also, I mean, the green trigger play A
+[00:13:09] starts with cooperation.
+[00:13:11] Let's see why.
+[00:13:12] Well, if B plays D around one,
+[00:13:15] well, after that,
+[00:13:16] whatever you add green trigger or strategic,
+[00:13:19] you take revenge on player B
+[00:13:21] because player B didn't collaborate.
+[00:13:23] So everybody plays all D,
+[00:13:26] meaning they always play D for the round two
+[00:13:29] and round three.
+[00:13:31] Instead, we know what happens if there is collaboration in Round 1. You are left with
+[00:13:37] two rounds, and in two rounds, you still didn't realize, I mean, if the other players
+[00:13:43] collaborated or not. So, in these two rounds, player B will play CD, because that's a Nash
+[00:13:48] equilibrium of the two-round game, remember? So, player A can be green-triggered, in
+[00:13:53] which case he collaborates or she collaborates. But what if player A is strategic? Well,
+[00:13:59] But player A can anticipate that player B will play CD if player B believes he's facing
+[00:14:05] a green trigger. So for player A, now the thing is very interesting. It's more convenient
+[00:14:10] for player A to find to be a green trigger player. And if player A plays D in the first
+[00:14:17] round, that's a revealing strategy, that's a separating strategy. Because if the green
+[00:14:22] trigger will never play D in the first round. So if player A starts with D, a strategic
+[00:14:27] player A starts with D, player B will realize,
+[00:14:29] ha ha, then you are strategic, and therefore I
+[00:14:32] will defect against you forever.
+[00:14:35] If instead player A plays C in the first round,
+[00:14:40] player B does not know whether player A is
+[00:14:42] green trigger or strategic.
+[00:14:44] He might still think he's more likely to be strategic
+[00:14:46] because B is bigger than one half.
+[00:14:48] So, sorry, he's more likely to be green trigger.
+[00:14:51] And against a green trigger in two rounds,
+[00:14:53] player B plays C B.
+[00:14:54] So you see the point here.
+[00:14:55] I mean, it might be more complicated to think of it,
+[00:14:58] but stop the video and rewatch what I'm saying.
+[00:15:01] But if, let's formalize this.
+[00:15:03] In round one, what is the belief
+[00:15:06] that A is a green trigger?
+[00:15:08] Let's call it mu G.
+[00:15:09] So if in the round one,
+[00:15:12] the belief can be just a prior
+[00:15:15] because B does not know.
+[00:15:17] If B plays C at round one,
+[00:15:19] then a strategic player A plays C,
+[00:15:22] then the first round is pulling
+[00:15:24] because in strategic play A playing C,
+[00:15:28] strategic behaves equally as green trigger.
+[00:15:31] So player B can only exploit the prior
+[00:15:32] and the prior tells mu G equal to P bigger than one half.
+[00:15:37] So if A plays C, B thinks A is green trigger
+[00:15:40] because this is more likely.
+[00:15:41] So A gets one plus two plus zero
+[00:15:43] because A will end up in playing C, D, D.
+[00:15:46] Instead, in strategic play A plays D,
+[00:15:49] this is a revealing strategy.
+[00:15:50] So player A will get two in the first round,
+[00:15:52] which is better, is a deviation, useful deviation
+[00:15:55] in just that round.
+[00:15:56] It's a myopic deviation.
+[00:15:57] Because after that, they will always play D. And so it's 2,
+[00:16:00] but then followed by 0, 0.
+[00:16:02] So for play A, for the strategic play A,
+[00:16:05] it's now better to betraying the second round, not
+[00:16:08] in the first round, because betraying the first round
+[00:16:09] gives some room for punishment.
+[00:16:12] So in short, it is convenient to cool the tie
+[00:16:16] and pretend that you are collaborating.
+[00:16:19] This also enforces the belief that you are playing against a green trigger.
+[00:16:24] So the key remark here is that the PBE is unique.
+[00:16:28] So there are no other Nash equilibria here in both cases.
+[00:16:31] So starting with a collaborative strategy is actually the only smart way to play
+[00:16:37] this game.
+[00:16:39] These can seem odd and keep in mind there is a big difference with the Friedman case,
+[00:16:44] the repeated prisoner dilemma.
+[00:16:45] Here, they start with collaboration.
+[00:16:48] They both start with collaboration.
+[00:16:49] The green trigger, of course, is so
+[00:16:50] because it is programmed to do so.
+[00:16:51] But A and B in the strategic version,
+[00:16:53] they strategically find it convenient to collaborate.
+[00:16:57] And they keep collaborating for a while, not forever.
+[00:17:00] Because in the last round, we know they will defect.
+[00:17:03] So somewhere in the middle, they betray each other.
+[00:17:05] But in the beginning, they start with collaborating.
+[00:17:08] Like, OK, I'm a good friend.
+[00:17:10] And then they know they will backstab each other sooner
+[00:17:18] or later, but not for now.
+[00:17:19] In the first round, they start with collaboration.
+[00:17:22] And actually, you can find there are,
+[00:17:25] I mean, let me skip about this.
+[00:17:26] But the idea is that strategic players
+[00:17:28] try to build a reputation.
+[00:17:30] This is why the game is called like that.
+[00:17:32] So of course, in the last round, they defect.
+[00:17:34] But in the beginning, they try
+[00:17:35] to establish themselves as a good collaborator
+[00:17:38] before they stab you in the back.
+[00:17:39] So in general, there is a result found by Kreps,
+[00:17:43] which is if you play a finitely repeated game,
+[00:17:45] but the number of stages increases, so t is very big,
+[00:17:48] well, there is a number of rounds
+[00:17:51] where the defection of the players is present.
+[00:17:54] Well, in the last round, of course you defect.
+[00:17:56] Maybe you defect also in the penultimate round,
+[00:17:58] it depends on the numbers,
+[00:17:59] but the number of stages where you defect is limited.
+[00:18:03] It's a constant depending on p only, not on t.
+[00:18:06] So it's either on the last round
+[00:18:08] or the last two rounds, the last three rounds. In general, there are very few rounds in the end
+[00:18:12] where you defect when you think it's not more worth to feign collaboration, it's convenient
+[00:18:18] to betray each other. And then, okay, then we are broken now, we've broken our alliance.
+[00:18:23] I don't care if you take revenge on me because the number of rounds
+[00:18:27] until the end is very low. But this does not depend on T. So in the very first round, and
+[00:18:33] if t goes on and becomes very big, in the very first round,
+[00:18:36] you keep collaborating.
+[00:18:38] And you keep collaborating for a very long number of rounds.
+[00:18:40] Because if m is equal to 3, 2, 3, let's say,
+[00:18:43] and you play 10 rounds, well, in the first seven rounds,
+[00:18:46] you collaborate with the last three, you don't.
+[00:18:48] But if you increase t to 200, well, in the first 197
+[00:18:52] rounds, you keep collaborating.
+[00:18:54] You're only defending the last three, as usual.
+[00:18:56] And this only depends on p.
+[00:18:57] So this is the probability that you are a green trigger.
+[00:18:59] So if p is very big, so you are afraid
+[00:19:02] you are facing a green trigger that is going to punish you, then you collaborate almost forever,
+[00:19:06] but in the last round, which is consistent with intuition we have from the Friedman result,
+[00:19:12] that is, in the infinite repeated game, you collaborate forever, of course. If you repeat
+[00:19:18] the game infinitely many times, but the number of addition increases, you have
+[00:19:23] defection only in the last rounds, but it's like having an infinite collaboration in the
+[00:19:28] engineering sense, like you don't collaborate really
+[00:19:30] infinitely many times, but you can collaborate
+[00:19:33] for five billion years.
+[00:19:34] So for the engineering process, this is infinite collaboration.
+[00:19:38] OK, and this concludes also this example slash
+[00:19:41] exercise for the second video.
