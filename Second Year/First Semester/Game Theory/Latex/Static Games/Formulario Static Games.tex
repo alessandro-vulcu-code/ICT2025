@@ -1,67 +1,367 @@
 \documentclass[10pt,a4paper]{article}
-\usepackage[margin=11mm]{geometry}
+\usepackage[margin=11mm,includefoot,footskip=7mm]{geometry}
 \usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
 \usepackage{lmodern,amsmath,amssymb,multicol,microtype}
-\pagestyle{empty}
+\usepackage{tikz}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{3pt}
 \setlength{\columnsep}{7mm}
+\raggedcolumns
 \newcommand{\blocco}[1]{\par\medskip\textbf{#1}\par\nopagebreak}
 \newcommand{\E}{\mathbb E}
+\newcommand{\titolo}[2]{%
+  {\Large\bfseries #1}\par
+  {\small #2}\par
+  \hrule
+}
 \begin{document}
-{\Large\bfseries Static Games — formulario d'esame}\par
-{\small Handbook, cap.~1, esercizi 1.1–1.11. Le sigle in grassetto indicano cosa controllare.}\par
-\hrule
-\begin{multicols}{2}
+\titolo{Static Games — formulario d'esame}
+{Nash puri, misti e minimax \enspace\textbar\enspace Handbook, capp.~1–2}
+
+\begin{multicols*}{3}
 \blocco{1. Dal testo alla forma normale}
-Scrivi giocatori $i=1,\ldots,n$, azioni $S_i$ e payoff $u_i(s)$ per ogni profilo $s=(s_1,\ldots,s_n)$. I giocatori scelgono senza osservare la scelta altrui. Nel caso a due, ogni cella contiene \textbf{(payoff riga, payoff colonna)}. Con tre giocatori, fai una matrice per ogni azione del terzo e mantieni tre payoff per cella.
+Scrivi giocatori $i=1,\ldots,n$, azioni $S_i$ e payoff $u_i(s)$ per ogni profilo $s$. In una bimatrice la cella $(i,j)$ contiene $(a_{ij},b_{ij})$, nell'ordine \textbf{payoff di riga, payoff di colonna}. Con tre giocatori, usa una matrice per ogni azione del terzo e tre payoff per cella.
 
-Traduci le regole in termini distinti: beneficio, costo proprio e bonus condizionati all'esito. Se l'esito è aleatorio, usa $\E[u_i]=\sum_x\Pr(x)u_i(x)$ per la cella, con $x$ esito. Quando confronti due azioni, i termini che dipendono solo dagli altri si cancellano.
+Traduci benefici, costi e bonus. Se un esito $x$ è aleatorio, usa $\E[u_i]=\sum_x\Pr(x)u_i(x)$ per la cella. Nei confronti tra azioni cancella i termini che dipendono solo dagli altri.
 
-\blocco{2. Migliori risposte e Nash puro}
-Una \textbf{best response} massimizza il payoff di $i$ tenendo fisso $s_{-i}$, ossia le scelte degli altri. Un profilo $s^*$ è Nash se per ogni $i$ e ogni alternativa $a\in S_i$ vale
+\blocco{2. Nash puri: marca i massimi}
+\textbf{Riga.} Fissa una colonna $j$. Scorri \textbf{in verticale} e confronta solo i primi payoff $a_{ij}$. Metti una barra sopra tutti i massimi. Ripeti per ogni colonna.
+
+\textbf{Colonna.} Fissa una riga $i$. Scorri \textbf{in orizzontale} e confronta solo i secondi payoff $b_{ij}$. Sottolinea tutti i massimi. Ripeti per ogni riga.
+
+\textbf{Incrocio.} Ogni cella $(\overline{a},\underline{b})$ è un Nash puro. Conta tutte le celle con due segni. Se il conteggio è zero, scrivi \emph{nessun Nash puro}. In caso di parità, marca ogni massimo.
+
+Il test funziona perché un giocatore devia tenendo fisse le scelte altrui. Con tre giocatori, verifica anche il terzo confrontando la stessa cella tra matrici.
+
+\blocco{Dominanza e riduzione}
+$a$ domina \textbf{strettamente} $b$ se lo batte contro ogni profilo avversario. Domina \textbf{debolmente} se pareggia o vince sempre e vince almeno una volta. Puoi eliminare iterativamente le azioni strettamente dominate. Eliminare quelle debolmente dominate può far perdere equilibri.
+
+Una miscela può dominare un'azione. Cerca pesi $w_a\ge0$ con $\sum_a w_a=1$ tali che, per ogni $s_{-i}$,
 \[
-u_i(s_i^*,s_{-i}^*)\ge u_i(a,s_{-i}^*).
+\sum_a w_a u_i(a,s_{-i})>u_i(b,s_{-i}).
 \]
-Segna tutti i massimi, inclusi i pareggi. Per il giocatore di riga scorri in verticale, per quello di colonna in orizzontale. Con tre giocatori, verifica anche il terzo passando da una matrice all'altra nella stessa cella. Un solo miglioramento basta per scartare un profilo.
-
-\blocco{3. Dominanza e riduzione}
-$a$ domina \textbf{strettamente} $b$ se lo batte contro ogni profilo avversario. Domina \textbf{debolmente} se pareggia o vince sempre e vince almeno una volta. Elimina iterativamente le azioni strettamente dominate. Eliminare quelle debolmente dominate può far perdere equilibri.
-
-Una miscela può dominare un'azione che nessuna azione pura domina. Cerca pesi $w_a\ge0$, $\sum_a w_a=1$, per cui $\sum_a w_a u_i(a,s_{-i})>u_i(b,s_{-i})$ per \emph{ogni} colonna o profilo avversario. Con due azioni risolvi le disuguaglianze nel peso $w$ e interseca gli intervalli.
-
-\textbf{Insieme infinito (1.7).} Cerca un'azione che garantisce almeno $L$. Elimina ogni scelta il cui miglior payoff possibile è inferiore a $L$. Qui assumere $0$ addetti garantisce almeno $140$ e con $k\ge3$ si ottiene al più $350-100k\le50$, in migliaia di euro.
-
-\blocco{4. Nash misto: scegli il supporto}
-Il \textbf{supporto} contiene le azioni con probabilità positiva. Per ogni giocatore ipotizza un supporto, anche di una sola azione. Le miscele dei giocatori sono indipendenti. Il payoff di una deviazione pura $a$ è
-\[
-V_i(a)=\sum_{s_{-i}}u_i(a,s_{-i})\prod_{j\ne i} p_j(s_j).
-\]
-$p_j(s_j)$ è la probabilità che $j$ scelga $s_j$. Controllare deviazioni pure basta: una deviazione mista ne fa la media.
+Con due azioni, interseca gli intervalli ammessi per il peso $w$ della prima.
 
 \columnbreak
-\blocco{5. Risolvi e verifica ogni candidato}
-\textbf{Indifferenza.} Per ogni $i$, poni uguali i $V_i(a)$ delle azioni nel suo supporto. Le equazioni di $i$ determinano le probabilità \emph{degli altri}. Se $i$ gioca puro, basta verificare che la sua azione massimizzi $V_i$.
+\blocco{3. Nash misti: costruisci i sistemi}
+\textbf{1. Scegli i supporti.} Ipotizza quali righe $I$ e colonne $J$ si giocano con probabilità positiva. Scrivi $p_i$ accanto alle righe e $q_j$ sopra le colonne. Imposta a zero le probabilità fuori supporto.
 
-\textbf{Fattibilità.} Le probabilità sommano a $1$ e sono positive nel supporto. Probabilità zero vuol dire supporto più piccolo.
-
-\textbf{Deviazioni.} Ogni azione fuori supporto deve dare un payoff minore o uguale al valore comune. Per trovare \emph{tutti} gli equilibri, prova anche combinazioni con supporti di dimensioni diverse. Se le equazioni lasciano una variabile libera, ricava l'intervallo ammesso dalle disuguaglianze.
-
-\blocco{6. Scorciatoia per il gioco \(2\times2\)}
-Per il giocatore di riga, sia la sua matrice dei payoff $\bigl(\begin{smallmatrix}a&b\\ c&d\end{smallmatrix}\bigr)$. Se $q$ è la probabilità della prima colonna, i payoff delle due righe sono
+\textbf{2. Calcola i payoff.} Per la riga $i$, leggi i primi numeri lungo quella riga e pesali con $q$. Per la colonna $j$, leggi i secondi numeri lungo quella colonna e pesali con $p$.
 \[
-aq+b(1-q),\qquad cq+d(1-q).
+\begin{aligned}
+R_i(q)&=\sum_{j\in J}a_{ij}q_j,\\
+C_j(p)&=\sum_{i\in I}b_{ij}p_i.
+\end{aligned}
 \]
-Uguagliandoli, $q=(d-b)/(a-b-c+d)$. Per trovare la probabilità della prima riga, ripeti sui payoff del giocatore di colonna, scambiando i ruoli. Usa il segno della differenza per sapere quale risposta vince ai due lati della soglia.
 
-Se il denominatore è zero, la differenza è costante: o una scelta vince sempre o le due pareggiano per ogni miscela. Se la soluzione è $0$ o $1$, verifica il caso al bordo con le migliori risposte. Per più azioni usa il metodo dei supporti.
+\textbf{3. Scrivi le uguaglianze.} Scegli una riga $i_0\in I$ e una colonna $j_0\in J$ come riferimenti. Uguaglia ogni altra azione del supporto al suo riferimento.
+\[
+\begin{aligned}
+R_i(q)&=R_{i_0}(q) &&(i\in I\setminus\{i_0\}),\\
+C_j(p)&=C_{j_0}(p) &&(j\in J\setminus\{j_0\}).
+\end{aligned}
+\]
+Aggiungi $\sum_{i\in I}p_i=1$ e $\sum_{j\in J}q_j=1$. Le equazioni di \textbf{riga} determinano $q$, quelle di \textbf{colonna} determinano $p$. Un supporto singolo richiede solo il test di migliore risposta per chi gioca puro.
 
-\blocco{7. Tre giocatori: prodotti e pareggi}
-\textbf{Un volontario basta (1.10).} Sia $B$ il beneficio comune e $c$ il costo per chi interviene. Intervenire vale $B-c$. Aspettare vale $B[1-\prod_{j\ne i}(1-p_j)]$, dove $p_j$ è la probabilità che $j$ intervenga. Per mescolare, imponi $\prod_{j\ne i}(1-p_j)=c/B$. Se cerchi un equilibrio simmetrico tra $n$ giocatori, $p=1-(c/B)^{1/(n-1)}$. Con $B=4,c=1,n=3$, $p=1/2$. In puro, con $0<c<B$, interviene una sola persona.
+\textbf{4. Verifica le probabilità.} Devono essere positive nel supporto. Scarta valori negativi. Un valore zero va verificato nel supporto ridotto. Se restano parametri liberi, usa positività e disuguaglianze per ricavare tutti i valori ammessi.
 
-\textbf{Una scelta conta solo in una cella (1.11).} Siano $p,q$ le probabilità che i figli scelgano il giocattolo nuovo. La differenza di payoff della madre tra i due acquisti è $(7-5)pq=2pq$. Se $pq>0$, compra $D$; se $pq=0$, è indifferente. Controlla comunque le risposte dei figli. Con entrambi sul treno, qualsiasi miscela della madre funziona. Con $D$ e due figli che mescolano, $6q=3(1-q)$ e $p=3(1-p)$, quindi $(p,q)=(3/4,1/3)$.
+\textbf{5. Controlla le deviazioni.} Per ogni riga esclusa, verifica $R_i(q)\le R_{i_0}(q)$. Per ogni colonna esclusa, verifica $C_j(p)\le C_{j_0}(p)$. Basta una violazione per scartare il candidato. Una deviazione mista fa la media di deviazioni pure.
+
+\blocco{Quanti casi provare?}
+Per \textbf{un} Nash misto basta un candidato valido. Per \textbf{tutti}, prova ogni coppia di supporti non vuoti, anche di dimensioni diverse. Se almeno un giocatore mescola, il profilo è un Nash non puro. Se il testo chiede tutti i Nash, includi i puri del punto 2.
+
+\columnbreak
+\blocco{Esercizio 1.1 — bimatrice \(2\times2\)}
+Jorah ($J$) sceglie la riga, Khaleesi ($K$) la colonna. $M$ e $Y$ indicano le due città.
+\[
+\begin{array}{c|cc}
+J\backslash K & M & Y\\ \hline\noalign{\vskip 2pt}
+M & (\overline{15},5) & (8,\underline{8})\\
+Y & (8,\underline{8}) & (\overline{13},3)
+\end{array}
+\]
+
+\textbf{Punto 2.} In verticale $15>8$ e $13>8$. In orizzontale $8>5$ e $8>3$. Nessuna cella ha due segni, quindi \textbf{nessun Nash puro}.
+
+\textbf{Punto 3.} Etichetta le righe con $(p,1-p)$ e le colonne con $(q,1-q)$, sempre nell'ordine $(M,Y)$.
+\[
+\begin{array}{c|cc}
+ & M:\ q & Y:\ 1-q\\ \hline
+M:\ p   & (15,5) & (8,8)\\
+Y:\ 1-p & (8,8) & (13,3)
+\end{array}
+\]
+\textbf{Primi payoff, una riga alla volta.} Uguaglia il valore di $M$ a quello di $Y$ per Jorah.
+\[
+\begin{aligned}
+15q+8(1-q)&=8q+13(1-q),\\
+12q&=5,\quad q=5/12.
+\end{aligned}
+\]
+\textbf{Secondi payoff, una colonna alla volta.} Uguaglia il valore di $M$ a quello di $Y$ per Khaleesi.
+\[
+\begin{aligned}
+5p+8(1-p)&=8p+3(1-p),\\
+8p&=5,\quad p=5/8.
+\end{aligned}
+\]
+Entrambi i pesi sono interni e tutte le azioni sono nel supporto. In ogni confronto del punto 2 il massimo è unico, quindi contro una scelta pura l'altro giocatore non può mescolare. Il Nash trovato è l'unico.
+
+\blocco{Scorciatoia \(2\times2\)}
+Con primi payoff $\bigl(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\bigr)$, l'uguaglianza tra righe dà
+\[
+q=\frac{d-b}{a-b-c+d}.
+\]
+Per $p$, applica la stessa formula alla trasposta della matrice dei secondi payoff. Se il denominatore è zero, la differenza tra payoff è costante. Se è zero anche il numeratore, ogni peso rende indifferenti. Altrimenti quel sistema è impossibile. Quando un peso vale $0$ o $1$, verifica il supporto al bordo.
+
+\end{multicols*}
+\newpage
+\titolo{Static Games — bimatrice \(3\times3\)}
+{Supporto completo, supporto parziale e promemoria per tre giocatori}
+
+\begin{multicols*}{3}
+\blocco{Esercizio 1.8 — Nash puri}
+Andrea ($A$) sceglie la riga, Brianna ($B$) la colonna. $F$, $R$ e $V$ sono Firenze, Roma e Venezia.
+\[
+\setlength{\arraycolsep}{3pt}
+\begin{array}{c|ccc}
+A\backslash B & F:q_F & R:q_R & V:q_V\\ \hline\noalign{\vskip 2pt}
+F:p_F & (1,0) & (\overline{3},\underline{3}) & (\overline{2},1)\\
+R:p_R & (\overline{3},\underline{3}) & (0,1) & (1,2)\\
+V:p_V & (2,1) & (1,\underline{2}) & (\overline{2},\underline{2})
+\end{array}
+\]
+\textbf{Primi payoff, per colonna.} In $F$ vince $R$, in $R$ vince $F$, in $V$ pareggiano $F$ e $V$.
+
+\textbf{Secondi payoff, per riga.} In $F$ vince $R$, in $R$ vince $F$, in $V$ pareggiano $R$ e $V$.
+
+\textbf{Nash puri.} Le tre celle con due segni sono $(F,R)$, $(R,F)$ e $(V,V)$.
+
+\blocco{Etichetta probabilità e payoff}
+Scrivi $p=(p_F,p_R,p_V)$ per Andrea lungo il bordo sinistro e $q=(q_F,q_R,q_V)$ per Brianna sopra le colonne. In ogni somma mantieni l'ordine $(F,R,V)$.
+
+\textbf{Andrea.} Leggi i primi payoff lungo ciascuna riga e moltiplica per $q_F,q_R,q_V$.
+\[
+\begin{aligned}
+R_F &= 1q_F+3q_R+2q_V,\\
+R_R &= 3q_F+0q_R+1q_V,\\
+R_V &= 2q_F+1q_R+2q_V.
+\end{aligned}
+\]
+\textbf{Brianna.} Leggi i secondi payoff lungo ciascuna colonna e moltiplica per $p_F,p_R,p_V$.
+\[
+\begin{aligned}
+C_F &= 0p_F+3p_R+1p_V,\\
+C_R &= 3p_F+1p_R+2p_V,\\
+C_V &= 1p_F+2p_R+2p_V.
+\end{aligned}
+\]
+
+\blocco{Supporti da provare in un \(3\times3\)}
+Per ciascun giocatore ci sono sette supporti. Sono i tre singoli, le tre coppie e la terna. Per cercare tutti gli equilibri, incrociali. Le nove coppie di singoli sono già coperte dal punto 2.
+
+\columnbreak
+\blocco{Punto 3 — supporto completo}
+Ipotizza $I=J=\{F,R,V\}$. Usa $V$ come riferimento per entrambi. Sottrai le espressioni stampate a sinistra e aggiungi la normalizzazione.
+\[
+\begin{array}{r@{\ \Longrightarrow\ }l}
+R_F=R_V & 2q_R=q_F\\
+R_R=R_V & q_F=q_R+q_V\\
+\multicolumn{2}{c}{q_F+q_R+q_V=1}
+\end{array}
+\]
+Da $q_F=q_R+q_V$ segue $q_F=1/2$. Quindi $q_R=q_V=1/4$.
+\[
+\begin{array}{r@{\ \Longrightarrow\ }l}
+C_F=C_V & p_R=p_F+p_V\\
+C_R=C_V & 2p_F=p_R\\
+\multicolumn{2}{c}{p_F+p_R+p_V=1}
+\end{array}
+\]
+Da $p_R=p_F+p_V$ segue $p_R=1/2$. Quindi $p_F=p_V=1/4$.
+
+\textbf{Verifica.} Tutti i pesi sono positivi. I due payoff comuni valgono $7/4$ e il supporto completo copre ogni deviazione pura. Nell'ordine $(F,R,V)$,
+\[
+\begin{aligned}
+p&=(1/4,1/2,1/4),\\
+q&=(1/2,1/4,1/4).
+\end{aligned}
+\]
+
+\blocco{Punto 3 — supporto parziale}
+Ipotizza $I=J=\{F,R\}$. Poni $p_V=q_V=0$ e sostituisci $q_R=1-q_F$ e $p_R=1-p_F$. Scrivi $R_F=R_R$ nella prima equazione e $C_F=C_R$ nella seconda.
+\[
+\begin{aligned}
+q_F+3(1-q_F)&=3q_F,\\
+3(1-p_F)&=3p_F+(1-p_F).
+\end{aligned}
+\]
+Ottieni $q_F=3/5$ e $p_F=2/5$. I payoff comuni sono entrambi $9/5$.
+
+\textbf{Controlla anche \(V\).} Contro $q$ la riga $V$ dà $2(3/5)+2/5=8/5$. Contro $p$ la colonna $V$ dà $2/5+2(3/5)=8/5$. Entrambi sono minori di $9/5$, quindi anche questo profilo è Nash.
+\[
+p=(2/5,3/5,0),\quad q=(3/5,2/5,0).
+\]
+L'esercizio 1.8 chiede un Nash misto. Ciascuno dei due profili verificati soddisfa la richiesta.
+
+\columnbreak
+\blocco{Più di due giocatori}
+Per una deviazione pura $a$, somma sui profili degli altri. Le miscele sono indipendenti, quindi moltiplica le probabilità delle azioni avversarie.
+\[
+V_i(a)=\sum_{s_{-i}}u_i(a,s_{-i})
+                 \prod_{j\ne i}p_j(s_j).
+\]
+Per ogni giocatore imponi indifferenza nel supporto e nessun guadagno fuori supporto. Le equazioni possono contenere prodotti di incognite.
+
+\blocco{Un volontario basta (1.10)}
+Con beneficio $B$ e costo $c$, intervenire vale $B-c$. Aspettare vale
+\[
+B\biggl[1-\prod_{j\ne i}(1-p_j)\biggr],
+\]
+dove $p_j$ è la probabilità che $j$ intervenga. Per mescolare, imponi $\prod_{j\ne i}(1-p_j)=c/B$. Cercando un Nash simmetrico tra $n$ giocatori ottieni $p=1-(c/B)^{1/(n-1)}$. Con $B=4,c=1,n=3$, $p=1/2$. In puro, con $0<c<B$, interviene una sola persona.
+
+\blocco{Una cella decisiva (1.11)}
+Siano $p,q$ le probabilità che i figli scelgano il giocattolo nuovo. Il vantaggio della madre nel comprare $D$ anziché $S$ è $(7-5)pq=2pq$. Se $pq>0$ compra $D$. Se $pq=0$ è indifferente. Controlla anche le risposte dei figli.
+
+Con entrambi sul treno, qualsiasi miscela della madre funziona. Con $D$ e due figli che mescolano, $6q=3(1-q)$ e $p=3(1-p)$, quindi $(p,q)=(3/4,1/3)$.
+
+\blocco{Insieme infinito (1.7)}
+Cerca un'azione che garantisca almeno $L$. Elimina ogni scelta il cui miglior payoff possibile è inferiore a $L$. Qui assumere zero addetti garantisce almeno $140$. Con $k\ge3$ si ottiene al più $350-100k\le50$, in migliaia di euro.
 
 \blocco{Controllo finale}
-Dichiara ordine di azioni e payoff. Indica strategie, probabilità e payoff attesi separatamente. Una cella con payoff alto per entrambi può fallire il test di Nash: conta la convenienza di cambiare \emph{da soli}.
-\end{multicols}
+Dichiara l'ordine di azioni e giocatori. Riporta i profili puri, le probabilità dei misti e, se richiesti, i payoff attesi. Un payoff alto per entrambi può fallire il test di Nash se conviene deviare da soli.
+\end{multicols*}
+\newpage
+\titolo{Static Games — Zero-sum and Minimax}
+{Punti di sella, strategie di sicurezza ed esercizi 2.1–2.5 del Handbook}
+
+\begin{multicols*}{3}
+\blocco{1. Riduci a una matrice}
+In un gioco a due giocatori a somma zero, ogni coppia è $(A_{ij},-A_{ij})$. Scrivi solo $A$, il payoff della \textbf{riga}. Riga massimizza $A$, colonna minimizza $A$. Se la somma è una costante $K$, vale lo stesso metodo e i payoff finali sono $(v,K-v)$.
+
+\blocco{2. Cerca un punto di sella}
+Scrivi a destra il \textbf{minimo di ogni riga} e sotto il \textbf{massimo di ogni colonna}. Confronta
+\[
+\begin{aligned}
+L&=\max_i\min_j A_{ij} &&\text{(maximin)},\\
+U&=\min_j\max_i A_{ij} &&\text{(minimax)}.
+\end{aligned}
+\]
+Se $L=U$, incrocia tutte le righe che raggiungono $L$ con tutte le colonne che raggiungono $U$. Sono tutti i Nash puri e $v=L$. Se $L<U$, nessun Nash puro. Per la colonna, nei suoi payoff, maximin puro $=-U$ e minimax puro $=-L$.
+
+\textbf{Carte (2.1).} I valori sono di Coral.
+\[
+\begin{array}{c|rrr|r}
+ &9&8&2&\min\\ \hline
+9 &9&\boxed{1}&7&1\\
+6 &-3&-2&4&-3\\
+2 &-7&-6&2&-7\\ \hline
+\max&9&1&7&
+\end{array}
+\]
+$L=U=1$, sella $(9,8)$, payoff $(1,-1)$. La riga $9$ domina strettamente le altre e la colonna $8$ è l'unica risposta ottima a $9$. Questo esaurisce gli equilibri dell'esercizio. Con parità, la presenza di una sella può coesistere con equilibri non puri.
+
+\blocco{3. Scrivi i due problemi lineari}
+Usa $p_i$ per le righe, $q_j$ per le colonne. Per ciascun vettore, pesi $\ge0$ con somma $1$.
+\[
+\begin{aligned}
+\max_{p,v}\ v &\quad \sum_i p_i A_{ij}\ge v\ \ (\forall j),\\
+\min_{q,v}\ v &\quad \sum_j A_{ij}q_j\le v\ \ (\forall i).
+\end{aligned}
+\]
+Prima riga: una disuguaglianza per \textbf{colonna}. Seconda: una per \textbf{riga}. Il valore $v$ è lo stesso ai due ottimi (teorema del minimax). Per certificare un Nash, verifica entrambe le garanzie allo stesso $v$ e riporta $(v,-v)$. Fissato $v$, ogni coppia di vettori che le soddisfa è un Nash.
+
+\columnbreak
+\blocco{Una probabilità libera: usa le rette}
+Con due \textbf{colonne}, poni $q=\Pr(X)$ e scrivi una retta per riga. Prendi il \textbf{massimo} delle rette e cerca dove è \textbf{minimo}. Con due \textbf{righe}, poni $p=\Pr(\text{prima riga})$, scrivi una retta per colonna e \textbf{massimizza il minimo}. Prova $0$, $1$ e le intersezioni in $[0,1]$.
+
+\blocco{Esercizio 2.2 — supporto in un \(3\times2\)}
+\[
+\begin{array}{c|rr}
+  &X&Y\\ \hline
+A&9&-5\\
+B&-2&7\\
+C&8&-1
+\end{array}
+\qquad L=-1,\quad U=7.
+\]
+Contro $(q,1-q)$, leggi ogni riga da sinistra a destra.
+\[
+\begin{gathered}
+f_A=14q-5,\qquad f_B=7-9q,\\
+f_C=9q-1.
+\end{gathered}
+\]
+\begin{center}
+\begin{tikzpicture}[x=4cm,y=.21cm,font=\scriptsize]
+  \draw[->] (-.05,0) -- (1.11,0) node[right] {$q$};
+  \draw[->] (0,-5.5) -- (0,10) node[above] {payoff};
+  \draw[densely dashed] (0,3) node[left] {$3$} -| (4/9,0);
+  \draw[gray] (0,-5) -- (1,9) node[above right,black] {$A$};
+  \draw[gray] (0,7) -- (1,-2) node[right,black] {$B$};
+  \draw[gray] (0,-1) -- (1,8) node[right,black] {$C$};
+  \draw[very thick] (0,7) -- (4/9,3) -- (.8,6.2) -- (1,9);
+  \fill (4/9,3) circle[radius=1.5pt];
+  \node[below left] at (0,0) {$0$};
+  \node[below] at (4/9,0) {$4/9$};
+  \node[below] at (1,0) {$1$};
+\end{tikzpicture}
+\end{center}
+La linea spessa è il massimo delle tre rette. Per minimizzarlo, incrocia $f_B=f_C$. Ottieni $q=4/9$ e $v=3$. Qui $f_A=11/9<3$, quindi $A$ è fuori supporto. A sinistra $f_B>3$, a destra $f_C>3$.
+
+\textbf{Trova i pesi di riga.} Con $t=\Pr(B)$ e $1-t=\Pr(C)$, uguaglia i payoff contro $X$ e $Y$, entrambe usate da colonna.
+\[
+8-10t=8t-1 \quad\Rightarrow\quad t=1/2.
+\]
+Riga garantisce $3$ contro $X$ e $Y$. Colonna limita le righe a $(11/9,3,3)$. Quindi
+\[
+p=(0,1/2,1/2),\quad q=(4/9,5/9).
+\]
+In generale, le azioni giocate con peso positivo devono raggiungere il limite $v$. Un'azione che lo raggiunge può avere peso zero.
+
+\columnbreak
+\blocco{Ciclo antisimmetrico (2.3)}
+Nell'ordine $C,D,E$,
+$A=\bigl(\begin{smallmatrix}0&-1&3\\1&0&-8\\-3&8&0\end{smallmatrix}\bigr)$.
+I minimi di riga sono $(-1,-8,-3)$ e i massimi di colonna $(1,8,3)$. Dunque $(L,U)=(-1,1)$.
+
+Qui $A^\mathsf{T}=-A$. Per ogni miscela $x$, $x^\mathsf{T}Ax=0$. Usare la stessa miscela dell'altro dà sempre $0$, quindi il maximin misto è $\le0$ e il minimax misto è $\ge0$. Per il teorema coincidono, dunque $v=0$. Cerca $Ax=0$.
+\[
+\begin{gathered}
+-d+3e=0,\qquad c-8e=0,\\
+-3c+8d=0.
+\end{gathered}
+\]
+Con $c+d+e=1$ ottieni $x=(2/3,1/4,1/12)$. Allora $Ax=0$ e $x^\mathsf{T}A=0$, quindi $(x,x)$ è Nash e $v=0$. Poiché $x$ è tutto positivo, ogni strategia ottima avversaria deve rendere attive tutte le disuguaglianze. Il sistema ha soluzione unica.
+
+\blocco{Valore noto e supporto ridotto (2.4)}
+Per Absolom, con pesi $(x,y,z)$ su $I,R,W$,
+\[
+\begin{array}{c|rrrr}
+  &F&I&R&W\\ \hline
+I &-1&1&1&-1\\
+R &-1&-1&1&1\\
+W &1&-1&-1&1
+\end{array}
+\]
+Le colonne $F,R$ sono opposte, quindi almeno una dà $\le0$ contro ogni $p$. Per garantire $v=0$, imponi
+\[
+\begin{aligned}
+-x-y+z&\ge0,& x-y-z&\ge0,\\
+x+y-z&\ge0,& -x+y+z&\ge0.
+\end{aligned}
+\]
+La prima e la terza danno $z=x+y$. La seconda impone $y=0$. Con somma $1$, $p=(1/2,0,1/2)$ e tutti i quattro payoff valgono $0$.
+
+\textbf{Bonus.} Imporre $Aq\le0$ dà tutta la famiglia di Balthazar, $q_F-q_R=q_I-q_W\ge0$, con pesi non negativi e somma $1$. Per esempio, $q=(1/4,1/4,1/4,1/4)$.
+
+\blocco{Supporto pieno (2.5)}
+Rosso usa $A=\bigl(\begin{smallmatrix}-1&1&0\\1&-1&1\\0&1&-1\end{smallmatrix}\bigr)$.
+Qui $L=-1<U=1$. Per $q=(x,y,z)$ uguaglia i tre payoff di riga.
+\[
+-x+y=x-y+z=y-z.
+\]
+Segue $x=z$ e $2y=3x$. Con somma $1$, $q=(2/7,3/7,2/7)$ e $Aq$ ha tutte le entrate $1/7$. Siccome $A^\mathsf{T}=A$, vale la stessa verifica per $p=q$. Il valore per Rosso è $1/7$.
+\end{multicols*}
 \end{document}
