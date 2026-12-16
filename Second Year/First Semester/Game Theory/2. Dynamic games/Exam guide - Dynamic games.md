@@ -2,15 +2,15 @@
 
 ## Part I · Theory with worked examples
 
-| If the question gives you… | Start here |
-|---|---|
-| A tree, hidden moves, or a request for complete strategies | §1 · Extensive form and information |
-| A threat, an ultimatum, or a request for an SPE | §2 · Nash equilibrium and backward induction |
-| A worst-case guarantee, saddle point, or leading move | §3 · Minimax and Stackelberg |
-| A current plan that future selves can revise | §4 · Time consistency |
-| Several stages with rewards tied to earlier outcomes | §5 · Finite multistage and repeated games |
-| A discount threshold, trigger, or reputation | §6 · Infinite repetition |
-| Firms choosing quantities or an alternating offer | §7 · Duopolies and bargaining |
+| If the question gives you…                                 | Start here                                   |
+| ---------------------------------------------------------- | -------------------------------------------- |
+| A tree, hidden moves, or a request for complete strategies | §1 · Extensive form and information          |
+| A threat, an ultimatum, or a request for an SPE            | §2 · Nash equilibrium and backward induction |
+| A worst-case guarantee, saddle point, or leading move      | §3 · Minimax and Stackelberg                 |
+| A current plan that future selves can revise               | §4 · Time consistency                        |
+| Several stages with rewards tied to earlier outcomes       | §5 · Finite multistage and repeated games    |
+| A discount threshold, trigger, or reputation               | §6 · Infinite repetition                     |
+| Firms choosing quantities or an alternating offer          | §7 · Duopolies and bargaining                |
 
 The written exam has three exercises in 75 minutes and allows printed material. Use Part II to practise from the handbook and Part III to look up solution steps.
 

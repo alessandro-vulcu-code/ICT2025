@@ -364,4 +364,170 @@ Qui $L=-1<U=1$. Per $q=(x,y,z)$ uguaglia i tre payoff di riga.
 \]
 Segue $x=z$ e $2y=3x$. Con somma $1$, $q=(2/7,3/7,2/7)$ e $Aq$ ha tutte le entrate $1/7$. Siccome $A^\mathsf{T}=A$, vale la stessa verifica per $p=q$. Il valore per Rosso è $1/7$.
 \end{multicols*}
+\newpage
+\titolo{Dynamic Games — Sequential Games}
+{Handbook, cap.~3, esercizi 3.1–3.11 \enspace\textbar\enspace Dal testo all'albero, dalla foglia alla strategia}
+
+\begin{multicols*}{2}
+\blocco{Come riconoscere un sequential game}
+Le mosse avvengono in più tempi. Cerca \textit{first}, \textit{then}, \textit{if}, \textit{after}, \textit{in turn}, \textit{without knowing}. Per ogni \textbf{history} (sequenza di mosse già fatte), chiediti chi muove, cosa osserva, quali azioni ha e quando il gioco termina. Alcune mosse possono essere simultanee.
+
+\blocco{1. \textit{Write this game in extensive form}}
+Disegna la \textbf{root} con chi muove per primo. Etichetta ogni \textbf{decision node} con il giocatore, ogni ramo con l'azione e ogni \textbf{terminal node} con i payoff, sempre nello stesso ordine. Traccia un ramo per ogni azione ammessa in quella storia.
+
+\textbf{Project quality (3.1).} Lo studente $U$ sceglie la qualità $x$. Il professore $P$ osserva $x$ e decide tra $S$ e $N$. Con $S$, calcola il voto $m=18+6x$ e scrivi $(m-4^x,m-15)$. Con $N$, scrivi $(0,0)$.
+\begin{center}
+\begin{tikzpicture}[x=1.18cm,y=1cm,>=stealth,every node/.style={font=\small}]
+\node (u) at (0,0) {$U$};
+\foreach \n/\x/\pay in {0/-2.2/{(17,3)},1/0/{(20,9)},2/2.2/{(14,15)}} {
+  \node (p\n) at (\x,-.85) {$P$};
+  \node (s\n) at (\x-.48,-1.85) {$\pay$};
+  \node (n\n) at (\x+.48,-1.85) {$(0,0)$};
+  \ifnum\n=1
+    \draw[->,very thick] (u)--node[midway,right] {$1$} (p\n);
+  \else
+    \draw[->] (u)--node[pos=.55,above] {$\n$} (p\n);
+  \fi
+  \draw[->,very thick] (p\n)--node[left] {$S$} (s\n);
+  \draw[->] (p\n)--node[right] {$N$} (n\n);
+}
+\end{tikzpicture}
+\end{center}
+
+\blocco{2. \textit{How many strategies do 1 and 2 have?}}
+Una \textbf{strategy} è un piano completo, con una scelta per ogni \textbf{information set}, anche fuori dal percorso. Moltiplica le dimensioni dei menu. In 3.1: $3$ strategie per $U$ e $2^3=8$ per $P$. Fissa l'ordine $0,1,2$. Il piano $SNS$ significa $S$ dopo $0$, $N$ dopo $1$, $S$ dopo $2$.
+
+\blocco{3. \textit{Write the game in normal form}}
+Metti i piani completi su righe e colonne. Per riempire una cella, segui solo le mosse indicate dai due piani fino alla foglia. Nella cella $(1,SNS)$, $U$ sceglie $1$ e la seconda lettera di $SNS$ è $N$. Quindi scrivi $(0,0)$.
+
+\textbf{Se il testo aggiorna i payoff a ogni mossa (3.2).}
+Scrivi il vettore corrente vicino al nodo e applica le trasformazioni nell'ordine dei rami. Se il menu cambia (3.6), annota le opzioni rimaste. Dopo aver preso $A$ da $\{A,B,C\}$, sotto quel ramo compaiono solo $B,C$.
+
+\blocco{Se chiedono \textit{all} e ci sono scelte off-path}
+In 3.1, poni $q_x=\Pr(S\mid x)$ per $P$. Su ogni qualità giocata da $U$, $P$ risponde con $q_x=1$. Le tre qualità darebbero allora $17,20,14$, tutti diversi. Quindi $U$ ha una sola qualità in supporto. Per ogni candidata $x^*$, poni $q_{x^*}=1$ e limita le approvazioni fuori percorso in modo che $U$ non voglia deviare:
+\[
+\begin{array}{c|l}
+x^* & \text{vincoli fuori percorso}\\ \hline
+0 & q_1\le 17/20\\
+1 & \text{entrambi liberi}\\
+2 & q_0\le 14/17,\quad q_1\le 14/20
+\end{array}
+\]
+I $q$ liberi variano in $[0,1]$. Per i soli Nash puri, usa solo $0$ e $1$.
+\columnbreak
+
+\blocco{4. \textit{Find out all of its Nash equilibria}}
+Fissa la colonna e marca i massimi della prima coordinata. Fissa la riga e marca i massimi della seconda. Le celle con doppio segno sono i Nash puri. Per le miste, usa il test dei supporti delle prime facciate. Una deviazione in forma normale può cambiare tutto il piano.
+
+\textbf{Controllo su 3.1.} In $(0,SNS)$, $U$ confronta $17,0,14$ e tiene $0$. $P$ riceve $3$ con $S$ dopo $0$ e $0$ con $N$. Sotto, un estratto della matrice con le due marcature. I segni di $P$ valgono anche nella matrice completa perché $S$ è ottima nel nodo raggiunto.
+\[
+\begin{array}{c|cc}
+     & SNS & SSS\\ \hline
+  0  &(\overline{17},\underline{3})&(17,\underline{3})\\
+  1  &(0,0)&(\overline{20},\underline{9})\\
+  2  &(14,\underline{15})&(14,\underline{15})
+\end{array}
+\]
+
+\blocco{5. \textit{Find all the subgame-perfect equilibria}}
+Usa la \textbf{backward induction} in un albero finito a \textbf{perfect information}.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item Parti dagli ultimi nodi. In ciascuno confronta la coordinata di chi muove. Marca tutte le azioni ottime.
+\item Risali riportando l'intero vettore di payoff scelto. Ripeti il confronto fino alla radice.
+\item Scrivi il piano per ciascun giocatore, comprese le mosse \textbf{off-path}. Se chiedono solo l'\textbf{outcome}, segui il piano dalla radice e indica percorso, foglia e payoff.
+\end{enumerate}
+In 3.1, $P$ confronta $3,9,15$ con $0$ nei rispettivi nodi e marca $S$ in tutti, come nei rami spessi. $U$ confronta $17,20,14$ e sceglie $1$. \textbf{SPE} $=(1,SSS)$, \textbf{equilibrium path} $1\to S$, payoff $(20,9)$.
+
+\textbf{\textit{Discuss if it is unique.}} Mostra le disuguaglianze strette a ogni nodo nella risalita. In presenza di parità, esplora tutte le continuazioni.
+
+\blocco{6. \textit{Find a Nash equilibrium that is not subgame-perfect}}
+Cerca una \textbf{non-credible threat} fuori percorso. Dal nodo iniziale, verifica che nessun giocatore guadagni cambiando piano. Poi mostra una deviazione profittevole in un sottogioco.
+In $(0,SNS)$, il piano di $P$ dissuade $U$ dalla qualità $1$. Dopo $1$, $P$ guadagnerebbe $9$ con $S$ invece di $0$ con $N$. Quindi è Nash e fallisce il test SPE.
+
+\blocco{Se trovi un pareggio (tie)}
+Conserva i rami ottimi e rifai i confronti a monte. Se 2 è indifferente tra $(3,1)$ e $(0,1)$, una miscela con probabilità $p$ sul primo dà $(3p,1)$. Se 1 può uscire per $2$, entra per $p>2/3$, esce per $p<2/3$ e può mescolare al pareggio.
+\end{multicols*}
+
+\newpage
+\titolo{Sequential Games — special cases}
+{Handbook, esercizi 3.3–3.11 \enspace\textbar\enspace Riconosci la struttura, poi adatta i confronti}
+
+\begin{multicols*}{2}
+\blocco{\textit{Reduce this game to a static game} (3.5, 3.7)}
+\textbf{Se trovi \textit{simultaneously} o \textit{without knowing}.}
+Collega con un tratteggio i nodi che il secondo giocatore non distingue. Forma un unico \textbf{information set}. In 3.7, $C$ è \textit{closet} e $D$ è \textit{dining room}.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,every node/.style={font=\small}]
+\node (a) at (0,0) {$A$};
+\node (bc) at (-1.6,-.9) {$B$};
+\node (bd) at (1.6,-.9) {$B$};
+\draw[->] (a)--node[above left] {$C$} (bc);
+\draw[->] (a)--node[above right] {$D$} (bd);
+\draw[dashed] (bc)--(bd);
+\draw[->] (bc)--node[left] {$C$} (-2.45,-1.8) node[below] {split $5$};
+\draw[->] (bc)--node[right] {$D$} (-.8,-1.8) node[below] {$(5,10)$};
+\draw[->] (bd)--node[left] {$C$} (.8,-1.8) node[below] {$(10,5)$};
+\draw[->] (bd)--node[right] {$D$} (2.45,-1.8) node[below] {split $10$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Subgame.} Per tagliare l'albero, parti da un nodo che è da solo nel suo insieme informativo. Il sottoalbero deve contenere interamente tutti gli insiemi informativi che tocca. Risolvi i sottogiochi più in basso prima di passare alle mosse simultanee.
+
+\textbf{1. Risolvi lo split.} Con $n$ caramelle e $b\ge1$ offerte a Ben, \textit{Accept} dà $(n-b,b)$ e \textit{Reject} dà $(0,0)$. Ben accetta ogni offerta ammessa, quindi Anita offre $b=1$. Riporta $(4,1)$ in $CC$ e $(9,1)$ in $DD$.
+
+\textbf{2. Risolvi il reduced game.} \quad
+$\begin{array}{c|cc}
+ & C&D\\ \hline
+ C&(4,1)&(5,\underline{10})\\
+ D&(\overline{10},\underline{5})&(\overline{9},1)
+\end{array}$
+
+$D$ domina per Anita e Ben risponde $C$. \textbf{3. Ricostruisci lo SPE.} Aggiungi al profilo $(D,C)$ l'offerta $1$ di Anita e l'accettazione di Ben per ogni offerta ammessa, in entrambi gli split. Se un sottogioco ha più Nash, ripeti la riduzione per le diverse continuazioni prima di elencare tutti gli SPE.
+
+\blocco{\textit{At which day is the project submitted?} (3.8)}
+\textbf{Se trovi una catena Stop/Continue.} Disegna la spina orizzontale per \textit{Continue} e un'uscita a ogni turno per \textit{Stop}. Scrivi anche cosa accade oltre la scadenza. In 3.8, $S$ è \textit{Submit} e $H$ è \textit{Hand over}.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,every node/.style={font=\small}]
+\node (j) at (0,0) {$J_9$};
+\node (k) at (2.5,0) {$K_{10}$};
+\draw[->,very thick] (j)--node[above] {$H$} (k);
+\draw[->] (k)--node[above] {$H$} (4.65,0) node[right] {$(0,0)$};
+\draw[->] (j)--node[left] {$S$} (0,-.8) node[below] {$(512,307.2)$};
+\draw[->,very thick] (k)--node[right] {$S$} (2.5,-.8) node[below] {$(614.4,1024)$};
+\end{tikzpicture}
+\end{center}
+$K_{10}$ sceglie $S$ perché $1024>0$. $J_9$ passa perché $614.4>512$. Tutte le uscite precedenti pagano meno di quella al giorno 10 a entrambi. Riporta \textbf{day 10}, con $K$ che consegna.
+\columnbreak
+
+\blocco{\textit{Does the subgame-perfect outcome change?} (3.11)}
+\textbf{Se cambia la lunghezza della catena.} Risolvi gli ultimi due o tre nodi e cerca una regola ricorsiva. Nei pirati, $P$ è \textit{take the pearl} e $N$ è \textit{do nothing}. Prendere vale $+1$ se il successivo lascia e $-1$ se il successivo prende. Lasciare vale $0$.
+\[
+\begin{array}{c|ccccc}
+\text{turno}&n-4&n-3&n-2&n-1&n\\
+\text{scelta ottima}&P&N&P&N&P
+\end{array}
+\]
+Parti da $P$ per il capitano e risali. Con $n=5$, il primo prende e il secondo lascia. Con $n=8$, il primo lascia subito. Per \textit{choose appropriate utility values}, dichiara prima l'ordine $1>0>-1$ e cosa rappresenta ciascun valore.
+
+\blocco{\textit{There is no limitation to the length} (3.9)}
+\textbf{Se l'orizzonte è infinito e puoi giustificare un taglio.} Usa un limite superiore al beneficio del proseguimento. Nelle feste $P$ è \textit{party}, $N$ è \textit{no party}. Al turno $t$, la somma di tutto il divertimento residuo è al massimo $25(0.6)^t/(1-0.6)$. Da $t=4$ vale al massimo $8.1$, meno del costo $10$ della prima festa. Quindi $N$ in tutti quei turni. Risali dal turno 3 al turno 0. Ogni festa in quel tratto ha beneficio immediato $25(0.6)^t>10$. Confronti stretti: quattro feste, stop alla settimana 4.
+
+\blocco{\textit{Find the values of $\delta$} (3.10)}
+\textbf{Se lo stato si ripete senza un ultimo nodo.} Scrivi i piani candidati per tutti i turni. Fissa un payoff se il gioco non termina mai. In ogni continuazione confronta la mossa prescritta con il guadagno da deviazione.
+
+\textbf{Discount factor.} $v_t$ è il valore del progetto al giorno $t$ e $v_{t+1}=\delta v_t$. \textit{Call it ended} ($C$) paga $0.4v_t$ a chi chiude e $0.6v_t$ all'altro. \textit{Keep working} ($K$) passa il turno.
+\[
+A_t\xrightarrow{K}B_{t+1}\xrightarrow{K}A_{t+2}
+\qquad
+\begin{array}{c|c}
+\text{chiude} & \text{payoff di }A\\ \hline
+ A_t & 0.4v_t\\
+ B_{t+1} & 0.6\delta v_t
+\end{array}
+\]
+Se l'altro chiude al turno dopo e $v_t>0$, $C$ conviene per $\delta<2/3$, $K$ per $\delta>2/3$. A $2/3$ c'è indifferenza in questo confronto.
+
+\textbf{Verifica l'unicità prima di concludere.} Con payoff $0$ se il progetto non finisce e $2/3<\delta<1$, sono SPE sia il piano in cui Amelie chiude sempre e Bernard rinvia sempre, sia quello con i ruoli invertiti. Chi rinvia ottiene $0.6\delta v_t>0.4v_t$. Chi dovrebbe chiudere, se rinvia e poi chiude al proprio turno, ottiene solo $0.4\delta^2v_t<0.4v_t$. Attendere ancora paga meno. La richiesta di unicità del manuale fallisce in questo intervallo.
+\end{multicols*}
 \end{document}
