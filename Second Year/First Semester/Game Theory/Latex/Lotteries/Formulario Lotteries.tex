@@ -1,0 +1,592 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=11mm,includefoot,footskip=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern,amsmath,amssymb,multicol,microtype,tikz}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\columnsep}{7mm}
+\raggedcolumns
+\newcommand{\blocco}[1]{\par\medskip\textbf{#1}\par\nopagebreak}
+\newcommand{\domanda}[2]{\blocco{#1. \textit{#2}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\titolo}[2]{%
+  {\Large\bfseries #1}\par
+  {\small #2}\par
+  \hrule
+}
+\newcommand{\matricefitta}{\setlength{\arraycolsep}{2.6pt}}
+\begin{document}
+\titolo{Lotteries — formulario d'esame}
+{Teoria, procedura e domande guida \enspace\textbar\enspace Handbook, cap.~4, esercizi 4.1–4.7}
+
+\begin{multicols*}{3}
+\blocco{1. Riconosci la struttura}
+Negli esercizi 4.1–4.5, ciascun profilo di scelte genera una lotteria. Calcola i payoff attesi e risolvi la bimatrice. Nei 4.6–4.7, il secondo giocatore osserva il primo. Servono un albero, piani contingenti e, per lo SPE, induzione all'indietro.
+
+\textbf{Chiediti chi decide e quando.} Se dopo una scelta accade solo un evento aleatorio, usa un nodo di Natura. Se qualcuno osserva una scelta e poi decide, usa un nodo del giocatore. Le probabilità di Natura vengono dal testo. Quelle di una strategia mista sono incognite.
+
+\blocco{2. Costruisci ogni lotteria}
+Fissa il profilo $s$. Elenca esiti disgiunti ed esaustivi $x$. Scrivi le probabilità $\pi_x=\Pr(x\mid s)$ e le coppie di utilità terminali. Controlla $\pi_x\ge0$ e $\sum_x\pi_x=1$.
+\[
+U_i(s)=\E[u_i(X)\mid s]=\sum_x \pi_x u_i(x).
+\]
+Se l'esito è certo, metti probabilità $1$. Con due esiti, usa
+\[
+U_i=u_{\rm basso}
+     +p(u_{\rm alto}-u_{\rm basso}).
+\]
+Se $u_{\rm alto}>u_{\rm basso}$ e il confronto è con utilità certa $k$, la soglia è $p=(k-u_{\rm basso})/(u_{\rm alto}-u_{\rm basso})$. Se i due esiti hanno la stessa utilità, ogni peso dà quel valore.
+
+\blocco{Probabilità e utilità}
+Per eventi successivi, moltiplica lungo il percorso. Somma i percorsi che producono lo stesso esito.
+\[
+\Pr(A\cap B)=\Pr(A)\Pr(B\mid A).
+\]
+Se gli eventi sono indipendenti, usa $\Pr(B\mid A)=\Pr(B)$ sui rami con $\Pr(A)>0$. Se si escludono a vicenda, $\Pr(A\cap B)=0$. Con più nodi di Natura puoi anche risalire l'albero facendo la media a ogni nodo,
+$\E[X]=\E[\E[X\mid Y]]$.
+
+Calcola $u_i(x)$ \emph{prima} della media. Con utilità monetaria non lineare confronta $\E[u_i(X)]$ con $u_i(c)$, dove $c$ è l'importo certo. Una trasformazione $u_i'=a_i u_i+b_i$ con $a_i>0$ conserva le preferenze e le migliori risposte.
+
+\columnbreak
+\blocco{3. Compila e marca la bimatrice}
+Scrivi le azioni di 1 sulle righe e quelle di 2 sulle colonne. Ogni cella $(i,j)$ contiene $(a_{ij},b_{ij})=(U_1,U_2)$ allo stesso profilo.
+
+\textbf{Primi payoff.} Per ogni colonna scorri in verticale e metti una barra sopra tutti i massimi.
+
+\textbf{Secondi payoff.} Per ogni riga scorri in orizzontale e sottolinea tutti i massimi. I pareggi contano. Ogni cella con due segni è un Nash puro.
+
+\blocco{4. Cerca i Nash non puri}
+Ipotizza i supporti. Poni a zero i pesi delle azioni escluse. Scrivi $p$ per il vettore delle righe, $q$ per quello delle colonne.
+\[
+R_i(q)=\sum_j a_{ij}q_j,\quad
+C_j(p)=\sum_i b_{ij}p_i.
+\]
+Uguaglia i valori $R_i$ delle righe usate, poi i valori $C_j$ delle colonne usate. I pesi sommano a $1$ per giocatore. Ogni azione inclusa ha peso positivo. Ogni azione esclusa deve dare al più il valore comune. Se un peso è zero, verifica il supporto più piccolo.
+
+\textbf{Schema \(2\times2\).} Siano $p,q$ le probabilità delle prime azioni, nell'ordine riga e colonna. Se entrambi mescolano, scrivi
+\[
+\begin{aligned}
+a_{11}q+a_{12}(1-q)
+ &=a_{21}q+a_{22}(1-q),\\
+b_{11}p+b_{21}(1-p)
+ &=b_{12}p+b_{22}(1-p).
+\end{aligned}
+\]
+Per la prima equazione, $q=(a_{22}-a_{12})/(a_{11}-a_{12}-a_{21}+a_{22})$. Per $p$ il numeratore è $b_{22}-b_{21}$ e il denominatore è $b_{11}-b_{21}-b_{12}+b_{22}$. Se il denominatore è zero, un numeratore nullo dà indifferenza per ogni peso, altrimenti il pareggio è impossibile. Se tutte le risposte alle scelte pure sono strette, un profilo non puro richiede che entrambi mescolino.
+
+\textbf{Per trovare tutti gli equilibri.} Elimina azioni strettamente dominate, anche da miscele. Confronta la miscela con l'azione candidata contro \emph{ogni} scelta pura avversaria. Con dominanza debole puoi perdere equilibri. Se restano più supporti, controllali anche con dimensioni diverse.
+
+\columnbreak
+\blocco{5. Se qualcuno osserva una scelta}
+\textbf{Extensive form.} Disegna le decisioni in ordine. Mostra Natura dopo il profilo a cui si riferisce la lotteria. Puoi sostituire i rami aleatori finali con la coppia attesa dopo aver mostrato come l'hai calcolata.
+
+\textbf{Flat normal form.} Se il testo dice \textit{as if simultaneous}, ogni colonna è una sola azione usata contro tutte le righe.
+
+\textbf{Strategic form del gioco sequenziale.} Una colonna è un piano, con una risposta per ogni scelta osservabile del primo giocatore. Se ci sono $m$ nodi con due risposte, elenca $2^m$ piani. In ogni cella leggi solo la risposta prevista dal piano per la riga effettivamente scelta.
+
+\textbf{Nash.} Marca i massimi nella forma strategica. A parità di payoff, possono essere migliori risposte più piani che differiscono fuori percorso. Prima di eliminare una riga, confrontala contro \emph{tutti i piani} del gioco corretto.
+
+\textbf{Induzione all'indietro (SPE).} Confronta le azioni del secondo giocatore in ogni nodo, anche fuori percorso, usando il suo payoff. Risali e scegli la riga che massimizza il payoff del primo contro quelle risposte. Se c'è parità, conserva tutte le risposte ottime da verificare.
+
+\blocco{Miscele su piani contingenti}
+Quando il secondo giocatore agisce una volta sola lungo ogni percorso, usa le marginali $r_i=\Pr(F\mid i)$, cioè la massa dei piani che prescrivono $F$ dopo $i$. Contro la riga $i$,
+\[
+U_1(i)=r_i a_{iF}+(1-r_i)a_{iG}.
+\]
+A ogni nodo raggiunto con probabilità positiva, il secondo gioca solo risposte ottime. Nei nodi non raggiunti scegli $r_i$ in modo che nessuna deviazione del primo paghi di più. Per lo SPE verifica l'ottimalità anche in quei nodi.
+
+\blocco{Controllo prima di consegnare}
+Indica l'ordine dei giocatori, di azioni e pesi. Riporta almeno un calcolo per ogni tipo di cella. Specifica se i profili trovati sono Nash del gioco simultaneo, Nash della forma strategica o SPE del gioco sequenziale.
+\end{multicols*}
+
+\newpage
+\titolo{Lotteries — esercizio 4.1}
+{Internship applications \enspace\textbar\enspace Due eventi indipendenti e bonus congiunto}
+\begin{multicols*}{3}
+\domanda{1}{How do you write the game in normal form?}
+Luca sceglie la riga, Marco la colonna. Le azioni sono $A$ e $B$. Le aziende accettano secondo probabilità date, quindi modellale con Natura.
+
+\textbf{Stessa azienda.} Fissa $(A,A)$. Dopo aver fissato le domande, le due accettazioni sono indipendenti. Luca è accettato con probabilità $0.5$, Marco con $0.2$.
+\[
+\matricefitta
+\begin{array}{c|c|c}
+\text{Accettati}&\Pr& (u_L,u_M)\\ \hline\noalign{\vskip 1.5pt}
+\text{nessuno}&.5\cdot.8=.4&(0,0)\\
+\text{solo Luca}&.5\cdot.8=.4&(100,0)\\
+\text{solo Marco}&.5\cdot.2=.1&(0,100)\\
+\text{entrambi}&.5\cdot.2=.1&(200,200)
+\end{array}
+\]
+Somma i prodotti per componente.
+\[
+\begin{aligned}
+U_L(A,A)&=.4(100)+.1(200)=60,\\
+U_M(A,A)&=.1(100)+.1(200)=30.
+\end{aligned}
+\]
+Per $(B,B)$, sostituisci $100$ con $110$ e $200$ con $220$. Ottieni $(66,33)$.
+
+\textbf{Scorciatoia.} Se essere assunti vale $v$, aggiungi all'utilità base un bonus di $v$ pesato per la probabilità che vengano presi entrambi.
+\[
+\begin{aligned}
+U_L&=v(.5+.5\cdot.2),\\
+U_M&=v(.2+.5\cdot.2).
+\end{aligned}
+\]
+
+\textbf{Aziende diverse.} Ognuno ha probabilità $0.5$ di essere assunto e il bonus vale zero. La cella $(A,B)$ è $(50,55)$, la cella $(B,A)$ è $(55,50)$. Ogni utilità dipende solo dall'accettazione del rispettivo candidato, quindi bastano le marginali.
+
+\columnbreak
+\domanda{2}{Are there any pure-strategy Nash equilibria?}
+Trascrivi le quattro coppie di utilità attese.
+\[
+\begin{array}{c|cc}
+L\backslash M&A&B\\ \hline\noalign{\vskip 1.5pt}
+ A&(60,30)&(50,55)\\
+ B&(55,50)&(66,33)
+\end{array}
+\]
+
+\textbf{Passo 1 — Luca.} Per la colonna $A$ confronta $60$ e $55$. Per la colonna $B$ confronta $50$ e $66$. Marca i primi payoff $60$ e $66$.
+
+\textbf{Passo 2 — Marco.} Per la riga $A$ confronta $30$ e $55$. Per la riga $B$ confronta $50$ e $33$. Marca i secondi payoff $55$ e $50$.
+
+\textbf{Passo 3 — Incrocio.}
+\[
+\begin{array}{c|cc}
+L\backslash M&A&B\\ \hline\noalign{\vskip 1.5pt}
+ A&(\overline{60},30)&(50,\underline{55})\\
+ B&(55,\underline{50})&(\overline{66},33)
+\end{array}
+\]
+Luca vuole scegliere la stessa azienda di Marco. Marco preferisce l'altra. Nessuna cella ha due segni, quindi nessun Nash puro.
+
+\textbf{Controllo per deviazioni.} Le frecce mostrano quale giocatore guadagna cambiando azienda da solo.
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=.8cm,font=\small]
+\node (aa) at (-1,1) {$(A,A)$};
+\node (ab) at (1,1) {$(A,B)$};
+\node (bb) at (1,-.35) {$(B,B)$};
+\node (ba) at (-1,-.35) {$(B,A)$};
+\draw[->] (aa)--node[above]{$M$}(ab);
+\draw[->] (ab)--node[right]{$L$}(bb);
+\draw[->] (bb)--node[below]{$M$}(ba);
+\draw[->] (ba)--node[left]{$L$}(aa);
+\end{tikzpicture}
+\end{center}
+
+\columnbreak
+\domanda{3}{What are all the Nash equilibria?}
+Poni $p=\Pr(L\text{ sceglie }A)$ e $q=\Pr(M\text{ sceglie }A)$. Le altre probabilità sono $1-p$ e $1-q$.
+\[
+\matricefitta
+\begin{array}{c|cc}
+ & A:q & B:1-q\\ \hline\noalign{\vskip 1.5pt}
+ A:p &(60,30)&(50,55)\\
+ B:1-p &(55,50)&(66,33)
+\end{array}
+\]
+\textbf{Indifferenza di Luca.} Tieni i primi numeri. Ogni riga è una media sulle colonne.
+\[
+\begin{aligned}
+U_L(A,q)&=60q+50(1-q),\\
+U_L(B,q)&=55q+66(1-q),\\
+50+10q&=66-11q
+      \ \Rightarrow\ q=16/21.
+\end{aligned}
+\]
+\textbf{Indifferenza di Marco.} Tieni i secondi numeri. Ogni colonna è una media sulle righe.
+\[
+\begin{aligned}
+U_M(p,A)&=30p+50(1-p),\\
+U_M(p,B)&=55p+33(1-p),\\
+50-20p&=33+22p
+      \ \Rightarrow\ p=17/42.
+\end{aligned}
+\]
+Entrambi i pesi sono interni e le due uguaglianze coprono tutte le azioni. Contro una scelta pura, l'avversario ha una sola migliore risposta. Il profilo trovato è l'unico Nash.
+
+\textbf{Consegna.} Nell'ordine delle azioni $(A,B)$,
+\[
+\begin{aligned}
+\sigma_L&=(17/42,25/42),\\
+\sigma_M&=(16/21,5/21).
+\end{aligned}
+\]
+Se servono i payoff attesi, sostituisci nelle due formule d'indifferenza. Ottieni $(1210/21,880/21)$ nell'ordine $(L,M)$.
+\end{multicols*}
+
+\newpage
+\titolo{Lotteries — esercizi 4.2–4.4}
+{Hunters, handbags and courses \enspace\textbar\enspace Tre modi di costruire e ridurre la bimatrice}
+\begin{multicols*}{3}
+\blocco{4.2 — Rival hunters}
+\domanda{1}{What is the game and its normal form?}
+Arthur è riga e Crimilde è colonna. Scelta simultanea di orso $B$, cervo $D$ o lupo $W$. Se scelgono la stessa preda, questa fugge ed entrambi ricevono zero. Per un cacciatore solitario, pesa gli esiti $+1,-1$ con $\rho_j,1-\rho_j$. Ottieni $U(j)=2\rho_j-1$.
+\[
+\begin{array}{c|rrr}
+j&B&D&W\\ \hline\noalign{\vskip 1.5pt}
+\rho_j&.4&.9&.6\\
+U(j)&-.2&.8&.2
+\end{array}
+\]
+Fuori diagonale, basta la probabilità di successo di ciascun cacciatore. Il suo payoff dipende solo dalla sua caccia. Per esempio $(D,W)$ dà $(.8,.2)$.
+\[
+\matricefitta
+\begin{array}{c|ccc}
+ &B&D&W\\ \hline\noalign{\vskip 1.5pt}
+B&(0,0)&(-.2,.8)&(-.2,.2)\\
+D&(.8,-.2)&(0,0)&(.8,.2)\\
+W&(.2,-.2)&(.2,.8)&(0,0)
+\end{array}
+\]
+
+\domanda{2}{What are the pure Nash equilibria?}
+Confronta $D$ contro $B$ nelle tre colonne. I primi payoff $(.8,0,.8)$ battono $(0,-.2,-.2)$ sempre. Per simmetria, elimina $B$ anche per colonna.
+\[
+\begin{array}{c|cc}
+ &D&W\\ \hline\noalign{\vskip 1.5pt}
+D&(0,0)&(\overline{.8},\underline{.2})\\
+W&(\overline{.2},\underline{.8})&(0,0)
+\end{array}
+\]
+Nash puri $(D,W)$ e $(W,D)$.
+
+\domanda{3}{Are there any mixed Nash equilibria?}
+Con $q$ probabilità che colonna giochi $D$, riga confronta $.8(1-q)$ con $.2q$. Indifferenza a $q=4/5$. Per colonna vale la stessa equazione in $p$, quindi $p=4/5$. Entrambi guadagnano $.16$. L'azione $B$ darebbe $-.2$. Le risposte alle scelte pure sono strette nella matrice ridotta, quindi questo è l'unico Nash non puro.
+
+\columnbreak
+\blocco{4.3 — One handbag per shop}
+\domanda{1}{How do you write the normal form?}
+Jean è riga, Kate è colonna. Calcola prima i prezzi: $P_R=250(1-.20)=200$, $P_S=250$. Poi sottrai ciascun prezzo dalle valutazioni $(600,450)$.
+\[
+\begin{array}{c|cc}
+ &R&S\\ \hline\noalign{\vskip 1.5pt}
+J:\ V_J-P&400&350\\
+K:\ V_K-P&250&200
+\end{array}
+\]
+Se scelgono negozi diversi, comprano entrambi con certezza. Se scelgono lo stesso, una sola compra e ciascuna ha probabilità $1/2$. L'altra paga zero. In $(R,R)$,
+\[
+\tfrac12(400,0)+\tfrac12(0,250)=(200,125).
+\]
+Ripeti in $(S,S)$ con $350$ e $200$. Il $20\%$ modifica il prezzo, il $50\%$ pesa l'utilità netta.
+
+\domanda{2}{What are all the pure Nash equilibria?}
+\[
+\matricefitta
+\begin{array}{c|cc}
+J\backslash K&R&S\\ \hline\noalign{\vskip 1.5pt}
+R&(200,125)&(\overline{400},\underline{200})\\
+S&(\overline{350},\underline{250})&(175,100)
+\end{array}
+\]
+In ogni confronto si preferisce il negozio libero. Le due celle marcate danno $(R,S)$ e $(S,R)$.
+
+\domanda{3}{What are all the mixed Nash equilibria?}
+$p=\Pr(J:R)$ e $q=\Pr(K:R)$. Confronta prima le righe usando $q$.
+{\small
+\[
+\begin{aligned}
+200q+400(1-q)&=350q+175(1-q)\\[-1pt]
+400-200q&=175+175q\\
+q&=3/5.
+\end{aligned}
+\]
+}
+Poi confronta le colonne usando $p$.
+{\small
+\[
+\begin{aligned}
+125p+250(1-p)&=200p+100(1-p)\\[-1pt]
+250-125p&=100+100p\\
+p&=2/3.
+\end{aligned}
+\]
+}
+Entrambi mescolano con pesi positivi e ciascuna scelta pura avversaria ha una sola risposta ottima. Quindi è l'unico Nash non puro. Le utilità sono $(280,500/3)$.
+
+\columnbreak
+\blocco{4.4 — Choosing an elective}
+\domanda{1}{How do you represent the outcome payoffs?}
+Se Anastasia e Bruno scelgono corsi diversi, ricevono zero. Se scelgono lo stesso corso $j$, una sola estrazione decide se è buono per entrambi. Quindi la diagonale è
+\[
+(U_A,U_B)=\rho_j(1,b_j).
+\]
+I valori di $b_j$ per $(G,H,I)$ sono $(3,2,-1)$ e le probabilità sono $(.4,.8,.5)$.
+\[
+\matricefitta
+\begin{array}{c|ccc}
+ A\backslash B&G&H&I\\ \hline\noalign{\vskip 1.5pt}
+G&(.4,1.2)&(0,0)&(0,0)\\
+H&(0,0)&(.8,1.6)&(0,0)\\
+I&(0,0)&(0,0)&(.5,-.5)
+\end{array}
+\]
+
+\domanda{2}{What are the pure Nash equilibria?}
+La colonna $I$ dà a Bruno $(0,0,-.5)$ contro le righe $(G,H,I)$. Sia $G$ sia $H$ pareggiano $I$ in una riga. Prova la miscela $tG+(1-t)H$.
+\[
+(1.2t,\,1.6(1-t),\,0)>(0,\,0,\,-.5)
+\]
+per $0<t<1$, componente per componente. Elimina la colonna $I$. Sulle colonne rimaste, la riga $I$ vale $(0,0)$ e la miscela $tG+(1-t)H$ vale $(.4t,.8(1-t))$, maggiore in entrambe. Elimina anche la riga $I$.
+\[
+\matricefitta
+\begin{array}{c|cc}
+ &G&H\\ \hline\noalign{\vskip 1.5pt}
+G&(\overline{.4},\underline{1.2})&(0,0)\\
+H&(0,0)&(\overline{.8},\underline{1.6})
+\end{array}
+\]
+Nash puri $(G,G)$ e $(H,H)$.
+
+\domanda{3}{Are there any mixed Nash equilibria?}
+Siano $p,q$ i pesi di $G$ per Anastasia e Bruno.
+\[
+\begin{aligned}
+.4q=.8(1-q)&\Rightarrow q=2/3,\\
+1.2p=1.6(1-p)&\Rightarrow p=4/7.
+\end{aligned}
+\]
+L'utilità attesa è $(4/15,24/35)$. Tornando alla matrice piena, $I$ darebbe $0$ a entrambi. Tutte le risposte pure nel ridotto sono strette, quindi c'è un solo Nash non puro.
+\end{multicols*}
+
+\newpage
+\titolo{Lotteries — esercizi 4.5–4.6}
+{Duels \enspace\textbar\enspace Somma costante, esiti congiunti e minacce fuori percorso}
+\begin{multicols*}{3}
+\blocco{4.5 — Simultaneous duel}
+\domanda{1}{How do you compute the normal form?}
+Cavaliere bianco $W$ in riga, nero $B$ in colonna. Armi $A$ (axe), $M$ (mace), $S$ (sword). Compila prima la probabilità $r$ di vittoria del bianco. Applica la regola per armi uguali sulla diagonale. Fuori diagonale, usa il complemento se il testo dà la probabilità di vittoria del nero.
+\[
+\begin{array}{c|ccc}
+r&A&M&S\\ \hline\noalign{\vskip 1.5pt}
+A&.6&.9&.2\\
+M&.1&.6&.2\\
+S&.7&.7&.6
+\end{array}
+\]
+Per convertire ciascuna cella, usa
+\[
+U_W=110r-100,\quad U_B=10-110r.
+\]
+Ad esempio $(A,S)$ dà $(-78,-12)$. La somma è sempre $-90$, quindi bastano i payoff del bianco.
+\[
+\begin{array}{c|rrr}
+U_W&A&M&S\\ \hline\noalign{\vskip 1.5pt}
+A&-34&-1&-78\\
+M&-89&-34&-78\\
+S&-23&-23&-34
+\end{array}
+\]
+Recupera $U_B=-90-U_W$. Il nero minimizza $U_W$. Puoi anche sommare $45$ a entrambi i payoff per ottenere somma zero.
+
+\domanda{2}{What are the pure Nash equilibria?}
+Massimizzare o minimizzare $U_W$ equivale a farlo su $r$. Confronta riga $S$ con riga $M$: $(.7,.7,.6)>(.1,.6,.2)$. Confronta colonna $S$ con colonna $M$: $(.2,.2,.6)<(.9,.6,.7)$.
+\[
+\begin{array}{c|cc}
+r&A&S\\ \hline\noalign{\vskip 1.5pt}
+A&.6&.2\\
+S&.7&.6
+\end{array}
+\]
+Ora riga $S$ batte riga $A$ in entrambe le colonne. Colonna $S$ dà un valore minore di colonna $A$ in entrambe le righe. Resta $(S,S)$ con $(-34,-56)$.
+
+\domanda{3}{Are there any mixed Nash equilibria?}
+L'eliminazione ha usato disuguaglianze strette. Le azioni eliminate hanno probabilità zero in ogni equilibrio. Rimane una sola azione per giocatore, quindi nessun Nash non puro.
+
+\columnbreak
+\blocco{4.6 — Sequential duel}
+\domanda{1}{How do you draw the extensive form?}
+Il conte $C$ sceglie spada $S$ o pistola $P$. Il duca $D$ osserva e sceglie primo sangue $F$ o ultimo sangue $L$. Dopo queste scelte, Natura decide l'esito. Sia $\ell=-20$ con $F$, $\ell=-100$ con $L$.
+
+\[
+\matricefitta
+\begin{array}{l|c|c|c}
+\text{Esito}&S&P&(u_C,u_D)\\ \hline\noalign{\vskip 1.5pt}
+C\text{ vince}&.4&.7&(10,\ell)\\
+D\text{ vince}&.6&.2&(\ell,10)\\
+\text{due morti}&0&.1&(-100,-100)
+\end{array}
+\]
+Pesa le coppie per arma. Con pistola e primo sangue,
+\[
+\begin{aligned}
+U_C(P,F)&=7-4-10=-7,\\
+U_D(P,F)&=-14+2-10=-22.
+\end{aligned}
+\]
+Con ultimo sangue, sostituisci $-20$ con $-100$ solo negli esiti in cui c'è un perdente. Da $(P,L)$ ottieni $(-23,-78)$. Nel Handbook il payoff del duca è stampato come $-24$ e $-80$ in queste due celle. La media con le probabilità del testo dà $-22$ e $-78$.
+\begin{center}
+\begin{tikzpicture}[x=1.12cm,y=.73cm,font=\scriptsize]
+\node (root) at (0,0) {$C$};
+\node (s) at (-1.18,-1) {$D$};
+\node (p) at (1.18,-1) {$D$};
+\node (sf) at (-1.8,-2.25) {$(-8,-8)$};
+\node (sl) at (-.58,-2.65) {$(-56,-40)$};
+\node (pf) at (.6,-2.25) {$(-7,-22)$};
+\node (pl) at (1.86,-2.65) {$(-23,-78)$};
+\draw (root)--node[above left]{$S$}(s) (root)--node[above right]{$P$}(p);
+\draw (s)--node[left]{$F$}(sf) (s)--node[right]{$L$}(sl);
+\draw (p)--node[left]{$F$}(pf) (p)--node[right]{$L$}(pl);
+\end{tikzpicture}
+\end{center}
+L'albero mostra i valori attesi al posto dei rami terminali di Natura.
+
+\domanda{2}{How do you expand the duke's strategies?}
+La prima lettera del piano è la risposta a $S$, la seconda a $P$. Leggi la lettera corrispondente alla riga.
+{\small
+\[
+\matricefitta
+\begin{array}{c|cc}
+ &FF&FL\\ \hline\noalign{\vskip 1.5pt}
+S&(-8,\underline{-8})&(\overline{-8},\underline{-8})\\
+P&(\overline{-7},\underline{-22})&(-23,-78)
+\end{array}
+\]
+\[
+\matricefitta
+\begin{array}{c|cc}
+ &LF&LL\\ \hline\noalign{\vskip 1.5pt}
+S&(-56,-40)&(-56,-40)\\
+P&(\overline{-7},\underline{-22})&(\overline{-23},-78)
+\end{array}
+\]
+}
+I Nash puri sono $(S,FL)$, $(P,FF)$ e $(P,LF)$.
+
+\columnbreak
+\blocco{4.6 — Tutti i Nash e lo SPE}
+\blocco{2. Come trattare anche i piani misti}
+Sia $x=\Pr(F\mid S)$ e $y=\Pr(F\mid P)$ nelle miscele del duca. Leggi dall'albero i payoff del conte.
+\[
+\begin{aligned}
+U_C(S)&=-56+48x,\\
+U_C(P)&=-23+16y.
+\end{aligned}
+\]
+
+\textbf{Conte sceglie \(S\).} Il duca deve scegliere $F$ dopo $S$, quindi $x=1$. Per impedire la deviazione a $P$, imponi $-8\ge-23+16y$, cioè $y\le15/16$. In termini di piani, il duca mescola solo $FF$ e $FL$ e assegna a $FF$ peso al più $15/16$.
+
+\textbf{Conte sceglie \(P\).} Il duca deve scegliere $F$ dopo $P$, quindi $y=1$. Il conte prende $-7$, mentre $S$ dà al più $-8$. Qualsiasi $x\in[0,1]$ funziona, cioè ogni miscela di $FF$ e $LF$.
+
+\textbf{Conte mescola \(S\) e \(P\).} Entrambi i nodi del duca vengono raggiunti, quindi $x=y=1$. Il conte confronta $-8$ e $-7$ e preferisce $P$. Il caso di conte misto è impossibile. Le due famiglie sopra esauriscono i Nash.
+
+\domanda{3}{Which Nash equilibria are subgame-perfect?}
+Per il duca, dopo $S$, $-8>-40$. Dopo $P$, $-22>-78$. Quindi $F$ in entrambi i sottogiochi, anche se uno resta fuori percorso. Il conte confronta $-8$ con $-7$ e sceglie $P$. Unico SPE $(P,FF)$.
+
+\textbf{Come riconoscere una minaccia.} In $(S,FL)$ la seconda lettera tiene il conte lontano da $P$. Se il conte deviasse davvero a $P$, il duca preferirebbe $F$. Il piano $LF$ dopo la scelta $P$ ha invece la risposta corretta sul percorso, ma promette $L$ dopo $S$. Anche quella risposta fallisce il controllo del sottogioco.
+\end{multicols*}
+
+\newpage
+\titolo{Lotteries — esercizio 4.7}
+{Cake ingredients \enspace\textbar\enspace Forma piatta, piani completi e induzione all'indietro}
+
+\begin{multicols*}{3}
+\domanda{1}{How do you draw the extensive form?}
+David sceglie $A,B,C$. Emily osserva e sceglie $F$ o $G$. Poi Natura decide successo con probabilità $p_{ij}$ e fallimento con $1-p_{ij}$. Il fallimento vale $(0,0)$. Il successo vale $(k_i,1)$, con $k_A=3,k_B=2,k_C=1$.
+\[
+(U_D,U_E)=(k_i p_{ij},p_{ij}).
+\]
+Per $(B,F)$ pesa il successo con $.8$ e il fallimento con $.2$.
+\[
+.8(2,1)+.2(0,0)=(1.6,.8).
+\]
+\begin{center}
+\begin{tikzpicture}[x=.79cm,y=.88cm,font=\scriptsize]
+\node (root) at (0,0) {David};
+\foreach \cake/\pos in {A/-2,B/0,C/2} {
+  \node (n\cake) at (\pos,-1) {Emily};
+  \draw (n\cake)--node[left]{$F$} ++(-.45,-1);
+  \draw (n\cake)--node[right]{$G$} ++(.45,-1);
+}
+\draw (root)--node[above left] {$A$} (nA);
+\draw (root)--node[right] {$B$} (nB);
+\draw (root)--node[above right] {$C$} (nC);
+\node at (0,-2.3) {Natura dopo ciascuna risposta};
+\end{tikzpicture}
+\end{center}
+Da ognuno dei sei rami, aggiungi il bivio successo/fallimento o scrivi alla foglia la coppia attesa.
+
+\domanda{2}{What is the flat normal form?}
+Se Emily dovesse decidere senza vedere il tipo di torta, avrebbe due azioni. La tabella riporta i payoff ai sei finali attesi.
+\[
+\begin{array}{c|cc}
+D\backslash E&F&G\\ \hline\noalign{\vskip 1.5pt}
+A&(1.5,.5)&(.6,.2)\\
+B&(1.6,.8)&(.8,.4)\\
+C&(.7,.7)&(.9,.9)
+\end{array}
+\]
+Nella versione piatta, $B$ domina strettamente $A$: $1.6>1.5$ sotto $F$ e $.8>.6$ sotto $G$.
+
+\textbf{Controllo prima di trasferire la dominanza.} La dominanza va verificata in ciascuna colonna della forma strategica. Per esempio, con piano $FGG$ Emily compra a $F$ dopo $A$ e a $G$ dopo $B$. Quindi David prende $1.5$ scegliendo $A$ e $.8$ scegliendo $B$. La riduzione a due righe usata dal Handbook perde equilibri del gioco sequenziale.
+
+\columnbreak
+\domanda{3}{What are the Nash equilibria of the sequential game?}
+\textbf{Scrivi tutti i piani.} Le tre lettere sono le risposte di Emily dopo $A$, $B$ e $C$. Per leggere i payoff nelle due tabelle, usa $0.1$ come unità. Ad esempio $(15,5)$ rappresenta $(1.5,.5)$.
+{\small
+\[
+\matricefitta
+\begin{array}{c|cccc}
+ &FFF&FFG&FGF&FGG\\ \hline\noalign{\vskip 1.5pt}
+A&(15,\underline5)&(15,\underline5)&(\overline{15},\underline5)&(\overline{15},\underline5)\\
+B&(\overline{16},\underline8)&(\overline{16},\underline8)&(8,4)&(8,4)\\
+C&(7,7)&(9,\underline9)&(7,7)&(9,\underline9)
+\end{array}
+\]
+\[
+\matricefitta
+\begin{array}{c|cccc}
+ &GFF&GFG&GGF&GGG\\ \hline\noalign{\vskip 1.5pt}
+A&(6,2)&(6,2)&(6,2)&(6,2)\\
+B&(\overline{16},\underline8)&(\overline{16},\underline8)&(\overline8,4)&(8,4)\\
+C&(7,7)&(9,\underline9)&(7,7)&(\overline9,\underline9)
+\end{array}
+\]
+}
+Per la riga $B$, leggi la seconda lettera. Ad esempio $FGG$ prescrive $G$ e dà $(.8,.4)$. Per marcare le risposte di Emily nella riga $B$, sottolinea il secondo payoff in tutte le colonne con seconda lettera $F$.
+
+\textbf{Leggi le celle con due segni.}
+\[
+\begin{array}{c|l}
+\text{David}&\text{Piani di Emily}\\ \hline\noalign{\vskip 1.5pt}
+ A & FGF,\ FGG\\
+ B & FFF,\ FFG,\ GFF,\ GFG\\
+ C & GGG
+\end{array}
+\]
+Se David sceglie $A$, il piano deve prescrivere $F$ dopo $A$ e $G$ dopo $B$. La risposta a $C$ è libera. Se David sceglie $B$, basta $F$ dopo $B$. Se sceglie $C$, il piano deve prescrivere $G$ dopo ognuna delle tre scelte.
+
+\columnbreak
+\blocco{3. Come trattare anche i piani misti}
+Usa $a,b,c$ come probabilità che il piano di Emily prescriva $F$ rispettivamente dopo $A,B,C$. Per qualsiasi miscela di piani,
+\[
+\begin{aligned}
+U_D(A)&=.6+.9a,\\
+U_D(B)&=.8+.8b,\\
+U_D(C)&=.9-.2c.
+\end{aligned}
+\]
+Dove David gioca con probabilità positiva, Emily deve rispondere in modo ottimo. Ciò impone $a=1$ se viene raggiunto $A$, $b=1$ dopo $B$ e $c=0$ dopo $C$. Una miscela di David richiederebbe parità tra i valori indotti $1.5,1.6,.9$, che sono distinti.
+
+\textbf{David sceglie \(A\).} $a=1$. Impedisci la deviazione a $B$ con $1.5\ge.8+.8b$, cioè $b\le7/8$. Qualunque $c$ funziona.
+
+\textbf{David sceglie \(B\).} $b=1$. Il payoff $1.6$ batte i massimi ottenibili deviando, $1.5$ per $A$ e $.9$ per $C$. Qualunque $a,c$ funziona.
+
+\textbf{David sceglie \(C\).} $c=0$. Per impedire le due deviazioni, imponi
+\[
+.6+.9a\le .9,\quad .8+.8b\le .9.
+\]
+Ottieni $a\le1/3$ e $b\le1/8$.
+
+Tutte le miscele di piani con queste marginali sono ammesse. Se serve costruirne una, assegna a ogni piano il prodotto delle tre probabilità delle risposte che prescrive.
+
+\blocco{\textit{Which equilibria are subgame-perfect?}}
+Per Emily confronta $.5>.2$ dopo $A$, $.8>.4$ dopo $B$ e $.9>.7$ dopo $C$. L'unico piano ottimo in tutti i sottogiochi è $FFG$. Ora David confronta $(1.5,1.6,.9)$ e sceglie $B$. Unico SPE $(B,FFG)$ con payoff $(1.6,.8)$.
+
+\blocco{Riferimenti}
+\textit{Game Theory -- A Handbook of Problems and Exercises}, §4.1 ed esercizi 4.1–4.7, pp.~67–68 e 71–83 (numeri stampati). I titoli in inglese riformulano le consegne. Per l'utilità attesa e le lotterie composte, appunti del corso, lezione~2.
+\end{multicols*}
+\end{document}
