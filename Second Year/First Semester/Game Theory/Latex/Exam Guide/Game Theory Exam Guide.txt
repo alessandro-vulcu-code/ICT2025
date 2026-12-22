@@ -1,0 +1,177 @@
+Prontuario finale
+
+Errori comuni da evitare
+
+Pr[tipo e messaggio]
+.
+Pr[messaggio]
+• Minimax: wi ≤ zi ≤ ui (s∗ ) per un NE puro; zero-sum: w = z = v in miste.
+• Bayes: µ =
+
+4.3 Errori comuni da evitare
+1. Dare solo il cammino dell’SPE invece del profilo completo (azione in ogni insieme informativo).
+2. Dimenticare i NE per pareggio (best response multiple) o i NE misti.
+3. Non controllare le strategie fuori supporto nei NE misti.
+4. Calcolare la probabilità di un giocatore imponendo l’indifferenza dello stesso giocatore.
+5. Confondere maximin (nessuna info sulla mossa altrui) e minimax (info sulla mossa altrui).
+6. Scordare di sostituire le lottery con il valore atteso prima di scrivere la matrice.
+7. Nei giochi bayesiani scrivi un piano per tipo e, per il PBE, i belief a ogni insieme informativo.
+8. Per TFT verifica recupero immediato e tradimento permanente. Per lo SPE controlla anche le
+storie fuori cammino.
+9. Nel multistage con NE multipli: dimenticare che l’ultimo stadio deve essere un NE dello stage
+game dopo ogni storia.
+10. Dimenticare di discutere il concetto d’equilibrio adatto (“screening ⇒ SPE”, “signaling ⇒
+PBE”).
+
+4.4 Formato della risposta (cosa scrivere nel compito)
+1. Setup: giocatori, strategie, tipi, ordine dei payoff.
+2. Condizioni: scrivi l’equazione/disuguaglianza che identifica il candidato (indifferenza, best
+response, soglia su δ o su p).
+3. Risultato: strategie e probabilità, poi i payoff d’equilibrio.
+4. Motivazione dell’esaustività: perché gli altri supporti, rami o belief non funzionano.
+Ultimi 3 minuti: controlla p = 1, p ∈ [0, 1], che le celle NE siano davvero best response reciproche,
+che l’SPE sia scritto in ogni insieme informativo, che il PBE contenga i belief.
+P
+
+4.5 Esercizi del manuale per numero
+Es.
+
+Tema
+
+Pag.
+
+Es.
+
+1.1
+
+Misto
+
+6
+
+5.8
+
+TFT e SPE
+
+23
+
+1.6
+
+Dominanza
+
+5
+
+5.9
+
+Due stadi
+
+22
+
+2.2
+
+Inviluppo
+
+10
+
+5.10
+
+TFT e Nash
+
+23
+
+2.3
+
+Ciclo
+
+10
+
+6.1
+
+Stevie
+
+30
+
+3.2
+
+Deviazioni
+
+19
+
+6.3
+
+Ingresso
+
+30
+
+3.4
+
+Tutti i NE
+
+20
+
+6.9
+
+Reputazione
+
+34
+
+4.1
+
+Lotterie
+
+8
+
+6.11
+
+Matrimonio
+
+31
+
+4.4
+
+Supporti
+
+7
+
+6.12
+
+Rivelazione
+
+33
+
+4.10
+
+Leader
+
+11
+
+6.15
+
+Soglie
+
+35
+
+5.2
+
+Regali
+
+22
+
+6.16
+
+Green pass
+
+33
+
+5.3
+
+Alternanza
+
+24
+
+37
+
+Tema
+
+Pag.
+
+

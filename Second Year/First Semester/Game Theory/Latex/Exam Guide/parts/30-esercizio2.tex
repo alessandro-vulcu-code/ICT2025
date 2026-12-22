@@ -1,0 +1,396 @@
+\clearpage
+\section{Esercizi e procedure}
+
+Chiediti prima quali mosse si osservano. Se un giocatore ignora una scelta precedente,
+collega i nodi indistinguibili e imponi un'unica decisione per quel gruppo.
+
+\subsection{Extensive form, backward induction, SPE e altri NE}
+
+\begin{procbox}{Procedura}
+\begin{enumerate}
+\item \textbf{Disegna l'albero} ($\to$ in alto la radice): in ogni nodo scrivi il giocatore che muove, sui rami
+le azioni, nelle foglie i payoff \emph{nell'ordine dei giocatori}. Se un'azione modifica i payoff in modo
+cumulativo (``moltiplica per 3'', ``aggiunge 5''), calcola ogni foglia propagando i valori dall'inizio.
+\item Se due nodi dello stesso giocatore non sono distinguibili, collegali con una \textbf{linea
+tratteggiata} (information set). Se tutti i nodi sono singoletti il gioco \`e a perfect information.
+\item \textbf{Backward induction}. Risolvi i sottogiochi più piccoli. Nei nodi singoletti
+massimizza il payoff di chi muove. Nei blocchi simultanei risolvi la matrice. Nei nodi di
+Nature calcola l'attesa. Conserva tutti i pareggi salvo una regola esplicita.
+\item \textbf{Outcome} di BI $=$ cammino di frecce dalla radice alle foglie, con i payoff.
+\item \textbf{SPE completo}: per ogni giocatore elenca la scelta in \emph{ogni} suo insieme informativo, anche quelli non
+raggiunti (es.\ $\bigl((B,A,A),(D,C)\bigr)$ nell'ordine dei nodi).
+\item \textbf{Conta le strategie}: prodotto del numero di azioni dei nodi (information set) di ciascun giocatore.
+\item Per trovare altri NE confronta piani completi. Per ciascun NE verifica poi
+se induce un NE in ogni sottogioco, compresi quelli fuori cammino.
+\end{enumerate}
+\end{procbox}
+
+\begin{warnbox}
+\begin{itemize}
+\item Se la domanda dice ``find the SPE'' \textbf{non} basta il cammino: scrivi l'azione in ogni insieme informativo.
+\item L'unicità richiede scelte strette lungo tutta la risalita in informazione perfetta.
+\item Se dopo l'ultima mossa c'\`e un sottogioco \emph{simultaneo} con un unico NE, sostituiscilo con il
+suo payoff e prosegui la BI; con pi\`u NE, considera tutti.
+\item Un NE nel quale un giocatore minaccia di scegliere un'azione \emph{peggiore} per s\'e in un nodo non raggiunto
+\`e non-credibile: non \`e un SPE.
+\end{itemize}
+\end{warnbox}
+
+\begin{exbox}{Esercizio 3.2 (Miss One e Mister Two)}
+\label{ex:3.2}
+Partenza $u_1=+1,u_2=-1$. Mossa $A$ moltiplica entrambi i payoff per 3; $B$ li moltiplica per 2 e dà $+5$ a $u_2$.
+Dopo la mossa di 1, il giocatore 2 sceglie $C$ (continua) o $D$ (ferma); se $C$, 1 gioca ancora $A/B$.
+
+\smallskip
+Foglie: dopo $A$: $(3,-3)$; dopo $A$-$C$-$A$: $(9,-9)$; $A$-$C$-$B$: $(6,2(-3)+5)=(6,-1)$.
+Dopo $B$: $(2,3)$; $B$-$C$-$A$: $(6,9)$; $B$-$C$-$B$: $(4,11)$.
+
+\begin{center}
+\begin{tikzpicture}[tr,level 1/.style={sibling distance=78mm,level distance=14mm},
+ level 2/.style={sibling distance=36mm,level distance=14mm},
+ level 3/.style={sibling distance=18mm,level distance=14mm}]
+\node[dec]{1}
+ child{node[dec]{2}
+   child{node[leaf]{$(3,-3)$} edge from parent[hl] node[left,lab]{$D$}}
+   child{node[dec]{1}
+     child{node[leaf]{$(9,-9)$} edge from parent[hl] node[left,lab]{$A$}}
+     child{node[leaf]{$(6,-1)$} edge from parent node[right,lab]{$B$}}
+     edge from parent node[right,lab]{$C$}}
+   edge from parent node[left,lab]{$A\;(x_1)$}}
+ child{node[dec]{2}
+   child{node[leaf]{$(2,3)$} edge from parent node[left,lab]{$D$}}
+   child{node[dec]{1}
+     child{node[leaf]{$(6,9)$} edge from parent[hl] node[left,lab]{$A$}}
+     child{node[leaf]{$(4,11)$} edge from parent node[right,lab]{$B$}}
+     edge from parent[hl] node[right,lab]{$C$}}
+   edge from parent[hl] node[right,lab]{$B\;(x_2)$}};
+\end{tikzpicture}
+\end{center}
+\textbf{BI}: all'ultimo livello 1 gioca sempre $A$ (a $x_3$: $9>6$; a $x_4$: $6>4$). A $x_1$ il 2 sceglie $D$
+($-3>-9$), a $x_2$ sceglie $C$ ($9>3$). In radice 1 confronta $A\to(3,-3)$ e $B\to(6,9)$ e sceglie $B$.
+Outcome: $(6,9)$. \textbf{SPE}: $\bigl((B,A,A),(D,C)\bigr)$ (ordine: nodi $x_0,x_3,x_4$ per~1; $x_1,x_2$ per~2).
+
+Con $8$ righe e $4$ colonne, puoi evitare di scrivere 32 celle.
+Se il secondo gioca $C$ dopo $A$, il primo può assicurarsi $9$ con $AAA$,
+ma allora il secondo preferisce fermarsi ($-3>-9$). Resta $D$ dopo $A$.
+\begin{itemize}
+\item Contro $DC$, il primo ottiene $6$ con $BAA$ o $BBA$. Il secondo preferisce
+continuare dopo $B$ ($9>3$). Entrambe le coppie sono NE, solo $BAA$ è ottima anche in $x_3$.
+\item Contro $DD$, il primo sceglie $A$ ($3>2$). Perché il secondo voglia fermarsi,
+dopo $AC$ deve essere previsto $A$ ($-3>-9$ mentre $-1>-3$).
+Quindi anche $(AAA,DD)$ e $(AAB,DD)$ sono NE puri. La minaccia di fermarsi dopo $B$ è vuota.
+\end{itemize}
+Lo stesso esito può trarre in inganno. In $(BBA,CC)$ passare ad $AAA$ rende $9$ invece di $6$.
+\end{exbox}
+
+\begin{qbox}
+\begin{itemize}
+\item \EN{Write the game in extensive form.}
+\item \EN{Find the backward-induction outcome of the game.}
+\item \EN{How many strategies do 1 and 2 have, respectively? Write down their strategies in the subgame perfect equilibrium.}
+\item \EN{Are there other Nash equilibria that are not subgame perfect? Explain why they are not credible.}
+\item \EN{Is the subgame perfect equilibrium unique? Why?}
+\end{itemize}
+\end{qbox}
+
+\subsection{Acquisto della casa e famiglie di equilibri}
+
+\begin{exbox}{Esercizio 3.4 (Javier e Krista cercano casa)}
+\label{ex:3.4}
+$J$ muove a settembre: compra $A$ (payoff $(10,5)$) oppure rimanda ($X$). Se rimanda, a ottobre $K$
+compra $B$ $(15,28)$ o $C$ $(5,12)$ oppure rimanda ($X$). Se rimanda, a novembre $J$ compra $D$ $(18,15)$,
+$E$ $(8,35)$ o $F$ $(40,10)$. Payoff nell'ordine $(J,K)$.
+
+\begin{center}
+\begin{tikzpicture}[tr,level 1/.style={sibling distance=60mm,level distance=14mm},
+ level 2/.style={sibling distance=26mm,level distance=14mm},
+ level 3/.style={sibling distance=22mm,level distance=14mm}]
+\node[dec]{J}
+ child{node[leaf]{$(10,5)$} edge from parent node[left,lab]{$A$}}
+ child{node[dec]{K}
+   child{node[leaf]{$(15,28)$} edge from parent[hl] node[left,lab]{$B$}}
+   child{node[leaf]{$(5,12)$} edge from parent node[left,lab]{$C$}}
+   child{node[dec]{J}
+     child{node[leaf]{$(18,15)$} edge from parent node[left,lab]{$D$}}
+     child{node[leaf]{$(8,35)$} edge from parent node[right,lab]{$E$}}
+     child{node[leaf]{$(40,10)$} edge from parent[hl] node[right,lab]{$F$}}
+     edge from parent node[right,lab]{$X$}}
+   edge from parent[hl] node[right,lab]{$X$}};
+\end{tikzpicture}
+\end{center}
+
+\textbf{BI}: a novembre $J$ sceglie $F$ ($40$ massimo). Dunque a ottobre $K$ confronta $B$ (28), $C$ (12),
+e rimandare (che porta a $F$ e a lei $10$): sceglie $B$. In settembre $J$ confronta $A$ (10) con rimandare
+(che porta a $B$ e a lui $15$): rimanda. \textbf{SPE unico} (payoff tutti distinti): $\bigl(XF,\;B\bigr)$,
+outcome $(15,28)$.
+
+\textbf{Normal form}: $J$ ha $2\cdot3=6$ strategie ($AD,AE,AF,XD,XE,XF$), $K$ ne ha $3$ ($B,C,X$).
+\begin{center}
+\begin{tabular}{c|ccc}
+ & $B$ & $C$ & $X$\\\hline
+$AD$ & $10,\,\underline{5}$ & \cab{10}{5} & $10,\,\underline{5}$\\
+$AE$ & $10,\,\underline{5}$ & \cab{10}{5} & $10,\,\underline{5}$\\
+$AF$ & $10,\,\underline{5}$ & \cab{10}{5} & $10,\,\underline{5}$\\
+$XD$ & \cab{15}{28} & $5,\,12$ & $18,\,15$\\
+$XE$ & $\overline{15},\,28$ & $5,\,12$ & $8,\,\underline{35}$\\
+$XF$ & \cab{15}{28} & $5,\,12$ & $\overline{40},\,10$\\
+\end{tabular}
+\end{center}
+I cinque NE puri sono $(AD,C),(AE,C),(AF,C),(XD,B),(XF,B)$. Solo $(XF,B)$
+è SPE perché a novembre $F$ è la scelta ottima.
+
+\textbf{Tutti i NE, incluse le miste.} Indica con $(b,c,x)$ le probabilità di $K$.
+\begin{itemize}
+\item Se $J$ compra subito, può mescolare tra $AD,AE,AF$. $K$ è indifferente.
+Il miglior rinvio possibile è $XF$, quindi serve $15b+5c+40x\le10$.
+\item Se $J$ rinvia con probabilità positiva, $K$ preferisce $B$ a $C$. Inoltre $x>0$
+renderebbe $XF$ l'unico rinvio ottimo e allora $K$ preferirebbe $B$ a $X$.
+Quindi $K$ gioca $B$ e $J$ rinvia sempre. Ogni miscela $(d,e,f)$ su $XD,XE,XF$
+funziona se $15d+35e+10f\le28$, così a $K$ conviene comprare $B$.
+\end{itemize}
+\end{exbox}
+
+\begin{qbox}
+\begin{itemize}
+\item \EN{Write the game in normal form and find all of its Nash equilibria.}
+\item \EN{Find all the subgame perfect equilibria. Is the SPE unique? Why?}
+\item \EN{Why is ``J delays and K buys house B'' not a complete description of the SPE?}
+\end{itemize}
+\end{qbox}
+
+\subsection{Stackelberg e duopoli dinamici}
+
+\textbf{Da matrice}: vedi §\ref{leader}. \textbf{Con funzioni di profitto} (Cournot/Stackelberg
+lineare, $P=a-Q$, $b=a-c$):
+\begin{procbox}{Procedura}
+\begin{enumerate}
+\item \textbf{Follower}: $\pi_2=q_2(b-q_1-q_2)\Rightarrow R_2(q_1)=\max\{0,(b-q_1)/2\}$.
+\item \textbf{Leader}: sostituisci $R_2$ in $\pi_1$: $\pi_1=q_1(b-q_1-R_2(q_1))=q_1(b-q_1)/2$ per $q_1\le b$.
+Massimizza: $q_1^*=b/2$, e $q_2^*=R_2(b/2)=b/4$.
+\item Profitti $b^2/8$ (leader), $b^2/16$ (follower); prezzo $a-3b/4$. Confronta con Cournot
+($b/3,b/3$; $b^2/9$ ciascuno): il leader guadagna, il follower perde, la quantit\`a totale sale.
+\item Se la mossa del leader \emph{non} \`e osservata, \`e di nuovo Cournot (nessun vantaggio).
+\end{enumerate}
+\end{procbox}
+
+\begin{qbox}
+\begin{itemize}
+\item \EN{Find the Stackelberg equilibrium when firm 1 is the leader. Is it an SPE? Write the follower's full strategy.}
+\item \EN{Compare outputs and profits with the Cournot equilibrium.}
+\item \EN{Does the leader benefit from commitment? What if the follower cannot observe the leader's output?}
+\end{itemize}
+\end{qbox}
+
+\subsection{Multistage / repeated game a 2 stadi, soglia sullo sconto}
+
+\begin{procbox}{Procedura}
+\begin{enumerate}
+\item Scrivi le matrici dei \textbf{due stadi} e trova i \textbf{NE di ciascuna}. Se ogni stage game ha un solo NE
+l'unico SPE \`e giocare quel NE a ogni stadio, dopo qualsiasi storia: finito.
+\item Se lo stage game dell'ultimo stadio ha pi\`u NE, individua un NE \textbf{buono} (\EN{carrot}, payoff alto)
+e uno \textbf{cattivo} (\EN{stick}, payoff basso).
+\item Definisci il piano: ``allo stadio 1 gioco $a^\star$ (non-NE); allo stadio 2 gioco il carrot se
+l'esito allo stadio~1 \`e stato $a^\star$, lo stick altrimenti''.
+\item \textbf{Controlla l'ultimo stadio}: carrot e stick sono NE dello stage game $\Rightarrow$ credibile.
+\item \textbf{Controlla il primo stadio} (deviazione di un singolo giocatore, l'altro segue il piano):
+\[
+\underbrace{r+\delta\,V^{\text{carrot}}}_{\text{segui}}\;\ge\;\underbrace{d+\delta\,V^{\text{stick}}}_{\text{devia}}
+\;\xrightarrow{V^{\rm carrot}>V^{\rm stick}}\;\delta\ge\frac{d-r}{V^{\text{carrot}}-V^{\text{stick}}}.
+\]
+Con divari positivi calcola la soglia per ciascuno e prendi il \textbf{massimo}.
+\item Scrivi l'SPE come \emph{piano completo} (l'azione allo stadio 2 per \emph{ogni} esito dello stadio~1:
+$(M,M)\to H$, $\text{altro}\to F$).
+\end{enumerate}
+\end{procbox}
+\begin{warnbox}
+Prima di dividere controlla il divario $g=V^{\rm good}-V^{\rm bad}$.
+Se $g=0$ serve $d\le r$. Se $g<0$ il verso si inverte e ottieni un limite superiore.
+Interseca i vincoli di tutti con gli sconti ammessi. Per il minimo globale considera anche
+NE misti e punizioni diverse a seconda di chi devia.
+\end{warnbox}
+\begin{exbox}{Esercizio 5.2 (Ashley e Brook, regali + capodanno)}
+\label{ex:5.2}
+\textbf{Stadio 1} (gift exchange) e \textbf{stadio 2} (capodanno), sconto $\delta$ al secondo stadio:
+\begin{center}
+\begin{tabular}{c|cc}
+\multicolumn{3}{c}{Stadio 1}\\
+ & $G$ & $N$\\\hline
+$G$ & $90,90$ & $-10,\underline{100}$\\
+$N$ & $\overline{100},-10$ & \cab{0}{0}\\
+\end{tabular}
+\qquad
+\begin{tabular}{c|cc}
+\multicolumn{3}{c}{Stadio 2}\\
+ & $D$ & $H$\\\hline
+$D$ & \cab{50}{50} & $-100,-100$\\
+$H$ & $-100,-100$ & \cab{0}{0}\\
+\end{tabular}
+\end{center}
+Stage 1: $N$ strettamente dominante (PD), unico NE $(N,N)$. Stage 2: coordination game con due NE puri
+$(D,D)$ (carrot, $50$) e $(H,H)$ (stick, $0$). \textbf{SPE banale}: $(N,N)$ e poi $(D,D)$ (oppure $(H,H)$).
+
+\textbf{SPE con regali}: ``$G$ al primo stadio; al secondo $D$ se l'esito \`e $(G,G)$, altrimenti $H$''. Check
+(il deviatore gioca $N$ mentre l'altro gioca $G$): segui $=90+50\delta$; devia $=100+0\cdot\delta$.
+\[
+90+50\delta\ge100\;\Longrightarrow\;\delta\ge\tfrac15.
+\]
+Questo è il minimo con continuazioni pure. Se ammetti miste, al secondo stadio
+$D$ rende $150p-100$ e $H$ rende $-100p$ contro $p=\Pr(D)$.
+Il pareggio dà $p=2/5$ e payoff $-40$. Usa questo NE dopo ogni deviazione.
+Ora $90+50\delta\ge100-40\delta$, quindi $\boxed{\delta_{\min}=1/9}$.
+È il minimo perché $50-(-40)=90$ è il massimo divario fra NE finali.
+\end{exbox}
+
+\begin{exbox}{Esercizio 5.9 (due ripetizioni, $\delta=1$)}
+\label{ex:5.9}
+Stage game $3\times3$ con righe/colonne $M,F,H$ e payoff
+$M\!:(7,7),(-2,9),(-1,-1)$; $F\!:(9,-2),(2,2),(0,0)$; $H\!:(-1,-1),(0,0),(6,6)$.
+$M$ \`e strettamente dominata da $F$ per entrambi; resta un coordination game con NE puri $(F,F)=(2,2)$,
+$(H,H)=(6,6)$ e il misto $\bigl(\tfrac34F+\tfrac14H\bigr)$ per entrambi (payoff $3/2$ ciascuno). Quindi $(M,M)$ non \`e NE dello stage ($F$ batte $M$).
+\textbf{SPE non banale}: ``$M$ al primo stadio; al secondo $H$ se l'esito \`e $(M,M)$, altrimenti $F$''.
+Matrice del primo stadio con la continuazione aggiunta: $(M,M)$ riceve $+(6,6)$, tutte le altre celle
+$+(2,2)$. Per un giocatore: segui $=7+6\delta$; devia a $F$ $=9+2\delta$:
+\[
+7+6\delta\ge9+2\delta\;\Longrightarrow\;\delta\ge\tfrac12 .
+\]
+Per $\delta=1$ vale $13\ge11$. Se cerchi il minimo con qualunque continuazione,
+punisci col misto. Da $7+6\delta\ge9+1.5\delta$ segue $\delta\ge4/9$.
+\end{exbox}
+
+\begin{qbox}
+\begin{itemize}
+\item \EN{Write down the normal form of both stages. Find the Nash equilibria of each stage game.}
+\item \EN{Find a trivial subgame-perfect equilibrium where the players just play a Nash equilibrium at each stage.}
+\item \EN{Is there a subgame-perfect equilibrium where the players cooperate in the first stage? What is the minimum discount factor $\delta_{\min}$?}
+\item \EN{Write the strategy of each player as a complete plan for every possible history.}
+\end{itemize}
+\end{qbox}
+
+\subsection{Repeated game infinito, grim trigger, tit-for-tat, Friedman}
+
+\begin{procbox}{Procedura}
+\begin{enumerate}
+\item Scrivi lo \textbf{stage game} e trova il suo NE (di solito unico, es.\ $(F,F)$ del PD). Identifica $R$
+(payoff cooperativo), $D$ (miglior payoff di deviazione), $P$ (payoff del NE usato come punizione).
+\item \textbf{Grim trigger}: ``coopera finch\'e entrambi hanno cooperato, altrimenti gioca il NE per sempre''.
+\[
+\frac{R}{1-\delta}\ge D+\frac{\delta P}{1-\delta}\quad\Longleftrightarrow\quad\delta\ge\frac{D-R}{D-P}.
+\]
+\item \textbf{Tit-for-tat}. Calcola le soglie $(D-R)/(R-S)$ e $(D-R)/(D-P)$
+nel dilemma simmetrico. Per il NE prendi la maggiore. Per lo SPE devono coincidere
+ed essere entrambe uguali a $\delta$.
+\item \textbf{Alternanza}. Controlla chi paga il costo oggi e chi lo pagherà domani.
+Per uno sconto fissato confronta i valori scontati in ciascuna fase. Friedman garantisce
+la sostenibilità per sufficiente pazienza quando tutti migliorano strettamente.
+\item \textbf{Strategie complete}: scrivi la regola per \emph{ogni} storia (storia pulita / storia dopo
+deviazione).
+\end{enumerate}
+\end{procbox}
+
+\begin{exbox}{Esercizio 5.10 (fratello e sorella)}
+\label{ex:5.10}
+Stage: $(F,F)=(1,1)$; $(F,B)=(-3,3)$; $(B,F)=(3,-3)$; $(B,B)=(0,0)$. \`E un PD con NE $(B,B)$, payoff $0$.
+Quindi $R=1$, $D=3$, $P=0$.
+\begin{itemize}
+\item \textbf{Grim trigger}: $\frac1{1-\delta}\ge3\Rightarrow\delta\ge\tfrac23$.
+\item \textbf{Tit-for-tat}. Recuperare subito richiede $1+\delta\ge3-3\delta$,
+cioè $\delta\ge1/2$. Tradire per sempre dà $3$ e poi zero, quindi serve anche
+$1/(1-\delta)\ge3$. La soglia di Nash è $2/3$.
+\end{itemize}
+A $\delta=0.6$ cooperare rende $2.5<3$. Entrambe le strategie falliscono.
+Da $2/3$ in poi grim trigger è SPE. TFT è NE ma le due soglie diverse escludono lo SPE.
+\end{exbox}
+
+\begin{exbox}{Esercizio 5.8 (quando TFT è anche SPE)}
+\label{ex:5.8}
+$(M,M)=(1,1)$, $(M,F)=(-2,3)$, $(F,M)=(3,-2)$, $(F,F)=(0,0)$.
+Il recupero richiede $1+\delta\ge3-2\delta$, il tradimento permanente richiede
+$1/(1-\delta)\ge3$. Entrambi danno $\delta\ge2/3$ per il NE.
+A $\delta=2/3$, contro $M$ cooperare vale $1+(2/3)3=3$ e tradire vale $3+(2/3)0=3$.
+Contro $F$ cooperare vale $-2+(2/3)3=0$ e tradire vale zero. Qualunque azione prescritta
+è ottima, anche fuori cammino. TFT è SPE esattamente a questa soglia.
+\end{exbox}
+
+\begin{exbox}{Esercizio 5.3 (Friedman su un ciclo)}
+\label{ex:5.3}
+Stage (chores): $(C,C)=(-1,-1)$; $(C,N)=(-2,5)$; $(N,C)=(5,-2)$; $(N,N)=(0,0)$. $N$ \`e dominante,
+NE $(N,N)$ con payoff $(0,0)$. \emph{A sempre $C$, B sempre $N$}: A ottiene $-2<0$: \textbf{non sostenibile}
+(A può garantirsi zero). Per l'alternanza punisci ogni deviazione con $N$ per sempre.
+Chi pulisce confronta $(-2+5\delta)/(1-\delta^2)$ con zero. Chi riposa confronta
+$(5-2\delta)/(1-\delta^2)$ con $-1$. Il primo vincolo è decisivo,
+$\delta\ge2/5$. Lo sconto $0.9$ della traccia lo soddisfa.
+\end{exbox}
+
+\begin{qbox}
+\begin{itemize}
+\item \EN{Describe a ``Grim Trigger'' / ``Tit-for-Tat'' strategy that enforces cooperation from the first round.}
+\item \EN{For which values of the discount factor $\delta$ does cooperation take place? Is it sustainable for $\delta=0.6$?}
+\item \EN{Is this outcome a subgame-perfect equilibrium? Why / why not?}
+\item \EN{Prove, using Friedman's theorem, that the following outcome is (not) sustainable in the infinitely repeated game.}
+\end{itemize}
+\end{qbox}
+
+\subsection{Bargaining e time consistency}
+
+\begin{procbox}{Bargaining alternato}
+\begin{enumerate}
+\item Parti dall'\textbf{ultimo turno}: il proponente tiene tutto, $v_1=1$; il rispondente accetta anche 0.
+\item Risali: con $n$ offerte rimaste il rispondente accetta se $\ge\delta v_{n-1}$ (suo valore da proponente
+al turno dopo), quindi il proponente tiene $v_n=1-\delta v_{n-1}$.
+\item Descrivi per \emph{ogni turno}: offerta, soglia di accettazione; l'accordo \`e immediato.
+\item Orizzonte infinito: $v=1/(1+\delta)$, offerta al rispondente $\delta/(1+\delta)$.
+\end{enumerate}
+\end{procbox}
+
+\textbf{Time consistency}: con sconto esponenziale il piano ottimo \`e coerente; per un problema di
+allocazione ($\log(1+x)$): imposta le utilit\`a marginali scontate uguali tra i giorni,
+verifica $x_j\ge0$; se un'allocazione viene negativa riduci il numero di giorni attivi (se $\delta\le1/2$ nel
+caso a 3 giorni con risorsa totale 1 conviene tutto subito). Con altri pesi anticipa le revisioni per BI.
+
+\clearpage
+\subsection{Decisioni simultanee ripetute con uscita}
+\begin{exbox}{Lezione 17, esercizio 1. Prelievo anticipato}
+Alle date $t=1,2,3$ due investitori scelgono simultaneamente se aspettare ($K$) o ritirare ($W$).
+Un prelievo chiude il fondo. Chi ritira da solo prende $a=6000+500t$, l'altro zero.
+Se ritirano entrambi prendono $a/2$ ciascuno. Se aspettano entrambi continuano con valore
+$V$ ciascuno, pari a $x$ all'ultima decisione. Un piano puro ha tre lettere.
+\[
+\begin{array}{c|cc}
+ &K&W\\\hline K&V,V&0,a\\W&a,0&a/2,a/2
+\end{array}
+\]
+$WW$ è sempre NE. $KK$ lo è se $V\ge a$. Per $V>a$ c'è anche un misto
+con $p=\Pr(K)$ dato da $pV=pa+(1-p)a/2$, quindi $p=a/(2V-a)$.
+Il valore misto è $pV<a$.
+
+Per $x=7200$ il prelievo prevale al terzo anno ($7500>7200$), poi al secondo
+($7000>3750$) e al primo ($6500>3500$). Unico SPE, entrambi $WWW$.
+
+Per $x=8000$, procedi a ritroso. Ogni volta che scegli $KK$ riporti indietro $8000$.
+Se scegli $WW$ riporti indietro $a/2$. Se scegli il misto ricalcola il valore prima
+di decidere al turno precedente. Al terzo anno $p=15/17$ e $V_{\rm misto}=120000/17>7000$,
+quindi anche questa continuazione permette di aspettare al secondo anno.
+ 
+ \textbf{Come elencare tutti gli SPE.} Chiama $A$ la coppia $KK$, $R$ la coppia $WW$
+ e $M$ il misto calcolato con il valore di continuazione pertinente.
+ Leggi la tabella da sinistra a destra, partendo dall'anno 3.
+ \begin{center}
+ \begin{tabular}{ccrc}
+ \toprule
+ Anno 3 & Anno 2 & Valore all'anno 2 & Anno 1\\
+ \midrule
+ $R$ & $R$ & $3500$ & $R$\\
+ $A$ & $R$ & $3500$ & $R$\\
+ $A$ & $A$ & $8000$ & $R,A,M$\\
+ $A$ & $M$ & $56000/9$ & $R$\\
+ $M$ & $R$ & $3500$ & $R$\\
+ $M$ & $A$ & $120000/17$ & $R,A,M$\\
+ $M$ & $M$ & $840000/121$ & $R,A,M$\\
+ \bottomrule
+ \end{tabular}
+ \end{center}
+ Sono 13 profili comportamentali. Ad esempio, con $A$ all'anno 3 e $M$ all'anno 2
+ si ha $p=7000/(16000-7000)=7/9$. Il valore $8000p<6500$ rende il prelievo
+ strettamente preferibile al primo anno. Specifica anche le azioni successive al primo
+ anno in cui entrambi ritirano, per descrivere cosa accadrebbe se invece aspettassero.
+\end{exbox}

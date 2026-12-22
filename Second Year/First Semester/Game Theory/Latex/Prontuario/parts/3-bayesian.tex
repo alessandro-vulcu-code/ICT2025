@@ -1,0 +1,536 @@
+\chapter{Bayesian Games}
+
+\section{Types, prior, type-agent representation}
+
+\begin{definition}{Bayesian game}
+A game of \emph{incomplete information} in which some players have a private \emph{type} affecting
+payoffs. Nature draws the types from a \emph{common prior}; each player observes only their own.
+\end{definition}
+Un tipo può anche descrivere un fatto del mondo (es.\ ``lo sheriff è armato'').
+
+\begin{definition}{Type-agent representation}
+Each typed player is treated as having one agent per type: a strategy is an $n$-tuple of actions,
+one per type, and payoffs are expectations over types.
+\end{definition}
+Con due tipi e azioni $\{X,Y\}$ le strategie sono $XX,XY,YX,YY$: la prima lettera è l'azione del
+tipo 1, la seconda del tipo 2.
+
+\begin{definition}{Pooling, separating, hybrid}
+In a \emph{pooling} strategy all types play the same action; in a \emph{separating} strategy
+different types play different actions; \emph{hybrid} (semi-separating) is in between.
+\end{definition}
+Pooling: l'azione non rivela nulla, il belief resta il prior. Separating: l'azione rivela il tipo.
+
+\Needspace{26\baselineskip}
+\section{Static Bayesian games e BNE}\label{s:bne}
+
+\begin{definition}{Bayesian Nash equilibrium (BNE)}
+A profile in which every type of every player maximizes its expected payoff, conditional on its
+information, given the other players' strategies.
+\end{definition}
+
+Il tipo $t_i$ massimizza il payoff \emph{condizionato} al proprio tipo:
+\[U_i(a_i\mid t_i)=\sum_{t_{-i}}p(t_{-i}\mid t_i)\,u_i\bigl(a_i,s_{-i}(t_{-i}),t_i,t_{-i}\bigr),\qquad p(t_{-i}\mid t_i)=\frac{p(t_i,t_{-i})}{p(t_i)}.\]
+Fondamentale quando \emph{entrambi} hanno informazione privata (con tipi indipendenti $p(t_{-i}\mid t_i)=p(t_{-i})$).
+
+\begin{metodo}{Procedimento}
+\begin{enumerate}
+\item Identifica chi ha un tipo, i tipi e il prior.
+\item Scrivi le strategie dei giocatori con tipi come $n$-uple.
+\item Ogni cella = payoff atteso: $u_i(s)=\sum_t p(t)\,u_i(s_t,\dots)$.
+\item Cerca i NE della matrice. Elimina prima le \emph{strictly} dominated strategies (le weakly dominated no: puoi perdere equilibri).
+\end{enumerate}
+\end{metodo}
+
+\begin{esercizio}{6.17}
+\nota{BNE, type-agent}%
+The sheriff (\pl{S}) is watching over the ranch, because he has been informed that a cattle thief
+(\pl{T}) is planning to break and enter. The night is very cold though, so \pl{S} is considering
+whether to patrol ($P$) the area or quit ($Q$) and go home; after all, \pl{T} may have already
+fled, scared by the possibility of being caught. Indeed, \pl{T} has two available options: to enter
+($E$) the ranch to rob it or to flee ($F$). Clearly, both players make their decision without
+consulting each other first, so they can be considered to play simultaneously. One relevant aspect
+for \pl{T} is whether \pl{S} is armed or not: it is known by everybody that \pl{S} carries his gun
+only 30\% of the times. But \pl{S} knows for sure whether he has brought his gun with him or not.
+Payoffs are computed as follows. For \pl{T}, fleeing the scene gives payoff 0. Also for \pl{S},
+playing $Q$ always gives payoff 0, while patrolling the area over the cold night when \pl{T} has
+fled the scene is worth $-10$. If \pl{T} decides to enter when \pl{S} has gone home, he will commit
+a robbery without being disturbed, and will get payoff $+10$. All of these payoff are unaffected by
+\pl{S} being armed or disarmed, since the two never meet at the ranch. The only difference is when
+\pl{T} enters the ranch and \pl{S} decided to keep patrolling the area. In this case, if \pl{S} is
+unarmed, there will be a fist-fight, with both players being hurt, but \pl{T} eventually will
+manage to escape; so, in the end they both get payoffs $-20$. However, if \pl{S} is armed, \pl{T}
+will end up being shot and caught. So, \pl{T} gets payoff $-100$, while \pl{S} gets $+20$ for
+having caught the cattle thief.
+\begin{enumerate}
+\item Represent this Bayesian game with \pl{S} and \pl{T} in extensive form.
+\item Represent this Bayesian game in normal form, with a type-agent representation of player
+\pl{S} (i.e., its strategies are $n$-tuples of actions, one per type).
+\item Find the Bayesian equilibria of the game.
+\end{enumerate}
+\end{esercizio}
+\come
+\begin{passi}
+\item Nature sceglie armed (0.3) o unarmed (0.7). Il gioco è simultaneo: disegna $T$ per primo,
+con i suoi nodi in un unico information set. $S$ conosce il proprio tipo ma non la mossa di $T$: un information set per ramo. Payoff $(u_T,u_S)$.
+\begin{center}
+\begin{tikzpicture}[albero]
+\node[n](nat) at (0,0){N}; \node[n](t1) at (-3.6,-1){T}; \node[n](t2) at (3.6,-1){T};
+\ramo{nat}{t1}{\text{armed }0.3}\ramo{nat}{t2}{\text{unarmed }0.7}
+\draw[iset](t1)--(t2);
+\node[n](s1) at (-5.05,-2.4){S}; \node[n](s2) at (-1.8,-2.4){S};
+\node[n](s3) at (1.8,-2.4){S}; \node[n](s4) at (5.05,-2.4){S};
+\ramo{t1}{s1}{E}\ramo{t1}{s2}{F}\ramo{t2}{s3}{E}\ramo{t2}{s4}{F}
+\foreach \p/\a/\b in {s1/{$-100$\\20}/{10\\0}, s2/{0\\$-10$}/{0\\0}, s3/{$-20$\\$-20$}/{10\\0}, s4/{0\\$-10$}/{0\\0}}{
+  \node[f](\p a) at ($(\p)+(-0.75,-1.4)$){\a}; \node[f](\p b) at ($(\p)+(0.75,-1.4)$){\b};
+  \draw(\p)--node[a]{$P$}(\p a); \draw(\p)--node[a]{$Q$}(\p b);
+}
+\draw[iset](s1)--(s2); \draw[iset](s3)--(s4);
+\end{tikzpicture}
+\end{center}
+\Needspace{11\baselineskip}
+\item Strategie di \pl{S}: (armed, unarmed). Celle $(u_T,u_S)$; per esempio $(E,PP)$:
+$u_T=0.3(-100)+0.7(-20)=-44$, $u_S=0.3(20)+0.7(-20)=-8$.
+\begin{center}
+\begin{tabular}{cc|c|c|c|c|}
+ & \multicolumn{1}{c}{} & \multicolumn{4}{c}{\pl{S}}\\
+ & \multicolumn{1}{c}{} & \multicolumn{1}{c}{$PP$} & \multicolumn{1}{c}{$PQ$} & \multicolumn{1}{c}{$QP$} & \multicolumn{1}{c}{$QQ$}\\\cline{3-6}
+\multirow{2}{*}{\pl{T}} & $E$ & $-44,-8$ & $-23,\bc{6}$ & $-11,-14$ & $\br{10},0$\\\cline{3-6}
+ & $F$ & $\br{0},-10$ & $\br{0},-3$ & $\br{0},-7$ & $0,\bc{0}$\\\cline{3-6}
+\end{tabular}
+\end{center}
+\item Nessun pure NE. $PP$ e $QP$ sono dominate da $QQ$: restano $PQ$ e $QQ$.
+\item $\theta=\Pr[E]$, indifferenza di \pl{S}: $6\theta-3(1-\theta)=0\Rightarrow\theta=1/3$.\\
+$\rho=\Pr[PQ]$, indifferenza di \pl{T}: $-23\rho+10(1-\rho)=0\Rightarrow\rho=10/33$.
+\item \textbf{BNE:} \pl{T} entra con probabilità $1/3$; \pl{S} disarmato va sempre a casa, armato
+pattuglia con probabilità $10/33$.
+\end{passi}
+
+\begin{esercizio}{6.4}
+\nota{Matrice dei payoff attesi}%
+Franco (\pl{F}) and Gino (\pl{G}) are henchmen who have been paired together by their padrino to send some warning to a rival gang. They can, independently and without preliminary agreement, act in a Conspicuous ($C$) or Inconspicuous ($I$) way. If they both are inconspicuous, the warning is ineffective and the padrino will not give any reward to the henchmen. If at least one is conspicuous, the rival gang gets a scary warning and the padrino rewards the henchmen; this reward has value 10. However, if they both are conspicuous, the warning is too loud and the police arrests them. As a result, their reward is $-30$. Gino is about to prepare for this mission when he hears a rumor: Franco might be an undercover agent of the police. If this is true, Franco's preferences are different. He wants them to be caught, so if they both are conspicuous, the reward of the undercover Franco is 20. Otherwise, the undercover Franco always gets utility 0. Gino estimates the likelihood that Franco is police with probability $p$. Franco clearly knows whether he is an undercover officer or a real henchman, but he is also aware of Gino's suspicion -- and the value of $p$ is common knowledge.
+\begin{enumerate}
+\item Write down the extensive form representation of this game.
+\item Write down the normal form of a type-agent representation of this Bayesian game (where all typed players have strategies represented as $n$-tuples of actions, one per type).
+\item Find out the Bayesian Nash equilibria of this game for $p=0.3$ and discuss whether they are subgame-perfect or what are the corresponding PBEs.
+\end{enumerate}
+\end{esercizio}
+\come
+\begin{passi}
+\item Albero: Nature (police $p$, henchman $1-p$), poi \pl{F} sceglie $C/I$, poi \pl{G} in un \emph{unico} information set di 4 nodi (non vede né tipo né mossa).
+\begin{center}
+\begin{tikzpicture}[albero]
+\node[n](nat) at (0,0){N}; \node[n](f1) at (-3,-1){F}; \node[n](f2) at (3,-1){F};
+\ramo{nat}{f1}{\text{police }p}\ramo{nat}{f2}{\text{henchman }1{-}p}
+\node[n](g1) at (-4.4,-2.4){G}; \node[n](g2) at (-1.6,-2.4){G}; \node[n](g3) at (1.6,-2.4){G}; \node[n](g4) at (4.4,-2.4){G};
+\ramo{f1}{g1}{C}\ramo{f1}{g2}{I}\ramo{f2}{g3}{C}\ramo{f2}{g4}{I}
+\draw[iset](g1)--(g2)--(g3)--(g4);
+\foreach \p/\a/\b in {g1/{$-30$\\20}/{10\\0}, g2/{10\\0}/{0\\0}, g3/{$-30$\\$-30$}/{10\\10}, g4/{10\\10}/{0\\0}}{
+  \node[f](\p a) at ($(\p)+(-0.6,-1.4)$){\a}; \node[f](\p b) at ($(\p)+(0.6,-1.4)$){\b};
+  \draw(\p)--node[a]{$C$}(\p a); \draw(\p)--node[a]{$I$}(\p b);
+}
+\end{tikzpicture}
+\end{center}
+Payoff nell'ordine $(u_G,u_F)$.
+\item Strategie di \pl{F} = (se police, se henchman). Con $p=0.3$ ogni cella è $0.3\cdot$police $+\,0.7\cdot$henchman; per esempio $(C,CI)$: $u_G=0.3(-30)+0.7(10)=-2$, $u_F=0.3(20)+0.7(10)=13$.
+\begin{center}
+\begin{tabular}{cc|c|c|c|c|}
+ & \multicolumn{1}{c}{} & \multicolumn{4}{c}{\pl{F}}\\
+ & \multicolumn{1}{c}{} & \multicolumn{1}{c}{$CC$} & \multicolumn{1}{c}{$CI$} & \multicolumn{1}{c}{$IC$} & \multicolumn{1}{c}{$II$}\\\cline{3-6}
+\multirow{2}{*}{\pl{G}} & $C$ & $-30,-15$ & $-2,\bc{13}$ & $-18,-21$ & $\br{10},7$\\\cline{3-6}
+ & $I$ & $\br{10},\bc{7}$ & $\br{3},0$ & $\br{7},\bc{7}$ & $0,0$\\\cline{3-6}
+\end{tabular}
+\end{center}
+\item BNE puri: $(I,CC)$ e $(I,IC)$.
+\item \pl{F} police è indifferente quando \pl{G} gioca $I$: c'è un continuo di BNE: \pl{G} gioca $I$, henchman gioca $C$, police gioca $C$ con $\alpha\in[0,1]$ (infatti $I$ resta BR: $7+3\alpha>-18-12\alpha$).
+\item Un solo subgame: tutti SPE. PBE: belief di \pl{G} sui 4 nodi $(0.3\alpha,\ 0.3(1-\alpha),\ 0.7,\ 0)$.
+\end{passi}
+
+\section{Tipi continui e cutoff strategies}\label{s:cutoff}
+\nota{Soglie}
+\begin{definition}{Cutoff strategy}
+A strategy that selects one action for types below a threshold and another action for types above it.
+\end{definition}
+
+\begin{metodo}{Procedimento}
+\begin{enumerate}
+\item Supponi che l'altro usi una soglia; calcola con la distribuzione dei tipi la probabilità di ogni sua azione.
+\item Calcola per il tipo $t$: guadagno $=$ payoff atteso di $X$ $-$ payoff atteso di $Y$.
+\item La soglia $t^*$ è il tipo con guadagno $=0$; guarda da che lato il guadagno è positivo.
+\item Scrivi la stessa condizione per l'altro e risolvi il sistema (se simmetrico, poni le soglie uguali).
+\item Controlla che $t^*$ stia nel supporto; se no, l'azione è costante.
+\end{enumerate}
+\end{metodo}
+
+\esempio[ (impegno con costo)] $t_i$ uniforme su $[0,1]$, il progetto riuscito vale $t_i^2$, basta che uno si impegni, impegno costa $c\in(0,1)$. L'altro si sottrae con probabilità $q$. Guadagno dell'impegno: $(t^2-c)-(1-q)t^2=qt^2-c$. Soglia: $qt^{*2}=c$. Con tipi uniformi $\Pr(\text{si sottrae})=t^*$, quindi per simmetria $t^{*3}=c$: $t^*=c^{1/3}$.
+
+\esempio[ (Battle of the Sexes con bonus privati)] $(R,R)$ paga $(2+c,1)$, $(S,S)$ paga $(1,2+d)$, altrimenti $0$; $c,d$ uniformi su $[0,x]$. Ann gioca $R$ se $c>C$, Brian gioca $S$ se $d>D$, quindi $\Pr(\text{Brian}=R)=D/x$. Alla soglia: $(2+C)\frac Dx=1-\frac Dx\Rightarrow D(C+3)=x$. Simmetrico: $C(D+3)=x$. Quindi $C=D=\dfrac{\sqrt{9+4x}-3}{2}$. Per $x\to0$, $\Pr(\text{Ann}=R)\to 2/3$: si ritrova il mixed NE.
+
+\Needspace{24\baselineskip}
+\subsection{Bayesian Cournot}\label{s:bcournot}
+\nota{Costo privato del rivale}
+\begin{metodo}{Procedimento}
+\begin{enumerate}
+\item L'impresa con tipo ha una quantità \emph{per tipo}: $\mathrm{BR}$ separata per $c_L$ e $c_H$.
+\item L'impresa non informata massimizza il profitto atteso: nella sua BR entra $\E[q_2]$.
+\item Risolvi il sistema; controlla $q\ge0$ tipo per tipo.
+\end{enumerate}
+\end{metodo}
+\esempio{} $P=10-q_1-q_2$, $c_1=2$, $c_2\in\{2,6\}$ con probabilità $\frac12$.
+\[q_L=\frac{8-q_1}{2},\quad q_H=\frac{4-q_1}{2},\quad q_1=\frac{8-\E[q_2]}{2},\quad\E[q_2]=\frac{q_L+q_H}{2}=3-\frac{q_1}{2}\]
+\[\Rightarrow q_1=\tfrac{10}{3},\quad q_L=\tfrac73,\quad q_H=\tfrac13 .\]
+Se con un costo più alto venisse $q_H<0$: poni $q_H=0$, ricalcola $\E[q_2]$ e risolvi di nuovo.
+
+\section{Dynamic Bayesian games}
+
+\begin{definition}{Screening game}
+The uninformed player moves first, then the typed player responds.
+\end{definition}
+Il primo ha un solo information set e usa il prior. Basta l'\textbf{SPE}: BI supponendo che ogni
+tipo scelga la sua best response.
+
+\begin{definition}{Signaling game}
+The typed player (sender) moves first; the receiver observes only the action (signal), not the
+type, and responds.
+\end{definition}
+L'information set del receiver ha più nodi, quindi l'SPE non basta: serve il \textbf{PBE}.
+
+\subsection{Screening: BNE contro SPE}\label{s:screen}
+\begin{esercizio}{6.2}
+\nota{Screening}%
+At the saloon, a young cowboy \pl{Y} is insulted by a black hat outlaw \pl{O}, that is feared to be
+the fastest gun in the state. \pl{Y} can let it slide ($S$): in this case, \pl{Y} gets utility
+$-20$ and \pl{O} gets utility 0. Or, \pl{Y} can challenge \pl{O} to a duel ($C$), in which case
+\pl{O} can either apologize ($A$) or accept the duel at high noon ($D$). If \pl{O} apologizes,
+\pl{Y} gets utility 10 and \pl{O} gets utility $-10$. The outcome of the duel depends on whether
+\pl{O} is really a sharpshooter or not. If \pl{O} is a sharpshooter, \pl{Y} has no chance of winning
+the duel. The payoffs are $-100$ for \pl{Y} and 20 for \pl{O}. If \pl{O} is just pretending to be a
+fast gun, then the duel is uncertain: the probability of winning is 0.5 for both \pl{Y} and \pl{O},
+and whoever wins gets utility 20 and whoever loses gets $-100$. The probability of \pl{O} being a
+sharpshooter is a common prior equal to $p$.
+\begin{enumerate}
+\item Represent this Bayesian game with players \pl{Y} and \pl{O} (in this order) in extensive
+form.
+\item Represent this Bayesian game in normal form, with a type-agent representation of player
+\pl{O}.
+\item Find the Bayesian Nash equilibria of the game in pure strategies if $p=0.2$. Discuss what
+kind of equilibrium concept is appropriate for this game, and elaborate whether the pure BNEs found
+satisfy it.
+\end{enumerate}
+\end{esercizio}
+\come
+\begin{passi}
+\item Albero. Il duello incerto è una lottery: $0.5\cdot20+0.5\cdot(-100)=-40$ per entrambi.
+\begin{center}
+\begin{tikzpicture}[albero]
+\node[n](nat) at (0,0){N}; \node[n](y1) at (-3,-1){Y}; \node[n](y2) at (3,-1){Y};
+\ramo{nat}{y1}{\text{sharp }p}\ramo{nat}{y2}{\text{liar }1{-}p}
+\draw[iset](y1)--(y2);
+\node[f](s1) at (-4.3,-2.4){$-20$\\0}; \node[n](o1) at (-1.8,-2.4){O};
+\node[n](o2) at (1.8,-2.4){O}; \node[f](s2) at (4.3,-2.4){$-20$\\0};
+\ramo{y1}{s1}{S}\ramo[bi]{y1}{o1}{C}\ramo[bi]{y2}{o2}{C}\ramo{y2}{s2}{S}
+\node[f](a1) at (-2.7,-3.8){10\\$-10$}; \node[f](d1) at (-0.9,-3.8){$-100$\\20};
+\node[f](a2) at (0.9,-3.8){10\\$-10$}; \node[f](d2) at (2.7,-3.8){$-40$\\$-40$};
+\ramo{o1}{a1}{A}\ramo[bi]{o1}{d1}{D}\ramo[bi]{o2}{a2}{A}\ramo{o2}{d2}{D}
+\end{tikzpicture}
+\end{center}
+\item Con $p=0.2$ (strategie di \pl{O}: sharp, liar):
+\begin{center}
+\begin{tabular}{cc|c|c|c|c|}
+ & \multicolumn{1}{c}{} & \multicolumn{4}{c}{\pl{O}}\\
+ & \multicolumn{1}{c}{} & \multicolumn{1}{c}{$AA$} & \multicolumn{1}{c}{$AD$} & \multicolumn{1}{c}{$DA$} & \multicolumn{1}{c}{$DD$}\\\cline{3-6}
+\multirow{2}{*}{\pl{Y}} & $C$ & $\br{10},-10$ & $-30,-34$ & $\br{-12},\bc{-4}$ & $-52,-28$\\\cline{3-6}
+ & $S$ & $-20,\bc{0}$ & $\br{-20},\bc{0}$ & $-20,\bc{0}$ & $\br{-20},\bc{0}$\\\cline{3-6}
+\end{tabular}
+\end{center}
+\item Pure BNE: $(S,AD)$, $(C,DA)$, $(S,DD)$.
+\item È screening: basta l'SPE. In BI il liar sceglie $A$, lo sharpshooter $D$; poi \pl{Y}
+confronta $-12$ con $-20$: $C$. Unico SPE \fbox{$(C,DA)$}. Gli altri due BNE contengono la
+minaccia non credibile del liar che accetta il duello. (L'handbook dice ``only the first one'':
+è una svista, l'SPE è $(C,DA)$.)
+\end{passi}
+
+\subsection{Decisioni sequenziali e soglie di accettazione}\label{s:soglie}
+\begin{esercizio}{6.15}
+\nota{Soglie di accettazione}%
+Lorenzo (\pl{L}) is a student of a Game Theory course, for which a project must be submitted. The project will be graded from 0 (worst) to 8 (best) and can be done by a student alone or a group of two. Lorenzo plans to invest effort $e\in\{0,1,2,3,4\}$ on the project and wants to ask his classmate Maria (\pl{M}) to join him. Lorenzo knows that if he manages to work with Maria, their final grade for the project will be the sum of $e$ plus Maria's contribution $m$ that depends on how good is Maria at this subject. To convince Maria to join him, Lorenzo makes a first move revealing to her the value of his intended effort $e$. Then, Maria makes her move, i.e., she says whether she wants to do the project with Lorenzo or not. If she says yes, then her proficiency in Game Theory is revealed as being $m=1$ if Maria is not very skilled in Game Theory and $m=3$ if she is good. If she says no, they work alone on different projects, which gives grade $2e$ to Lorenzo's project. Maria's individual project gets grade 3 if she is not good at Game Theory, 6 if she is good. Maria is risk-neutral and her payoff is the grade of her project (regardless of whether it is done with Lorenzo or alone): in case two alternatives give the same payoff, she prefers working with Lorenzo. Lorenzo's payoff is his grade minus $e$; additionally, if he manages to do the project with Maria, his payoff will be increased by 2. All these information are common knowledge, the only thing that Lorenzo ignores is whether Maria knows Game Theory well: Lorenzo estimates this is the case with probability $p$, while she does not master it properly with probability $1-p$.
+\begin{enumerate}
+\item Determine what players of this game have a type and write down the extensive form representation of this game.
+\item If a type-agent representation (the strategy is an $n$-tuple of alternatives, one per type) of player Maria is given, how many strategies does she have? How can their number be reduced by considering only Maria's strategies with an acceptance threshold for Lorenzo's offer?
+\item Assume the prior $p$ of Lorenzo's estimate about whether Maria has good knowledge of Game Theory is strictly between 0 and 1. What is the Bayesian Nash equilibrium of this game?
+\end{enumerate}
+\end{esercizio}
+\come
+\begin{passi}
+\item Solo \pl{M} ha un tipo. Albero: Nature (good $p$, bad $1-p$), \pl{L} sceglie $e$ (un information set, 5 rami), \pl{M} sceglie $Y/N$.
+\begin{center}
+\begin{tikzpicture}[albero]
+\node[n](nat) at (0,0){N}; \node[n](l1) at (-3,-1){L}; \node[n](l2) at (3,-1){L};
+\ramo{nat}{l1}{\text{good }p}\ramo{nat}{l2}{\text{bad }1{-}p}
+\draw[iset](l1)--(l2);
+\node[n](m1) at (-3,-2.3){M}; \node[n](m2) at (3,-2.3){M};
+\ramo{l1}{m1}{e}\ramo{l2}{m2}{e}
+\node[f](y1) at (-4.4,-3.8){$5$\\$e{+}3$}; \node[f](n1) at (-1.6,-3.8){$e$\\$6$};
+\node[f](y2) at (1.6,-3.8){$3$\\$e{+}1$}; \node[f](n2) at (4.4,-3.8){$e$\\$3$};
+\ramo{m1}{y1}{Y}\ramo{m1}{n1}{N}\ramo{m2}{y2}{Y}\ramo{m2}{n2}{N}
+\end{tikzpicture}
+\end{center}
+\item Ogni tipo ha $5$ situazioni con $2$ azioni: $2^5=32$ piani per tipo, $32^2=1024$. Con soglie ``$Y$ se $e\ge\theta$'' (incluso mai e sempre): $6$ per tipo, $36$.
+\item \pl{M} bad accetta se $e+1\ge3$: $e\ge2$. Good accetta se $e+3\ge6$: $e\ge3$.
+\item \pl{L}: se rifiutato prende $2e-e=e$; se accettato $(e+m)-e+2=m+2$.
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+$e$ & $0,1$ & $2$ & $3$ & $4$\\\midrule
+$\E[u_L]$ & $e$ & $3-p$ & $3+2p$ & $3+2p$\\\bottomrule
+\end{tabular}
+\end{center}
+Con $0<p<1$: \textbf{\pl{L} offre $e=3$ o $4$} (o li mescola), \pl{M} usa le soglie sopra.
+\end{passi}
+\attenzione{L'handbook conclude $e=2$: per l'accettazione usa $5-e$ e $3-e$, cioè sottrae $e$ due volte rispetto alla traccia (il voto comune è $e+m$). Con i suoi numeri il confronto è $1+p$ contro $2p$. Se all'esame compare questo esercizio, scrivi il passaggio $(e+m)-e+2=m+2$.}
+
+\subsection{Perfect Bayesian equilibrium}\label{s:pbe}
+\begin{definition}{Perfect Bayesian equilibrium (PBE)}
+A pair (strategy profile, beliefs) such that: (i) \emph{sequential rationality}: at every
+information set the action maximizes expected payoff given the belief; (ii) beliefs on the
+equilibrium path follow \emph{Bayes' rule}; (iii) off the path, beliefs are any probability
+distribution (weak PBE).
+\end{definition}
+\[\mu_j=\Pr[\text{type }j\mid m]=\frac{p_j\,s_j(m)}{\sum_k p_k\,s_k(m)}\]
+$p_j$ = prior, $s_j(m)$ = probabilità che il tipo $j$ mandi il messaggio $m$.
+
+\begin{metodo}{Come si controlla un candidato PBE}
+\begin{enumerate}
+\item Proponi la strategia del sender (pooling o separating).
+\item Belief del receiver: Bayes sul cammino; fuori cammino sono liberi.
+\item Best response del receiver a ogni messaggio, dati i belief.
+\item Per ogni tipo del sender: confronta il payoff attuale con quello che avrebbe cambiando
+messaggio. Nessuno deve voler deviare.
+\end{enumerate}
+\textbf{Scorciatoia.} Se il receiver ha due azioni $A,B$ e $d_1,d_2$ è il vantaggio di $A$ su $B$
+nei due tipi, $A$ è razionale se $\mu d_1+(1-\mu)d_2\ge0$. Se $d_1,d_2<0$ nessun belief sostiene $A$.
+\end{metodo}
+
+\begin{esercizio}{6.16}
+\nota{PBE}%
+A student (\pl{S}) wants to attend a seminar by a professor (\pl{P}). The seminar is held in the
+Aula Magna, but can also be attended online. Because of an ongoing pandemic, \pl{P} is supposed to
+check a green pass for whomever enters the Aula Magna, and students are supposed to have one. So
+the first rational choice is made by \pl{S} who can display ($D$) their green pass, or keep it
+hidden ($H$). Whatever this choice, \pl{P} can decide to admit ($A$) the student to the Aula Magna,
+or keep \pl{S} out and tell them to go attend online ($O$). To complicate things, \pl{P} knows that
+some students have a fake green pass, and the probability of \pl{S}'s green pass being fake is
+$p=0.1$. \pl{S} clearly knows if their green pass is authentic or not. The fake green passes look
+real, so \pl{P} has no way to tell a fake green pass apart from a valid one. The payoffs are
+eventually computed as follows. Case 1: \pl{S} holds a valid green pass. If the student is
+admitted, both \pl{S} and \pl{P} get $+10$. If \pl{S} shows their pass and \pl{P} does not admit
+them, \pl{P} gets $-50$. Every other payoff of either \pl{S} or \pl{P} is 0. Case 2: \pl{S} holds a
+fake green pass. Then both players get a negative payoff if the student is admitted. This is $-100$
+for both if \pl{S} showed the green pass, while if the student is admitted without showing the
+(fake) green pass, their payoffs are $-50$ for \pl{S} and $-200$ for \pl{P}, respectively. If
+\pl{S} shows a fake pass but is eventually not admitted, \pl{S}'s payoff is $-200$. Every other
+payoff of either \pl{S} or \pl{P} is 0. All of these values, including the prior, are common
+knowledge among the players.
+\begin{enumerate}
+\item Represent the game in extensive form.
+\item Represent the game in normal form with a type-agent representation of \pl{S}.
+\item Find the PBEs in pure strategies and discuss whether they are separating or pooling.
+\end{enumerate}
+\end{esercizio}
+\come
+\begin{passi}
+\item Albero, payoff $(u_S,u_P)$. $\mu_D,\mu_H$ = belief che il pass sia valido.
+\begin{center}
+\begin{tikzpicture}[albero]
+\node[n](nat) at (0,0){N};
+\node[n](s1) at (-2.6,0){S}; \node[n](s2) at (2.6,0){S};
+\ramo{nat}{s1}{\text{legit }.9}\ramo{nat}{s2}{\text{fake }.1}
+\node[n](p1) at (-2.6,1.5){P}; \node[n](p2) at (2.6,1.5){P};
+\node[n](p3) at (-2.6,-1.5){P}; \node[n](p4) at (2.6,-1.5){P};
+\ramo{s1}{p1}{D}\ramo{s2}{p2}{D}\ramo{s1}{p3}{H}\ramo{s2}{p4}{H}
+\draw[iset](p1)--node[above,font=\scriptsize]{$\mu_D$\hfil\quad$1-\mu_D$}(p2);
+\draw[iset](p3)--node[below,font=\scriptsize]{$\mu_H$\quad$1-\mu_H$}(p4);
+\foreach \p/\dx/\dy/\v/\w in {p1/-1.5/0.9/{10\\10}/{0\\$-50$}, p2/1.5/0.9/{$-100$\\$-100$}/{$-200$\\0},
+  p3/-1.5/-0.9/{10\\10}/{0\\0}, p4/1.5/-0.9/{$-50$\\$-200$}/{0\\0}}{
+  \node[f](\p a) at ($(\p)+(\dx,\dy)$){\v}; \node[f](\p o) at ($(\p)+(\dx/6,\dy*2)$){\w};
+  \draw(\p)--node[a]{$A$}(\p a); \draw(\p)--node[a]{$O$}(\p o);
+}
+\end{tikzpicture}
+\end{center}
+\item Strategie di \pl{S}: (legit, fake). Strategie di \pl{P}: (dopo $D$, dopo $H$).
+\begin{center}
+\begin{tabular}{cc|c|c|c|c|}
+ & \multicolumn{1}{c}{} & \multicolumn{4}{c}{\pl{P}}\\
+ & \multicolumn{1}{c}{} & \multicolumn{1}{c}{$AA$} & \multicolumn{1}{c}{$AO$} & \multicolumn{1}{c}{$OA$} & \multicolumn{1}{c}{$OO$}\\\cline{3-6}
+\multirow{4}{*}{\pl{S}} & $DD$ & $-1,\bc{-1}$ & $-1,\bc{-1}$ & $-20,-45$ & $-20,-45$\\\cline{3-6}
+ & $DH$ & $\br{4},-11$ & $\br{9},\bc{9}$ & $-5,-65$ & $\br{0},-45$\\\cline{3-6}
+ & $HD$ & $-1,-1$ & $-10,-10$ & $-11,\bc{9}$ & $-20,0$\\\cline{3-6}
+ & $HH$ & $\br{4},-11$ & $0,\bc{0}$ & $\br{4},-11$ & $\br{0},\bc{0}$\\\cline{3-6}
+\end{tabular}
+\end{center}
+Pure BNE: $(DH,AO)$ e $(HH,OO)$.
+\item \textbf{Separating} $(DH,AO)$: Bayes dà $\mu_D=1$, $\mu_H=0$; $A$ dopo $D$ e $O$ dopo $H$
+sono ottime. È un PBE.
+\item \textbf{Pooling} $(HH,OO)$: $\mu_H=0.9$ (prior). Dopo $H$: $A$ rende
+$0.9\cdot10-0.1\cdot200=-11<0$, quindi $O$. Dopo $D$ (mai giocato) $\mu_D$ è libero:
+$A$ rende $110\mu_D-100$, $O$ rende $-50\mu_D$. Serve $O$, altrimenti il tipo legit devia
+(prende $10>0$): \fbox{$\mu_D\le5/8$}.
+\end{passi}
+L'handbook indica anche PBE pooling con $A$ dopo $D$ se $\mu_D\ge5/8$: lì però il tipo legit
+preferisce deviare, quindi quel profilo non è un equilibrio.
+
+\subsection{Verifiable disclosure}\label{s:disclosure}
+\nota{Segnali che rivelano il tipo}
+Se un messaggio \emph{rivela} il tipo (prova verificabile), quei nodi sono singleton: risolvili per primi con la BI, poi analizza solo il messaggio ambiguo.
+
+\begin{esercizio}{6.12}
+\nota{Verifiable disclosure}%
+The Alpha company (\pl{A}) launches a new gadget in a market dominated by Bad Guys Inc. (\pl{B}). This gadget can be effective or useless: the probability of either is 0.5 and this is common knowledge. However, company \pl{A} is actually aware whether the gadget is effective or not; further, they can choose to indict a huge promotional campaign ($C$) or to keep a low profile ($L$). Choosing $C$ costs 20 to \pl{A} and has the effect to reveal to everyone (including the incumbent competitor \pl{B}) whether the gadget is effective or not, while $L$ keeps this hidden. After this decision made by \pl{A}, it is now \pl{B}'s turn to decide whether to fight ($F$) or yield ($Y$) this new gadget. The payoff are computed as follows. If \pl{B} yields, both companies earn revenue 50. If \pl{B} fights, companies \pl{A} and \pl{B} get respective revenues of 80 and 0 if the gadget is effective; if the gadget is useless, these values are swapped. The utility of \pl{B} is its revenue, while \pl{A} gets the revenue minus the possible cost of the campaign, if they have indicted it.
+\begin{enumerate}
+\item Give the extensive form representation of this game.
+\item Give the normal form representation of this game. Clearly state what do you consider as \pl{A}'s and \pl{B}'s strategies.
+\item Find the perfect Bayesian equilibria, classify whether they are pooling, separating, or hybrid, and give their systems of beliefs.
+\end{enumerate}
+\end{esercizio}
+\Needspace{32\baselineskip}
+\come
+\begin{passi}
+\item Albero, payoff $(u_A,u_B)$.
+\begin{center}
+\begin{tikzpicture}[albero]
+\node[n](nat) at (0,0){N}; \node[n](a1) at (-2.8,0){A}; \node[n](a2) at (2.8,0){A};
+\ramo{nat}{a1}{\text{eff. }.5}\ramo{nat}{a2}{\text{useless }.5}
+\node[n](c1) at (-2.8,1.4){B}; \node[n](c2) at (2.8,1.4){B};
+\node[n](l1) at (-2.8,-1.4){B}; \node[n](l2) at (2.8,-1.4){B};
+\ramo{a1}{c1}{C}\ramo{a2}{c2}{C}\ramo{a1}{l1}{L}\ramo{a2}{l2}{L}
+\draw[iset](l1)--(l2);
+\foreach \p/\dy/\x/\y/\s/\t in {c1/1.1/{60\\0}/{30\\50}//bi, c2/1.1/{$-20$\\80}/{30\\50}/bi/, l1/-1.1/{80\\0}/{50\\50}//, l2/-1.1/{0\\80}/{50\\50}//}{
+  \node[f](\p f) at ($(\p)+(-1,\dy)$){\x}; \node[f](\p y) at ($(\p)+(1,\dy)$){\y};
+  \draw[\s](\p)--node[a]{$F$}(\p f); \draw[\t](\p)--node[a]{$Y$}(\p y);
+}
+\end{tikzpicture}
+\end{center}
+\item Dopo $C$: \pl{B} cede se effective, combatte se useless. Quindi $C$ rende ad \pl{A} $30$ o $-20$. La normal form completa è $4\times8$ (\pl{B} ha tre information set: $2^3$). Sostituendo le scelte ottime dopo $C$ si ottiene la \emph{ridotta} $4\times2$: strategie di \pl{A} = (effective, useless), \pl{B} sceglie solo dopo $L$. L'unicità sotto vale per il gioco ridotto; quello completo può avere altri NE con minacce non credibili, che non sono PBE.
+\begin{center}
+\begin{tabular}{cc|c|c|}
+ & \multicolumn{1}{c}{} & \multicolumn{2}{c}{\pl{B}}\\
+ & \multicolumn{1}{c}{} & \multicolumn{1}{c}{$F$} & \multicolumn{1}{c}{$Y$}\\\cline{3-4}
+\multirow{4}{*}{\pl{A}} & $CC$ & $5,\bc{65}$ & $5,\bc{65}$\\\cline{3-4}
+ & $CL$ & $15,\bc{65}$ & $40,50$\\\cline{3-4}
+ & $LC$ & $30,40$ & $15,\bc{65}$\\\cline{3-4}
+ & $LL$ & $\br{40},40$ & $\br{50},\bc{50}$\\\cline{3-4}
+\end{tabular}
+\end{center}
+\item $LL$ è strictly dominant per \pl{A}; unico NE $(LL,Y)$.
+\item PBE \textbf{pooling}: \pl{A} gioca $L$ con entrambi i tipi; belief dopo $L$ = prior $0.5$; \pl{B} cede ($50>40$). Fuori cammino: cede se $C$ rivela effective, combatte se useless.
+\end{passi}
+
+\subsection{Signaling con strategie ibride}\label{s:hybrid}
+\nota{Semi-separating}
+\begin{metodo}{Procedimento}
+\begin{enumerate}
+\item Controlla pooling e separating. Se basta \emph{un} PBE e uno puro esiste, fermati; se la traccia chiede \emph{tutti} i PBE cerca comunque gli ibridi, che possono coesistere con i puri.
+\item Un tipo mescola: quindi è indifferente, e questo fissa la probabilità di risposta del receiver.
+\item Il receiver mescola: quindi è indifferente, e questo fissa il belief $\mu$.
+\item Con Bayes, dal belief ricavi la probabilità di mescolamento del sender.
+\end{enumerate}
+\end{metodo}
+\esempio[ (bluff)] Sender forte o debole ($\frac12$). Può passare, $(0,0)$, o puntare; il receiver lascia, $(1,-1)$, o vede: $(2,-2)$ se forte, $(-2,2)$ se debole. Il forte punta sempre.
+\begin{itemize}
+\item Il debole punta sempre: $\mu=\frac12$, il receiver vede, il debole prende $-2<0$. Il debole passa sempre: $\mu=1$, il receiver lascia, puntare rende $1>0$. Nessun equilibrio puro.
+\item Debole indifferente: $-2\sigma+1(1-\sigma)=0\Rightarrow\sigma=\Pr(\text{vede})=\frac13$.
+\item Receiver indifferente: $-2\mu+2(1-\mu)=-1\Rightarrow\mu=\Pr(\text{forte}\mid\text{punta})=\frac34$.
+\item Bayes, $r=\Pr(\text{punta}\mid\text{debole})$: $\dfrac{1/2}{1/2+r/2}=\dfrac34\Rightarrow r=\dfrac13$.
+\end{itemize}
+
+\section{Reputation}\label{s:reput}
+
+\textbf{Reputation:} in un repeated game finito, se con probabilità $p$ un giocatore è di tipo
+\emph{commitment} (es.\ Tit-for-Tat), anche quello strategico può voler cooperare nei primi turni.
+Risolvi dall'ultimo turno e confronta i payoff attesi: ottieni una soglia su $p$.
+
+\Needspace{26\baselineskip}
+\begin{esercizio}{6.9}
+\nota{Reputation}%
+John (\pl{J}) and Mary (\pl{M}) just got engaged and they are considering to buy each other gifts
+for Christmas and Valentine's Day. Choosing to buy a gift ($G$) costs 5 in terms of money and
+effort, but gives a pleasant benefit of 12 to the other. Of course, if one does not buy a gift
+($N$), this leaves the payoffs of both players unchanged. This ``Christmas'' -- ``Valentine''
+situation is modeled as a repeated game of two interactions without discount ($\delta=1$). In each
+of them, \pl{J} and \pl{M} choose their ($G/N$) action simultaneously and unbeknownst to each
+other, but with memory of the past. \pl{M} is known for being a strategic player that just acts
+selfishly. With probability $p$, \pl{J} is a ``Tit for Tat'' player that always starts with $G$ in
+the first round but then plays in the second round what \pl{M} did in the first round. With
+probability $1-p$, \pl{J} is also a strategic player. The value of $p$ is common knowledge.
+\begin{enumerate}
+\item Compute the total payoffs of both players if $p=0$.
+\item What is the probability that \pl{J} plays $N$ in round 1?
+\item What condition on $p$ you can impose for having \pl{M} playing $G$ in the first round?
+\end{enumerate}
+\end{esercizio}
+\come
+\begin{passi}
+\item Stage game: $(G,G)=(7,7)$, chi regala da solo $-5$, l'altro $12$, $(N,N)=(0,0)$: è un
+Prisoner's Dilemma. Con $p=0$ si gioca $N$ due volte: payoff $(0,0)$.
+\item \pl{J} strategico gioca $N$, quello TfT gioca $G$: $\Pr[N]=1-p$.
+\item All'ultimo turno \pl{M} gioca $N$. Confronta le due scelte al turno 1:
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}\toprule
+\pl{M} al turno 1 & contro TfT ($p$) & contro strategico ($1-p$) & atteso\\\midrule
+$N$ & $12+0$ & $0+0$ & $12p$\\
+$G$ & $7+12$ & $-5+0$ & $19p-5(1-p)$\\\bottomrule
+\end{tabular}
+\end{center}
+\item $24p-5\ge12p\iff p\ge5/12$.
+\end{passi}
+
+\section{Bayesian bargaining}\label{s:bbarg}
+\nota{Responder di tipo incerto}
+\begin{metodo}{Procedimento}
+\begin{enumerate}
+\item Ultimo turno: per ogni offerta chi accetta? Confronta i payoff attesi del proponente: ottieni una soglia sul belief.
+\item Turno precedente: un rifiuto aggiorna il belief (Bayes).
+\item Controlla le strategie pure del tipo ``normal''; se falliscono entrambe, mescola.
+\item Il responder che mescola fissa la probabilità del proponente; il proponente che mescola fissa il belief.
+\end{enumerate}
+\end{metodo}
+\esempio{} Offerte $H$ (proponente 2, responder 1) o $M$ (1, 2). Il \emph{tough} $J$, con prob.\ $p$, da $H$ riceve $-1$. Rifiuto finale: $0$.
+\begin{itemize}
+\item Un turno: $N$ accetta tutto, $J$ solo $M$. $H$ rende $2(1-p)$, $M$ rende $1$: offri $H$ se $p<\frac12$, $M$ se $p>\frac12$.
+\item Due turni, $p=\frac1{10}$, $\delta=\frac9{10}$, si apre con $H$. Se $N$ accettasse sempre, un rifiuto rivelerebbe $J$, seguirebbe $M$ e a $N$ converrebbe rifiutare ($2\delta>1$). Se $N$ rifiutasse sempre, il belief resterebbe $p$, seguirebbe $H$ e a $N$ converrebbe accettare ($1>\delta$). Quindi mescola.
+\item $r=\Pr(N\text{ rifiuta})$: il proponente è indifferente se $\dfrac{p}{p+(1-p)r}=\dfrac12\Rightarrow r=\dfrac19$.
+\item $h=\Pr(\text{ripete }H)$: $N$ è indifferente se $1=\delta\,[h\cdot1+(1-h)\cdot2]\Rightarrow h=2-\dfrac1\delta=\dfrac89$.
+\end{itemize}
+
+\section{Cheap talk}\label{s:cheap}
+\nota{Messaggi gratuiti}
+\begin{definition}{Cheap talk}
+A sender who knows the state $t$ sends a costless, non-binding message before the receiver acts.
+\end{definition}
+\begin{metodo}{Procedimento}
+\begin{enumerate}
+\item Per ogni messaggio calcola l'azione migliore del receiver: con perdita $(t-a)^2$ è $a=\E[t\mid m]$ (o l'azione ammessa più vicina).
+\item Per ogni tipo $t$ del sender controlla che nessun altro messaggio porti più vicino al suo ideale $t+b$.
+\item Il \emph{babbling equilibrium} (messaggi ignorati) esiste sempre.
+\end{enumerate}
+\end{metodo}
+\esempio[ (discreto)] $t\in\{1,3,5\}$ equiprobabili, azioni intere in $[1,5]$, $b=1.1$.
+\begin{itemize}
+\item Rivelazione piena: no. Il tipo $1$ (ideale $2.1$) dice ``$3$'' e si avvicina.
+\item Babbling: sempre $a=3$.
+\item Parziale: ``basso'' se $t=1$, ``alto'' se $t\in\{3,5\}$, azioni $1$ e $4$. Il tipo $1$ preferisce $1$ a $4$; i tipi $3,5$ preferiscono $4$. È un equilibrio.
+\end{itemize}
+\textbf{Stati continui,} $t$ uniforme su $[-w,w]$, due messaggi con taglio $k$: azioni $\frac{k-w}{2}$, $\frac{k+w}{2}$. Il tipo al taglio è indifferente: $k+b=\frac{a_L+a_H}{2}=\frac k2\Rightarrow k=-2b$, possibile se $|k|<w$, cioè $|b|<w/2$.
+
+\subsection{Quale concetto di equilibrio?}\label{s:concetti}
+\nota{``Discuss what equilibrium concept is appropriate''}
+\begin{center}\small
+\begin{tabular}{@{}lp{0.3\linewidth}p{0.43\linewidth}@{}}\toprule
+concetto & quando & cosa richiede\\\midrule
+NE & statico, complete information & nessuna deviazione unilaterale conveniente\\
+SPE & dinamico, complete information & NE in ogni subgame\\
+BNE & statico, incomplete information & ogni tipo gioca una best response attesa\\
+PBE & dinamico, incomplete information & strategie e beliefs; sequential rationality, Bayes sul cammino\\
+sequential eq. & come PBE, più esigente & beliefs limite di quelli di Bayes con strategie totalmente miste che tendono al profilo\\\bottomrule
+\end{tabular}
+\end{center}
+Ogni sequential equilibrium è un (weak) PBE e un SPE; non vale il viceversa.

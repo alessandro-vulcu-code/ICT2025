@@ -1,0 +1,629 @@
+\chapter{Dynamic Games}
+
+\section{Extensive form, information set, strategie}
+
+\begin{definition}{Extensive-form game}
+A game tree: decision nodes are labelled with players, branches with actions, and leaves with payoffs.
+\end{definition}
+I payoff sono scritti dall'alto in basso nell'ordine dei giocatori.
+
+\begin{definition}{Information set}
+A set of nodes of the same player that the player cannot distinguish; the same action must be chosen at all of them. With only singleton information sets the game has \emph{perfect information}.
+\end{definition}
+Si disegna con una linea tratteggiata.
+\begin{center}
+\begin{tikzpicture}[albero]
+\node[n](a) at (0,0){A}; \node[n](c1) at (-1.3,-1){C}; \node[n](c2) at (1.3,-1){C};
+\ramo{a}{c1}{1}\ramo{a}{c2}{2}
+\draw[iset](c1)--(c2);
+\end{tikzpicture}
+\end{center}
+
+\begin{definition}{Pure strategy}
+A complete plan: it assigns an action to \emph{every} information set of the player, including those never reached.
+\end{definition}
+Numero di strategie = prodotto del numero di azioni di tutti i suoi information set.
+
+\begin{definition}{Mixed and behavioral strategies}
+A mixed strategy randomizes over pure strategies; a behavioral strategy randomizes over actions at each information set.
+\end{definition}
+Con \emph{perfect recall} sono equivalenti (Kuhn).
+
+\section{Backward induction e SPE}\label{s:bi}
+
+\begin{definition}{Backward induction}
+Starting from the last decision nodes, each mover picks the action maximizing their own payoff; the node is replaced by that payoff and the procedure moves up the tree.
+\end{definition}
+Parti dal basso: chi muove guarda solo il \emph{proprio} payoff.
+\begin{itemize}
+\item Blocco con simultaneous moves: risolvi la matrice e sostituisci il suo NE.
+\item Nodi di Nature: calcola il payoff atteso.
+\item Parità a un nodo: porta avanti tutti i rami ottimi.
+\end{itemize}
+
+\begin{definition}{Subgame}
+A part of the tree starting at a singleton information set, containing all its successors and cutting no information set.
+\end{definition}
+\begin{definition}{Subgame perfect equilibrium}
+A strategy profile that induces a Nash equilibrium in \emph{every} subgame.
+\end{definition}
+Ogni SPE è un NE, non il viceversa: i NE non SPE contengono \textbf{non-credible threats}.
+
+\esempio[ (payoff $E$ sopra, $F$ sotto)]
+\begin{center}
+\begin{tikzpicture}[albero]
+\node[n](e) at (0,0){E}; \node[n](f) at (-2.4,-1.1){F}; \node[f](o) at (2.4,-1.1){5\\5};
+\node[f](r) at (-4.2,-2.3){3\\7}; \node[f](l) at (-2.6,-2.3){10\\0}; \node[n](e2) at (-0.6,-2.3){E};
+\node[n](f1) at (-1.8,-3.5){F}; \node[n](f2) at (0.8,-3.5){F};
+\node[f](a1) at (-2.5,-4.7){9\\21}; \node[f](d1) at (-1.1,-4.7){5\\5};
+\node[f](a2) at (0.1,-4.7){15\\0}; \node[f](d2) at (1.5,-4.7){5\\5};
+\ramo[bi]{e}{f}{C}\ramo{e}{o}{N}
+\ramo{f}{r}{R}\ramo{f}{l}{L}\ramo[bi]{f}{e2}{B}
+\ramo[bi]{e2}{f1}{R}\ramo{e2}{f2}{M}
+\ramo[bi]{f1}{a1}{A}\ramo{f1}{d1}{D}\ramo{f2}{a2}{A}\ramo[bi]{f2}{d2}{D}
+\end{tikzpicture}
+\end{center}
+$E$ ha $2\cdot2=4$ strategie, $F$ ne ha $3\cdot2\cdot2=12$. SPE: $\bigl((C,R),(B,A,D)\bigr)$,
+esito $(9,21)$.
+
+\attenzione{L'SPE è un profilo \emph{completo}: scrivi anche le scelte fuori dal cammino. Scrivere
+solo il percorso è sbagliato.}
+
+\begin{esercizio}{3.2}
+\nota{Backward induction e SPE}%
+Miss One (\pl{1}) and Mister Two (\pl{2}) play the following game. They start with respective
+payoff $u_1=+1$, $u_2=-1$. At first, \pl{1} can choose between two available moves, called $A$ and
+$B$. Move $A$ multiplies both payoffs by 3. Move $B$ multiplies them both by 2 and additionally
+gives 5 more points to Mister \pl{2} (so $u_2=2u_2+5$). \pl{2} observes this choice of \pl{1} and
+can either continue playing ($C$) or drop ($D$). If $D$ is chosen, the game ends and the values of
+$u_1$ and $u_2$ are now the respective payoffs of the players. If \pl{2} decides to continue, miss
+\pl{1} will have another shot, and she can play again either $A$ or $B$, with the same
+consequences of before. After that, the game ends, and the values of $u_1$ and $u_2$ are now the
+final payoffs of Miss \pl{1} and Mister \pl{2}, respectively.
+\begin{enumerate}
+\item Write the game in extensive form.
+\item Find out the backward induction outcome of the game.
+\item How many strategies do \pl{1} and \pl{2} have, respectively? Write down their choice of
+strategies in the only subgame perfect equilibrium of this game. Are there other Nash equilibria
+that are not subgame perfect?
+\end{enumerate}
+\end{esercizio}
+\come
+\begin{passi}
+\item Costruisci l'albero applicando le operazioni ai payoff partendo da $(1,-1)$.
+\begin{center}
+\begin{tikzpicture}[albero]
+\node[n](x0) at (0,0){1}; \node[n](x1) at (-3,-1.1){2}; \node[n](x2) at (3,-1.1){2};
+\node[n](x3) at (-4.3,-2.4){1}; \node[f](d1) at (-1.7,-2.4){3\\$-3$};
+\node[n](x4) at (1.7,-2.4){1}; \node[f](d2) at (4.3,-2.4){2\\3};
+\node[f](a3) at (-5.1,-3.8){9\\$-9$}; \node[f](b3) at (-3.5,-3.8){6\\$-1$};
+\node[f](a4) at (0.9,-3.8){6\\9}; \node[f](b4) at (2.5,-3.8){4\\11};
+\ramo{x0}{x1}{A}\ramo[bi]{x0}{x2}{B}
+\ramo{x1}{x3}{C}\ramo[bi]{x1}{d1}{D}
+\ramo[bi]{x2}{x4}{C}\ramo{x2}{d2}{D}
+\ramo[bi]{x3}{a3}{A}\ramo{x3}{b3}{B}\ramo[bi]{x4}{a4}{A}\ramo{x4}{b4}{B}
+\node[right=1pt] at (x1.east){$x_1$}; \node[right=1pt] at (x2.east){$x_2$};
+\node[right=1pt] at (x3.east){$x_3$}; \node[right=1pt] at (x4.east){$x_4$};
+\end{tikzpicture}
+\end{center}
+\item BI dal basso. $x_3,x_4$: \pl{1} sceglie $A$ ($9>6$, $6>4$). $x_1$: \pl{2} confronta $-9$ e
+$-3$: $D$. $x_2$: $9>3$: $C$. $x_0$: \pl{1} confronta $3$ e $6$: $B$. Esito $(6,9)$.
+\item Strategie: \pl{1} ha 3 information set con 2 azioni, $2^3=8$; \pl{2} ne ha 2, $2^2=4$.
+SPE, con \pl{1} $=(x_0,x_3,x_4)$ e \pl{2} $=(x_1,x_2)$: \fbox{$\bigl((B,A,A),(D,C)\bigr)$}.
+\item NE non SPE: $\bigl((A,A,A),(D,D)\bigr)$ (minaccia non credibile di \pl{2} in $x_2$).
+\end{passi}
+
+\section{Da extensive form a normal form}\label{s:estnorm}
+
+\begin{metodo}{Procedimento}
+\begin{enumerate}
+\item Elenca le strategie (piani completi) di ogni giocatore: sono righe e colonne.
+\item Per ogni cella segui il percorso nell'albero e copia il payoff della foglia raggiunta.
+\item Pure NE come in una matrice. SPE con la BI sull'albero.
+\item Mixed NE: le righe identiche si comportano come una sola; applica l'indifferenza.
+\end{enumerate}
+\end{metodo}
+
+\begin{esercizio}{3.4}
+\nota{Extensive $\to$ normal form}%
+Javier (\pl{J}) and Krista (\pl{K}) want to buy a house together with their joint savings and move
+with each other. They agreed on the following plan: during September, \pl{J} will go browsing
+available houses: if he finds something that he likes, he will buy it for both. If \pl{J} finds
+nothing good, \pl{K} will go during October in search of a house, and similarly she will buy for
+both anything of her preference that is available; or, she can decide not to buy anything and leave
+the decision for \pl{J} to make in November, which is the last month. If \pl{K} has not found
+anything satisfactory during her turn, \pl{J} will go searching for a house in November and buy
+the best option he can find, without the option to further delay. Basically, regardless of whom
+signs the deal with the real estate, the procedure ends whenever either \pl{J} or \pl{K} decides to
+buy. Also, note that houses stay available just for one month: if not bought when available, they
+are sold to someone else. This is the list of affordable houses, together with \pl{J} and \pl{K}'s
+utility if bought:
+\begin{center}\small
+\begin{tabular}{llcc}\toprule
+Name & Available during & \pl{J}'s utility & \pl{K}'s utility\\\midrule
+Atlas heights ($A$) & September & 10 & 5\\
+Bellevue park ($B$) & October & 15 & 28\\
+Cicada gardens ($C$) & October & 5 & 12\\
+Daffodil square ($D$) & November & 18 & 15\\
+Ember lane ($E$) & November & 8 & 35\\
+Floral route ($F$) & November & 40 & 10\\\bottomrule
+\end{tabular}
+\end{center}
+All of these values and the rules above are common knowledge for the players. Denote with $X$ the
+choice not to buy a house and go to the next round.
+\begin{enumerate}
+\item Write this game between \pl{J} and \pl{K} in extensive form.
+\item Write the game in normal form, and find out all of its Nash equilibria.
+\item Find all the subgame perfect equilibria of this game.
+\end{enumerate}
+\end{esercizio}
+\come
+\begin{passi}
+\item Albero:
+\begin{center}
+\begin{tikzpicture}[albero]
+\node[n](j) at (0,0){J}; \node[f](A) at (-1.7,-1.1){10\\5}; \node[n](k) at (1.5,-1.1){K};
+\node[f](B) at (0,-2.5){15\\28}; \node[f](C) at (1.5,-2.5){5\\12}; \node[n](j2) at (3.6,-2.3){J};
+\node[f](D) at (2.3,-3.8){18\\15}; \node[f](E) at (3.6,-3.8){8\\35}; \node[f](F) at (5,-3.8){40\\10};
+\ramo{j}{A}{A}\ramo[bi]{j}{k}{X}\ramo[bi]{k}{B}{B}\ramo{k}{C}{C}\ramo{k}{j2}{X}
+\ramo{j2}{D}{D}\ramo{j2}{E}{E}\ramo[bi]{j2}{F}{F}
+\end{tikzpicture}
+\end{center}
+\item \pl{J} ha $2\cdot3=6$ strategie, \pl{K} ne ha 3. Compila leggendo il percorso: se \pl{J}
+gioca $A$, tutta la riga vale $(10,5)$.
+\begin{center}
+\begin{tabular}{cc|c|c|c|}
+ & \multicolumn{1}{c}{} & \multicolumn{3}{c}{\pl{K}}\\
+ & \multicolumn{1}{c}{} & \multicolumn{1}{c}{$B$} & \multicolumn{1}{c}{$C$} & \multicolumn{1}{c}{$X$}\\\cline{3-5}
+\multirow{6}{*}{\pl{J}} & $AD$ & $10,\bc{5}$ & $\br{10},\bc{5}$ & $10,\bc{5}$\\\cline{3-5}
+ & $AE$ & $10,\bc{5}$ & $\br{10},\bc{5}$ & $10,\bc{5}$\\\cline{3-5}
+ & $AF$ & $10,\bc{5}$ & $\br{10},\bc{5}$ & $10,\bc{5}$\\\cline{3-5}
+ & $XD$ & $\br{15},\bc{28}$ & $5,12$ & $18,15$\\\cline{3-5}
+ & $XE$ & $\br{15},28$ & $5,12$ & $8,\bc{35}$\\\cline{3-5}
+ & $XF$ & $\br{15},\bc{28}$ & $5,12$ & $\br{40},10$\\\cline{3-5}
+\end{tabular}
+\end{center}
+pure NE: $(AD,C),(AE,C),(AF,C),(XD,B),(XF,B)$.
+\item BI: in basso \pl{J} sceglie $F$ (40); \pl{K} confronta $28,12,10$: $B$; \pl{J} confronta
+$10$ e $15$: $X$. Unico SPE: \fbox{$(XF,B)$}.
+\end{passi}
+
+\textbf{Passo 4: mixed NE} (la traccia chiede \emph{tutti} i NE). Stesso indifference principle sulla normal form. Le righe $AD,AE,AF$ sono identiche, da cui infiniti equilibri in due famiglie.
+\begin{enumerate}
+\item \emph{$J$ mescola fra $AD,AE,AF$.} $J$ prende $10$ qualunque cosa faccia $K$, e $K$ prende $5$: $K$ è indifferente. Serve solo che $J$ non voglia passare a $X$. Con $K=(q_B,q_C,q_X)$ la riga migliore fra le $X$ è $XF$ (domina $XD,XE$ per $J$):
+\[u_J(XF)=15q_B+5q_C+40q_X\le10.\]
+\item \emph{$K$ gioca $B$.} $J$ ottiene $15$ da $XD,XE,XF$ (e $10<15$ da $A$), quindi li mescola con $(x,y,z)$, $x+y+z=1$. Serve che $K$ non voglia deviare: $B$ rende $28$, $C$ rende $12$, $X$ rende
+\[u_K(X)=15x+35y+10z\le28.\]
+\end{enumerate}
+\textbf{Altri casi?} Se $J$ usa righe $X$ e $K$ mette peso su $X$, per $J$ conviene solo $XF$, e allora $K$ preferisce $B$: contraddizione. Se $J$ usa righe $X$, $C$ rende a $K$ meno di $B$. Quindi non ce ne sono altri.
+
+\section{Simultaneous moves dentro l'albero}\label{s:simult}
+
+\begin{esercizio}{3.7}
+\nota{Simultaneous moves nell'albero}%
+Two children named Anita (\pl{A}) and Ben (\pl{B}) are siblings. One afternoon, they are playing
+together when they both decide they want to get some candies without their parents to know. There
+are two cupboards with candies in their house, one in the closet ($C$), with 5 candies, and another
+in the dining room ($D$), with 10 candies. They will simultaneously choose one room each where to
+rush and grab candies. If they choose different rooms, each of them can get all the candies from
+the respective cupboards. If they go to the same room, they will have bargain on how to share the
+candies they find there. The way they will share the candies is that Anita will propose a split
+(denoted by the integer number of candies she will get; the proposal must include a positive number
+of candies for both siblings), and Ben can only agree with the proposal, or cry to complain. If
+Anita's proposal is accepted by Ben, the siblings will split the candies as that. Otherwise, Ben's
+complaints will cause the parents to notice them, and they will end up without any candy. Assume
+that the payoffs of the two children are equal to the number of candies they get, and that all of
+the aforementioned rules (including: the splitting rules, how many candies are in a room, that
+Anita is allowed to propose a split and Ben can only accept or refuse) are accepted by and known in
+advance to both of them.
+\begin{enumerate}
+\item Represent this game in extensive form.
+\item Apply backward induction to reduce this game to a static game of complete information (i.e.\
+single-shot): give its normal-form representation and find all its Nash equilibria.
+\item Find the subgame-perfect equilibria of the original game and (if it exists) a Nash
+equilibrium that is not subgame-perfect.
+\end{enumerate}
+\end{esercizio}
+\come
+\begin{passi}
+\item $B$ non vede la stanza scelta da $A$: i suoi due nodi sono in un information set. Se le stanze coincidono inizia un subgame di contrattazione ($G_C$ oppure $G_D$).
+\begin{center}
+\begin{tikzpicture}[albero]
+\node[n](a) at (0,0){A}; \node[n](b1) at (-3,-1.1){B}; \node[n](b2) at (3,-1.1){B};
+\ramo{a}{b1}{C}\ramo[bi]{a}{b2}{D}\draw[iset](b1)--(b2);
+\node[f](gc) at (-4.3,-2.4){$G_C$}; \node[f](cd) at (-1.7,-2.4){5\\10};
+\node[f](dc) at (1.7,-2.4){10\\5}; \node[f](gd) at (4.3,-2.4){$G_D$};
+\ramo[bi]{b1}{gc}{C}\ramo{b1}{cd}{D}\ramo[bi]{b2}{dc}{C}\ramo{b2}{gd}{D}
+\end{tikzpicture}
+\end{center}
+\Needspace{24\baselineskip}
+$G_C$: $A$ propone $a\in\{1,\dots,4\}$, $B$ accetta ($Y$) o piange ($N$).
+\begin{center}
+\begin{tikzpicture}[albero]
+\node[n](a) at (0,0){A};
+\foreach \k/\x/\s in {1/-4.5/,2/-1.5/,3/1.5/,4/4.5/bi}{
+  \node[n](b\k) at (\x,-1.3){B}; \draw[\s](a)--node[a]{$\k$}(b\k);
+  \pgfmathtruncatemacro{\r}{5-\k}
+  \node[f](y\k) at (\x-0.7,-2.6){\k\\\r}; \node[f](n\k) at (\x+0.7,-2.6){0\\0};
+  \draw[bi](b\k)--node[a]{$Y$}(y\k); \draw(b\k)--node[a]{$N$}(n\k);
+}
+\end{tikzpicture}
+\end{center}
+$G_D$: stessa struttura con $a\in\{1,\dots,9\}$.
+\begin{center}
+\begin{tikzpicture}[albero]
+\node[n](a) at (0,0){A};
+\foreach \k/\x/\s/\r in {1/-4.2//9,2/-1.4//8,9/4.2/bi/1}{
+  \node[n](b\k) at (\x,-1.3){B}; \draw[\s](a)--node[a]{$\k$}(b\k);
+  \node[f](y\k) at (\x-0.7,-2.6){\k\\\r}; \node[f](n\k) at (\x+0.7,-2.6){0\\0};
+  \draw[bi](b\k)--node[a]{$Y$}(y\k); \draw(b\k)--node[a]{$N$}(n\k);
+}
+\node at (1.4,-1.3){$\cdots\ a=3,\dots,8\ \cdots$};
+\end{tikzpicture}
+\end{center}
+In rosso le scelte dello SPE (anche fuori cammino). Il cammino effettivo è $D$, $C$.
+\item BI: $B$ accetta sempre (riceve almeno 1), quindi $A$ offre il minimo: tiene $4$ in $C$ e
+$9$ in $D$.
+\begin{center}
+\begin{tabular}{cc|c|c|}
+ & \multicolumn{1}{c}{} & \multicolumn{2}{c}{\pl{B}}\\
+ & \multicolumn{1}{c}{} & \multicolumn{1}{c}{$C$} & \multicolumn{1}{c}{$D$}\\\cline{3-4}
+\multirow{2}{*}{\pl{A}} & $C$ & $4,1$ & $5,\bc{10}$\\\cline{3-4}
+ & $D$ & $\br{10},\bc{5}$ & $\br{9},1$\\\cline{3-4}
+\end{tabular}
+\end{center}
+$D$ è dominante per $A$: unico NE $(D,C)$.
+\item Unico SPE: $A$ gioca $D$, proporrebbe $4$ dopo $(C,C)$ e $9$ dopo $(D,D)$; $B$ gioca $C$ e
+accetta qualunque proposta. NE non SPE: $A$ gioca $C$ e tiene $a>1$; $B$ gioca $D$ e accetta solo
+$a=1$ (minaccia non credibile).
+\end{passi}
+
+\section{Stackelberg}\label{s:stack}
+
+\begin{definition}{Stackelberg game}
+A sequential version of a static game in which the \emph{leader} moves first and the \emph{follower} observes this move before choosing.
+\end{definition}
+Si risolve con la backward induction.
+
+\begin{metodo}{Da matrice a Stackelberg}
+\begin{enumerate}
+\item Radice = leader (rami = sue strategie); sotto ogni ramo un nodo del follower (rami =
+strategie del follower).
+\item BI sul follower: a ogni nodo sceglie il \emph{proprio} payoff più alto (sono le BR già
+segnate nella matrice).
+\item Il leader confronta \emph{solo} le celle così ottenute.
+\item SPE = (azione del leader, risposta del follower a \emph{ogni} azione).
+\end{enumerate}
+\textbf{Ties.} \emph{Generous follower}: sceglie ciò che è meglio per il leader.
+\emph{Generous leader}: sceglie ciò che è meglio per il follower.
+\end{metodo}
+
+\begin{esercizio}{4.10}
+\nota{Stackelberg}%
+Marcel (\pl{M}) and Noah (\pl{N}) are playing a simultaneous game, where the pure strategies
+available to \pl{M} are $A$, $B$, and $C$, whereas \pl{N} can play $X$, $Y$, or $Z$. The payoffs
+are represented by the following bi-matrix when put in normal-form.
+\begin{center}
+\begin{tabular}{cc|c|c|c|}
+ & \multicolumn{1}{c}{} & \multicolumn{3}{c}{\pl{N}}\\
+ & \multicolumn{1}{c}{} & \multicolumn{1}{c}{$X$} & \multicolumn{1}{c}{$Y$} & \multicolumn{1}{c}{$Z$}\\\cline{3-5}
+\multirow{3}{*}{\pl{M}} & $A$ & $2,2$ & $3,1$ & $0,0$\\\cline{3-5}
+ & $B$ & $1,6$ & $7,4$ & $9,4$\\\cline{3-5}
+ & $C$ & $0,1$ & $5,3$ & $9,2$\\\cline{3-5}
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item Find all the Nash equilibria (NEs).
+\item Consider a Stackelberg version of this game where \pl{M} is leader and discuss it.
+\item Consider a Stackelberg version of this game where \pl{N} is leader and discuss it. In this
+specific case, if you need a rule to break ties, you might assume that the leader and the follower
+are generous.
+\end{enumerate}
+\end{esercizio}
+\come
+\begin{passi}
+\item BR nella matrice:
+\begin{center}
+\begin{tabular}{c|c|c|c|}
+\multicolumn{1}{c}{} & \multicolumn{1}{c}{$X$} & \multicolumn{1}{c}{$Y$} & \multicolumn{1}{c}{$Z$}\\\cline{2-4}
+$A$ & $\br{2},\bc{2}$ & $3,1$ & $0,0$\\\cline{2-4}
+$B$ & $1,\bc{6}$ & $\br{7},4$ & $\br{9},4$\\\cline{2-4}
+$C$ & $0,1$ & $5,\bc{3}$ & $\br{9},2$\\\cline{2-4}
+\end{tabular}
+\end{center}
+Unico pure NE: $(A,X)$.
+\item \textbf{Non ci sono mixed NE}: IESDS con dominanza mista. Per \pl{N}, $\sigma=\tfrac14X+\tfrac34Y$ contro $Z$:
+\begin{center}
+\begin{tabular}{@{}lcc@{}}\toprule
+\pl{M} gioca & $u_N(\sigma)$ & $u_N(Z)$\\\midrule
+$A$ & $1.25$ & $0$\\ $B$ & $4.5$ & $4$\\ $C$ & $2.5$ & $2$\\\bottomrule
+\end{tabular}
+\end{center}
+$Z$ è strictly dominated. Senza $Z$, $B$ domina $C$ ($1>0$, $7>5$). Senza $C$, $X$ domina $Y$ ($2>1$, $6>4$). Infine $A$ domina $B$ ($2>1$). Resta solo $(A,X)$: è l'unico NE.
+\item \textbf{\pl{M} leader.} \pl{N} risponde $X$ dopo $A$, $X$ dopo $B$, $Y$ dopo $C$. \pl{M}
+confronta $2,1,5$: sceglie $C$.
+\begin{center}
+\begin{tikzpicture}[albero]
+\node[n](m) at (0,0){M};
+\node[n](a) at (-4.2,-1.3){N}; \node[n](b) at (0,-1.3){N}; \node[n](c) at (4.2,-1.3){N};
+\ramo{m}{a}{A}\ramo{m}{b}{B}\ramo[bi]{m}{c}{C}
+\foreach \p/\x/\y/\z/\s/\t/\u in {a/{2,2}/{3,1}/{0,0}/bi//, b/{1,6}/{7,4}/{9,4}/bi//, c/{0,1}/{5,3}/{9,2}//bi/}{
+  \node[f](\p x) at ($(\p)+(-1.25,-1.4)$){$\x$}; \node[f](\p y) at ($(\p)+(0,-1.4)$){$\y$};
+  \node[f](\p z) at ($(\p)+(1.25,-1.4)$){$\z$};
+  \draw[\s](\p)--node[a]{$X$}(\p x); \draw[\t](\p)--node[a]{$Y$}(\p y); \draw[\u](\p)--node[a]{$Z$}(\p z);
+}
+\end{tikzpicture}
+\end{center}
+SPE: \fbox{$\bigl(C,(X,X,Y)\bigr)$}, esito $(C,Y)$, payoff $(5,3)$.
+\item \textbf{\pl{N} leader} (payoff sempre scritti $(u_M,u_N)$). \pl{M} risponde: $X\to A$,
+$Y\to B$, $Z\to B$ o $C$ (parità a 9). Generous follower: $Z\to B$. Ora \pl{N} ha $X{:}\,2$,
+$Y{:}\,4$, $Z{:}\,4$. Generous leader: tra $Y$ e $Z$ sceglie $Z$ (\pl{M} ottiene $9>7$).
+\begin{center}
+\begin{tikzpicture}[albero]
+\node[n](m) at (0,0){N};
+\node[n](a) at (-4.2,-1.3){M}; \node[n](b) at (0,-1.3){M}; \node[n](c) at (4.2,-1.3){M};
+\ramo{m}{a}{X}\ramo{m}{b}{Y}\ramo[bi]{m}{c}{Z}
+\foreach \p/\x/\y/\z/\s/\t/\u in {a/{2,2}/{1,6}/{0,1}/bi//, b/{3,1}/{7,4}/{5,3}//bi/, c/{0,0}/{9,4}/{9,2}//bi/}{
+  \node[f](\p x) at ($(\p)+(-1.25,-1.4)$){$\x$}; \node[f](\p y) at ($(\p)+(0,-1.4)$){$\y$};
+  \node[f](\p z) at ($(\p)+(1.25,-1.4)$){$\z$};
+  \draw[\s](\p)--node[a]{$A$}(\p x); \draw[\t](\p)--node[a]{$B$}(\p y); \draw[\u](\p)--node[a]{$C$}(\p z);
+}
+\end{tikzpicture}
+\end{center}
+SPE: \fbox{$\bigl(Z,(A,B,B)\bigr)$}, esito $(B,Z)$, payoff $(9,4)$.
+\end{passi}
+
+\subsection{Stackelberg con quantità continue}
+\nota{Cournot contro Stackelberg, affiancati}
+\begin{center}\small
+\begin{tabular}{@{}p{0.42\linewidth}p{0.52\linewidth}@{}}\toprule
+\textbf{Cournot} (simultaneo) & \textbf{Stackelberg} (1 muove prima)\\\midrule
+$\mathrm{BR}_i(q_j)=\dfrac{b-q_j}{2}$ per entrambi & BI: il follower usa $\mathrm{BR}_F(q_L)=\dfrac{b-q_L}{2}$\\[8pt]
+si intersecano le BR & il leader la sostituisce nel proprio profitto:\\
+ & $\pi_L=q_L\Bigl(b-q_L-\dfrac{b-q_L}{2}\Bigr)=\dfrac{q_L(b-q_L)}{2}$\\[8pt]
+ & $\dfrac{\partial\pi_L}{\partial q_L}=\dfrac b2-q_L=0$\\[8pt]
+$q_1=q_2=b/3$, $\pi=b^2/9$ & $q_L=b/2$, $q_F=b/4$; $\pi_L=b^2/8$, $\pi_F=b^2/16$\\\bottomrule
+\end{tabular}
+\end{center}
+L'SPE è $\bigl(b/2,\ \mathrm{BR}_F(\cdot)\bigr)$: la strategia del follower è la \emph{funzione}, non il numero $b/4$.
+
+\textbf{Da ricordare.} Il leader può sempre replicare il payoff di un pure NE se il follower ha
+risposta unica a quella mossa. Il follower ottiene almeno il suo minimax puro.
+
+\section{Finite-horizon multistage e repeated games}\label{s:multi}
+
+\begin{definition}{Multistage and repeated game}
+Stage games $G_1,\dots,G_T$ played in sequence by the same players, who observe each outcome; payoffs are $U_i=\sum_t\delta^{t-1}u_i(t)$. If all stage games are equal, it is a repeated game.
+\end{definition}
+$\delta$ è il \emph{discount factor}; con $\delta=1$ si somma e basta.
+\begin{enumerate}
+\item Nell'ultimo stadio si gioca un NE dello stage game, dopo \emph{qualsiasi} storia.
+\item Se ogni stage game ha un \textbf{unico NE}, l'unico SPE lo ripete sempre.
+\item Ripetere NE di stadio indipendentemente dalla storia è sempre un SPE.
+\item Con \textbf{più NE} finali: \emph{carrot and stick}.
+\end{enumerate}
+
+\begin{metodo}{Procedimento (due stadi)}
+\begin{enumerate}
+\item Scrivi le matrici dei due stadi e trova i NE di ciascuna. Se il NE è sempre unico: finito.
+\item Nell'ultimo stadio scegli un NE \textbf{buono} (carrot) e uno \textbf{cattivo} (stick).
+\item Piano: ``allo stadio 1 gioco $a^\star$ (non NE); allo stadio 2 carrot se l'esito è stato
+$a^\star$, stick altrimenti''.
+\item Ultimo stadio: carrot e stick sono NE, quindi credibili.
+\item Primo stadio, deviazione di un solo giocatore ($r$ = payoff seguendo, $d$ = deviando):
+\[r+\delta V^{\text{carrot}}\ge d+\delta V^{\text{stick}}\ \Rightarrow\
+\delta\ge\frac{d-r}{V^{\text{carrot}}-V^{\text{stick}}}\]
+La formula vale solo se $V^{\text{carrot}}>V^{\text{stick}}$. Calcola la soglia per ciascuno e prendi il massimo.
+\item Controllo finale: se la soglia è $>1$, nessun $\delta$ ammissibile sostiene il piano; se $d\le r$ non serve alcuna soglia.
+\item Scrivi l'SPE come piano completo: l'azione di stadio 2 per \emph{ogni} esito di stadio 1.
+\end{enumerate}
+Per \emph{tutti} gli SPE: a ogni cella di stadio 1 somma il valore scontato della continuazione e
+trova i NE della nuova matrice.
+\end{metodo}
+
+\begin{esercizio}{5.2}
+\nota{Carrot and stick}%
+Ashley (\pl{A}) and Brook (\pl{B}) live together. During the winter break they contemplate giving
+each other a nice gift ($G$) for Christmas -- or not ($N$), because indeed presents are expensive
+to buy. They make this decision independently and without telling each other. After Christmas, they
+also consider whether to celebrate New Year's eve downtown ($D$) or stay home ($H$). They know
+each other's preferences so they are able to buy a gift for 10 euros that is worth like 100 euros
+for the other. This means that receiving a gift gives utility of 100 to the receiver that is moved
+by the gesture, but also $-10$ to the utility of the buyer. Not giving gifts implies no variation
+of the utility for both. For the New Year's eve celebration, they decide independently of each
+other in a coordination-game fashion. Staying home has utility of 0 for both. Going downtown has
+utility of 50. However, spending New Year's eve apart from each other has utility of $-100$ for
+both. The total payoff of the players is the sum of the partial payoffs in each stage (the gift
+exchange at Christmas, and the party at New Year's eve) with a discount factor of $\delta$ for the
+second stage.
+\begin{enumerate}
+\item Write down the normal form of both stages of the multistage game.
+\item Find a trivial subgame-perfect equilibrium of the game where the players just play a Nash
+equilibrium in all stages, without any strategic connection.
+\item Find out if there is a strategically connected SPE of the whole game where Ashley and Brook
+give gifts to each other, and show the minimum required discount factor value $\delta_{\min}$ for
+that to hold.
+\end{enumerate}
+\end{esercizio}
+\come
+\begin{passi}
+\item Le due matrici (riga \pl{A}, colonna \pl{B}):
+\begin{center}
+\begin{tabular}{c|c|c|}
+\multicolumn{1}{c}{Natale} & \multicolumn{1}{c}{$G$} & \multicolumn{1}{c}{$N$}\\\cline{2-3}
+$G$ & $90,90$ & $-10,\bc{100}$\\\cline{2-3}
+$N$ & $\br{100},-10$ & $\br{0},\bc{0}$\\\cline{2-3}
+\end{tabular}\qquad
+\begin{tabular}{c|c|c|}
+\multicolumn{1}{c}{Capodanno} & \multicolumn{1}{c}{$D$} & \multicolumn{1}{c}{$H$}\\\cline{2-3}
+$D$ & $\br{50},\bc{50}$ & $-100,-100$\\\cline{2-3}
+$H$ & $-100,-100$ & $\br{0},\bc{0}$\\\cline{2-3}
+\end{tabular}
+\end{center}
+Stadio 1: unico NE $(N,N)$. Stadio 2: due pure NE, $(D,D)$ e $(H,H)$.
+\item SPE banale: $N$ al primo stadio, poi sempre $D$ (o sempre $H$), qualunque sia la storia.
+\item Carrot $=(D,D)$ (50), stick $=(H,H)$ (0). Ciascuno: ``$G$; poi $D$ se l'esito è stato
+$(G,G)$, altrimenti $H$''. Seguire: $90+50\delta$. Deviare: $100+0$.
+\[90+50\delta\ge100\ \Rightarrow\ \delta\ge\tfrac15\]
+SPE in notazione: entrambi $(G,D,H,H,H)$, cioè azione a stadio 1 e risposta a
+$(GG,GN,NG,NN)$.
+\end{passi}
+
+\textbf{Nota.} Lo stage 2 ha anche un mixed NE ($D$ con $p=2/5$, payoff $-40$). Usato come stick
+abbassa la soglia: $90+50\delta\ge100-40\delta\Rightarrow\delta\ge1/9$. L'handbook considera solo
+i pure NE ($\delta_{\min}=1/5$).
+
+\section{Infinitely repeated games}\label{s:grim}
+
+Con $0<\delta<1$: un payoff costante $c$ vale $\dfrac{c}{1-\delta}$ (da ora) o
+$\dfrac{\delta c}{1-\delta}$ (dal prossimo turno). Alternato $a,b,a,b,\dots$ vale
+$\dfrac{a+\delta b}{1-\delta^2}$.
+
+\begin{definition}{One-shot deviation principle}
+A profile is an SPE if and only if no player can gain by deviating in a single period and then returning to the strategy, after any history.
+\end{definition}
+Basta controllare una deviazione alla volta, anche nelle storie di punizione.
+
+\begin{metodo}{Grim Trigger}
+\textit{Cooperate as long as no one has deviated; otherwise play the stage-game NE forever.}\par
+Coopera finché nessuno ha deviato; dopo una deviazione gioca per sempre il NE dello stage game.
+$R$ = cooperazione, $D$ = miglior deviazione, $P$ = punizione ($D>R>P$):
+\[\frac{R}{1-\delta}\ge D+\frac{\delta P}{1-\delta}\iff\delta\ge\frac{D-R}{D-P}\]
+È SPE perché la punizione è un NE in ogni subgame. Con giocatori asimmetrici: soglia per ciascuno,
+prendi il massimo.
+\end{metodo}
+
+\begin{teorema}[Friedman's]
+Any feasible payoff that gives \emph{every} player strictly more than a stage-game NE can be sustained as an SPE of the infinitely repeated game for $\delta$ close enough to 1.
+\end{teorema}
+Vale anche alternando le azioni. È una condizione sufficiente.
+
+\textbf{Collusione in Cournot.} Cartello $b^2/8$, deviazione $(q=3b/8)$ $9b^2/64$, punizione
+$b^2/9$: $\delta\ge9/17$.
+
+\begin{esercizio}{5.3}
+\nota{Grim Trigger}%
+Ann (\pl{A}) and Brian (\pl{B}) moved in together, and they soon forget the excitement of going out
+and watch movies, now they play a new game called ``who does the chores at home?'' (cleaning,
+cooking, ironing, etc.). This game is repeated every single day, and plays out as follows. Both
+players can choose to do the chores ($C$) or not ($N$). If they both choose $N$, the utility for
+that day is 0 for both. If they both choose $C$, the house is very clean but they are very tired,
+so their utility of the day is $-1$ for both. If either of them does the chores whereas the others
+does not, the cleaner gets utility $-2$ while the lazy player gets the benefit of a clean house
+without any work, which is the best possible result and gives utility 5 for that day. The total
+utilities are aggregates of the individual day's utilities with a discount factor of 0.9.
+\begin{enumerate}
+\item Write down the stage game in normal form and find its Nash equilibria.
+\item Prove (with a theoretical result) that a situation where \pl{A} always does the chores and
+\pl{B} does nothing is not sustainable for the infinitely repeated game.
+\item Prove that a situation where \pl{A} does the chores on even days and \pl{B} does the chores
+on odd days is sustainable for the infinitely repeated game and write a Grim Trigger strategy to
+enable it.
+\end{enumerate}
+\end{esercizio}
+\come
+\begin{passi}
+\item Stage game:
+\begin{center}
+\begin{tabular}{cc|c|c|}
+ & \multicolumn{1}{c}{} & \multicolumn{2}{c}{\pl{B}}\\
+ & \multicolumn{1}{c}{} & \multicolumn{1}{c}{$C$} & \multicolumn{1}{c}{$N$}\\\cline{3-4}
+\multirow{2}{*}{\pl{A}} & $C$ & $-1,-1$ & $-2,\bc{5}$\\\cline{3-4}
+ & $N$ & $\br{5},-2$ & $\br{0},\bc{0}$\\\cline{3-4}
+\end{tabular}
+\end{center}
+$N$ è dominante: unico NE $(N,N)$.
+\item Se \pl{A} pulisce sempre ha payoff negativo, mentre giocando sempre $N$ si garantisce almeno
+0: deviare conviene. Friedman richiede payoff sopra quelli del NE $(0,0)$.
+\item Grim: ``Giorni dispari \pl{B} gioca $C$ e \pl{A} gioca $N$; giorni pari il contrario. Se la
+regola è stata violata, $N$ per sempre.'' Chi deve pulire oggi: seguendo ottiene
+$\dfrac{-2+5\delta}{1-\delta^2}$, deviando 0. Serve $\delta\ge2/5$: vero per $\delta=0.9$. Chi
+oggi non pulisce non ha interesse a deviare ($5>-1$). A $\delta=0.9$: chi inizia pulendo ha
+$\approx13.2$, l'altro $\approx16.8$ (i valori numerici stampati nell'handbook sono errati).
+\end{passi}
+
+\subsection{Tit-for-Tat}\label{s:tft}
+
+\begin{definition}{Tit-for-Tat}
+Cooperate in the first round, then copy the opponent's previous action.
+\end{definition}
+Con $S$ = payoff di chi coopera contro un tradimento, per non deviare servono:
+\[R(1+\delta)\ge D+\delta S\quad\text{(tradisci una volta)},\qquad
+R\ge(1-\delta)D+\delta P\quad\text{(tradisci sempre)}.\]
+Di norma \textbf{non è SPE}: fuori cammino può non essere un NE.
+
+\begin{esercizio}{5.8}
+\nota{Tit-for-Tat}%
+Consider a repetition for infinitely many times with discount factor $\delta$ of the stage game
+that is reported below in normal form. The game has a single Nash Equilibrium $s=(s_A,s_B)$, so a
+possible outcome of the game is that $s$ is played forever and ever.
+\begin{center}
+\begin{tabular}{cc|c|c|}
+ & \multicolumn{1}{c}{} & \multicolumn{2}{c}{\pl{A}}\\
+ & \multicolumn{1}{c}{} & \multicolumn{1}{c}{$M$} & \multicolumn{1}{c}{$F$}\\\cline{3-4}
+\multirow{2}{*}{\pl{B}} & $M$ & $1,1$ & $-2,3$\\\cline{3-4}
+ & $F$ & $3,-2$ & $0,0$\\\cline{3-4}
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item Describe a ``Tit-for-Tat'' strategy that may be used by each of the player to enforce
+cooperation on playing $M$ at every iteration starting from the first round.
+\item For which values of $\delta$ does this cooperation take place?
+\item Is this outcome a subgame-perfect equilibrium?
+\end{enumerate}
+\end{esercizio}
+\come
+\begin{passi}
+\item Gioca $M$ al turno 1; poi quello che l'altro ha giocato al turno precedente.
+\item Qui $D=3,R=1,P=0,S=-2$. Tradimento singolo poi ritorno: $3-2\delta$ contro $1+\delta$ nei
+primi due turni, poi uguali. $1+\delta\ge3-2\delta\Rightarrow\delta\ge2/3$. Tradire sempre:
+$\frac{1}{1-\delta}\ge3$ dà la stessa soglia.
+\item No in generale: dopo $(M,F)$ parte una spirale di ritorsioni che non è un NE del subgame.
+(Solo nel caso limite $\delta=2/3$ tutte le indifferenze tornano e TFT è SPE.)
+\end{passi}
+
+\section{Discounting e time consistency}\label{s:time}
+\nota{Allocazione su più periodi}
+\begin{definition}{Time consistency}
+A plan is time consistent if, keeping past choices fixed, the decision maker at a later date still prefers its planned continuation.
+\end{definition}
+Con sconto \emph{esponenziale} (pesi $1,\delta,\delta^2,\dots$) il piano è sempre consistente: avanzando di un periodo i pesi residui si dividono tutti per $\delta$ e l'ordine delle preferenze non cambia. Con sconto \emph{non esponenziale} può nascere inconsistenza (non è automatico).
+
+\begin{metodo}{Procedimento (dividere una risorsa $R$ con $u(x)=\log(1+x)$)}
+\begin{enumerate}
+\item Scrivi $\max\ \sum_t w_t\,u(x_t)$ con il vincolo $x_1+x_2+x_3=R$, $x_t\ge0$.
+\item Soluzione interna: utilità marginali pesate uguali, $\dfrac{w_1}{1+x_1}=\dfrac{w_2}{1+x_2}=\dfrac{w_3}{1+x_3}$.
+\item Se esce un $x_t<0$: poni $x_t=0$ e rifai i conti sugli altri (frontiera).
+\item Per la consistenza: al giorno 2, con $x_1$ fisso, riottimizza con i pesi ``nuovi'' e confronta.
+\end{enumerate}
+\end{metodo}
+
+\esempio{} $R=1$, pesi $1,\delta,\delta^2$: $x_t=\dfrac{4\delta^{t-1}}{1+\delta+\delta^2}-1$. Con $\delta=0.8$: $(39,19,3)/61$, e al giorno 2 il piano resta lo stesso. Il terzo giorno si azzera per $\delta\le\frac{1+\sqrt{13}}{6}$; per $\delta\le\frac12$ l'ottimo è $(1,0,0)$.
+
+\textbf{Non esponenziale}, pesi $1,\delta,\delta$ con $\delta=0.8$: il giorno 1 pianifica $(7,3,3)/13$. Il giorno 2 i pesi diventano $1,\delta$ e il piano cambia in $(43,11)/117$ per i giorni 2 e 3: \textbf{inconsistente}. Chi lo prevede risolve a ritroso (prima il giorno 2, poi sostituisce nel giorno 1).
+
+\section{Bargaining alternato (Rubinstein)}\label{s:barg}
+\nota{Offerte alternate con sconto}
+Torta di valore $1$, offerte alternate, payoff al turno $t$ scontato di $\delta^{t-1}$.
+\begin{metodo}{Procedimento, orizzonte finito}
+\begin{enumerate}
+\item Ultimo turno: il proponente prende tutto, l'altro accetta (tie $\Rightarrow$ accetta). $v_1=1$.
+\item Un turno prima: il proponente offre all'altro esattamente ciò che otterrebbe rifiutando, $\delta v_{n-1}$, e tiene $v_n=1-\delta v_{n-1}$.
+\item Risali fino al turno 1. L'accordo è \textbf{immediato}.
+\end{enumerate}
+\end{metodo}
+Con $\delta=0.8$: $v_1=1$, $v_2=1-0.8=0.2$, $v_3=1-0.8\cdot0.2=0.84$.
+
+\textbf{Orizzonte infinito:} il gioco è identico a ogni turno, quindi $v=1-\delta v\Rightarrow v=\dfrac1{1+\delta}$; divisione $\Bigl(\dfrac{1}{1+\delta},\dfrac{\delta}{1+\delta}\Bigr)$. Con sconti diversi: proponente $\dfrac{1-\delta_2}{1-\delta_1\delta_2}$.
+
+\subsection{Riepilogo dello sconto}
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+sconto & pesi nei periodi $1,2,3,\dots$ & consistenza\\\midrule
+nessuno & $1,1,1,\dots$ & sì\\
+esponenziale & $1,\delta,\delta^2,\dots$ & sì, sempre\\
+quasi-iperbolico & $1,\beta\delta,\beta\delta^2,\dots$ \ ($\beta<1$) & in genere no\\
+iperbolico & $1/(1+k\tau)$, $\tau=t-1$ & in genere no\\
+costante dal 2º & $1,\delta,\delta,\dots$ & in genere no\\\bottomrule
+\end{tabular}
+\end{center}

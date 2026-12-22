@@ -1,0 +1,445 @@
+\clearpage
+\section{Esercizi e procedure}
+
+Individua chi conosce il tipo, chi muove per primo e quali mosse si osservano.
+Una lotteria comune diventa informazione privata quando qualcuno ne conosce l'esito prima di scegliere.
+
+\subsection{Come riconoscere il gioco}
+
+\begin{center}
+\small
+\begin{tabular}{p{3.4cm}p{3.6cm}p{3.6cm}p{3.6cm}}
+\toprule
+ & \textbf{Static Bayesian} & \textbf{Screening} & \textbf{Signaling}\\
+\midrule
+Chi ha il tipo & uno o pi\`u & il giocatore che muove \emph{per secondo} & il giocatore che muove \emph{per primo}\\
+Ordine & Nature, poi mosse simultanee & Nature, $1$ (no tipo), $2$ (con tipo) & Nature, $1$ (con tipo), $2$\\
+Chi osserva cosa & nessuno vede le mosse altrui & $2$ conosce il suo tipo & $2$ vede il segnale, non il tipo\\
+Concetto adatto & \textbf{BNE} & \textbf{SPE} (BNE credibile) & \textbf{PBE} (con beliefs)\\
+Esempi del libro & 6.11, BoS con bonus & 6.1, 6.2, 6.3, 6.5, 6.10 (entry game) & 6.12, 6.16, coffee, lawyer, degree\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Screening / entry game (type-agent, BNE, SPE)}
+
+Prototipo: $T$ (entrante) sceglie se entrare; l'incumbent $S$ ha un tipo nascosto (forte/debole) e
+reagisce \emph{conoscendo il suo tipo}. Il giocatore che muove per primo \emph{non} ha informazione
+extra: pu\`o solo usare il prior.
+
+\begin{procbox}{Procedura}
+\begin{enumerate}
+\item \textbf{Albero}: radice $=$ Nature con rami (tipo~1, prob.\ $p$; tipo~2, prob.\ $1-p$). Sotto ciascun ramo
+il giocatore~1 (senza tipo) \emph{non distingue} i due nodi: collegali con una linea tratteggiata
+(un solo information set). Poi muove il giocatore tipizzato (lui conosce il suo tipo: nodi singoletti).
+\item \textbf{Type-agent}: il giocatore tipizzato ha una strategia per ogni tipo: $XX,XY,YX,YY$ (prima lettera
+$=$ azione del tipo~1, seconda $=$ del tipo~2). Il giocatore~1 ha le azioni semplici.
+\item \textbf{Matrice dei payoff attesi}: per ogni cella \emph{(azione di 1, strategia a due lettere di
+2)}: $u=p\cdot u(\text{tipo 1},\dots)+(1-p)\cdot u(\text{tipo 2},\dots)$. Se c'\`e una lottery aggiuntiva,
+sostituiscila con il valore atteso (linearit\`a). Metti $p$ in forma simbolica e poi sostituisci il valore numerico.
+\item \textbf{BNE puri}: sopralinea/sottolineatura come nei giochi statici (cella con entrambe).
+\item \textbf{SPE (concetto adeguato)}: ogni tipo del giocatore~2 sceglie la sua azione \emph{ottima}
+conoscendo il tipo: ottieni la strategia ``credibile'' $\sigma_2^*$ (una sola, se payoff distinti).
+Poi 1 sceglie la best response a $\sigma_2^*$ usando il prior. I BNE che usano un'azione non-ottima di un tipo
+(\emph{non-credible threat}) non sono SPE.
+\item \textbf{PBE} (se lo chiede): aggiungi i belief. Il giocatore 1 muove per primo $\Rightarrow$ belief $=$
+prior $(p,1-p)$; il giocatore tipizzato sa il suo tipo (belief $1$ sul suo nodo). Non c'\`e nulla di nuovo
+rispetto all'SPE.
+\item \textbf{Discuti $p$}: la scelta di 1 dipende da una \emph{soglia} su $p$ (uguaglianza tra i payoff attesi
+dell'entrare e non entrare). Dai la regola: ``entra se $p\le\dots$''.
+\end{enumerate}
+\end{procbox}
+
+\begin{warnbox}
+\begin{itemize}
+\item Il nome ``Bayesian'' non cambia la procedura: \`e una matrice dei payoff \emph{attesi}.
+\item Il giocatore senza tipo muove \emph{prima}: non ha modo di fare inferenza, quindi niente Bayes (solo prior).
+\item In ogni BNE non-SPE c'\`e un tipo che gioca un'azione \emph{irrazionale per s\'e} in un ramo non raggiunto.
+\end{itemize}
+\end{warnbox}
+
+\begin{exbox}{Esercizio 6.3 (trasmettitore opportunista $T$ contro broadcaster $S$)}
+\label{ex:6.3}
+$T$ sceglie $B$ (compra una licenza: $(T,S)=(-10,100)$) oppure $A$ (accede al canale di $S$). Dopo $A$, $S$ sceglie $C$ (contrasta aumentando la
+potenza) o $D$ (non fa nulla). Se $D$: $(20,80)$. Se $C$: $T$ prende $-20$ e $S$ prende $90$ se ha alta potenza
+(prob.\ $p$) o $50$ se ha bassa potenza ($1-p$). $S$ conosce il suo tipo, $T$ no.
+
+\begin{center}
+\begin{tikzpicture}[tr,x=1cm,y=1cm]
+\node[dec] (N) at (0,3.2) {N};
+\node[dec] (T1) at (-3.6,1.8) {T};
+\node[dec] (T2) at (3.6,1.8) {T};
+\draw (N)--(T1) node[midway,left,lab]{alta pot.\ $p$};
+\draw (N)--(T2) node[midway,right,lab]{bassa $1-p$};
+\draw[iset] (T1)--(T2);
+\node[leaf] (B1) at (-5.2,0.5) {$(-10,100)$};
+\node[dec] (S1) at (-2.0,0.5) {S};
+\draw (T1)--(B1) node[midway,left,lab]{$B$};
+\draw (T1)--(S1) node[midway,right,lab]{$A$};
+\node[leaf] (C1) at (-3.0,-1.0) {$(-20,90)$};
+\node[leaf] (D1) at (-1.0,-1.0) {$(20,80)$};
+\draw (S1)--(C1) node[midway,left,lab]{$C$};
+\draw (S1)--(D1) node[midway,right,lab]{$D$};
+\node[leaf] (B2) at (2.0,0.5) {$(-10,100)$};
+\node[dec] (S2) at (5.2,0.5) {S};
+\draw (T2)--(B2) node[midway,left,lab]{$B$};
+\draw (T2)--(S2) node[midway,right,lab]{$A$};
+\node[leaf] (C2) at (4.2,-1.0) {$(-20,50)$};
+\node[leaf] (D2) at (6.2,-1.0) {$(20,80)$};
+\draw (S2)--(C2) node[midway,left,lab]{$C$};
+\draw (S2)--(D2) node[midway,right,lab]{$D$};
+\end{tikzpicture}
+\end{center}
+\textbf{Type-agent}: $S$ ha strategie $(\text{se alta},\text{se bassa})\in\{CC,CD,DC,DD\}$. Payoff attesi:
+\begin{center}
+\begin{tabular}{c|cccc}
+$T\backslash S$ & $CC$ & $CD$ & $DC$ & $DD$\\\hline
+$A$ & $-20,\;50{+}40p$ & $20{-}40p,\;80{+}10p$ & $40p{-}20,\;50{+}30p$ & $20,\;80$\\
+$B$ & $-10,\;100$ & $-10,\;100$ & $-10,\;100$ & $-10,\;100$\\
+\end{tabular}
+\end{center}
+Per $p=0.7$:
+\begin{center}
+\begin{tabular}{c|cccc}
+$T\backslash S$ & $CC$ & $CD$ & $DC$ & $DD$\\\hline
+$A$ & $-20,\,78$ & \cab{-8}{87} & $\overline{8},\,71$ & $\overline{20},\,80$\\
+$B$ & \cab{-10}{100} & $-10,\,\underline{100}$ & $-10,\,\underline{100}$ & $-10,\,\underline{100}$\\
+\end{tabular}
+\end{center}
+(Contro $CC$, $B$ batte $A$ perch\'e $-10>-20$; nelle altre colonne $A$ \`e meglio. Per $S$ contro $A$ la migliore
+\`e $CD$ ($87$); contro $B$ tutte pareggiano a $100$.) \textbf{BNE puri}: $(A,CD)$ e $(B,CC)$.
+
+\textbf{SPE}: se $S$ ha alta potenza sceglie $C$ ($90>80$); se bassa sceglie $D$ ($80>50$): quindi $S$ gioca $CD$.
+$T$ confronta $20-40p$ con $-10$. Entra per $p<3/4$, compra per $p>3/4$
+e può mescolare al confine. Per $p=0.7$ lo SPE è $(A,CD)$. Il BNE
+$(B,CC)$ contiene un'azione non credibile del tipo a bassa potenza (alzare la potenza quando conviene non farlo):
+\`e un BNE ma non un SPE. Il concetto adatto \`e l'SPE (screening game).
+\end{exbox}
+
+\begin{exbox}{Esercizio 6.1 (Stevie e Babbo Natale)}
+\label{ex:6.1}
+Stevie (giocatore~1, senza tipo) sceglie $G$ (good) o $N$ (naughty); i genitori (giocatore~2, tipo $=$ Babbo Natale esiste con prob.\
+$p$) danno $S$ (sweater) o $T$ (treno). dopo $G$. Dopo $N$ il gioco termina con $(0,-10)$.
+ Dopo $G$, $S$ vale $(-10,0)$ e $T$ vale $(40,20)$ se Santa esiste, $(40,-30)$ altrimenti.
+ Con $p=0.9$ i payoff attesi sono
+\begin{center}
+\begin{tabular}{c|cccc}
+ & $SS$ & $ST$ & $TS$ & $TT$\\\hline
+$G$ & $-10,\,0$ & $-5,\,-3$ & \cab{35}{18} & $\overline{40},\,15$\\
+$N$ & \cab{0}{-10} & \cab{0}{-10} & $0,\,\underline{-10}$ & $0,\,\underline{-10}$\\
+\end{tabular}
+\end{center}
+(Prima lettera: azione se Santa esiste; seconda: se non esiste. Per esempio, $G$ vs $TS$: Stevie $50p-10=35$, genitori $20p=18$.) BNE puri:
+$(N,SS)$, $(N,ST)$, $(G,TS)$. Il concetto adeguato \`e l'SPE: dato che i genitori scelgono $T$ quando Santa esiste (a costo zero) e
+$S$ quando non esiste, la strategia credibile \`e $TS$; allora $G$ \`e la best response di Stevie ($35>0$). Solo $(G,TS)$ \`e SPE; gli altri hanno i genitori che
+danno lo sweater anche quando il treno \`e gratis (non-credible).
+\end{exbox}
+
+\begin{qbox}
+\begin{itemize}
+\item \EN{Represent this Bayesian game in extensive form. Which player has a type? Which kind of game is it?}
+\item \EN{Represent the game in normal form, with a type-agent representation of player 2. Explain how you compute the payoffs.}
+\item \EN{Find the Bayesian Nash equilibria in pure strategies if $p=\dots$. Which equilibrium concept is appropriate for this game and why?}
+\item \EN{Which of the BNE are subgame perfect? Explain the non-credible behaviour of the others.}
+\item \EN{Find the Bayesian Nash equilibria as a function of $p$. For which values of $p$ does player 1 enter?}
+\end{itemize}
+\end{qbox}
+
+\subsection{Static Bayesian game (BNE)}
+
+\begin{procbox}{Procedura}
+\begin{enumerate}
+\item Elenca \textbf{tipi, prior, azioni}. Nature estrae i tipi, poi tutti giocano simultaneamente.
+\item Il giocatore con tipo ha una strategia per ogni tipo ($XX,XY,YX,YY$); l'altro ha azioni semplici.
+\item Costruisci la matrice dei \textbf{payoff attesi} (media sui tipi con il prior; il giocatore senza tipo
+media sul tipo altrui).
+\item Trova i BNE come NE della matrice (sopralinea/sottolineatura); considera anche i misti se la domanda lo chiede.
+\item (\textbf{Tipi continui}) Soglia: eguaglia il payoff atteso delle due azioni, risolvi per il tipo $t^*$
+(cutoff), converti in probabilit\`a con la distribuzione dei tipi e controlla che $t^*$ sia nel supporto.
+\end{enumerate}
+\end{procbox}
+
+\begin{exbox}{Esercizio 6.11 (Emma e Frank al matrimonio)}
+\label{ex:6.11}
+$E$ sceglie $A$ o $B$; $F$ ha un abito sporco con prob.\ $p=0.8$ (lo sa solo lui). Clean: matching $A$ $=(3,3)$, matching
+$B$ $=(2,2)$, mismatch $(0,0)$. Se sporco, sottrai dai payoff precedenti
+$(1,1)$ se Frank usa $B$ e $(5,3)$ se usa $A$.
+Strategie di $F$: (azione se pulito, azione se sporco). Payoff attesi $(E,F)$:
+\begin{center}
+\begin{tabular}{c|cccc}
+$E\backslash F$ & $AA$ & $AB$ & $BA$ & $BB$\\\hline
+$A$ & \cab{-1}{0.6} & $-0.2,\,-0.2$ & $\overline{-1.6},\,0$ & $-0.8,\,-0.8$\\
+$B$ & $-4,\,-2.4$ & $\overline{0.8},\,0.8$ & $-3.6,\,-2$ & \cab{1.2}{1.2}\\
+\end{tabular}
+\end{center}
+Per esempio $(A,AB)$ dà a Emma $0.2\cdot3-0.8=-0.2$.
+Le migliori risposte reciproche danno $(A,AA)$ e $(B,BB)$.
+
+\textbf{Misto.} Poni $x=\Pr(E=A)$. Per Frank pulito, $A$ batte debolmente $B$
+se $3x\ge2(1-x)$, ossia $x\ge2/5$. Per Frank sporco serve
+$3x-3\ge2(1-x)-1$, ossia $x\ge4/5$.
+A $2/5$ Frank può usare $AB,BB$, ma Emma preferisce $B$ contro entrambe.
+A $4/5$ Frank mescola fra $AA$ e $AB$. Con $y=\Pr(AA)$ Emma è indifferente se
+$-0.2-0.8y=0.8-4.8y$, cioè $y=1/4$. Quindi Frank pulito sceglie sempre $A$,
+sporco sceglie $A$ con probabilità $1/4$. Tra le soglie Frank ha risposta unica
+ed Emma ha preferenza stretta. I BNE sono tre.
+\end{exbox}
+\begin{exbox}{Lezione 23, esercizio 1. Entrambi hanno un tipo privato}
+Due stagisti scelgono Mac o Windows. Ciascuno preferisce Mac con probabilità $p$,
+indipendentemente dall'altro. Ottengono 1 per il sistema preferito e 2 se usano lo stesso.
+Quando conviene seguire il proprio tipo se anche l'altro lo fa?
+
+Il tipo Mac confronta $1+2p$ con $2(1-p)$, quindi serve $p\ge1/4$.
+Il tipo Windows confronta $1+2(1-p)$ con $2p$, quindi serve $p\le3/4$.
+Per $0<p<1$ la regola è BNE su $[1/4,3/4]$. Agli estremi $p=0,1$ conta solo
+il tipo presente, che sceglie il preferito. Con tipi correlati ripeti i confronti usando
+la probabilità condizionata alla tua preferenza.
+\end{exbox}
+\begin{exbox}{Esempio --- Battle of the Sexes con bonus privati (lezione)}
+Payoff base $(2,1)$ in $RR$, $(1,2)$ in $SS$, zero altrimenti.
+Ann riceve $c$ in più in $RR$, Brian $d$ in più in $SS$, con $c,d$ indipendenti uniformi
+su $[0,x]$, $x>0$. Ann
+gioca $R$ sopra una soglia $C$, Brian $S$ sopra $D$. Indifferenza di Ann: $(2+C)\frac Dx=1-\frac Dx$
+$\Rightarrow D(C+3)=x$; indifferenza di Brian: $C(D+3)=x$. Quindi $C=D$ e $C^2+3C=x$, $C=\frac{\sqrt{9+4x}-3}{2}$. Per $x\to0$ le probabilit\`a
+di $R$ tendono a $2/3$ per Ann e $1/3$ per Brian. Questa è la soluzione con soglie interne.
+Anche il coordinamento costante su $RR$ o $SS$ resta ottimo per entrambi.
+\end{exbox}
+
+\begin{qbox}
+\begin{itemize}
+\item \EN{Represent this Bayesian game in extensive form and in normal form with a type-agent representation of player $F$.}
+\item \EN{Find the Bayesian Nash equilibria of the game if $p=0.8$.}
+\item \EN{Interpret the mixed strategy of the original game as a Bayesian game with types.}
+\end{itemize}
+\end{qbox}
+
+\subsection{Signaling game, PBE, pooling/separating/hybrid}
+
+\begin{procbox}{Procedura completa}
+\begin{enumerate}
+\item \textbf{Albero a farfalla}: Nature in mezzo (tipo $j$ con prob.\ $p$, $k$ con prob.\ $1-p$); il sender
+sceglie il segnale; il receiver vede \emph{solo il segnale}: i nodi dopo lo stesso segnale sono
+collegati (information set). Etichetta i belief: $\mu_m=\Pr[\text{tipo }j\mid m]$.
+Se un segnale \`e \emph{rivelatore}, i nodi corrispondenti sono singoletti.
+\item \textbf{Normal form}: sender $=$ coppie (azione del tipo $j$, azione del tipo $k$); receiver $=$ coppie
+(risposta al segnale 1, risposta al segnale 2). Payoff attesi con il prior.
+\item Cerca prima i NE puri. Per gli ibridi scegli quali tipi mescolano e dopo quali
+messaggi il ricevente mescola. Imponi l'indifferenza del ricevente per trovare le frequenze
+dei segnali, poi quella dei tipi per trovare le probabilità di risposta. Controlla le azioni
+escluse e tratta separatamente i pesi zero o uno.
+\item \textbf{Per ogni NE costruisci i belief}:
+\begin{itemize}
+\item \textbf{Segnale su path}: Bayes. In un \emph{pooling} su $m$: $\mu_m=$ prior. In un
+\emph{separating}: $\mu=1$ o $0$ sul tipo che invia quel segnale.
+\item \textbf{Segnale fuori path}: belief libero in $[0,1]$.
+\end{itemize}
+\item \textbf{Sequential rationality del receiver}: calcola l'attesa delle sue azioni dato $\mu$ per ogni segnale
+(anche off path) e verifica che la risposta prescritta sia ottima. Trova l'intervallo di $\mu$ che la
+rende ottima (\emph{soglia}).
+\item \textbf{Sender}: ogni tipo non deve voler ``imitare'' l'altro segnale: confronta il payoff che
+ottiene seguendo la strategia con quello deviando (con la risposta del receiver al segnale alternativo).
+\item Scrivi il PBE: \emph{strategie $+$ belief} (entrambi!) e classificalo; specifica l'intervallo dei
+belief off path che lo sostiene.
+\end{enumerate}
+\end{procbox}
+
+\begin{warnbox}
+\begin{itemize}
+\item \textbf{Il belief \`e parte della risposta}: ``$(HH,OO)$ \`e un PBE'' non basta: devi dire
+$\mu_H=$ prior e $\mu_D\le5/8$ (cio\`e quali belief off-path lo sostengono).
+\item Denominatore zero $\Rightarrow$ segnale off path: Bayes non si applica, ma la risposta deve comunque
+essere ottima per \emph{qualche} belief.
+\item In un pooling il receiver non impara nulla: usa il prior, non un valore qualsiasi.
+\item Un messaggio \emph{rivelatore} non \`e un ``cheap talk'': il tipo non pu\`o mentire.
+\end{itemize}
+\end{warnbox}
+
+\begin{exbox}{Esercizio 6.16 (green pass)}
+\label{ex:6.16}
+$S$ (studente) ha un green pass \emph{legit} (prob.\ $0.9$) o \emph{fake} (prob.\ $0.1$); sceglie di mostrarlo ($D$) o nasconderlo ($H$);
+$P$ (professore) vede solo $D/H$ e decide $A$ (ammetti) o $O$ (online). Payoff $(S,P)$.
+
+\begin{center}
+\begin{tikzpicture}[tr,x=1cm,y=1cm]
+\node[dec] (N) at (0,4.2) {N};
+\node[dec] (S1) at (-4,2.8) {S};
+\node[dec] (S2) at (4,2.8) {S};
+\draw (N)--(S1) node[midway,left,lab]{legit $0.9$};
+\draw (N)--(S2) node[midway,right,lab]{fake $0.1$};
+\node[dec] (P1) at (-6,1.2) {P};  % legit, H
+\node[dec] (P2) at (-2,1.2) {P};  % legit, D
+\node[dec] (P3) at (2,1.2) {P};   % fake, D
+\node[dec] (P4) at (6,1.2) {P};   % fake, H
+\draw (S1)--(P1) node[midway,left,lab]{$H$};
+\draw (S1)--(P2) node[midway,right,lab]{$D$};
+\draw (S2)--(P3) node[midway,left,lab]{$D$};
+\draw (S2)--(P4) node[midway,right,lab]{$H$};
+\draw[iset] (P2)--(P3) node[midway,above,lab,blue!60!black]{$\mu_D$};
+\draw[iset] (P1) to[bend left=22] (P4);
+\node[lab,blue!60!black] at (0,2.3) {$\mu_H$};
+% leaves
+\node[leaf] at (-6.9,-0.3) {$(0,0)$};   \node[leaf] at (-5.1,-0.3) {$(10,10)$};
+\node[leaf] at (-2.9,-0.3) {$(0,-50)$}; \node[leaf] at (-1.1,-0.3) {$(10,10)$};
+\node[leaf] at (1.1,-0.3) {$(-100,-100)$}; \node[leaf] at (2.9,-0.3) {$(-200,0)$};
+\node[leaf] at (5.1,-0.3) {$(-50,-200)$}; \node[leaf] at (6.9,-0.3) {$(0,0)$};
+\draw (P1)--(-6.8,0) node[midway,left,lab]{$O$}; \draw (P1)--(-5.2,0) node[midway,right,lab]{$A$};
+\draw (P2)--(-2.8,0) node[midway,left,lab]{$O$}; \draw (P2)--(-1.2,0) node[midway,right,lab]{$A$};
+\draw (P3)--(1.2,0) node[midway,left,lab]{$A$};  \draw (P3)--(2.8,0) node[midway,right,lab]{$O$};
+\draw (P4)--(5.2,0) node[midway,left,lab]{$A$};  \draw (P4)--(6.8,0) node[midway,right,lab]{$O$};
+\end{tikzpicture}
+\end{center}
+(Nel disegno, i nodi di $P$ collegati dal tratteggio stanno nello stesso information set: dopo $D$ (due nodi centrali)
+e dopo $H$ (nodi esterni); $\mu$ \`e la probabilit\`a che il pass sia \emph{legit}.)
+
+\textbf{Normal form} (strategie di $S$: azione se legit/azione se fake; di $P$: risposta a $D$/risposta a $H$):
+\begin{center}
+\begin{tabular}{c|cccc}
+$S\backslash P$ & $AA$ & $AO$ & $OA$ & $OO$\\\hline
+$DD$ & $-1,\,-1$ & $-1,\,-1$ & $-20,\,-45$ & $-20,\,-45$\\
+$DH$ & $4,\,-11$ & \cab{9}{9} & $-5,\,-65$ & $0,\,-45$\\
+$HD$ & $-1,\,-1$ & $-10,\,-10$ & $-11,\,9$ & $-20,\,0$\\
+$HH$ & $4,\,-11$ & $0,\,0$ & $4,\,-11$ & \cab{0}{0}\\
+\end{tabular}
+\end{center}
+(Pareggio in colonna $OO$: $DH$ e $HH$ danno entrambi $0$ a $S$, ma $P$ contro $DH$ preferisce $AO$, quindi $(DH,OO)$ non \`e NE.)
+Due NE puri: $(DH,AO)$ \emph{separating}, $(HH,OO)$ \emph{pooling}.
+
+\textbf{PBE separating} $(DH,AO)$: $\mu_D=1$ (solo i legit mostrano), $\mu_H=0$. Dopo $D$ il professore ammette
+($10>-50$), dopo $H$ (belief: fake) $A$ vale $-200$ e $O$ vale $0$, quindi online. Nessuno imita: il legit prende $10>0$; il fake prende $0>-100$.
+
+\textbf{PBE pooling} $(HH,OO)$: su path $H$ $\Rightarrow$ $\mu_H=$ prior $=0.9$: $A$ vale $0.9\cdot10+0.1\cdot(-200)=-11<0$, quindi $O$. Off path ($D$):
+$\mu_D$ libero; $A$ vale $10\mu_D-100(1-\mu_D)$, $O$ vale $-50\mu_D$; $O$ \`e ottimo se
+$110\mu_D-100\le-50\mu_D\iff\mu_D\le\tfrac58$. Quindi PBE: $\bigl(HH,OO;\ \mu_H=0.9,\ \mu_D\le5/8\bigr)$. Se $\mu_D>5/8$ il professore ammetterebbe dopo $D$ e il tipo legit
+deviarebbe: non \`e pi\`u un equilibrio.
+\end{exbox}
+
+\begin{exbox}{Esercizio 6.12 (gadget: azione rivelatrice)}
+\label{ex:6.12}
+Alpha (sender) ha un gadget \emph{effective} o \emph{useless} (prob.\ $0.5$ ciascuno); sceglie $C$ (campagna: costa $20$ e \textbf{rivela} il tipo)
+o $L$ (low profile: nasconde). Poi Bad Guys (receiver) sceglie $F$ o $Y$. $Y$: $(50,50)$. $F$: $(80,0)$ se effective, $(0,80)$ se useless.
+Dopo $C$ i nodi sono singoletti: $B$ risponde $Y$ se effective, $F$ se useless; payoff di $A$: $30$ (effective), $-20$ (useless). La scelta rilevante di $B$ \`e solo dopo $L$.
+\begin{center}
+\begin{tabular}{c|cc}
+$A\backslash B$ & $F$ (dopo $L$) & $Y$ (dopo $L$)\\\hline
+$CC$ & $5,\,65$ & $5,\,65$\\
+$CL$ & $15,\,65$ & $40,\,50$\\
+$LC$ & $30,\,40$ & $15,\,65$\\
+$LL$ & $\overline{40},\,40$ & \cab{50}{50}\\
+\end{tabular}
+\end{center}
+Nella matrice ridotta $LL$ domina strettamente le altre righe.
+Unico PBE, pooling su $L$, posterior $1/2$ dopo $L$, risposta $Y$ ($50>40$).
+Dopo $C$ valgono le due risposte già calcolate. Per la forma normale completa $B$
+ha tre decisioni binarie, quindi otto piani prima della riduzione.
+\end{exbox}
+
+\begin{exbox}{Esempio (lezione) --- coffee, un hybrid PBE}
+Ann è Jealous (J) con probabilità $4/5$ o Easygoing (E). Sceglie silenzio $S$ o critica $T$.
+Brian accetta il caffè ($C$) con probabilità $r_m$ dopo $m$, altrimenti declina ($D$).
+Ann ottiene in media $3-9r_S$ o $1-7r_T$ se J, $3-4r_S$ o $1-2r_T$ se E,
+rispettivamente per $S,T$. Brian
+prende $-3$ da $C$ contro J, $+2$ contro E: accetta se $2-5\mu\ge0$, cio\`e $\mu=\Pr[J\mid m]\le\tfrac25$. Il pooling su $S$ \`e un PBE
+(il belief su path \`e il prior $4/5>2/5$ $\Rightarrow$ $B$ declina, ma $S$ rende comunque $3$ ad Ann); il pooling su $T$ richiede $r_S\ge\tfrac12$
+(belief off-path $\mu_S\le2/5$). C'\`e anche un \textbf{hybrid}: E invia sempre $S$, J mescola con $\Pr[S\mid J]=q=\tfrac16$ (rende
+$B$ indifferente dopo $S$: $\frac{4q}{4q+1}=\frac25$).
+Dopo $T$ solo J è possibile, quindi Brian declina. Per far mescolare J imponi
+$3-9r_S=1$, da cui $r_S=2/9$. E preferisce $S$ perché $3-4(2/9)=19/9>1$.
+\end{exbox}
+
+\begin{qbox}
+\begin{itemize}
+\item \EN{Give the extensive form of the game. Which player is the sender and which is the receiver?}
+\item \EN{Give the normal form representation. Clearly state what you consider as strategies of each player.}
+\item \EN{Find the perfect Bayesian equilibria, classify them as pooling, separating or hybrid, and give their systems of beliefs.}
+\item \EN{Find the PBE in pure strategies and discuss whether they are separating or pooling. What beliefs sustain the off-path response?}
+\item \EN{Why is the BNE $\dots$ not a PBE? Which beliefs would be needed to sustain it?}
+\item \EN{Compute the posterior probability that the sender is of type $j$ after observing message $m$.}
+\end{itemize}
+\end{qbox}
+
+\subsection{Reputazione e tipi vincolati}
+
+\begin{procbox}{Procedura}
+\begin{enumerate}
+\item Stage game (di solito un PD) e rounds: $T=2$. Un giocatore \`e \emph{strategico} oppure un tipo
+meccanico (``tit-for-tat'' o ``grim trigger'') con prob.\ $p$ (prior comune).
+\item Caso $p=0$: PD ripetuto finito $\Rightarrow$ unico SPE $(N,N)$ in ogni round.
+\item \textbf{Ultimo round}: tutti i giocatori strategici giocano il NE dello stage game.
+\item \textbf{Round 1 del giocatore strategico M}: confronta il payoff totale atteso di $G$ (cooperare) e $N$
+(tradire) contro le due tipologie dell'altro.
+\item Imposta la disuguaglianza e risolvi in $p$: \textbf{soglia di reputazione} $p^*$.
+\end{enumerate}
+\end{procbox}
+
+\begin{exbox}{Esercizio 6.9 (John e Mary, due stagioni di regali)}
+\label{ex:6.9}
+Stage: $G$ costa $5$ a chi lo fa e vale $12$ all'altro $\Rightarrow$ $(G,G)=(7,7)$, $(G,N)=(-5,12)$, $(N,G)=(12,-5)$, $(N,N)=(0,0)$. $\delta=1$.
+$M$ \`e strategica; $J$ \`e tit-for-tat (apre con $G$, poi copia $M$) con prob.\ $p$, strategico con prob.\ $1-p$. Un $J$ strategico
+(PD finito) gioca $N$ in entrambi i round.
+\begin{itemize}
+\item \textbf{$M$ gioca $N$ al round 1}: contro tit-for-tat prende $12$ ($J$ ha giocato $G$) e poi $0$ ($J$ copia $N$, $M$ gioca $N$);
+contro strategico $0+0$. Atteso: $12p$.
+\item \textbf{$M$ gioca $G$ al round 1}: contro tit-for-tat $7$, poi $J$ ripete $G$ e $M$ gioca $N$ (ultimo round): $12$; totale $19$. Contro strategico:
+$J$ gioca $N$ (M prende $-5$), poi $(N,N)=0$; totale $-5$. Atteso: $19p-5(1-p)=24p-5$.
+\end{itemize}
+$M$ preferisce $G$ se $24p-5>12p$, cioè $p>5/12$. A parità può mescolare.
+La probabilità che $J$ inizi con $N$ è $1-p$.
+Conclusione: la possibilit\`a che l'altro sia tit-for-tat fa cooperare anche un giocatore egoista, purch\'e $p$ sia abbastanza alto (analogo della soglia
+su $\delta$ del teorema di Friedman).
+\end{exbox}
+
+\begin{qbox}
+\begin{itemize}
+\item \EN{Compute the total payoffs of both players if $p=0$. What is the subgame perfect equilibrium?}
+\item \EN{What is the probability that player $J$ plays $N$ in round 1?}
+\item \EN{What condition on $p$ makes player $M$ play $G$ in the first round?}
+\end{itemize}
+\end{qbox}
+
+\subsection{Offerte, bargaining e cheap talk}
+
+\begin{exbox}{Esercizio 6.15 (Lorenzo e Maria)}
+\label{ex:6.15}
+Lorenzo sceglie $e\in\{0,1,2,3,4\}$. Maria conosce $m=1$ o $3$, con $\Pr(m=3)=p$.
+Ha $2^{10}=1024$ piani binari. Con soglie, sei possibilità per tipo, quindi $36$ piani.
+
+Accettando ottiene $e+m$, da sola $3$ o $6$. A parità accetta. Il tipo basso accetta
+da $2$, quello alto da $3$. Se rifiuta, Lorenzo prende $2e-e=e$. Se accetta, la traccia
+dà $(e+m)-e+2=m+2$. Segui questa espressione perché la figura del manuale sottrae
+nuovamente lo sforzo.
+\[
+\begin{array}{c|ccc}
+e&0,1&2&3,4\\\hline
+\E u_L&e&2p+3(1-p)=3-p&5p+3(1-p)=3+2p
+\end{array}
+\]
+Per $0<p<1$ con risposte sequenzialmente razionali Lorenzo può scegliere $3$, $4$
+o una miscela delle due. Questo piano è anche BNE. Per cercare BNE con minacce fuori
+cammino, fissa le risposte ottime solo sulle offerte raggiunte e verifica tutte le deviazioni.
+\end{exbox}
+
+\begin{exbox}{Due offerte e rifiuto informativo}
+Lo stesso proponente offre $H$ o $M$. Se accettate rendono rispettivamente $(2,1)$ e $(1,2)$,
+ma il tipo duro riceve $-1$ accettando $H$. Rifiutare l'ultima offerta dà zero.
+Siano $p=1/10$ la probabilità del tipo duro e $\delta=0.9$.
+
+All'ultimo turno il normale accetta tutto, il duro solo $M$. Con posterior $\mu$ sul duro,
+il proponente confronta $2(1-\mu)$ con $1$. Per mescolare serve $\mu=1/2$.
+Se il normale rifiuta il primo $H$ con probabilità $r$, Bayes dà
+$p/[p+(1-p)r]=1/2$, dunque $r=1/9$. Anche il normale può rifiutare.
+
+Se $h$ è la probabilità di ripetere $H$, il normale confronta $1$ con
+$0.9[h+2(1-h)]$, da cui $h=8/9$. Entrambi accettano subito $M$.
+Dopo un rifiuto inatteso di $M$ puoi mantenere il prior e offrire $H$.
+Aprire con $H$ conviene già per il solo incasso immediato atteso $2(0.9)(8/9)=1.6>1$.
+\end{exbox}
+
+\begin{exbox}{Cheap talk con perdita quadratica}
+Stati equiprobabili $1,3,5$. Il ricevente vuole $t$, il mittente $t+1.1$.
+Con rivelazione completa il tipo 1 preferisce indurre 3, più vicino a $2.1$.
+Raggruppa invece $\{1\}$ e $\{3,5\}$. Le medie sono 1 e 4.
+Il tipo 1 preferisce 1 ($1.1<1.9$), gli altri preferiscono 4. A messaggi inutilizzati
+assegna probabilità uno al tipo 1 e azione 1.
+Con stati continui prova una soglia $k$ e risolvi $k+b=(a_L+a_H)/2$,
+dove le azioni sono le medie condizionate. Verifica che entrambi gli intervalli siano non vuoti.
+\end{exbox}

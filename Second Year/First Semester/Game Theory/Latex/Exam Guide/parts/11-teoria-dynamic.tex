@@ -1,0 +1,183 @@
+\section{Teoria}
+
+\subsection{Extensive form, information set, strategie}
+
+Un \EN{dynamic game} si rappresenta in \EN{extensive form} con un albero: nodi di decisione
+(etichettati con il giocatore), rami (azioni), foglie (payoff, scritti nell'ordine dei giocatori). Un
+\EN{information set} \`e un insieme di nodi dello stesso giocatore che egli non sa distinguere (si
+disegna con una linea tratteggiata): l\`i deve scegliere \emph{la stessa azione}. Se tutti gli
+information set sono singoletti il gioco \`e a \EN{perfect information}. Si assume
+\EN{perfect recall}.
+
+\begin{defbox}{Strategia in un gioco dinamico}
+Una \EN{pure strategy} \`e un \textbf{piano completo}: assegna un'azione a \emph{ogni} information set
+del giocatore, anche a quelli che non verranno raggiunti. Il numero di strategie \`e il prodotto del
+numero di azioni di tutti i suoi information set. Esempio (Ex.~3.2): il giocatore~1 ha 3
+information set con 2 azioni $\Rightarrow 2^3=8$ strategie; il giocatore~2 ne ha 2 $\Rightarrow 2^2=4$.
+\end{defbox}
+
+\paragraph{Conversione in normal form.} Le righe/colonne sono i piani completi; ogni cella contiene i
+payoff della foglia raggiunta da quella coppia di piani. Se un piano contiene azioni su nodi non
+raggiunti, pi\`u righe possono avere payoff uguali (ridondanza).
+
+\begin{defbox}{Mixed e behavioral strategies}
+Una \EN{mixed strategy} randomizza tra piani completi; una \EN{behavioral strategy} randomizza
+l'azione \emph{in ogni information set}. Con \EN{perfect recall} (\EN{Kuhn}) i due concetti sono
+equivalenti dal punto di vista dei risultati; senza perfect recall (es.\ \EN{absent-minded driver}) no.
+\end{defbox}
+
+\subsection{Backward induction, SPE, credibilit\`a}
+
+\begin{defbox}{Backward induction (BI)}
+Si parte dai nodi di decisione che precedono solo foglie; in ciascuno il giocatore sceglie il ramo
+con payoff massimo \emph{per s\'e}; si sostituisce il nodo con il payoff scelto e si risale verso la
+radice. \`E programmazione dinamica (principio di Bellman).
+\end{defbox}
+
+\begin{defbox}{Subgame perfect equilibrium (SPE)}
+Un \EN{subgame} comincia in un nodo singoletto e include tutto ci\`o che segue senza tagliare
+information set. Un profilo \`e un \textbf{SPE} se induce un NE in \emph{ogni} subgame (anche in
+quelli non raggiunti).
+\begin{itemize}
+\item Ogni SPE \`e un NE, ma non il viceversa: i NE non SPE contengono \emph{non-credible threats}
+(azioni irrazionali fuori dal cammino d'equilibrio, che nessuno testa).
+\item In un albero finito senza caso, con informazione perfetta e scelte strette a ogni nodo,
+la BI dà un unico SPE. Se c'è parità, conserva tutti i rami ottimi e le loro miscele,
+poi ricalcola le decisioni precedenti.
+\item Un SPE \`e un profilo completo di strategie: dare solo il \emph{cammino} (``$A$ poi $C$'') \`e
+sbagliato. Va specificato anche cosa si farebbe fuori cammino (es.\ $(A,CD)$).
+\end{itemize}
+\end{defbox}
+
+\begin{defbox}{Sequential rationality nei giochi con mosse simultanee}
+Se in coda all'albero c'\`e una mossa simultanea con un \textbf{unico NE}, i giocatori anticipano quel NE
+e lo si sostituisce con il suo payoff, accorciando l'albero. Se ci sono pi\`u NE nella coda, vanno
+considerati tutti (\`e il caso dei giochi multistage con \EN{carrot and stick}).
+\end{defbox}
+
+\subsection{Stackelberg, minimax, Cournot sequenziale}
+
+\EN{Stackelberg}: un gioco statico trasformato in dinamico dove il \EN{leader} muove per primo e il
+\EN{follower} osserva. Si risolve con BI: per ogni scelta $a_L$ del leader si calcola la best response
+$R_F(a_L)$ del follower; il leader sceglie l'azione che massimizza il \emph{proprio} payoff dopo la
+risposta del follower. L'equilibrio ``di Stackelberg'' \`e un SPE: la notazione rigorosa include
+la risposta del follower a ogni mossa (es.\ $(A,CD)$).
+
+\begin{itemize}
+\item Il leader può replicare il payoff di un NE puro se il follower ha risposta unica
+a quella mossa o sceglie a favore del leader. Il follower riceve almeno il suo minimax puro.
+\item Con parit\`a: \EN{generous follower} (a parit\`a sceglie ci\`o che \`e meglio per il leader) e
+\EN{generous leader} (a parit\`a sceglie ci\`o che \`e meglio per il follower). In un gioco zero-sum
+non servono.
+\item Nel Cournot lineare il leader produce $b/2$ e il follower $b/4$, con $b=a-c>0$.
+\end{itemize}
+
+\subsection{Discounting e time consistency}
+
+Con sconto esponenziale un payoff dopo $k$ periodi vale $\delta^k$, $0<\delta<1$. Un piano \`e
+\EN{time-consistent} se, avanzando nel tempo con le scelte passate fissate, il decisore
+vuole ancora eseguire la continuazione pianificata: con sconto \emph{esponenziale} i pesi residui
+vengono tutti divisi per $\delta$ e l'ordine delle preferenze non cambia, quindi il piano
+resta ottimo. Con pesi non esponenziali (es.\ ogni futuro vale lo stesso $\delta$) il piano pu\`o
+cambiare strada facendo; per un decisore che anticipa la revisione si risolve prima l'ultimo periodo e si
+sostituisce nel precedente (come in BI). Per un'allocazione di risorsa con $u(x)=\log(1+x)$ l'ottimo interno
+uguaglia le utilit\`a marginali scontate: $\frac{1}{1+x_1}=\frac{\delta}{1+x_2}=\frac{\delta^2}{1+x_3}$;
+controlla sempre che le $x_j\ge0$.
+
+\subsection{Multistage e repeated games a orizzonte finito}
+
+Un \EN{multistage game} concatena giochi di stadio $G_1,\dots,G_T$ giocati dagli stessi giocatori,
+che osservano l'esito di ogni stadio. Il payoff totale \`e $U_i=\sum_t\delta^{t-1}u_i(t)$
+(se $\delta=1$ si somma e basta). Se lo stadio \`e sempre lo stesso: \EN{repeated game}.
+
+\begin{defbox}{Teoremi sui giochi finiti ripetuti}
+\begin{enumerate}
+\item Nell'ultimo stadio non c'\`e futuro: in ogni SPE si gioca un NE dello stage game dopo
+\emph{qualsiasi} storia.
+\item Se ogni stage game ha un \textbf{unico NE}, l'unico SPE gioca quel NE in ogni stadio e dopo ogni
+storia (repeated PD finito: nessuna cooperazione possibile).
+\item Giocare \emph{un NE dello stage game in ogni stadio, indipendentemente dalla storia}, \`e sempre un SPE.
+\item Se lo stage game ha \textbf{pi\`u NE}, si pu\`o legare gli stadi con \EN{carrot and stick}: dopo
+una buona storia si gioca il NE buono (\emph{carrot}) nell'ultimo stadio, dopo una cattiva quello
+cattivo (\emph{stick}). \`E un SPE se per ogni giocatore
+\[
+d_i-r_i\;\le\;\delta\,\bigl(V_i^{\text{good}}-V_i^{\text{bad}}\bigr),
+\]
+dove $r_i$ \`e il payoff corrente seguendo il piano, $d_i$ il payoff deviando, e
+$V^{\text{good}},V^{\text{bad}}$ i valori di continuazione. Questa disuguaglianza fornisce $\delta_{\min}$.
+\end{enumerate}
+\end{defbox}
+Per ogni esito del primo stadio aggiungi alla cella il valore scontato della
+continuazione scelta. Trova i NE di questa nuova matrice. Ripeti per ogni scelta di continuazioni
+se la traccia chiede tutti gli SPE.
+
+\subsection{Repeated games a orizzonte infinito}
+
+Con payoff limitati e $0<\delta<1$ la somma infinita converge: un payoff costante $c$ ogni periodo vale
+$c/(1-\delta)$ (da ora) o $\delta c/(1-\delta)$ (dal prossimo). Vale il
+\EN{one-shot deviation principle}: un profilo \`e SPE se e solo se nessun giocatore guadagna
+con una deviazione di \emph{un solo} stadio in ogni storia (pulita e di punizione).
+
+\begin{defbox}{Grim trigger}
+Si gioca l'azione cooperativa finch\'e nessuno ha mai deviato; dopo una deviazione si gioca per sempre
+il NE dello stage game. Con $R$ = payoff di cooperazione, $D$ = payoff della miglior deviazione,
+$P$ = payoff di punizione (NE dello stage game, $D>R>P$):
+\[
+\frac{R}{1-\delta}\;\ge\;D+\frac{\delta P}{1-\delta}
+\quad\Longleftrightarrow\quad
+\delta\;\ge\;\frac{D-R}{D-P}.
+\]
+\`E un SPE perch\'e la punizione (NE per sempre) \`e un NE in ogni subgame. In caso di pi\`u giocatori
+asimmetrici si calcola la soglia per ciascuno e si prende il \emph{massimo}.
+\end{defbox}
+
+\begin{defbox}{Tit-for-tat (TFT)}
+Inizia cooperando, poi copia l'ultima azione altrui. Contro TFT, la tua scelta oggi
+determina cosa affronterai domani. Chiama $S$ il payoff di chi coopera contro un tradimento.
+Nel dilemma simmetrico con $D>R>P>S$, per avere un NE dalla cooperazione servono entrambi i test
+\[
+ R(1+\delta)\ge D+\delta S,\qquad R\ge(1-\delta)D+\delta P.
+\]
+Il primo esclude un tradimento seguito dal recupero. Il secondo esclude il tradimento
+permanente. Bastano perché, nel momento in cui l'altro tradisce, puoi recuperare subito,
+attendere qualche turno o tradire per sempre. Attendere $k$ turni dà
+$P(1-\delta^k)/(1-\delta)+\delta^k[S+\delta R/(1-\delta)]$, compreso fra i due estremi.
+
+Per un \textbf{SPE} controlla anche le storie fuori cammino. A parità di mossa avversaria,
+TFT può prescriverti entrambe le azioni a seconda della storia. Entrambe devono essere ottime.
+Questo richiede l'uguaglianza in tutti e due i test ed è anche sufficiente.
+\end{defbox}
+
+\begin{defbox}{Friedman's theorem (folk theorem per SPE)}
+Sia $e=(e_1,\dots,e_n)$ il payoff di un NE dello stage game. Ogni payoff \emph{feasible} $x$ (combinazione
+convessa dei payoff dello stage game, ottenibile anche alternando le azioni su pi\`u turni) con
+$x_i>e_i$ per \textbf{tutti} i giocatori \`e sostenibile come SPE del gioco infinito per $\delta$ abbastanza
+vicino a 1, usando come punizione il NE per sempre.
+\end{defbox}
+
+Il teorema dà una \textbf{condizione sufficiente}. Per esempio, ripetere il NE di stadio
+è già un SPE con $x_i=e_i$. Per un ciclo specifico di lunghezza $k$ e uno sconto assegnato,
+calcola il valore in ogni fase dividendo la somma scontata dei prossimi $k$ payoff per
+$1-\delta^k$. Confrontalo con la migliore deviazione seguita dalla punizione.
+Un payoff normalizzato inferiore a quanto il giocatore può garantirsi da solo è impossibile.
+
+\paragraph{Collusione nel Cournot ripetuto.} Con output di cartello $b/4$ ciascuno, miglior deviazione
+$3b/8$ e punizione Cournot ($b/3$):
+\[
+\pi_R=\tfrac{b^2}{8},\quad\pi_D=\tfrac{9b^2}{64},\quad\pi_C=\tfrac{b^2}{9}
+\;\Longrightarrow\;
+\delta\ge\frac{\pi_D-\pi_R}{\pi_D-\pi_C}=\frac{9}{17}.
+\]
+
+\subsection{Bargaining alternato (Rubinstein)}
+
+Due giocatori dividono una torta di valore 1; si alternano le offerte; il pagamento al turno $t$ vale
+$\delta^{t-1}$. Con $n$ offerte rimaste il proponente tiene
+$v_n=1-\delta v_{n-1}$, $v_1=1$ (all'ultimo turno il rispondente accetta anche 0); il rispondente
+accetta una offerta se $\ge\delta v_{n-1}$ (a parit\`a si accetta). A orizzonte infinito la divisione immediata
+\`e
+\[
+(u_1,u_2)=\Bigl(\frac1{1+\delta},\frac{\delta}{1+\delta}\Bigr),
+\]
+e l'accordo \`e \emph{immediato}. Esempio: $\delta=0.8$, due offerte $\Rightarrow$ il primo tiene $1-\delta=0.2$; tre
+offerte $\Rightarrow$ $1-\delta(1-\delta)=0.84$.

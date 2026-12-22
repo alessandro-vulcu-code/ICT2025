@@ -1,0 +1,216 @@
+\section{Teoria}
+
+\subsection{Normal form, best response, Nash equilibrium}
+
+Un \EN{static game of complete information} \`e descritto in \EN{normal form} da: un insieme di
+giocatori $\{1,\dots,n\}$, un insieme di strategie $S_i$ per ciascuno e un payoff
+$u_i(s_i,s_{-i})$. Tutti scelgono \emph{simultaneamente} e conoscono i payoff di tutti
+(\EN{complete information}). Per due giocatori si usa una \EN{bi-matrix}: giocatore~1 sceglie la
+riga, giocatore~2 la colonna, ogni cella contiene $(u_1,u_2)$. Con tre giocatori
+usa una matrice per ogni azione del terzo e confronta anche le celle corrispondenti tra matrici.
+
+\begin{defbox}{Best response (BR)}
+$s_i$ \`e una \EN{best response} a $s_{-i}$ se $u_i(s_i,s_{-i})\ge u_i(s_i',s_{-i})$ per ogni
+$s_i'\in S_i$. Si scrive $\BR_i(s_{-i})=\argmax_{s_i}u_i(s_i,s_{-i})$. In caso di pareggio ci sono
+\emph{pi\`u} best response.
+\end{defbox}
+
+\begin{defbox}{Nash equilibrium (NE)}
+Un profilo $s^*=(s_1^*,\dots,s_n^*)$ \`e un NE se ogni $s_i^*$ \`e una best response a $s_{-i}^*$:
+nessuno guadagna deviando \emph{da solo}. In una bi-matrix i NE in strategie pure sono le celle in
+cui \emph{entrambe} le best response sono segnate.
+\end{defbox}
+
+\paragraph{Come si trovano a mano i NE puri.} Per ogni colonna, sopralinea il payoff massimo del
+giocatore di riga; per ogni riga, sottolinea il payoff massimo del giocatore di colonna. Le celle con
+sopralinea e sottolineatura sono i NE. In caso di pareggio, segna \emph{tutti} i massimi.
+
+\subsection{Dominanza, IESDS, Pareto}
+
+\begin{defbox}{Strictly dominated strategy}
+$s_i$ \`e \EN{strictly dominated} da $t_i$ se $u_i(t_i,s_{-i})>u_i(s_i,s_{-i})$ per \emph{ogni}
+$s_{-i}$ (disuguaglianza stretta, per tutte le scelte altrui). $t_i$ pu\`o anche essere una strategia
+\emph{mista}: una strategia pura pu\`o essere dominata da una combinazione di altre (esempio: $I$ dominata da una
+miscela di $G$ e $H$, Ex.~4.4). \EN{Weak dominance}: $\ge$ per tutti e $>$ per almeno uno.
+\end{defbox}
+
+\begin{defbox}{Teoremi su dominanza}
+\begin{itemize}
+\item Una strategia strettamente dominata \emph{non} compare mai in un NE (nemmeno nel supporto di
+uno misto).
+\item \EN{IESDS} (\EN{iterated elimination of strictly dominated strategies}): si eliminano
+iterativamente righe/colonne strettamente dominate; l'ordine \emph{non} cambia il risultato e
+\emph{non} perde nessun NE. Con la \emph{weak} dominance invece si possono perdere equilibri.
+\item Se IESDS lascia una sola cella, \`e l'unico NE (es.: Prisoner's Dilemma).
+\end{itemize}
+\end{defbox}
+
+\begin{defbox}{Pareto efficiency}
+Un esito $x$ \`e \EN{Pareto dominated} da $y$ se tutti stanno almeno bene in $y$ e almeno uno sta
+strettamente meglio. $x$ \`e \EN{Pareto efficient} se nessun esito lo domina. Un NE pu\`o essere
+Pareto-inefficiente (Prisoner's Dilemma: $(C,C)$ \`e dominato da $(M,M)$).
+\end{defbox}
+
+\subsection{Strategie miste}
+
+Una \EN{mixed strategy} $pA+qB+rC$ ($p+q+r=1$) gioca $A,B,C$ con probabilit\`a $p,q,r$; il
+\EN{support} \`e l'insieme delle strategie giocate con probabilit\`a positiva. Il payoff \`e il
+\emph{valore atteso}, per esempio $u_2(0.9M+0.1C,\,M)=0.9u_2(M,M)+0.1u_2(C,M)$.
+
+\begin{defbox}{Indifference principle (il metodo per i NE misti)}
+In un NE, un giocatore che mescola su un support $T$ deve essere \emph{indifferente} tra tutte le
+strategie in $T$ \emph{rispetto a ci\`o che fa l'altro}, e ogni strategia fuori da $T$ deve dare un
+payoff \emph{non maggiore}. Quindi: le probabilit\`a del giocatore~1 si trovano imponendo
+l'indifferenza del giocatore~\textbf{2}, e viceversa.
+\end{defbox}
+
+\begin{defbox}{Nash theorem}
+Ogni gioco finito (giocatori e strategie finiti) ha almeno un NE, eventualmente in strategie miste.
+\`E un teorema di \emph{esistenza}: non dice quanti sono n\'e se \`e unico. Conseguenze utili:
+\begin{itemize}
+\item un gioco senza NE puri (es.\ \EN{matching pennies}, \EN{odds and evens}, giochi di
+discoordinazione) ha sicuramente un NE misto;
+\item un \EN{coordination game} $2\times2$ con due NE puri stretti sulla diagonale ha anche un terzo NE
+misto (in totale 3: un numero dispari, come accade per quasi tutti i giochi);
+\item nel \EN{Prisoner's Dilemma} c'\`e un solo NE (puro).
+\end{itemize}
+\end{defbox}
+
+Nel caso $2\times2$ con support completo la formula \`e immediata: se il giocatore 1 gioca $p$ su
+riga~1 e il giocatore~2 \`e indifferente tra le sue due colonne,
+\[
+p\,u_2(1,L)+(1-p)\,u_2(2,L)=p\,u_2(1,R)+(1-p)\,u_2(2,R)
+\]
+\[
+\Longrightarrow\;
+p=\frac{u_2(2,R)-u_2(2,L)}{u_2(1,L)-u_2(2,L)-u_2(1,R)+u_2(2,R)}.
+\]
+
+\subsection{Lotteries, expected utility, valore dell'informazione}
+
+Una \EN{lottery} \`e una distribuzione di probabilit\`a sugli esiti; la \emph{Nature} (giocatore
+virtuale, non razionale) estrae gli eventi casuali. Ogni esito certo \`e una lotteria degenere.
+
+\begin{defbox}{Expected utility e teorema di von Neumann--Morgenstern}
+Se le preferenze su lotterie soddisfano i quattro assiomi (completezza, transitivit\`a, continuit\`a,
+indipendenza), esiste una funzione $u$ tale che la lotteria $L=(x_k,p_k)$ vale
+$U(L)=\sum_k p_k u(x_k)$. Sostituisci la lotteria con la sua \textbf{utilità attesa},
+e le attese annidate (Nature + strategie miste + tipi) si combinano in un'unica attesa per
+linearit\`a.
+\end{defbox}
+
+\begin{itemize}
+\item \textbf{Atteggiamento verso il rischio}: se $u$ \`e concava il decisore \`e \EN{risk averse}
+(preferisce l'attesa certa alla lotteria, per Jensen $u(\E X)\ge\E u(X)$); lineare $\Rightarrow$
+\EN{risk neutral}; convessa $\Rightarrow$ \EN{risk loving}. Il confronto fra lotterie dipende dalla
+\emph{forma} di $u$, non solo dalle medie.
+\item \textbf{Informazione perfetta}: se lo stato viene rivelato prima della scelta, si massimizza
+\emph{stato per stato}; il valore dell'informazione \`e (attesa del massimo) $-$ (massimo
+dell'attesa) $\ge 0$.
+\item In un albero decisionale con nodi di caso: \emph{backward induction}, nei nodi di chance
+si calcola l'attesa, nei nodi di decisione si prende il massimo.
+\end{itemize}
+
+\subsection{Zero-sum games e minimax}
+
+\begin{defbox}{Maximin e minimax}
+\[
+\text{maximin}_i=\max_{s_i}\min_{s_{-i}}u_i(s_i,s_{-i}),\qquad
+\text{minimax}_i=\min_{s_{-i}}\max_{s_i}u_i(s_i,s_{-i}).
+\]
+Il \textbf{maximin} (\EN{security payoff}) \`e il payoff garantito anche nel caso peggiore, senza conoscere la
+mossa altrui; la strategia che lo ottiene \`e la \EN{security strategy}. Il \textbf{minimax} \`e il payoff
+garantito se si \emph{osserva} la mossa dell'altro (\`e il minimo dei payoff di best response). Con
+maximin e minimax calcolati in strategie \emph{pure} vale sempre
+$\text{maximin}_i\le\text{minimax}_i\le u_i(s^*)$ per ogni NE in strategie pure $s^*$.
+\end{defbox}
+
+\begin{defbox}{Minimax theorem (zero-sum a somma zero)}
+In un gioco \EN{zero-sum} ($u_2=-u_1$) a due giocatori e finito, in strategie \emph{miste} maximin e
+minimax coincidono e valgono il \EN{value} $v$ del gioco; i NE esistono sempre, hanno tutti lo stesso
+payoff $(v,-v)$ e sono intercambiabili (\EN{saddle point} se coincidono gi\`a in strategie pure).
+Il calcolo si fa con la programmazione lineare: il maximizer sceglie le probabilit\`a $p_j$ per
+massimizzare $w$ sotto i vincoli $\sum_jp_jA_{jk}\ge w$ per ogni colonna $k$.
+\end{defbox}
+
+Per un gioco \emph{non} zero-sum maximin e minimax si calcolano ugualmente per ciascun giocatore con
+\emph{i suoi} payoff, ma sono solo limiti di sicurezza: l'altro giocatore massimizza il \emph{proprio}
+payoff, non minimizza il tuo.
+
+\subsection{Potential games, Nash computation}
+
+\begin{defbox}{Potential game}
+$G$ \`e un \EN{potential game} se esiste $\Phi$ tale che, per ogni giocatore $i$ e ogni coppia di sue
+strategie, $u_i(s_i',s_{-i})-u_i(s_i,s_{-i})=\Phi(s_i',s_{-i})-\Phi(s_i,s_{-i})$.
+Questa è una funzione di potenziale esatto. In un gioco finito ogni massimo di $\Phi$
+è un NE puro. Se un giocatore alla volta cambia solo per migliorare strettamente,
+$\Phi$ cresce e il processo termina. Con pareggi o mosse simultanee può ciclare.
+I giochi di congestione standard ammettono il potenziale di Rosenthal.
+\end{defbox}
+
+Per due giocatori con matrici finite a payoff razionali, trovare un NE è un problema PPAD-completo. Non si conosce un algoritmo
+polinomiale; per i giochi zero-sum si usa invece la programmazione lineare. Un
+\EN{$\varepsilon$-approximate NE} \`e un profilo in cui nessuno guadagna pi\`u di $\varepsilon$
+deviando.
+
+\subsection{Applicazioni economiche: Cournot, Bertrand, Hotelling}
+
+Modello lineare: prezzo $P(Q)=a-Q$, $Q=q_1+q_2$, costo unitario $c$, $b=a-c>0$.
+
+\begin{center}
+\begin{tabular}{@{}lp{3.3cm}p{8.3cm}@{}}
+\toprule
+\textbf{Modello} & \textbf{Scelta} & \textbf{Equilibrio}\\
+\midrule
+Cournot & quantit\`a simultanee & $\BR_i(q_j)=\max\{0,(b-q_j)/2\}$; NE $q_1=q_2=b/3$, profitti $b^2/9$\\
+Stackelberg & quantit\`a, 1 leader & $q_1=b/2$, $q_2=b/4$; profitti $b^2/8$ e $b^2/16$\\
+Cartello & quote uguali & $q_1=q_2=b/4$, profitto $b^2/8$ ciascuno, totale $b^2/4$\\
+Bertrand (beni identici) & prezzi & $p_1=p_2=c$, profitti $0$\\
+Hotelling & localizzazione & con prezzi fissi, entrambi al \emph{mediano}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Nel Cournot si imposta $\pi_i=q_i(b-q_i-q_j)$, si deriva rispetto a $q_i$ e si risolve il sistema delle
+due \EN{best response}. Nel Bertrand serve confrontare tre casi: domanda piena (prezzo pi\`u basso),
+domanda divisa (parit\`a), domanda nulla.
+
+\subsection{Commons, routing, social cost}
+
+L'ottimo privato può differire dall'ottimo sociale. Negli esempi di
+\EN{commons} (risorsa condivisa) si sovrasfrutta, nel routing (\EN{Pigou}, \EN{Braess}) il flusso
+d'equilibrio ha costo sociale pi\`u alto dell'ottimo. Si distingue sempre il costo privato di un utente
+$\ell_e(x_e)$ dal costo sociale $x_e\ell_e(x_e)$; il \EN{price of anarchy} \`e il rapporto tra il costo
+peggiore di un NE e il costo ottimo.
+
+\subsection{Voting e constitutions}
+
+Date le preferenze (rankings) di pi\`u votanti, regole diverse (\EN{plurality}, \EN{Borda},
+\EN{Condorcet}, \EN{instant-runoff}) possono eleggere candidati diversi. Fatti da ricordare:
+\begin{itemize}
+\item un \EN{Condorcet cycle} (B$\succ$A, C$\succ$B, A$\succ$C a maggioranza) mostra che la
+preferenza aggregata pu\`o non essere transitiva;
+\item \textbf{Arrow}: su dominio universale di preferenze, con almeno tre alternative e una graduatoria sociale completa e transitiva, sono incompatibili
+unanimità, indipendenza dalle alternative irrilevanti e assenza di dittatore;
+\item \textbf{Gibbard--Satterthwaite}: su dominio universale di ordini stretti, ogni regola deterministica non dittatoriale che può eleggere ciascuna di almeno tre alternative
+\`e manipolabile (\EN{strategic voting}): qualcuno guadagna dichiarando preferenze non vere.
+\end{itemize}
+Per il \EN{tampering} ricalcola il vincitore dopo la falsa dichiarazione e valuta
+il risultato con le preferenze vere del votante.
+
+ \begin{procbox}{Tre giocatori e deviazioni approssimate}
+ Disegna una matrice per ogni azione del terzo giocatore. In ogni matrice segna le migliori
+ risposte di riga e colonna. Per il terzo confronta il terzo numero nella stessa posizione
+ di tutte le matrici. Un NE puro deve superare tutti e tre i controlli.
+ 
+ Se in una cella leggi $(4,3,2)$ e nell'altro piano $(1,1,5)$,
+ il terzo può guadagnare $5-2=3$ cambiando piano. Per trovare il minimo $\varepsilon$
+ che rende il profilo un $\varepsilon$-NE, calcola per ciascuno il miglior guadagno
+ unilaterale e prendi il massimo, includendo zero.
+ 
+ Con miste indipendenti, per il primo giocatore fissa una riga $r$ e calcola
+ $\sum_{j,k}q_j z_k u_1(r,j,k)$, dove $q$ e $z$ sono le distribuzioni di secondo e terzo.
+ Pareggia le righe usate e controlla quelle escluse. Ripeti per ogni giocatore.
+ I prodotti di probabilità possono dare un sistema non lineare.
+ \end{procbox}
+ 

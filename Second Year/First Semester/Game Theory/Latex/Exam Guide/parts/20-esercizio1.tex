@@ -1,0 +1,580 @@
+\clearpage
+\section{Esercizi e procedure}
+
+Se il testo descrive una scelta, traduci ogni coppia di azioni in una cella.
+Se cambia chi osserva la scelta, passa alla versione sequenziale (§\ref{leader}).
+
+\subsection{Normal form e Nash equilibria in pure strategies}
+
+\begin{procbox}{Procedura}
+\begin{enumerate}
+\item \textbf{Classifica il gioco}: ``static game of complete information'' (simultaneo, payoff noti).
+Elenca \emph{players}, \emph{strategy sets} $S_i$ e scrivi la matrice (primo payoff $=$ riga).
+\item \textbf{Cerca le strategie strettamente dominate} (confronta righe/colonne elemento per
+elemento) ed eliminale con IESDS; ripeti finch\'e puoi. Annota quali hai tolto e perch\'e.
+\item \textbf{Best response a mano}: per ogni \emph{colonna} sopralinea il massimo di riga (copri i
+payoff del giocatore di colonna); per ogni \emph{riga} sottolinea il massimo di colonna.
+\item \textbf{NE puri} $=$ celle con sopralinea \emph{e} sottolineatura. Scrivi esplicitamente
+$(s_1,s_2)$ con i payoff.
+\item Se il gioco \`e un classico, nominalo: \EN{Prisoner's Dilemma} (un solo NE, strategia dominante),
+\EN{coordination / Battle of the Sexes} (2 NE puri + 1 misto), \EN{discoordination} (nessun NE
+puro $\Rightarrow$ per Nash theorem ce n'\`e uno misto).
+\end{enumerate}
+\end{procbox}
+
+\begin{warnbox}
+\begin{itemize}
+\item Una best response va cercata \emph{a colonna fissata} per il giocatore di riga (e viceversa): non
+confrontare numeri di giocatori diversi.
+\item In caso di \textbf{pareggio} segna tutte le best response: i pareggi creano NE extra (e spesso
+lo stesso esercizio chiede ``all the NE'').
+\item Dominanza stretta richiede la disuguaglianza stretta contro \emph{tutte} le scelte altrui.
+\end{itemize}
+\end{warnbox}
+
+\begin{exbox}{Esercizio 1.6 del libro (due squadre, stile di gioco)}
+\label{ex:1.6}
+Due squadre scelgono tra $A$ (aggressive: payoff base 1), $S$ (spectacular: payoff 3 a s\'e e $+1$
+all'altra), $R$ (relaxed: payoff 0, ma $5$ a entrambe se entrambe $R$).
+
+\medskip
+\begin{center}
+\begin{tabular}{c|ccc}
+ & $A$ & $S$ & $R$\\\hline
+$A$ & $1,1$ & $2,3$ & $1,0$\\
+$S$ & $3,2$ & $4,4$ & $3,1$\\
+$R$ & $0,1$ & $1,3$ & $5,5$\\
+\end{tabular}
+\end{center}
+Passo 1: $A$ \`e strettamente dominata da $S$ per entrambe (confronta $A$ con $S$ colonna per
+colonna: $1<3$, $2<4$, $1<3$). Eliminiamo $A$ e restano $S$, $R$:
+\begin{center}
+\begin{tabular}{c|cc}
+ & $S$ & $R$\\\hline
+$S$ & \cab{4}{4} & $3,1$\\
+$R$ & $1,3$ & \cab{5}{5}\\
+\end{tabular}
+\end{center}
+Passo 2: i NE puri sono $(S,S)$ e $(R,R)$ (\emph{coordination game}). Poich\'e $(R,R)=(5,5)$ \`e meglio per entrambi di $(S,S)=(4,4)$, $(R,R)$ domina $(S,S)$ in senso di Pareto: il NE migliore
+è Pareto efficiente. Per completare la traccia, se l'altra squadra gioca $S$ con probabilità $p$,
+$S$ rende $3+p$ e $R$ rende $5-4p$. Pareggiando si trova il terzo NE, con $p=2/5$ per entrambe.
+\end{exbox}
+
+\begin{qbox}
+\begin{itemize}
+\item \EN{What kind of game is this? Write down its normal-form representation.}
+\item \EN{Find all Nash equilibria in pure strategies of the game.}
+\item \EN{Is there any strictly dominated strategy? Can it be eliminated? Does the elimination change the equilibria?}
+\item \EN{Is the equilibrium Pareto efficient? Compare it with the other outcomes.}
+\end{itemize}
+\end{qbox}
+
+\subsection{Equilibri misti nelle matrici 2 per 2}
+
+\begin{procbox}{Procedura}
+\begin{enumerate}
+\item Se non ci sono NE puri (o se la domanda dice ``find all NE''), cerca anche quello misto.
+Con due azioni per parte e nessun NE puro, entrambi devono mescolare.
+\item \textbf{Definisci le probabilit\`a}: $p=\Pr[\text{riga gioca la prima strategia}]$ e
+$q=\Pr[\text{colonna gioca la prima}]$ (scrivi esplicitamente \emph{quale} strategia).
+\item \textbf{Indifference principle}:
+\begin{itemize}
+\item $q$ si trova imponendo l'indifferenza del giocatore \textbf{di riga}:
+$u_1(R_1,q)=u_1(R_2,q)$;
+\item $p$ si trova imponendo l'indifferenza del giocatore \textbf{di colonna}:
+$u_2(p,C_1)=u_2(p,C_2)$.
+\end{itemize}
+\item \textbf{Controlla}: $0<p,q<1$. Poi scrivi l'equilibrio $(pR_1+(1-p)R_2,\;qC_1+(1-q)C_2)$.
+\item Facoltativo ma gradito: \textbf{grafico delle best response}. Le due best response si incrociano nel
+NE misto (e agli eventuali NE puri agli angoli).
+\item Per ciascun giocatore calcola il suo payoff usando una qualsiasi delle azioni del suo supporto.
+L'indifferenza riguarda le sue azioni, mentre i due giocatori possono ricevere importi diversi.
+\end{enumerate}
+\end{procbox}
+
+\begin{warnbox}
+\begin{itemize}
+\item \textbf{Errore tipico}: calcolare $p$ imponendo l'indifferenza del giocatore~1 stesso.
+La probabilit\`a di 1 \`e fissata dall'indifferenza di~2.
+\item In un \EN{coordination game} il NE misto \`e un terzo equilibrio \emph{instabile} che va
+comunque elencato se la domanda dice ``all NE''.
+\end{itemize}
+\end{warnbox}
+
+\begin{exbox}{Esercizio 1.1 (Jorah e Khaleesi)}
+\label{ex:1.1}
+Due citt\`a: $M$ (valore 5) e $Y$ (valore 3). $K$ vuole massimizzare le citt\`a conquistate; $J$ lo
+stesso ma vale $+10$ se scelgono la stessa citt\`a. Payoff (riga $J$, colonna $K$):
+\begin{center}
+\begin{tabular}{c|cc}
+$J\backslash K$ & $M$ & $Y$\\\hline
+$M$ & $\overline{15},\,5$ & $8,\,\underline{8}$\\
+$Y$ & $8,\,\underline{8}$ & $\overline{13},\,3$\\
+\end{tabular}
+\end{center}
+\textbf{NE puri}: nessuna cella ha sopra- e sottolineatura $\Rightarrow$ nessuno. Gioco di
+discoordinazione $\Rightarrow$ esiste un NE misto.
+
+Siano $p=\Pr[J\text{ gioca }M]$, $q=\Pr[K\text{ gioca }M]$.
+\begin{itemize}
+\item Indifferenza di $J$ (determina $q$): $15q+8(1-q)=8q+13(1-q)\Rightarrow 8+7q=13-5q\Rightarrow q=\tfrac5{12}$.
+\item Indifferenza di $K$ (determina $p$): $5p+8(1-p)=8p+3(1-p)\Rightarrow 8-3p=3+5p\Rightarrow p=\tfrac58$.
+\end{itemize}
+Unico NE: $\bigl(\tfrac58M+\tfrac38Y,\;\tfrac5{12}M+\tfrac7{12}Y\bigr)$.
+
+\begin{center}
+\begin{tikzpicture}[scale=3.4,>=Stealth,font=\footnotesize]
+\draw[->] (0,0)--(1.1,0) node[right]{$p=\Pr[J{=}M]$};
+\draw[->] (0,0)--(0,1.1) node[above]{$q=\Pr[K{=}M]$};
+\foreach \x/\l in {0/0,0.625/{5/8},1/1} \draw (\x,0.02)--(\x,-0.02) node[below]{$\l$};
+\foreach \y/\l in {0.4167/{5/12},1/1} \draw (0.02,\y)--(-0.02,\y) node[left]{$\l$};
+\draw[blue,very thick] (0,1)--(0.625,1)--(0.625,0)--(1,0);
+\draw[red,very thick] (0,0)--(0,0.4167)--(1,0.4167)--(1,1);
+\fill (0.625,0.4167) circle (0.015) node[below left=1pt]{NE};
+\node[blue] at (0.2,0.88) {BR di $K$};
+\node[red] at (0.82,0.72) {BR di $J$};
+\end{tikzpicture}
+\end{center}
+\end{exbox}
+
+\begin{qbox}
+\begin{itemize}
+\item \EN{Does the game have a Nash equilibrium in mixed strategies? If yes, find it. If not, prove why.}
+\item \EN{Find the mixed strategy played by each player at the NE and the expected payoffs.}
+\item \EN{Plot the best-response correspondences and show where they intersect.}
+\end{itemize}
+\end{qbox}
+
+\subsection{NE misti con 3 strategie, supporti, tutti gli equilibri}
+
+\begin{procbox}{Procedura}
+\begin{enumerate}
+\item Elimina solo strategie strettamente dominate. Per una miscela cerca un \emph{unico}
+peso che dia un guadagno strettamente positivo contro ogni azione avversaria.
+\item Elenca i possibili \textbf{supporti}: per ogni giocatore sottoinsiemi di strategie (singole, coppie,
+tutte e tre). Un NE misto ha supporti di \emph{uguale dimensione} per i due giocatori in un gioco non
+degenere.
+\item Per ciascun supporto: scrivi le equazioni di \textbf{indifferenza} (una per ogni coppia di strategie
+nel supporto dell'\emph{altro} giocatore) $+$ la somma delle probabilit\`a $=1$, e risolvi.
+\item \textbf{Verifica le strategie fuori supporto}: il loro payoff atteso deve essere $\le$ quello del
+supporto. Se una strategia esterna d\`a di pi\`u, il candidato \`e scartato.
+\item Conta tutti i NE trovati (puri e misti) e motiva gli altri supporti scartati.
+\end{enumerate}
+\end{procbox}
+\begin{exbox}{Pareggi e supporti di dimensione diversa}
+Considera $\begin{array}{c|cc}&L&R\\\hline U&2,1&0,1\\D&1,0&1,2\end{array}$.
+Contro $U$ la colonna può mescolare liberamente. Se $q=\Pr(L)$, la riga preferisce debolmente
+$U$ quando $2q\ge1$. Quindi ogni $(U,q)$ con $q\in[1/2,1]$ è NE.
+Se $D$ ha probabilità positiva, la colonna preferisce strettamente $R$, cui la riga risponde
+con $D$. Resta solo $(D,R)$.
+
+Se l'equazione di indifferenza diventa $0=0$, conserva la variabile e imponi le altre
+disuguaglianze. Se diventa $0=c$ con $c\ne0$, scarta il supporto.
+Un peso nullo rinvia a un supporto più piccolo.
+\end{exbox}
+\begin{exbox}{Esercizio 4.4 (Anastasia e Bruno scelgono un corso)}
+\label{ex:4.4}
+Corsi $G,H,I$ con probabilit\`a di essere buoni $\rho_G=0.4,\rho_H=0.8,\rho_I=0.5$. Se scelgono lo stesso
+corso e questo \`e buono, $A$ prende $+1$ e $B$ prende $+3,+2,-1$; altrimenti $0$. Payoff attesi:
+\begin{center}
+\begin{tabular}{c|ccc}
+$A\backslash B$ & $G$ & $H$ & $I$\\\hline
+$G$ & $0.4,\,1.2$ & $0,\,0$ & $0,\,0$\\
+$H$ & $0,\,0$ & $0.8,\,1.6$ & $0,\,0$\\
+$I$ & $0,\,0$ & $0,\,0$ & $0.5,\,-0.5$\\
+\end{tabular}
+\end{center}
+\textbf{Dominanza}: per $B$ la strategia $I$ \`e strettamente dominata dalla \emph{miscela} $\tfrac12G+\tfrac12H$ (payoff $0.6,0.8,0$ contro $G,H,I$ di $A$, tutti $>0,0,-0.5$; $G$ da sola la domina solo debolmente). Dopo averla tolta per $B$, anche per $A$ la $I$ diventa strettamente dominata (iterated). \textbf{NE puri}: $(G,G)$ e $(H,H)$; $(I,I)$ non \`e un NE perch\'e $B$ gioca $G$ e prende $0>-0.5$.
+
+\textbf{NE misto (support $\{G,H\}$)}: sia $\alpha=\Pr[A\text{ gioca }G]$, $\beta=\Pr[B\text{ gioca }G]$.
+\[
+\text{ind.\ di $B$: }1.2\alpha=1.6(1-\alpha)\Rightarrow\alpha=\tfrac47,\qquad
+\text{ind.\ di $A$: }0.4\beta=0.8(1-\beta)\Rightarrow\beta=\tfrac23.
+\]
+\textbf{Controllo fuori supporto}: contro $\alpha=4/7$, $B$ giocando $I$ prende $0<1.2\cdot\tfrac47=\tfrac{24}{35}$;
+contro $\beta=2/3$, $A$ giocando $I$ prende $0<0.267$ $\Rightarrow$ $I$ non conviene. Totale: \textbf{3 NE},
+$(G,G)$, $(H,H)$ e $\bigl((\tfrac47,\tfrac37,0),(\tfrac23,\tfrac13,0)\bigr)$ (un numero dispari, come atteso).
+\end{exbox}
+
+\begin{qbox}
+\begin{itemize}
+\item \EN{Find all the Nash equilibria of the game (pure and mixed).}
+\item \EN{What is the support of the mixed strategy at the equilibrium? Why is strategy $I$ not in the support?}
+\item \EN{Show that $I$ is strictly dominated by a mixed strategy.}
+\end{itemize}
+\end{qbox}
+
+\subsection{Payoff che dipendono da una lottery (Cap.~4)}
+
+Qui il testo descrive eventi casuali (assunzioni, successo di un colloquio, corso ``buono o cattivo'').
+Se le aziende applicano probabilità fissate, trattale come parte della lotteria. I payoff sono
+\textbf{valori attesi}.
+
+\begin{procbox}{Procedura}
+\begin{enumerate}
+\item Identifica i \textbf{giocatori veri} (quelli che scelgono) e le fonti di casualit\`a (Nature).
+\item Per \emph{ogni cella} della matrice, elenca gli esiti casuali con la loro probabilit\`a (usa
+indipendenza se dichiarata) e il payoff di ciascun giocatore in ciascun esito.
+\item Calcola l'attesa: $u_i=\sum_k\Pr[k]\;u_i(k)$. Fai attenzione ai bonus condizionati (``se entrambi
+sono assunti il payoff \`e doppio'').
+\item Scrivi la matrice dei payoff attesi e prosegui con le migliori risposte e i supporti.
+\end{enumerate}
+\end{procbox}
+
+\begin{exbox}{Esercizio 4.1 (Luca e Marco, tirocinio)}
+\label{ex:4.1}
+Se entrambi si candidano alla stessa azienda, $L$ viene assunto con prob.\ $0.5$ e $M$ con prob.\ $0.2$
+(eventi indipendenti). Utilit\`a: azienda $A$ vale 100, $B$ vale 110, rifiuto $0$; se finiscono insieme la
+raddoppiata. Con una sola candidatura l'azienda assume con probabilità $1/2$.
+
+\smallskip\textbf{Cella $(A,A)$}: nessuno assunto: $0.5\cdot0.8=0.4$; solo $L$: $0.5\cdot0.8=0.4$; solo $M$:
+$0.5\cdot0.2=0.1$; entrambi: $0.5\cdot0.2=0.1$.
+\[
+u_L=0.4\cdot100+0.1\cdot200=60,\qquad u_M=0.1\cdot100+0.1\cdot200=30.
+\]
+$(B,B)$ = stessi numeri $\times1.1$ $=(66,33)$. $(A,B)$: $L$ prende $0.5\cdot100=50$, $M$ prende
+$0.5\cdot110=55$; $(B,A)$: $(55,50)$.
+\begin{center}
+\begin{tabular}{c|cc}
+$L\backslash M$ & $A$ & $B$\\\hline
+$A$ & $\overline{60},\,30$ & $50,\,\underline{55}$\\
+$B$ & $55,\,\underline{50}$ & $\overline{66},\,33$\\
+\end{tabular}
+\end{center}
+$L$ vuole \emph{copiare} $M$, $M$ vuole \emph{fare l'opposto} $\Rightarrow$ nessun NE puro.
+Con $\lambda=\Pr[L{=}A]$, $\mu=\Pr[M{=}A]$:
+\begin{align*}
+\text{ind.\ di $L$: }&60\mu+50(1-\mu)=55\mu+66(1-\mu)\Rightarrow\mu=\tfrac{16}{21},\\
+\text{ind.\ di $M$: }&30\lambda+50(1-\lambda)=55\lambda+33(1-\lambda)\Rightarrow\lambda=\tfrac{17}{42}.
+\end{align*}
+\end{exbox}
+
+\begin{qbox}
+\begin{itemize}
+\item \EN{Represent this game in normal form. Explain how you compute the payoffs.}
+\item \EN{What is the Nash equilibrium in pure strategies? Find all the Nash equilibria.}
+\item \EN{Compare lottery A with lottery B: which one does a risk-averse / risk-neutral player prefer?}
+\item \EN{What is the value of the information if the player learns the state before choosing?}
+\end{itemize}
+\end{qbox}
+
+\paragraph{Decisioni con una lottery (un solo decisore).} Albero con nodi di caso: nei nodi di chance
+calcola il valore atteso, nei nodi di decisione scegli il ramo con attesa massima (backward
+induction). Valore dell'informazione $=$ attesa del massimo stato per stato $-$ massimo dell'attesa.
+Un decisore \emph{risk averse} ha $u$ concava (usa $u(x)$ prima di fare l'attesa, \emph{non} il payoff
+monetario).
+\begin{exbox}{Segnale imperfetto e valore dell'informazione}
+Due stati equiprobabili. Un progetto rende $10$ o $-6$, rinunciare rende $0$.
+Senza informazioni scegli il progetto e ottieni $2$. Con informazione perfetta scegli
+solo nello stato favorevole, ottieni $5$ in media e pagheresti al massimo $3$ per sapere lo stato.
+Un segnale corretto nell'80\% dei casi in ciascuno stato dà posteriori $0.8$ e $0.2$ sullo
+stato favorevole. I rendimenti condizionati sono $6.8$ e $-2.8$. Accetti solo dopo il segnale
+positivo, quindi il valore del segnale è $0.5\cdot6.8-2=1.4$.
+\end{exbox}
+\subsection{Zero-sum, maximin e minimax}
+
+\begin{procbox}{Procedura}
+\begin{enumerate}
+\item Verifica che sia \textbf{zero-sum} ($u_2=-u_1$) e scrivi \emph{solo} la matrice del giocatore di
+riga $A$ (cella $a_{jk}$). Riga: massimizza. Colonna: minimizza.
+\item \textbf{Pure maximin/minimax}: scrivi il minimo di ogni riga (a destra) e il massimo di ogni
+colonna (sotto). $\text{maximin}=\max$ dei minimi di riga; $\text{minimax}=\min$ dei massimi di colonna. Se coincidono:
+\EN{saddle point} $\Rightarrow$ NE puro, value $v$ uguale al valore comune.
+\item Con due colonne poni $b=\Pr(X)$ e traccia il payoff di ogni riga.
+Minimizza il massimo delle rette su $[0,1]$. Con due righe usa la probabilità della prima
+riga e massimizza il minimo delle colonne. Prova intersezioni ed estremi, inclusi tratti piatti.
+\item Per dimensioni arbitrarie cerca distribuzioni $p,q$ e valore $v$ tali che
+\[
+  p^\top A\ge v\mathbf1^\top,\qquad Aq\le v\mathbf1,\qquad
+  p,q\ge0,\quad\sum_i p_i=\sum_j q_j=1.
+\]
+La riga garantisce almeno $v$, la colonna al massimo $v$. Le azioni usate danno uguaglianza.
+Per trovare $v$ massimizzalo con i vincoli di riga oppure minimizzalo con quelli di colonna.
+\item Se $A=-A^\top$, il valore è zero. Con supporto pieno risolvi $Aq=0$.
+Se manca il supporto pieno, usa $Aq\le0$. Ad esempio una strategia che batte tutte le altre
+può essere ottima da sola anche in un gioco simmetrico.
+\end{enumerate}
+\end{procbox}
+
+\begin{warnbox}
+\begin{itemize}
+\item Il value $v$ \`e dal punto di vista del \emph{riga}; il colonna prende $-v$.
+\item Maximin pure $<$ minimax pure $\Rightarrow$ non c'\`e un NE puro; il valore in miste sta in mezzo.
+\item Prima prova a eliminare righe/colonne dominate: semplifica il grafico.
+\end{itemize}
+\end{warnbox}
+
+\begin{exbox}{Esercizio 2.2 (zero-sum $3\times2$)}
+\label{ex:2.2}
+Payoff del giocatore~1 (il~2 prende il negativo):
+\begin{center}
+\begin{tabular}{c|cc|c}
+ & $X$ & $Y$ & min riga\\\hline
+$A$ & $9$ & $-5$ & $-5$\\
+$B$ & $-2$ & $7$ & $-2$\\
+$C$ & $8$ & $-1$ & $-1$\\\hline
+max col. & $9$ & $7$ &
+\end{tabular}
+\end{center}
+Maximin pure $=-1$ ($C$), minimax pure $=7$ $\Rightarrow$ nessun NE puro. Sia $b=\Pr[2\text{ gioca }X]$. Il payoff di~1:
+\[
+A: 14b-5,\qquad B:\ 7-9b,\qquad C:\ 9b-1 .
+\]
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=8cm,height=5cm,xlabel={$b$},ylabel={payoff di 1},xmin=0,xmax=1,ymin=-6,ymax=10,
+  legend pos=north east,legend style={font=\scriptsize},grid=both,minor tick num=0,font=\footnotesize]
+\addplot[domain=0:1,thick,blue]{14*x-5}; \addlegendentry{$A$}
+\addplot[domain=0:1,thick,red]{7-9*x}; \addlegendentry{$B$}
+\addplot[domain=0:1,thick,green!50!black]{9*x-1}; \addlegendentry{$C$}
+\addplot[only marks,mark=*] coordinates {(0.4444,3)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+Il minimizer (2) sceglie $b$ che minimizza il massimo: l'inviluppo superiore ha il minimo
+nell'intersezione di $B$ e $C$ (la retta $A$ sta sotto): $7-9b=9b-1\Rightarrow b=\tfrac49$, $v=3$.
+Il support di 1 \`e dunque $\{B,C\}$. Con $a=\Pr[B]$ dentro il support: $X$: $-2a+8(1-a)=8-10a$; $Y$: $7a-(1-a)=8a-1$;
+indifferenza $\Rightarrow a=\tfrac12$. \textbf{NE}: $\bigl((0,\tfrac12,\tfrac12),(\tfrac49,\tfrac59)\bigr)$, value $v=3$ per~1 e $-3$ per~2.
+\end{exbox}
+
+\begin{exbox}{Esercizio 2.3 (tre stili di gioco, ciclo)}
+\label{ex:2.3}
+Matrice di $A$ (righe $C,D,E$; colonne $C,D,E$): $\begin{pmatrix}0&-1&3\\1&0&-8\\-3&8&0\end{pmatrix}$.
+Minimi di riga $-1,-8,-3$ $\Rightarrow$ maximin pure $=-1$; massimi di colonna $1,8,3$ $\Rightarrow$ minimax pure $=1$:
+non c'\`e saddle point. Il gioco \`e simmetrico $\Rightarrow$ value $0$. Poich\'e $C$ batte $E$, $E$ batte $D$, $D$ batte $C$
+nessun mix a due strategie funziona: serve il mix pieno. Sia $(c,d,e)$ il mix di $B$; $A$ deve essere
+indifferente tra le righe (payoff $=0$):
+\[
+-d+3e=0,\qquad c-8e=0,\qquad -3c+8d=0,\qquad c+d+e=1
+\;\Rightarrow\; c=\tfrac23,\ d=\tfrac14,\ e=\tfrac1{12}.
+\]
+Per simmetria $A$ usa lo stesso mix.
+\end{exbox}
+
+\begin{qbox}
+\begin{itemize}
+\item \EN{Describe what kind of game this is and name a solution concept you might use.}
+\item \EN{Compute the maximin and the minimax of each player in pure strategies. Do they coincide?}
+\item \EN{What is the support of the mixed strategy played at the NE by player 1?}
+\item \EN{Find the mixed strategies and the value of the game. Justify why the minimax is that value.}
+\item \EN{Write the linear program that gives the NE of this zero-sum game.}
+\end{itemize}
+\end{qbox}
+
+\subsection{Stackelberg a partire da una matrice}
+\label{leader}
+\begin{procbox}{Procedura}
+\begin{enumerate}
+\item Trasforma la matrice in \textbf{albero}: il leader sceglie la riga, il follower osserva e sceglie la
+colonna. Radice $=$ leader con tanti rami quante sono le sue strategie; sotto ogni ramo un nodo del follower con un
+ramo per colonna (nodi \emph{distinti}, nessun tratteggio, perch\'e il follower osserva); nelle foglie le celle della matrice.
+\item Per ogni riga, il follower sceglie la \textbf{best response} (la colonna con il suo massimo payoff);
+sottolinea quella cella.
+\item Il leader confronta \emph{solo le celle sottolineate} e sceglie quella con il suo payoff massimo.
+\item L'\textbf{SPE} \`e $(a_L^*,\,R_F)$ con la risposta del follower a \emph{tutte} le righe; il
+\emph{path} \`e la sola coppia di azioni.
+\item Con pareggi, applica la regola della traccia. Altrimenti elenca ogni piano ottimo del
+follower e ricalcola la scelta iniziale. Per gli SPE misti parametrizza i pareggi con probabilità.
+\item Il leader può replicare un NE puro statico se la risposta relativa è unica o favorevole.
+Con selezione sfavorevole controlla il payoff effettivo.
+\end{enumerate}
+\end{procbox}
+
+\begin{exbox}{Esercizio 4.10 (M leader, N follower)}
+\label{ex:4.10}
+Due giocatori $M$ e $N$ con la stessa matrice, payoff scritti nell'ordine $(M,N)$:
+\begin{center}
+\begin{tabular}{c|ccc}
+$M\backslash N$ & $X$ & $Y$ & $Z$\\\hline
+$A$ & $\overline{2},\,\underline{2}$ & $3,\,1$ & $0,\,0$\\
+$B$ & $1,\,\underline{6}$ & $7,\,4$ & $9,\,4$\\
+$C$ & $0,\,1$ & $5,\,\underline{3}$ & $9,\,2$\\
+\end{tabular}
+\end{center}
+\textbf{Punto di partenza: il gioco statico.} Con le best response segnate, l'unico NE \`e $(A,X)$ con payoff
+$(2,2)$. Nella versione Stackelberg uno dei due muove \emph{per primo} e l'altro \emph{osserva}.
+
+\medskip\textbf{Caso 1 --- $M$ leader, $N$ follower.}
+
+\emph{Passo 1: disegna l'albero.} $M$ \`e alla radice con tre rami (le righe). Dopo ciascun ramo c'\`e un
+nodo di $N$ con tre rami (le colonne), che \emph{vede} cosa ha scelto $M$: i tre nodi di $N$ sono quindi
+distinti e senza tratteggi. Nelle foglie c'\`e la cella della matrice, ordine $(M,N)$.
+\begin{center}
+\begin{tikzpicture}[tr]
+\node[dec](R) at (0,0){M};
+\node[dec](N0) at (-5.2,-1.7){N};
+\draw (R)--(N0) node[midway,above left,lab]{$A$};
+\node[leaf](L00) at (-6.9,-3.4){$(2,2)$};
+\draw[hl] (N0)--(L00) node[pos=.5,left,lab,red!70!black]{$X$};
+\node[leaf](L01) at (-5.2,-3.4){$(3,1)$};
+\draw (N0)--(L01) node[pos=.5,right,lab]{$Y$};
+\node[leaf](L02) at (-3.5,-3.4){$(0,0)$};
+\draw (N0)--(L02) node[pos=.5,right,lab]{$Z$};
+\node[dec](N1) at (0,-1.7){N};
+\draw (R)--(N1) node[midway,right,lab]{$B$};
+\node[leaf](L10) at (-1.7,-3.4){$(1,6)$};
+\draw[hl] (N1)--(L10) node[pos=.5,left,lab,red!70!black]{$X$};
+\node[leaf](L11) at (0,-3.4){$(7,4)$};
+\draw (N1)--(L11) node[pos=.5,right,lab]{$Y$};
+\node[leaf](L12) at (1.7,-3.4){$(9,4)$};
+\draw (N1)--(L12) node[pos=.5,right,lab]{$Z$};
+\node[dec](N2) at (5.2,-1.7){N};
+\draw[hl] (R)--(N2) node[midway,above right,lab,red!70!black]{$C$};
+\node[leaf](L20) at (3.5,-3.4){$(0,1)$};
+\draw (N2)--(L20) node[pos=.5,left,lab]{$X$};
+\node[leaf](L21) at (5.2,-3.4){$(5,3)$};
+\draw[hl] (N2)--(L21) node[pos=.5,right,lab,red!70!black]{$Y$};
+\node[leaf](L22) at (6.9,-3.4){$(9,2)$};
+\draw (N2)--(L22) node[pos=.5,right,lab]{$Z$};
+\end{tikzpicture}
+\end{center}
+(In rosso: le scelte ottime, trovate nei passi 2 e 3.)
+
+\emph{Passo 2: backward induction sul follower.} In ogni nodo di $N$ guarda \emph{solo i suoi payoff} (il secondo
+numero) e prendi il maggiore:
+\begin{center}
+\begin{tabular}{c|ccc|c|c}
+$M$ gioca & $N$ con $X$ & con $Y$ & con $Z$ & risposta di $N$ & payoff di $M$\\\hline
+$A$ & $2$ & $1$ & $0$ & $X$ & $2$\\
+$B$ & $6$ & $4$ & $4$ & $X$ & $1$\\
+$C$ & $1$ & $3$ & $2$ & $Y$ & $5$\\
+\end{tabular}
+\end{center}
+Sulla matrice questo equivale a \emph{sottolineare, in ogni riga, la cella con il payoff massimo di $N$}. Il leader pu\`o quindi raggiungere solo le celle $(A,X)$,
+$(B,X)$, $(C,Y)$, non pi\`u le nove.
+
+\emph{Passo 3: backward induction sul leader.} $M$ confronta i suoi payoff nelle tre celle raggiungibili:
+$2$ (da $A$), $1$ (da $B$), $5$ (da $C$). Sceglie $C$.
+
+\emph{Passo 4: scrivi l'SPE completo.} Strategia di $M$: $C$. Strategia di $N$: una risposta per \emph{ogni} nodo,
+cio\`e ``$X$ dopo $A$, $X$ dopo $B$, $Y$ dopo $C$'', in breve $(X,X,Y)$. L'\textbf{SPE} \`e quindi $\bigl(C;\,(X,X,Y)\bigr)$,
+il \textbf{path} \`e $(C,Y)$ con payoff $(5,3)$. Scrivere solo ``$(C,Y)$'' non \`e l'SPE completo.
+
+\emph{Passo 5: commento.} Rispetto al NE statico $(2,2)$ il leader sale a $5$. Anche $N$ migliora ($3>2$), e $2$ era il suo
+minimax (per ogni riga prendi il massimo di $N$: $2,6,3$; il minimo \`e $2$): il gioco \`e \emph{non competitivo}, quindi
+\emph{essere follower non penalizza}. Se fosse stato zero-sum il follower sarebbe finito peggio.
+
+\medskip\textbf{Caso 2 --- $N$ leader, $M$ follower (con parit\`a).} Ora la radice \`e $N$ e i nodi di $M$ sono tre
+(uno per ciascuna colonna scelta). Le foglie restano scritte nell'ordine $(M,N)$.
+\begin{center}
+\begin{tikzpicture}[tr]
+\node[dec](R) at (0,0){N};
+\node[dec](N0) at (-5.2,-1.7){M};
+\draw (R)--(N0) node[midway,above left,lab]{$X$};
+\node[leaf](L00) at (-6.9,-3.4){$(2,2)$};
+\draw[hl] (N0)--(L00) node[pos=.5,left,lab,red!70!black]{$A$};
+\node[leaf](L01) at (-5.2,-3.4){$(1,6)$};
+\draw (N0)--(L01) node[pos=.5,right,lab]{$B$};
+\node[leaf](L02) at (-3.5,-3.4){$(0,1)$};
+\draw (N0)--(L02) node[pos=.5,right,lab]{$C$};
+\node[dec](N1) at (0,-1.7){M};
+\draw (R)--(N1) node[midway,right,lab]{$Y$};
+\node[leaf](L10) at (-1.7,-3.4){$(3,1)$};
+\draw (N1)--(L10) node[pos=.5,left,lab]{$A$};
+\node[leaf](L11) at (0,-3.4){$(7,4)$};
+\draw[hl] (N1)--(L11) node[pos=.5,right,lab,red!70!black]{$B$};
+\node[leaf](L12) at (1.7,-3.4){$(5,3)$};
+\draw (N1)--(L12) node[pos=.5,right,lab]{$C$};
+\node[dec](N2) at (5.2,-1.7){M};
+\draw[hl] (R)--(N2) node[midway,above right,lab,red!70!black]{$Z$};
+\node[leaf](L20) at (3.5,-3.4){$(0,0)$};
+\draw (N2)--(L20) node[pos=.5,left,lab]{$A$};
+\node[leaf](L21) at (5.2,-3.4){$(9,4)$};
+\draw[hl] (N2)--(L21) node[pos=.5,right,lab,red!70!black]{$B$};
+\node[leaf](L22) at (6.9,-3.4){$(9,2)$};
+\draw[iset] (N2)--(L22) node[pos=.5,right,lab,blue!60!black]{$C$};
+\end{tikzpicture}
+\end{center}
+(Rosso: scelte del follower, e del leader a parit\`a; tratteggio blu: l'altra scelta in parit\`a.)
+
+\emph{Passo 1: il follower $M$ risponde a ogni colonna} (ora guarda il \emph{primo} numero):
+\begin{itemize}
+\item dopo $X$: $M$ prende $2,1,0$ con $A,B,C$ $\Rightarrow$ $A$ (e $N$ prende $2$);
+\item dopo $Y$: $M$ prende $3,7,5$ $\Rightarrow$ $B$ (e $N$ prende $4$);
+\item dopo $Z$: $M$ prende $0,9,9$ $\Rightarrow$ \textbf{pareggio tra $B$ e $C$}. Con $B$, $N$ prende $4$; con $C$, $N$ prende $2$.
+\end{itemize}
+\emph{Passo 2: regola del follower generoso.} A parit\`a il follower sceglie ci\`o che \`e meglio per il leader: $B$ ($4>2$).
+Quindi dopo $Z$ si arriva a $(9,4)$.
+
+\emph{Passo 3: il leader $N$ confronta i suoi payoff finali}: $X\to2$, $Y\to4$, $Z\to4$. \textbf{Nuovo pareggio} tra $Y$ e $Z$.
+
+\emph{Passo 4: regola del leader generoso.} A parit\`a il leader sceglie ci\`o che \`e meglio per il follower, cio\`e per $M$:
+$Y$ d\`a a $M$ il payoff $7$, $Z$ d\`a $9$. Sceglie $Z$.
+
+\emph{Esito:} $(B,Z)$ con payoff $(9,4)$. SPE: $N$ gioca $Z$; $M$ risponde $A$ dopo $X$, $B$ dopo $Y$, $B$ dopo $Z$.
+
+\emph{Cosa succederebbe senza regole di tie-breaking:} dopo $Z$ il follower potrebbe scegliere $C$ (peggiore per il leader, $N$
+prenderebbe $2$); allora $N$ preferirebbe $Y$ e si finirebbe in $(B,Y)$ con $(7,4)$. Per questo la traccia dice quasi sempre
+``leader/follower generoso'': se non lo dice, elenca tutte le risposte possibili del follower e discuti i casi.
+\end{exbox}
+
+\begin{qbox}
+\begin{itemize}
+\item \EN{Consider the Stackelberg version of the game where player 1 is the leader. Draw the extensive form and find the subgame-perfect equilibrium.}
+\item \EN{Is the leader better off than at the Nash equilibrium of the static game? Is the follower?}
+\item \EN{Assume a generous follower / generous leader to break ties.}
+\end{itemize}
+\end{qbox}
+
+\subsection{Cournot, Bertrand, Hotelling}
+
+\begin{procbox}{Procedura (Cournot)}
+\begin{enumerate}
+\item Scrivi il profitto $\pi_i=q_i\bigl(P(q_1+q_2)-c_i\bigr)$.
+\item Deriva rispetto a $q_i$ e poni uguale a 0: ottieni $\BR_i(q_j)$ (con $\max\{0,\cdot\}$).
+\item Risolvi il \textbf{sistema} $q_1=\BR_1(q_2)$, $q_2=\BR_2(q_1)$. Verifica $q_i\ge0$ e prezzo $\ge0$.
+\item Calcola prezzo, profitti, confronto con monopolio/Stackelberg.
+\end{enumerate}
+\end{procbox}
+
+\textbf{Bertrand}: i giocatori scelgono prezzi; la domanda va al prezzo pi\`u basso (divisa in caso di
+parit\`a). Con beni identici e costo uguale $c$: nessuno ha convenienza a fissare $p>c$ (verr\`a sottoquotato)
+n\'e $p<c$ (perdita) $\Rightarrow$ $p_1=p_2=c$. Con domanda lineare differenziata e soluzione interna le best response sono lineari nei prezzi:
+si risolve il sistema come nel Cournot.
+
+\textbf{Hotelling}: due negozi su un segmento, clienti uniformi; con prezzi fissi entrambi si
+localizzano nel \emph{centro} (mediano) per catturare met\`a della domanda.
+
+\subsection{Potential games e voting}
+
+\begin{itemize}
+\item \textbf{Potential game}: per provare che $\Phi$ \`e un potential, verifica che per \emph{ogni} giocatore
+e ogni deviazione unilaterale $u_i(s_i',s_{-i})-u_i(s_i,s_{-i})=\Phi(s_i',s_{-i})-\Phi(s_i,s_{-i})$.
+Conseguenza: esiste un NE puro (massimo di $\Phi$). Per i congestion games
+$\Phi=\sum_e\sum_{k=1}^{x_e}\ell_e(k)$ (con segno opportuno).
+\item \textbf{Voting}: costruisci la tabella dei ranking con il numero di elettori per ogni ranking;
+applica la regola (plurality: prima scelta; Borda: punti $n-1,\dots,0$; Condorcet: confronti a coppie;
+IRV: elimina il meno votato, ridistribuisci). Per verificare un \emph{tampering}, cambia il ranking
+dichiarato di un gruppo e ricalcola l'esito; il guadagno si misura con le preferenze \emph{vere}.
+\end{itemize}
+
+\subsection{Applicazioni con vincoli e costi sociali}
+\begin{exbox}{Cournot con costi diversi}
+Con $P=12-Q$, $c_1=2$ e $c_2=8$, le condizioni interne danno
+$2q_1+q_2=10$ e $q_1+2q_2=4$. Risulta $q_2=-2/3$.
+Imponi $q_2=0$ e ricalcola $q_1=5$. A questo punto
+$\BR_2(5)=\max\{0,(4-5)/2\}=0$, quindi il bordo è coerente.
+In Bertrand con prezzi discreti confronta il profitto a parità, a ogni prezzo inferiore
+ammesso e senza vendite. Un ribasso di un centesimo può assorbire tutto il margine.
+\end{exbox}
+
+\begin{exbox}{Pigou e potenziale di congestione}
+Un flusso unitario sceglie tra una strada di tempo $x$ con flusso $x$ e una di tempo 1.
+Per $x<1$ la prima è più rapida, dunque all'equilibrio $x=1$.
+Il costo totale $x^2+1-x$ è minimo per $2x-1=0$. L'ottimo costa $3/4$
+e il prezzo dell'anarchia è $4/3$.
+
+Con utenti indivisibili considera lo spostamento di un intero utente.
+Se due utenti scelgono tra costo $n$ sulla prima strada e $1.5$ sulla seconda,
+insieme sulla prima pagano 2 ciascuno. Uno cambia e paga $1.5$.
+Il potenziale di costo scende da $1+2$ a $1+1.5$. Ora nessuno migliora cambiando.
+\end{exbox}
+
+\begin{exbox}{Voto strategico}
+Tre votanti preferiscono $A>B>C$, due $B>C>A$, due $C>B>A$.
+Con plurality vince $A$ con tre voti. Se entrambi i sostenitori di $C$ dichiarano
+$B>C>A$, vince $B$ con quattro voti. Il gruppo preferisce davvero $B$ ad $A$.
+Con Borda e voti sinceri i punteggi sono $6,9,6$ e vince già $B$.
+Con IRV c'è parità iniziale fra $B$ e $C$. Calcola entrambi i rami se la regola
+di spareggio manca.
+\end{exbox}

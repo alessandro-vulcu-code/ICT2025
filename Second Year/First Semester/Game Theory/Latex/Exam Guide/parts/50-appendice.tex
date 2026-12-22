@@ -1,0 +1,91 @@
+\chapter{Prontuario finale}\label{quick}
+
+\section{Dalla domanda al metodo}
+
+\begin{center}
+\small
+\begin{tabular}{p{5.4cm}p{9.6cm}}
+\toprule
+\textbf{Se la domanda dice\dots} & \textbf{Fai\dots}\\
+\midrule
+\EN{Write the normal form} & Giocatori, strategie, matrice $(u_1,u_2)$; se c'\`e una lottery, payoff \emph{attesi}.\\
+\EN{Find all pure Nash equilibria} & Sopralinea best response riga, sottolinea colonna (anche i pareggi); celle con entrambe.\\
+\EN{Find all Nash equilibria} & NE puri $+$ NE misti: IESDS, poi supporti con indifferenza $+$ verifica fuori supporto.\\
+\EN{Mixed strategy NE} & $q$ dall'indifferenza del giocatore di \emph{riga}, $p$ da quella del giocatore di \emph{colonna}.\\
+\EN{Zero-sum / value / minimax} & Confronta maximin e minimax puri. Se diversi usa inviluppi o programmazione lineare.\\
+\EN{Stackelberg / leader-follower} & Best response del follower a \emph{ogni} mossa del leader, poi massimizza il leader.\\
+\EN{Extensive form} & Albero con giocatore nei nodi, azioni sui rami, payoff nelle foglie; information set tratteggiati.\\
+\EN{Backward induction / SPE} & Dalle foglie verso la radice; scrivi l'azione in ogni insieme informativo.\\
+\EN{Other Nash equilibria not SPE} & Normal form dei piani completi; NE che usano azioni irrazionali fuori cammino.\\
+\EN{Repeated game, minimum $\delta$} & Grim trigger: $\delta\ge(D-R)/(D-P)$; 2 stadi: $d-r\le\delta(V^{\text{good}}-V^{\text{bad}})$.\\
+\EN{Sustainable outcome} & Friedman dà una condizione sufficiente per sconti vicini a 1. Per un ciclo verifica ogni fase.\\
+\EN{Bayesian game, type-agent} & Strategia $=$ azione per ogni tipo; payoff attesi con il prior.\\
+\EN{BNE in pure strategies} & NE della matrice dei payoff attesi.\\
+\EN{Which equilibrium concept?} & Screening $\to$ SPE; signaling $\to$ PBE (strategie $+$ belief); static $\to$ BNE.\\
+\EN{PBE, pooling/separating} & Belief su path con Bayes, off path libero; sequential rationality; no deviazioni dei tipi.\\
+\EN{Posterior / belief after message $m$} & $\mu=p_js_j(m)/\sum_kp_ks_k(m)$; prior se il messaggio non \`e informativo.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Formule e valori da ricordare}
+
+\begin{itemize}
+\item \textbf{Mixed NE $2\times2$}: $p$ si ottiene da $u_2(p,C_1)=u_2(p,C_2)$; $q$ da $u_1(R_1,q)=u_1(R_2,q)$.
+\item In un $2\times2$ con due NE stretti c'è anche un misto. In presenza di pareggi controlla supporti diversi e intervalli.
+\item \textbf{Cournot}: $q_i=b/3$; \textbf{Stackelberg}: $b/2,\ b/4$; \textbf{cartello}: $b/4$ ciascuno.
+\item \textbf{Grim trigger}: $\delta\ge\frac{D-R}{D-P}$. \textbf{Cournot ripetuto}: $\delta\ge9/17$.
+\item \textbf{Rubinstein}: $v_n=1-\delta v_{n-1}$; infinito $\frac1{1+\delta}$ al proponente.
+\item \textbf{Bayes}: $\mu=\dfrac{\Pr[\text{tipo e messaggio}]}{\Pr[\text{messaggio}]}$.
+\item \textbf{Minimax}: $w_i\le z_i\le u_i(s^*)$ per un NE puro; zero-sum: $w=z=v$ in miste.
+\end{itemize}
+
+\section{Errori comuni da evitare}
+
+\begin{enumerate}
+\item Dare solo il \textbf{cammino} dell'SPE invece del profilo completo (azione in ogni insieme informativo).
+\item Dimenticare i NE per \textbf{pareggio} (best response multiple) o i NE \textbf{misti}.
+\item Non controllare le strategie \textbf{fuori supporto} nei NE misti.
+\item Calcolare la probabilit\`a di un giocatore imponendo l'indifferenza \emph{dello stesso} giocatore.
+\item Confondere \textbf{maximin} (nessuna info sulla mossa altrui) e \textbf{minimax} (info sulla mossa altrui).
+\item Scordare di \textbf{sostituire le lottery con il valore atteso} prima di scrivere la matrice.
+\item Nei giochi bayesiani scrivi un piano per tipo e, per il PBE, i belief a ogni insieme informativo.
+\item Per TFT verifica recupero immediato e tradimento permanente. Per lo SPE controlla anche le storie fuori cammino.
+\item Nel multistage con NE multipli: dimenticare che l'ultimo stadio deve essere un NE dello stage game dopo \emph{ogni} storia.
+\item Dimenticare di discutere il \textbf{concetto d'equilibrio adatto} (``screening $\Rightarrow$ SPE'', ``signaling $\Rightarrow$ PBE'').
+\end{enumerate}
+
+\section{Formato della risposta (cosa scrivere nel compito)}
+
+\begin{enumerate}
+\item \textbf{Setup}: giocatori, strategie, tipi, ordine dei payoff.
+\item \textbf{Condizioni}: scrivi l'equazione/disuguaglianza che identifica il candidato (indifferenza, best
+response, soglia su $\delta$ o su $p$).
+\item \textbf{Risultato}: strategie e probabilit\`a, poi i payoff d'equilibrio.
+\item \textbf{Motivazione dell'esaustivit\`a}: perch\'e gli altri supporti, rami o belief non funzionano.
+\end{enumerate}
+\emph{Ultimi 3 minuti}: controlla $\sum p=1$, $p\in[0,1]$, che le celle NE siano davvero best response reciproche, che
+l'SPE sia scritto \emph{in ogni insieme informativo}, che il PBE contenga i belief.
+
+ \section{Esercizi del manuale per numero}
+ \begin{center}
+ \small
+ \begin{tabular}{llr@{\qquad}llr}
+ \toprule
+ Es. & Tema & Pag. & Es. & Tema & Pag.\\
+ \midrule
+ 1.1 & Misto & \pageref{ex:1.1} & 5.8 & TFT e SPE & \pageref{ex:5.8}\\
+1.6 & Dominanza & \pageref{ex:1.6} & 5.9 & Due stadi & \pageref{ex:5.9}\\
+2.2 & Inviluppo & \pageref{ex:2.2} & 5.10 & TFT e Nash & \pageref{ex:5.10}\\
+2.3 & Ciclo & \pageref{ex:2.3} & 6.1 & Stevie & \pageref{ex:6.1}\\
+3.2 & Deviazioni & \pageref{ex:3.2} & 6.3 & Ingresso & \pageref{ex:6.3}\\
+3.4 & Tutti i NE & \pageref{ex:3.4} & 6.9 & Reputazione & \pageref{ex:6.9}\\
+4.1 & Lotterie & \pageref{ex:4.1} & 6.11 & Matrimonio & \pageref{ex:6.11}\\
+4.4 & Supporti & \pageref{ex:4.4} & 6.12 & Rivelazione & \pageref{ex:6.12}\\
+4.10 & Leader & \pageref{ex:4.10} & 6.15 & Soglie & \pageref{ex:6.15}\\
+5.2 & Regali & \pageref{ex:5.2} & 6.16 & Green pass & \pageref{ex:6.16}\\
+5.3 & Alternanza & \pageref{ex:5.3} &  & & \\
+\bottomrule
+ \end{tabular}
+ \end{center}
+ 

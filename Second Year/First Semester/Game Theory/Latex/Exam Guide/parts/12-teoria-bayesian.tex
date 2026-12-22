@@ -1,0 +1,124 @@
+\section{Teoria}
+
+\subsection{Types, prior, type-agent representation}
+
+In un \EN{Bayesian game} (\EN{incomplete information}) alcuni giocatori hanno un \emph{tipo} che
+determina il loro payoff (o altro). Il tipo \`e scelto da \textbf{Nature} (mossa iniziale casuale) con una
+distribuzione \EN{common prior} nota a tutti; ogni giocatore conosce \emph{solo il proprio tipo}. Un
+``tipo'' pu\`o anche descrivere un aspetto del mondo (es.\ ``Babbo Natale esiste'') che influisce sulle
+scelte altrui.
+
+\begin{defbox}{Type-agent representation}
+Il giocatore con tipi viene trattato come se avesse un ``agente per tipo'': la sua strategia \`e una
+$n$-upla di azioni, \textbf{una per tipo}. Con due tipi e azioni binarie $\{X,Y\}$ le strategie sono
+$XX,XY,YX,YY$ (prima lettera: azione se tipo~1, seconda: se tipo~2). Si costruisce la matrice dei
+\textbf{payoff attesi}: $u_i(s)=\sum_t p(t)\,u_i(s_t,\dots)$. Lo spazio delle strategie cresce
+rapidamente. In un gioco dinamico specifica un piano per ogni tipo e ogni storia osservabile.
+\end{defbox}
+
+\begin{itemize}
+\item \textbf{Pooling}: tutti i tipi giocano la stessa azione $\Rightarrow$ osservandola non si impara nulla,
+il posterior \`e il prior.
+\item \textbf{Separating}: tipi diversi giocano azioni diverse $\Rightarrow$ l'azione rivela il tipo.
+\item \textbf{Hybrid / semi-separating}: caso intermedio (alcuni tipi mescolano o si accorpano).
+\end{itemize}
+
+Un sorteggio privato può riprodurre le frequenze di una strategia mista. Se il tipo
+modifica i payoff, verifica anche la convenienza della scelta per ciascun tipo.
+
+\subsection{Static Bayesian games e BNE}
+
+\begin{defbox}{Bayesian Nash equilibrium (BNE)}
+Ogni tipo con probabilità positiva massimizza il payoff atteso condizionato
+alla sua informazione. Se i tipi sono correlati, usa
+$\Pr(t_j\mid t_i)=\Pr(t_i,t_j)/\Pr(t_i)$.
+Puoi cercare i NE della matrice dei piani completi oppure confrontare le azioni tipo per tipo.
+Un tipo di probabilità zero lascia invariato il payoff ex ante. Per un PBE controlla comunque
+la razionalità sequenziale nei suoi nodi.
+\end{defbox}
+
+\textbf{Cutoff strategies} (tipi continui): per ogni azione calcola il payoff atteso come funzione
+del tipo $t$, pareggia i due payoff per ottenere la soglia $t^*$ e converti la soglia in probabilit\`a
+d'azione con la distribuzione dei tipi (per un tipo uniforme su $[0,x]$ la probabilit\`a di essere sopra
+$C$ \`e $1-C/x$). Controlla che la soglia stia dentro il supporto dei tipi.
+
+\subsection{Dynamic Bayesian games: screening e signaling}
+
+\begin{defbox}{Due strutture fondamentali}
+\begin{description}
+\item[Screening game] muove per primo $1$ \emph{senza} tipo; muove poi $2$ \emph{con} tipo (es.\ entry
+game: l'entrante non sa se l'incumbent \`e duro). Il giocatore~1 ha un solo information set
+(contiene i nodi di tutti i tipi) e usa il prior. Il concetto adeguato \`e lo \textbf{SPE} in type-agent form:
+si risolve per BI assumendo che ogni tipo di~2 scelga la propria best response. I BNE con
+\emph{non-credible threats} (un tipo che sceglie un'azione irrazionale fuori cammino) non sono SPE.
+\item[Signaling game] muove per primo $1$ \emph{con} tipo, osserva il tipo e sceglie un messaggio/azione
+(\emph{signal}); $2$ osserva \emph{solo} il segnale e risponde. Il giocatore~2 ha information set non
+singoletti, quindi l'SPE non basta: serve il \textbf{PBE}.
+\end{description}
+\end{defbox}
+
+\begin{defbox}{Perfect Bayesian equilibrium (PBE)}
+Un PBE \`e una coppia (strategie, \textbf{beliefs}): per ogni information set un belief
+$\mu$ (distribuzione di probabilit\`a sui nodi) tale che
+\begin{enumerate}
+\item \textbf{Sequential rationality}: in ogni information set l'azione massimizza il payoff atteso
+dato il belief $\mu$ e le strategie future.
+\item \textbf{Bayes' rule on path}: se l'information set \`e raggiunto con probabilit\`a positiva,
+\[
+\mu_j=\frac{\Pr[h\text{ raggiunto e tipo }j]}{\Pr[h\text{ raggiunto}]}
+=\frac{p_j\,s_j(m)}{\sum_k p_k\,s_k(m)}.
+\]
+\item \textbf{Off the path} (denominatore $0$): il belief \`e \emph{arbitrario} (weak PBE), purch\'e sia
+una distribuzione di probabilit\`a (somma 1, valori in $[0,1]$); ma la risposta del ricevente
+dev'essere comunque la best response a quel belief.
+\end{enumerate}
+\end{defbox}
+
+Un singoletto ha belief $1$ anche fuori cammino. Il belief nel pooling a messaggio comune \`e il
+\emph{prior}; il belief dopo un messaggio mai usato \`e libero e serve a ``punire'' la deviazione.
+
+\begin{defbox}{Come si controlla un PBE di signaling (schema)}
+\begin{enumerate}
+\item Proponi la strategia del sender (pooling su $m$, separating, \dots).
+\item Calcola i belief del receiver su path con Bayes; scegli i belief off-path.
+\item Calcola la best response del receiver a ogni messaggio dati i belief.
+\item Per ogni tipo del sender: confronta il payoff seguendo la strategia con quello \emph{imitando} l'altro
+messaggio (con la risposta del receiver a quel messaggio). Nessuno deve voler deviare.
+\item Se tutto torna: PBE; altrimenti scarta il candidato (e dichiara quale disuguaglianza fallisce).
+\end{enumerate}
+\end{defbox}
+
+Un messaggio pu\`o essere \emph{rivelatore} (\EN{verifiable evidence}): l'azione svela comunque il tipo,
+perci\`o i nodi corrispondenti sono singoletti (Fig.~6.2 del libro); l'altra azione lascia il ricevente nel dubbio.
+
+\subsection{Reputation, bargaining, cheap talk}
+
+\paragraph{Reputation.} In un gioco ripetuto finito (es.\ PD) con probabilit\`a $p$ che un giocatore
+sia di tipo ``commitment'' (grim trigger, tit-for-tat), un giocatore strategico pu\`o convenire a
+cooperare nei primi turni per \emph{mantenere la reputazione}: nell'ultimo turno tutti i giocatori
+strategici deviano, quindi si risolve dall'ultimo turno all'indietro e si confrontano i payoff
+totali attesi sulla base del prior $p$ (il risultato \`e una soglia su $p$, analoga alla soglia su
+$\delta$ di Friedman).
+
+\paragraph{Bayesian bargaining.} Il proponente non sa se il rispondente \`e \emph{normal} o
+\emph{tough}; un rifiuto aggiorna la credenza. Con un solo turno si confronta il payoff di
+un'offerta alta (accettata solo dal normal) con quello di una moderata (accettata da tutti).
+
+\paragraph{Cheap talk.} Il sender conosce lo stato $t$ e invia un messaggio \emph{gratuito}; con
+perdita quadratica $(t-a)^2$ il ricevente sceglie $a=\E[t\mid m]$ (media a posteriori). Esiste sempre
+l'equilibrio \emph{babbling} se il ricevente ignora ogni messaggio e usa sempre il prior.
+Con stati continui, azioni libere e ideale del sender $t+b$, qualsiasi $b\ne0$
+induce alcuni tipi interni a mentire se il ricevente crede a ogni annuncio. Con stati discreti
+controlla la distanza dall'azione ideale per ciascun messaggio.
+
+ \begin{procbox}{Come escludere un candidato PBE}
+ Se il ricevente ha due azioni $A,B$ e due tipi possibili, calcola il vantaggio di $A$
+ su $B$ separatamente nei due tipi, $d_1,d_2$. La scelta $A$ è razionale se
+ $\mu d_1+(1-\mu)d_2\ge0$. Quando entrambi sono negativi nessun belief può sostenere $A$,
+ nemmeno dopo un segnale mai osservato. Se sono entrambi nulli ogni miscela è ottima.
+ 
+ Per esempio, con $d_1=3$ e $d_2=-2$ serve $\mu\ge2/5$. Al confine il ricevente può
+ mescolare. Se un tipo del mittente guadagna deviando quando la risposta è $A$ con probabilità
+ maggiore di $1/3$, al confine limita tale probabilità a $[0,1/3]$ e verifica l'altro tipo.
+ \end{procbox}
+ 

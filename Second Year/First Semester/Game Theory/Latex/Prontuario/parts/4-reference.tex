@@ -1,0 +1,67 @@
+\chapter{Consultazione rapida}\label{c:ref}
+
+\section{Schema decisionale}\label{s:schema}
+\nota{Dalla traccia al metodo}
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}p{0.43\linewidth}p{0.42\linewidth}r@{}}
+\toprule
+\textbf{Se la traccia dice\dots} & \textbf{fai\dots} & \textbf{pag.}\\
+\midrule
+``simultaneously'', ``unbeknownst to each other'' & matrice, IESDS, BR, indifferenza & \pageref{s:2x2}\\
+nessun pure NE o ``find all NE'' & mixed NE, support enumeration & \pageref{s:supporto}\\
+aziende, sorteggi, ``with probability'' & payoff attesi & \pageref{s:lotterie}\\
+``one wins what the other loses'' & zero-sum: maximin, rette & \pageref{s:zerosum}\\
+quantità o prezzi continui & deriva, BR, sistema & \pageref{s:cournot}\\
+``potential function'' & $\Phi$ per differenze & \pageref{s:potential}\\
+traffico, risorse condivise & Wardrop, ottimo, PoA & \pageref{s:routing}\\
+\midrule
+``observes'', ``then'' & albero, BI, SPE & \pageref{s:bi}\\
+``leader'', ``announces first'' & Stackelberg & \pageref{s:stack}\\
+due stadi, ``discount factor'' & NE di stadio, carrot and stick & \pageref{s:multi}\\
+``infinitely many times'' & one-shot deviation, Grim, Friedman & \pageref{s:grim}\\
+``alternating offers'' & $v_n=1-\delta v_{n-1}$ & \pageref{s:barg}\\
+\midrule
+tipo privato, mosse simultanee & type-agent, BNE & \pageref{s:bne}\\
+tipi uniformi, costi privati & cutoff & \pageref{s:cutoff}\\
+muove prima chi \emph{non} ha tipo & screening: SPE & \pageref{s:screen}\\
+muove prima chi ha il tipo & signaling: PBE & \pageref{s:pbe}\\
+``reveals'' (prova verificabile) & singleton, poi segnale ambiguo & \pageref{s:disclosure}\\
+messaggi gratuiti & cheap talk & \pageref{s:cheap}\\
+\bottomrule
+\end{tabular}}
+
+\begin{metodo}{Controlli finali}
+\begin{itemize}
+\item La risposta è un \textbf{profilo completo}: un'azione per ogni information set e per ogni tipo.
+\item La traccia chiede ``all''? Cerca anche i mixed NE.
+\item Nei PBE scrivi i \textbf{beliefs}, anche fuori cammino.
+\item Probabilità in $[0,1]$ e somma $1$; nei giochi dinamici SPE, non solo NE.
+\end{itemize}
+\end{metodo}
+
+\clearpage
+\section{Formulario matematico}\label{s:form}
+\nota{Serie, probabilità, derivate, sconto}
+\textbf{Serie geometriche} ($0\le\delta<1$):
+\[\sum_{t=0}^{\infty}\delta^t=\frac1{1-\delta},\quad\sum_{t=1}^{\infty}\delta^t=\frac{\delta}{1-\delta},\quad\sum_{t=0}^{T-1}\delta^t=\frac{1-\delta^T}{1-\delta},\quad\sum_{k=0}^{\infty}\delta^{2k}=\frac1{1-\delta^2}.\]
+\textbf{Probabilità:}
+\[\Pr(A\mid B)=\frac{\Pr(A\cap B)}{\Pr(B)},\qquad\Pr(B)=\sum_j\Pr(B\mid t_j)\,p_j,\qquad\Pr(t_j\mid B)=\frac{\Pr(B\mid t_j)\,p_j}{\Pr(B)}.\]
+\textbf{Attese:} $\E[X]=\sum_x x\Pr(x)$, $\E[aX+b]=a\E[X]+b$. Indipendenti: $\Pr(A\cap B)=\Pr(A)\Pr(B)$.
+
+\textbf{Uniforme su $[a,b]$} ($a\le z\le b$; per l'ultima $z<b$): $\Pr(t\le z)=\dfrac{z-a}{b-a}$, $\E[t]=\dfrac{a+b}{2}$, $\E[t\mid t>z]=\dfrac{z+b}{2}$.
+
+\textbf{Derivate:} $(x^n)'=nx^{n-1}$, $(\ln x)'=1/x$, $(fg)'=f'g+fg'$, $(f/g)'=(f'g-fg')/g^2$. Massimo: $f'=0$, $f''<0$, poi controlla gli estremi.
+
+\textbf{Equazione di secondo grado:} $x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$.
+
+\textbf{Sconto e soglie:}
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+payoff costante $c$ da ora & $c/(1-\delta)$\\
+alternato $a,b,a,b,\dots$ & $(a+\delta b)/(1-\delta^2)$\\
+Grim Trigger & $\delta\ge(D-R)/(D-P)$, \ se $D>R>P$\\
+carrot and stick & $\delta\ge(d-r)/(V^{c}-V^{s})$, \ se $V^{c}>V^{s}$\\
+Rubinstein, proponente & $1/(1+\delta)$, \ se $0<\delta<1$\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Indifferenza $2\times2$:} se la riga riceve $\begin{pmatrix}a&b\\c&d\end{pmatrix}$, la colonna gioca la prima con $q=\dfrac{d-b}{a-b-c+d}$ (denominatore $\ne0$, $q\in[0,1]$).

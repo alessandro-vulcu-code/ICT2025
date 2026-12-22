@@ -1,0 +1,151 @@
+% Compile with: latexmk -pdf Prontuario.tex
+% Stile: book standard, come GameTheory_2020.pdf
+\documentclass[11pt,a4paper,oneside,openany]{book}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[italian]{babel}
+\usepackage[left=20mm,right=37mm,top=20mm,bottom=22mm,
+  marginparwidth=27mm,marginparsep=4mm,footskip=11mm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs,multirow}
+\usepackage{xcolor}
+\usepackage{enumitem,titlesec,needspace}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+
+% Due soli colori: best response e cammini di backward induction
+\definecolor{rosso}{HTML}{C0262C}
+\definecolor{blu}{HTML}{1F4E9C}
+
+\titleformat{\chapter}[display]
+  {\normalfont\raggedleft}
+  {\large\scshape\chaptertitlename\ \thechapter}
+  {0.7ex}{\Huge\bfseries}
+  [\vspace{2ex}\titlerule]
+\titlespacing*{\chapter}{0pt}{12mm}{16mm}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\marginparpush}{8pt}
+\setlist{topsep=4pt,itemsep=3pt,parsep=0pt,leftmargin=2em}
+\renewcommand{\arraystretch}{1.25}
+\raggedbottom
+\setcounter{tocdepth}{2}
+
+% niente salto pagina fra una frase introduttiva e la sua tabella/figura
+\makeatletter\@beginparpenalty=10000\makeatother
+
+\newcommand{\nota}[1]{\marginpar{\raggedright\footnotesize\itshape #1}}
+
+% Definizioni e teoremi (in inglese), numerati come negli appunti
+\theoremstyle{plain}
+\newtheorem{defin}{Definition}[section]
+\newtheorem{teorema}[defin]{Theorem}
+\newenvironment{definition}[1]{\begin{defin}[#1]}{\end{defin}}
+
+% Testo dell'esercizio (originale dell'handbook)
+\newenvironment{esercizio}[1]{\par\addvspace{3ex}\Needspace{6\baselineskip}%
+  \phantomsection\label{ex:#1}\noindent\textbf{Exercise #1.}\enspace\ignorespaces}{\par}
+% Procedimento generale
+\newenvironment{metodo}[1]{\par\addvspace{2ex}\Needspace{5\baselineskip}%
+  \noindent\textbf{#1.}\par\nobreak}{\par\addvspace{1.5ex}}
+\newcommand{\come}{\par\addvspace{2ex}\Needspace{4\baselineskip}\noindent\textbf{Come si risolve.}\par\nobreak}
+\newlist{passi}{enumerate}{1}
+\setlist[passi]{label=\textbf{Passo \arabic*.},leftmargin=4.6em,labelwidth=4em,align=left,itemsep=6pt}
+\newcommand{\attenzione}[1]{\par\addvspace{1.5ex}\textbf{Attenzione.} #1\par}
+
+\newcommand{\br}[1]{{\color{rosso}\overline{{\color{black}#1}}}}
+\newcommand{\bc}[1]{{\color{blu}\underline{{\color{black}#1}}}}
+\newcommand{\pl}[1]{\textsf{#1}}
+\newcommand{\E}{\mathbb{E}}
+% esempio non tratto dall'Handbook: applicazione breve di un procedimento
+\newcommand{\esempio}[1][]{\par\addvspace{1.5ex}\Needspace{4\baselineskip}\noindent$\triangleright$~\textsc{Esempio guidato}#1.\enspace\ignorespaces}
+
+% ---------- Alberi ----------
+\tikzset{
+  albero/.style={font=\footnotesize,line width=0.4pt},
+  n/.style={circle,draw,fill=white,inner sep=1pt,minimum size=4.6mm,font=\footnotesize\sffamily},
+  f/.style={align=center,inner sep=2pt},
+  a/.style={fill=white,inner sep=1pt},
+  bi/.style={rosso,line width=1.6pt},
+  iset/.style={dashed,line width=0.5pt}
+}
+% \ramo[stile]{da}{a}{azione}
+\newcommand{\ramo}[4][]{\draw[#1] (#2) -- node[a]{$#4$} (#3);}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\newgeometry{left=20mm,right=20mm,top=12mm,bottom=16mm}
+\begin{center}
+  \rule{0.8\textwidth}{0.5pt}\par\vspace{2mm}
+  {\LARGE\bfseries Game Theory\par}\vspace{1.5mm}
+  {\scshape Prontuario d'esame \textbullet{} University of Padova\par}\vspace{1mm}
+  \rule{0.8\textwidth}{0.5pt}\par
+\end{center}
+\thispagestyle{plain}
+{\small\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}p{0.62\linewidth}ll@{}}
+\toprule
+\textbf{La traccia chiede\dots} & \textbf{Teoria} & \textbf{Esercizio}\\
+\midrule
+Normal form, pure e mixed NE $2\times2$ & \pageref{s:2x2} & 1.1 (p.~\pageref{ex:1.1})\\
+Dominanza, IESDS, Pareto & \pageref{s:iesds} & 1.6 (p.~\pageref{ex:1.6})\\
+Dominanza con mixed strategies & \pageref{s:mixdom} & 4.10 (p.~\pageref{ex:4.10})\\
+Mixed NE con support parziale & \pageref{s:supporto} & --\\
+Tre giocatori & \pageref{s:tre} & 1.10 (p.~\pageref{ex:1.10})\\
+Lotterie, payoff attesi & \pageref{s:lotterie} & 4.1 (p.~\pageref{ex:4.1})\\
+Zero-sum, minimax, rette & \pageref{s:zerosum} & 2.2 (p.~\pageref{ex:2.2})\\
+Zero-sum $3\times3$ & \pageref{s:zerosum3} & 2.3 (p.~\pageref{ex:2.3})\\
+Cournot, Bertrand, Hotelling & \pageref{s:cournot} & --\\
+Potential e congestion games & \pageref{s:potential} & --\\
+Routing, commons, PoA & \pageref{s:routing} & --\\
+Preferenze, rischio, informazione & \pageref{s:pref} & --\\
+Voting & \pageref{s:altro} & 4.8 (p.~\pageref{ex:4.8})\\
+\midrule
+Albero, strategie, BI, SPE & \pageref{s:bi} & 3.2 (p.~\pageref{ex:3.2})\\
+Extensive $\to$ normal form, tutti i NE & \pageref{s:estnorm} & 3.4 (p.~\pageref{ex:3.4})\\
+Albero con simultaneous moves & \pageref{s:simult} & 3.7 (p.~\pageref{ex:3.7})\\
+Stackelberg (parità, quantità) & \pageref{s:stack} & 4.10 (p.~\pageref{ex:4.10})\\
+Multistage, carrot and stick & \pageref{s:multi} & 5.2 (p.~\pageref{ex:5.2})\\
+Infinitely repeated, Grim Trigger & \pageref{s:grim} & 5.3 (p.~\pageref{ex:5.3})\\
+Tit-for-Tat & \pageref{s:tft} & 5.8 (p.~\pageref{ex:5.8})\\
+Time consistency & \pageref{s:time} & --\\
+Bargaining alternato & \pageref{s:barg} & --\\
+\midrule
+BNE simultaneo (type-agent) & \pageref{s:bne} & 6.17 (p.~\pageref{ex:6.17})\\
+BNE, matrice dei payoff attesi & \pageref{s:bne} & 6.4 (p.~\pageref{ex:6.4})\\
+Cutoff, tipi continui & \pageref{s:cutoff} & --\\
+Bayesian Cournot & \pageref{s:bcournot} & --\\
+Screening: BNE contro SPE & \pageref{s:screen} & 6.2 (p.~\pageref{ex:6.2})\\
+Soglie di accettazione & \pageref{s:soglie} & 6.15 (p.~\pageref{ex:6.15})\\
+PBE, pooling e separating & \pageref{s:pbe} & 6.16 (p.~\pageref{ex:6.16})\\
+Verifiable disclosure & \pageref{s:disclosure} & 6.12 (p.~\pageref{ex:6.12})\\
+Signaling ibrido & \pageref{s:hybrid} & --\\
+Reputation & \pageref{s:reput} & 6.9 (p.~\pageref{ex:6.9})\\
+Bayesian bargaining & \pageref{s:bbarg} & --\\
+Cheap talk & \pageref{s:cheap} & --\\
+\midrule
+Schema decisionale & \pageref{s:schema} & --\\
+Formulario matematico & \pageref{s:form} & --\\
+\bottomrule
+\end{tabular}}
+
+\vspace{3pt}{\footnotesize\textbf{Legenda.} Celle $(u_{\text{riga}},u_{\text{colonna}})$; $\br{5}$ best response di riga, $\bc{5}$ di colonna: con entrambi è un pure NE. Negli alberi i rami \textcolor{rosso}{\textbf{rossi}} sono le scelte ottime (BI).\\
+\textbf{Exercise X.Y}: testo originale dell'Handbook. $\triangleright$~\textsc{Esempio guidato}: applicazione breve, non numerata nell'Handbook. \textbf{Procedimento}: metodo generale.\par}
+\clearpage
+\hypersetup{pageanchor=true}
+\restoregeometry
+{\setlength{\parskip}{0pt}\setcounter{tocdepth}{1}\tableofcontents}
+\clearpage
+
+\input{parts/1-static}
+\input{parts/2-dynamic}
+\input{parts/3-bayesian}
+\input{parts/4-reference}
+\end{document}

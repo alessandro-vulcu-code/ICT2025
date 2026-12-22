@@ -1,0 +1,627 @@
+\chapter{Static Games}
+
+\section{Normal form, best response, Nash equilibrium}\label{s:2x2}
+
+\begin{definition}{Normal-form game}
+A set of players $\{1,\dots,n\}$, a strategy set $S_i$ for each player and a payoff function $u_i(s_i,s_{-i})$.
+\end{definition}
+È la descrizione ``a tabella'': chi gioca, cosa può scegliere, quanto guadagna.
+
+\begin{definition}{Complete information}
+A game has complete information if its structure, strategy sets and payoff functions are common knowledge among the players.
+\end{definition}
+Non c'entra con la simultaneità: sono due proprietà indipendenti. Un gioco \emph{statico} è quello in cui le mosse sono simultanee (o non osservate).
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+concetto & significato\\\midrule
+complete information & tutti conoscono struttura e payoff\\
+incomplete information & esistono informazioni private rilevanti (tipi)\\
+perfect information & ogni information set è un singleton\\
+imperfect information & almeno un information set ha più nodi\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{definition}{Best response}
+$s_i$ is a best response to $s_{-i}$ if $u_i(s_i,s_{-i})\ge u_i(s_i',s_{-i})$ for all $s_i'\in S_i$.
+\end{definition}
+La mossa migliore fissate le mosse altrui. Con un \emph{tie} ci sono più best response: segnale tutte.
+
+\begin{definition}{Nash equilibrium}
+A strategy profile $s^*=(s_1^*,\dots,s_n^*)$ such that every $s_i^*$ is a best response to $s_{-i}^*$.
+\end{definition}
+Nessuno guadagna deviando da solo.
+
+\begin{metodo}{Procedimento per una bi-matrice}
+\begin{enumerate}
+\item Classifica il gioco (statico, completo, zero-sum o no).
+\item Elimina le strictly dominated strategies (IESDS).
+\item Pure NE: in ogni \emph{colonna} segna il massimo del primo numero ($\br{\cdot}$), in ogni
+\emph{riga} il massimo del secondo ($\bc{\cdot}$).
+\item Mixed NE: indifference principle.
+\item Se richiesto: Pareto efficiency e nome del tipo di gioco.
+\end{enumerate}
+\end{metodo}
+
+\begin{metodo}{Indifference principle ($2\times2$)}
+$p=\Pr[\text{riga gioca la 1\textsuperscript{a} strategia}]$,\quad
+$q=\Pr[\text{colonna gioca la 1\textsuperscript{a} strategia}]$.
+\begin{itemize}
+\item $q$ si trova imponendo l'indifferenza del giocatore di \textbf{riga}:
+$u_1(R_1,q)=u_1(R_2,q)$.
+\item $p$ si trova imponendo l'indifferenza del giocatore di \textbf{colonna}:
+$u_2(p,C_1)=u_2(p,C_2)$.
+\end{itemize}
+Più in generale: tutte le strategie nel \emph{support} danno lo stesso payoff atteso, quelle fuori
+non danno di più. Controlla $0\le p,q\le1$.
+\end{metodo}
+
+\begin{esercizio}{1.1}
+\nota{Forma normale e mixed NE $2\times2$}%
+Jorah (\pl{J}) and Khaleesi (\pl{K}) are conquering cities in the continent of Essos. They are
+leading their armies to the cities on the coast, and they can choose between the enemy cities of
+Meeren ($M$) or Yunkai ($Y$); each of them has the opportunity to attack only one city. The
+inherent values of the two cities is $v_M=5$ and $v_Y=3$, respectively. If a city is attacked,
+even by just one army, victory is certain and the city is conquered. They separately decide what
+city to attack, and it is impossible for them to communicate in time what they decide. Also, while
+they both want to conquer the cities, their motives are different: \pl{K} wants to conquer as many
+cities as possible, so her utility $u_{\pl{K}}$ is the sum of the values of the captured cities.
+While \pl{J} has this in mind, he also wants to be closer to \pl{K}, so his utility is the sum of
+the values of the captured city, plus an additional value of 10 if they choose the same city. All of
+this information (the values of the cities, and the crush that \pl{K} has on \pl{J}) is known to
+both \pl{J} and \pl{K}.
+\begin{enumerate}
+\item What kind of game is this? Write down its normal-form representation.
+\item Find out all the Nash equilibria in pure strategies of this resulting game.
+\item Find out all the Nash equilibria of this resulting game.
+\end{enumerate}
+\end{esercizio}
+\come
+\begin{passi}
+\item Static game, complete information, non zero-sum. Riempi ogni cella leggendo le regole:
+in $(M,M)$ Jorah prende $5+10=15$, Khaleesi $5$; in $(M,Y)$ le città conquistate sono entrambe,
+quindi vale $8$ per entrambi.
+\begin{center}
+\begin{tabular}{cc|c|c|}
+ & \multicolumn{1}{c}{} & \multicolumn{2}{c}{\pl{K}}\\
+ & \multicolumn{1}{c}{} & \multicolumn{1}{c}{$M$} & \multicolumn{1}{c}{$Y$}\\\cline{3-4}
+\multirow{2}{*}{\pl{J}} & $M$ & $\br{15},5$ & $8,\bc{8}$\\\cline{3-4}
+ & $Y$ & $8,\bc{8}$ & $\br{13},3$\\\cline{3-4}
+\end{tabular}
+\end{center}
+\item Nessuna cella ha entrambi i segni: \textbf{nessun pure NE}. Per il teorema di Nash ne
+esiste uno misto.
+\item $q=\Pr[\pl{K}=M]$, indifferenza di \pl{J}:
+\[15q+8(1-q)=8q+13(1-q)\ \Rightarrow\ q=\tfrac{5}{12}.\]
+$p=\Pr[\pl{J}=M]$, indifferenza di \pl{K}:
+\[5p+8(1-p)=8p+3(1-p)\ \Rightarrow\ p=\tfrac{5}{8}.\]
+\item \textbf{Risposta:} unico NE: \pl{J} gioca $M$ con $p=5/8$, \pl{K} gioca $M$ con $q=5/12$.
+\end{passi}
+
+\section{Dominanza, IESDS, Pareto}\label{s:iesds}
+
+\begin{definition}{Strictly dominated strategy}
+$s_i$ is strictly dominated by $t_i$ if $u_i(t_i,s_{-i})>u_i(s_i,s_{-i})$ for \emph{every} $s_{-i}$. A mixed strategy may also dominate a pure one.
+\end{definition}
+$t_i$ è meglio di $s_i$ qualunque cosa facciano gli altri, quindi $s_i$ si può cancellare.
+\begin{itemize}
+\item Una strictly dominated strategy non compare mai in un NE (nemmeno nel support).
+\item \textbf{IESDS:} elimina iterativamente; l'ordine non conta e non perdi NE. Con la
+\emph{weak} dominance ($\ge$ sempre, $>$ almeno una volta) invece puoi perderne.
+\item Per la riga confronti i \emph{primi} numeri di due righe; per la colonna i \emph{secondi}
+numeri di due colonne.
+\end{itemize}
+
+\subsection{Dominanza con mixed strategies}\label{s:mixdom}
+\nota{Strategia non dominata da nessuna pura, ma da un mix}
+Una strategia può non essere dominata da nessuna pura e tuttavia esserlo da un mix di due.
+
+\begin{metodo}{Procedimento}
+\begin{enumerate}
+\item Cerca una strategia $Z$ ``sempre mediocre'', mai la migliore.
+\item Prendi due strategie $X,Y$ forti in colonne diverse e scrivi $\sigma=\alpha X+(1-\alpha)Y$.
+\item Imponi $u(\sigma,s_{-i})>u(Z,s_{-i})$ per \emph{ogni} $s_{-i}$: ottieni un intervallo per $\alpha$.
+\item Se l'intervallo è non vuoto, elimina $Z$ e ripeti IESDS.
+\end{enumerate}
+\end{metodo}
+
+\esempio[ (payoff del solo giocatore di riga)]
+\[\begin{array}{c|cc} &L&R\\\hline T&4&0\\ M&0&4\\ B&1&1\end{array}\]
+$B$ non è dominata né da $T$ né da $M$. Ma $\tfrac12T+\tfrac12M$ rende $2>1$ in entrambe le colonne: $B$ è strictly dominated. In generale: $4\alpha>1$ e $4(1-\alpha)>1$, cioè $\tfrac14<\alpha<\tfrac34$. Altro esempio svolto: es.\ 4.10 (p.~\pageref{ex:4.10}).
+
+\begin{definition}{Pareto dominance and efficiency}
+Outcome $y$ Pareto-dominates $x$ if no player is worse off in $y$ and at least one is strictly better off. An outcome is Pareto efficient if no outcome Pareto-dominates it.
+\end{definition}
+Per controllare una cella (di solito un NE): cerca un'altra cella con \emph{entrambi} i payoff $\ge$ e almeno uno $>$. Se non c'è, è Pareto efficient.
+
+\begin{esercizio}{1.6}
+\nota{IESDS}%
+Two sport teams (\pl{T1} and \pl{T2}) play against each other in an exhibition match. Each team can
+choose a style of playing: aggressive ($A$); spectacular ($S$); or relaxed ($R$). Important:
+regardless of the actual number of components in a team, both teams are considered as single
+players in the analysis, since they decide a style for the match (and this decision applies to the
+whole team), and they do so independent and unbeknownst to each other. At the end of the match,
+each team gets a payoff based on both styles chosen. Also note that this payoff does not necessarily
+represent the score in the match (which is just an exhibition) but rather whether they enjoyed the
+match, had a good time, and so on. A team playing aggressively always gets a basic payoff equal to
+1. A team playing in a spectacular way always gets payoff equal to 3 and in addition increases the
+payoff of the other team by 1. A team playing in a relaxed way gets payoff 0, unless both teams
+play relaxed, in which case they both get payoff 5.
+\begin{enumerate}
+\item Draw the normal form of the game.
+\item Find all pure strategy Nash equilibria of the game.
+\item Does the game have a mixed strategy Nash equilibrium? If yes, find it. If not, prove why.
+\end{enumerate}
+\end{esercizio}
+\come
+\begin{passi}
+\item Matrice completa:
+\begin{center}
+\begin{tabular}{cc|c|c|c|}
+ & \multicolumn{1}{c}{} & \multicolumn{3}{c}{\pl{T2}}\\
+ & \multicolumn{1}{c}{} & \multicolumn{1}{c}{$A$} & \multicolumn{1}{c}{$S$} & \multicolumn{1}{c}{$R$}\\\cline{3-5}
+\multirow{3}{*}{\pl{T1}} & $A$ & $1,1$ & $2,3$ & $1,0$\\\cline{3-5}
+ & $S$ & $3,2$ & $4,4$ & $3,1$\\\cline{3-5}
+ & $R$ & $0,1$ & $1,3$ & $5,5$\\\cline{3-5}
+\end{tabular}
+\end{center}
+\item IESDS. Righe: $S$ contro $A$, primi numeri: $3>1,\ 4>2,\ 3>1$, quindi $A$ è strettamente
+dominata. Il gioco è simmetrico: elimina anche la colonna $A$.
+\item Nella matrice ridotta segna le BR:
+\begin{center}
+\begin{tabular}{cc|c|c|}
+ & \multicolumn{1}{c}{} & \multicolumn{1}{c}{$S$} & \multicolumn{1}{c}{$R$}\\\cline{3-4}
+ & $S$ & $\br{4},\bc{4}$ & $3,1$\\\cline{3-4}
+ & $R$ & $1,3$ & $\br{5},\bc{5}$\\\cline{3-4}
+\end{tabular}
+\end{center}
+pure NE: $(S,S)$ e $(R,R)$. $(R,R)$ è Pareto efficient, $(S,S)$ no.
+\item Misto: $p=\Pr[S]$. Indifferenza: $4p+3(1-p)=p+5(1-p)\Rightarrow p=2/5$.
+Per simmetria \textbf{entrambi} giocano $\tfrac25 S+\tfrac35 R$.
+\end{passi}
+
+\subsection{Mixed NE in matrici generiche: support enumeration}\label{s:supporto}
+\nota{Matrici non $2\times2$, non zero-sum}
+\begin{definition}{Support}
+The set of pure strategies played with positive probability in a mixed strategy.
+\end{definition}
+
+\begin{metodo}{Procedimento}
+\begin{enumerate}
+\item Elimina le strictly dominated strategies (anche da mix) e segna i pure NE.
+\item Ipotizza un support per ogni giocatore (prima $2\times2$, poi più grandi).
+\item Indifferenza: le strategie \emph{nel} support rendono uguale contro il mix \emph{dell'altro}.
+\item Risolvi insieme a ``somma delle probabilità $=1$''.
+\item Controlla $1$: tutte le probabilità in $[0,1]$.
+\item Controlla $2$: nessuna strategia \emph{fuori} dal support rende di più.
+\item Ripeti per gli altri support. Se la traccia chiede \emph{un} NE, fermati al primo valido.
+\end{enumerate}
+\end{metodo}
+
+\textbf{Giochi degeneri} (utile se la traccia chiede \emph{tutti} i NE): i due support possono avere cardinalità diverse; se il sistema è indeterminato cerca gli \emph{intervalli} di probabilità ammissibili; le strategie nel support hanno probabilità strettamente positiva.
+
+\Needspace{20\baselineskip}
+\esempio[ ($3\times2$, nessun pure NE)]
+\begin{center}
+\begin{tabular}{c|c|c|}
+\multicolumn{1}{c}{} & \multicolumn{1}{c}{$X$} & \multicolumn{1}{c}{$Y$}\\\cline{2-3}
+$A$ & $\br{4},1$ & $0,\bc{3}$\\\cline{2-3}
+$B$ & $0,\bc{2}$ & $\br{4},0$\\\cline{2-3}
+$C$ & $3,\bc{3}$ & $2,1$\\\cline{2-3}
+\end{tabular}
+\end{center}
+Con $q=\Pr[X]$ la riga ottiene $A=4q$, $B=4-4q$, $C=2+q$.
+\begin{itemize}
+\item Support $\{A,B\}$: $4q=4-4q\Rightarrow q=\tfrac12$, valore $2$; ma $C=2.5>2$: \textbf{scartato}.
+\item Support $\{B,C\}$: con $p=\Pr[B]$, la colonna ha $X=3-p>Y=1-p$: mai indifferente, \textbf{scartato}.
+\item Support $\{A,C\}$: $4q=2+q\Rightarrow q=\tfrac23$ e $B=\tfrac43<\tfrac83$. Con $p=\Pr[A]$: $p+3(1-p)=3p+(1-p)\Rightarrow p=\tfrac12$. \textbf{Valido.}
+\end{itemize}
+NE: riga $(\tfrac12,0,\tfrac12)$, colonna $(\tfrac23,\tfrac13)$.
+
+\begin{metodo}{Riconoscere il tipo di gioco}
+\begin{tabular}{@{}lp{0.52\linewidth}@{}}
+\textbf{Prisoner's Dilemma} & un solo NE, in dominant strategies, Pareto-inefficiente.\\
+\textbf{Coordination / Battle of Sexes} & 2 pure NE + 1 misto.\\
+\textbf{Discoordination} & nessun pure NE, quindi uno misto (Nash).\\
+\end{tabular}\\[3pt]
+\textbf{Teorema di Nash:} ogni gioco finito ha almeno un NE, eventualmente misto. Dice che
+esiste, non quanti sono.
+\end{metodo}
+
+\subsection{Tre giocatori}\label{s:tre}
+Una matrice per ogni azione del terzo. Il terzo confronta il suo numero nella \emph{stessa
+posizione} delle due matrici.
+
+\begin{esercizio}{1.10}
+\nota{Tre giocatori}%
+Grandma writes on the family messaging chat: ``I am out of eggs to prepare my special cake. Can
+somebody go to the grocery store and fetch me some?'' The only family members that can answer this
+request are grandchildren Abel, Bella, and Claire (\pl{A}, \pl{B}, and \pl{C}). They know that they
+are the only three people that can help grandma, and everything below is also common knowledge to
+them. They need to decide on the spot whether to get eggs at the grocery store for grandma ($G$) or
+not ($N$), without consulting each other. They all are aware that going to the grocery store has a
+cost $c=1$, staying home costs $c=0$. And grandma does not need all of them to buy eggs, even if
+only one goes, she will be able to prepare the cake anyways. However, if nobody fetches the eggs,
+grandma is unable to prepare her special cake, hence payoff 0 for the entire family. If grandma
+prepares the cake instead, everybody gets benefit 4 (including those who did not help her). The
+payoff is benefit minus cost, so the most selfish option for \pl{A}, \pl{B}, and \pl{C} is that
+somebody else helps grandma and they just eat the cake.
+\begin{enumerate}
+\item Write down this game in normal form.
+\item Find the Nash equilibria in pure strategies.
+\item Find a Nash equilibrium in mixed strategies where all players may play both actions with
+non-zero probabilities.
+\end{enumerate}
+\end{esercizio}
+\come
+\begin{passi}
+\item Due matrici, payoff $(u_A,u_B,u_C)$; \pl{B} sceglie la riga, \pl{C} la colonna.
+\begin{center}
+\begin{tabular}{c|c|c|}
+\multicolumn{1}{c}{\pl{A}$=G$} & \multicolumn{1}{c}{$G$} & \multicolumn{1}{c}{$N$}\\\cline{2-3}
+$G$ & $3,3,3$ & $3,3,4$\\\cline{2-3}
+$N$ & $3,4,3$ & $3,4,4$\\\cline{2-3}
+\end{tabular}\qquad
+\begin{tabular}{c|c|c|}
+\multicolumn{1}{c}{\pl{A}$=N$} & \multicolumn{1}{c}{$G$} & \multicolumn{1}{c}{$N$}\\\cline{2-3}
+$G$ & $4,3,3$ & $4,3,4$\\\cline{2-3}
+$N$ & $4,4,3$ & $0,0,0$\\\cline{2-3}
+\end{tabular}
+\end{center}
+\item pure NE: va uno solo, $(G,N,N),(N,G,N),(N,N,G)$. Chi va non vuole smettere ($3>0$), chi
+resta non vuole andare ($4>3$).
+\item Simmetrico: tutti giocano $G$ con probabilità $p$. $G$ dà sempre $3$. $N$ dà $4$ se almeno
+uno degli altri due va:
+\[3=4\bigl(1-(1-p)^2\bigr)\ \Rightarrow\ (1-p)^2=\tfrac14\ \Rightarrow\ p=\tfrac12.\]
+\end{passi}
+
+\section{Lotterie ed expected utility}\label{s:lotterie}
+
+\begin{definition}{Lottery and expected utility}
+A lottery is a probability distribution over outcomes. Its expected utility is $\E[u_i]=\sum_{\text{outcomes}}\Pr(\text{outcome})\,u_i(\text{outcome})$.
+\end{definition}
+Gli eventi casuali li estrae la \emph{Nature}, che non è un giocatore razionale: fai la media pesata.
+
+\begin{metodo}{Procedimento}
+\begin{enumerate}
+\item Identifica i giocatori veri (quelli che scelgono) e le fonti di casualità (Nature).
+\item Per ogni cella della matrice elenca gli esiti casuali con probabilità e payoff.
+\item Metti nella cella la media pesata. Poi risolvi come un gioco normale.
+\end{enumerate}
+\end{metodo}
+
+\begin{esercizio}{4.1}
+\nota{Lotterie}%
+Students Luca (\pl{L}) and Marco (\pl{M}) are enrolled in the same degree, which involves a
+mandatory internship; they can spend it in either a company or a university lab. Students are
+allowed to apply to \emph{only one} company. If the company approves the application, the student
+can spend the internship there. Otherwise, the internship must be done in a university lab. \pl{L}
+and \pl{M} are interested in two companies: Almighty solutions Ltd. ($A$) and Brave computing Inc.
+($B$), and they know that nobody else applied for them. The companies are not players in the game:
+Their decision is just a random process independent for each candidate. A company is more likely to
+hire better qualified applicants, which happens as follows. If a company only receives one
+application, they will accept it with 50\% probability. If both \pl{L} and \pl{M} apply to the same
+company, the acceptance probability of \pl{L} (who is more qualified) is 50\% while \pl{M}'s is
+20\%. However, these events are independently drawn, and the company may even hire them both (or
+neither of them). Both \pl{L} and \pl{M} have the same evaluations of the companies: Doing the
+internship at $A$ is worth 100 while doing it at $B$ gives utility 110, and being rejected and
+forced to choose the university lab gives 0. Additionally, if they manage to spend their internship
+together at the same company, their utility is doubled. Finally, \pl{L} and \pl{M} choose their
+application independently. They are rational players and what described above is common knowledge
+to them.
+\begin{enumerate}
+\item Represent this game in normal form.
+\item What is the Nash equilibrium of this game in pure strategies?
+\item Find all the Nash equilibria of the game.
+\end{enumerate}
+\end{esercizio}
+\come
+\begin{passi}
+\item Cella $(A,A)$, esiti indipendenti:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+esito & probabilità & payoff $(u_L,u_M)$\\\midrule
+entrambi presi & $0.5\cdot0.2=0.1$ & $(200,200)$\\
+solo \pl{L} & $0.5\cdot0.8=0.4$ & $(100,0)$\\
+solo \pl{M} & $0.5\cdot0.2=0.1$ & $(0,100)$\\
+nessuno & $0.5\cdot0.8=0.4$ & $(0,0)$\\\bottomrule
+\end{tabular}
+\end{center}
+$\E[u_L]=0.1\cdot200+0.4\cdot100=60$,\quad $\E[u_M]=0.1\cdot200+0.1\cdot100=30$.
+\item Cella $(B,B)$: stesse probabilità, payoff moltiplicati per $1.1$: $(66,33)$.
+Aziende diverse: $0.5\cdot100=50$ per chi va in $A$, $0.5\cdot110=55$ per chi va in $B$.
+\begin{center}
+\begin{tabular}{cc|c|c|}
+ & \multicolumn{1}{c}{} & \multicolumn{2}{c}{\pl{M}}\\
+ & \multicolumn{1}{c}{} & \multicolumn{1}{c}{$A$} & \multicolumn{1}{c}{$B$}\\\cline{3-4}
+\multirow{2}{*}{\pl{L}} & $A$ & $\br{60},30$ & $50,\bc{55}$\\\cline{3-4}
+ & $B$ & $55,\bc{50}$ & $\br{66},33$\\\cline{3-4}
+\end{tabular}
+\end{center}
+\item \textbf{Domanda 2:} non ci sono pure NE (\pl{L} vuole copiare \pl{M}, \pl{M} vuole
+evitarlo), anche se la traccia sembra suggerire il contrario.
+\item $\mu=\Pr[\pl{M}=A]$: $60\mu+50(1-\mu)=55\mu+66(1-\mu)\Rightarrow\mu=16/21$.\\
+$\lambda=\Pr[\pl{L}=A]$: $30\lambda+50(1-\lambda)=55\lambda+33(1-\lambda)\Rightarrow\lambda=17/42$.
+\end{passi}
+
+\section{Zero-sum, maximin e minimax}\label{s:zerosum}
+
+\begin{definition}{Zero-sum game}
+A two-player game with $u_2=-u_1$.
+\end{definition}
+Basta la matrice del giocatore di riga: riga massimizza, colonna minimizza.
+
+\begin{definition}{Maximin and minimax}
+$\text{maximin}=\max_{\text{rows}}\min_{\text{columns}}u_1$ and $\text{minimax}=\min_{\text{columns}}\max_{\text{rows}}u_1$.
+\end{definition}
+In pratica: massimo dei minimi di riga e minimo dei massimi di colonna. Vale sempre $\text{maximin}\le\text{minimax}$; se in pure coincidono c'è un \textbf{saddle point}, cioè un pure NE.
+
+\begin{teorema}[Minimax]
+In finite two-player zero-sum games, maximin and minimax in mixed strategies coincide and give the \emph{value} $v$ of the game; every NE yields $(v,-v)$.
+\end{teorema}
+
+(Per giochi non zero-sum maximin e minimax si calcolano comunque, con i payoff di ciascuno, ma
+sono solo soglie di sicurezza.)
+
+\begin{esercizio}{2.2}
+\nota{Minimax e metodo grafico}%
+Consider the following game in normal form. Players are denoted as 1 and 2 and their strategy sets
+are $S_1=\{A,B,C\}$ and $S_2=\{X,Y\}$. The payoff matrix is as follows:
+\begin{center}
+\begin{tabular}{cc|c|c|}
+ & \multicolumn{1}{c}{} & \multicolumn{2}{c}{2}\\
+ & \multicolumn{1}{c}{} & \multicolumn{1}{c}{$X$} & \multicolumn{1}{c}{$Y$}\\\cline{3-4}
+\multirow{3}{*}{1} & $A$ & $9,-9$ & $-5,5$\\\cline{3-4}
+ & $B$ & $-2,2$ & $7,-7$\\\cline{3-4}
+ & $C$ & $8,-8$ & $-1,1$\\\cline{3-4}
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item Describe what kind of game is that and name a specific solution concept you might use to
+find its Nash equilibria.
+\item What is the support within $S_1$ of the mixed strategy played at the Nash equilibrium by 1?
+\item Find the mixed strategies played by 1 and 2 at the Nash equilibrium.
+\end{enumerate}
+\end{esercizio}
+\come
+\begin{passi}
+\item Usa i payoff di riga. Il maximin è il massimo dei minimi di riga, il minimax è il
+minimo dei massimi di colonna.
+\begin{center}
+\setlength{\aboverulesep}{0pt}
+\setlength{\belowrulesep}{0pt}
+\begin{tabular}{@{}lcc@{\qquad}c@{}}
+\toprule
+ & $X$ & $Y$ & Minimo di riga\\
+\midrule
+$A$ & $9$ & $-5$ & $-5$\\
+$B$ & $-2$ & $7$ & $-2$\\
+$C$ & $8$ & $-1$ & $\boldsymbol{-1}$\\
+\midrule
+Massimo di colonna & $9$ & $\mathbf{7}$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+In pure, $\text{maximin}=-1<7=\text{minimax}$. Quindi non c'è alcun saddle point.
+\item Parti da chi ha meno scelte (il giocatore 2): $b=\Pr[X]$. Payoff di 1 per ogni riga:
+\[A:\ 14b-5\qquad B:\ 7-9b\qquad C:\ 9b-1\]
+\item Disegna le rette. Il giocatore 2 minimizza il \emph{massimo}: segui la linea più alta e
+prendine il punto più basso.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.62\linewidth,height=55mm,xmin=0,xmax=1,ymin=-5.5,ymax=9.5,
+  xlabel={$b=\Pr[X]$},ylabel={payoff di 1},samples=2,domain=0:1,
+  legend pos=outer north east,legend style={font=\footnotesize}]
+\addplot[black!45,dashed,thick]{14*x-5};\addlegendentry{$A$}
+\addplot[blu,thick]{7-9*x};\addlegendentry{$B$}
+\addplot[black,thick]{9*x-1};\addlegendentry{$C$}
+\addplot[rosso,only marks,mark=*] coordinates {(0.4444,3)};
+\draw[->,thin] (axis cs:0.44,7.2) -- (axis cs:0.444,3.5);
+\node[font=\footnotesize,anchor=south,fill=white,inner sep=1pt] at (axis cs:0.44,7.2){$(4/9,\,3)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+Si incontrano $B$ e $C$ (support di 1; $A$ vale $11/9<3$): $7-9b=9b-1\Rightarrow b=4/9$,
+$v=3$.
+\item Ora le probabilità di 1: $a=\Pr[B]$, $1-a=\Pr[C]$. Colonna indifferente:
+$-2a+8(1-a)=7a-(1-a)\Rightarrow a=1/2$.
+\item \textbf{NE:} 1 gioca $(0,\tfrac12,\tfrac12)$, 2 gioca $(\tfrac49,\tfrac59)$, value $3$.
+\end{passi}
+
+\subsection{\texorpdfstring{Matrice $3\times3$}{Matrice 3x3}}\label{s:zerosum3}
+\begin{metodo}{Procedimento}
+\begin{enumerate}
+\item Prova a togliere righe/colonne dominate, poi usa le rette.
+\item Se resta $3\times3$, ipotizza support completo. $c,d,e$ = probabilità delle colonne:
+ogni riga deve valere $v$, più $c+d+e=1$.
+\item Sottrai le equazioni due a due per eliminare $v$, poi usa $c+d+e=1$.
+\item Ripeti per l'altro giocatore (scrivendo le colonne).
+\end{enumerate}
+\end{metodo}
+
+\Needspace{11\baselineskip}
+\esempio[ (calcolo)]
+\[
+\begin{array}{c|ccc}
+ & X&Y&Z\\\hline A&2&-1&3\\ B&0&3&-2\\ C&-1&1&2
+\end{array}
+\qquad
+\begin{cases}2c-d+3e=v\\ 3d-2e=v\\ -c+d+2e=v\\ c+d+e=1\end{cases}
+\Rightarrow (c,d,e)=\Bigl(\tfrac{6}{27},\tfrac{13}{27},\tfrac{8}{27}\Bigr),\ v=\tfrac{23}{27}
+\]
+Riga, con le colonne: $2\alpha-\gamma=-\alpha+3\beta+\gamma=3\alpha-2\beta+2\gamma$
+$\Rightarrow(\alpha,\beta,\gamma)=\bigl(\tfrac{13}{27},\tfrac{11}{27},\tfrac{3}{27}\bigr)$, stesso $v$.
+
+\begin{metodo}{Controlli finali}
+Probabilità tutte in $[0,1]$ e a somma 1. Il value calcolato per le righe e per le colonne è lo
+stesso. $\text{maximin}\le v\le\text{minimax}$ (valori puri). Le strategie escluse non rendono di
+più. Se un sistema dà probabilità negative, il support ipotizzato è sbagliato.
+\end{metodo}
+
+\attenzione{Se la matrice è \textbf{antisimmetrica} ($A^\top=-A$) allora $v=0$, esiste un equilibrio simmetrico e i due giocatori hanno lo stesso \emph{insieme} di strategie ottimali. Se la strategia ottimale è unica, entrambi usano quella; se sono più d'una, possono sceglierne di diverse.}
+
+\begin{esercizio}{2.3}
+\nota{Zero-sum $3\times3$}%
+A tournament match is about to be played by the Azure (\pl{A}) team versus the Brown (\pl{B}) team.
+The teams have more or less the same strength, so the winner will only be determined by the
+strategical choices of the coaches; these choices are to be made before the match starts and
+without the other team knowing it. Both coaches have three options for the way their teams will be
+playing in the upcoming match: counter-offensive ($C$), defensive ($D$), or extremely aggressive
+($E$). If they both play the same choice, the game will end in a tie (zero points for both teams).
+A team choosing to play counter-offensive will beat a team playing extremely aggressive, in which
+case the winner gets three (3) points. A defensive team will defeat a team playing
+counter-offensive, getting one (1) point. Finally, an extremely aggressive team will win over a
+defensive team, and will get eight (8) points. The loser always get a negative amount of points,
+whose absolute value is the same as the winner's.
+\begin{enumerate}
+\item Write the normal-form representation of this game. You can probably exploit some special
+structure of the game to simplify the matrices involved; explain it if you do so.
+\item Find the minimax of this game in mixed strategies and justify why you get this value.
+\item Find the Nash equilibria of this game in both pure and mixed strategies, by exploiting the
+results previously found.
+\end{enumerate}
+\end{esercizio}
+\come
+\begin{passi}
+\item Zero-sum: solo i payoff di \pl{A}.
+\[
+\begin{array}{c|ccc} \pl{A}\backslash\pl{B}&C&D&E\\\hline C&0&-1&3\\ D&1&0&-8\\ E&-3&8&0\end{array}
+\]
+\item Antisimmetrica $\Rightarrow v=0$. In puro maximin $=-1$, minimax $=1$; c'è un ciclo
+($C\succ E\succ D\succ C$), quindi support completo.
+\item Con $(c,d,e)$ sulle colonne e $v=0$:
+\[\begin{cases}-d+3e=0\\ c-8e=0\\ -3c+8d=0\\ c+d+e=1\end{cases}
+\Rightarrow (c,d,e)=\Bigl(\tfrac23,\tfrac14,\tfrac1{12}\Bigr)\]
+\item \textbf{NE} unico e misto: entrambi giocano $(2/3,1/4,1/12)$.
+\end{passi}
+
+\section{Altri argomenti}
+
+\subsection{Continuous games: Cournot e Bertrand}\label{s:cournot}
+\nota{Payoff continui: deriva e interseca le BR}
+\begin{metodo}{Procedimento}
+\begin{enumerate}
+\item Scrivi $u_i$ in funzione di tutte le variabili.
+\item Deriva rispetto alla \emph{propria} variabile, poni $=0$; controlla derivata seconda $<0$: è la BR.
+\item Risolvi il sistema delle BR.
+\item Controlla i vincoli (quantità e margini $\ge0$): se violati, soluzione di frontiera.
+\end{enumerate}
+\end{metodo}
+
+\textbf{Cournot}, $P=a-q_1-q_2$, costo unitario $c$, $b=a-c>0$:
+\begin{align*}
+\pi_i&=q_i(b-q_i-q_j) & \frac{\partial\pi_i}{\partial q_i}&=b-2q_i-q_j=0 \Rightarrow q_i=\max\Bigl\{0,\frac{b-q_j}{2}\Bigr\}\\
+q_1&=\frac{b-q_2}{2},\ q_2=\frac{b-q_1}{2} & &\Rightarrow q_1=q_2=\frac b3,\qquad \pi_i=\frac{b^2}{9}.
+\end{align*}
+\esempio{} $a=10$, $c=1$: $q_i=3$, $\pi_i=9$. La versione Stackelberg è a p.~\pageref{s:stack}.
+
+\textbf{Cartello:} massimizza $\pi_1+\pi_2=Q(b-Q)\Rightarrow Q=b/2$, quindi $q_i=b/4$, $\pi_i=b^2/8$.
+
+\textbf{Bertrand, beni identici:} chi ha il prezzo più basso prende tutto. Sopra $c$ conviene sempre abbassare di poco: $p_1=p_2=c$, profitti $0$.
+
+\textbf{Bertrand, beni differenziati:} $q_i=a-p_i+\beta p_j$. $\pi_i=(p_i-c)(a-p_i+\beta p_j)\Rightarrow p_i=\dfrac{a+c+\beta p_j}{2}$, da cui $p^*=\dfrac{a+c}{2-\beta}$.
+
+\textbf{Hotelling} (prezzi fissi, clienti al venditore più vicino): finché un venditore non è sul mediano, l'altro guadagna avvicinandosi; NE: entrambi nel punto mediano.
+
+\subsection{Potential games}\label{s:potential}
+\nota{Costruire la matrice $\Phi$}
+\begin{definition}{Exact potential game}
+A game admitting a function $\Phi$ such that $u_i(s_i',s_{-i})-u_i(s_i,s_{-i})=\Phi(s_i',s_{-i})-\Phi(s_i,s_{-i})$ for all $i$ and all strategies.
+\end{definition}
+Varianti: \emph{weighted} ($\Delta\Phi=w_i\Delta u_i$, $w_i>0$), \emph{ordinal} (stesso segno).
+
+\begin{metodo}{Procedimento}
+\begin{enumerate}
+\item Metti $\Phi=0$ in una cella qualsiasi.
+\item Muoviti cambiando \emph{un solo} giocatore e somma a $\Phi$ la variazione del \emph{suo} payoff (riga: primo numero; colonna: secondo).
+\item Controlla che due percorsi diversi verso la stessa cella diano lo stesso valore. Se no, non è exact potential.
+\item I massimi di $\Phi$ (anche solo rispetto alle deviazioni unilaterali) sono pure NE.
+\end{enumerate}
+\end{metodo}
+
+\Needspace{15\baselineskip}
+\esempio[ (Prisoner's Dilemma)]
+\begin{center}
+\begin{tabular}{c|c|c|}
+\multicolumn{1}{c}{$u$} & \multicolumn{1}{c}{$M$} & \multicolumn{1}{c}{$F$}\\\cline{2-3}
+$M$ & $-1,-1$ & $-9,0$\\\cline{2-3}
+$F$ & $0,-9$ & $-6,-6$\\\cline{2-3}
+\end{tabular}\qquad$\Longrightarrow$\qquad
+\begin{tabular}{c|c|c|}
+\multicolumn{1}{c}{$\Phi$} & \multicolumn{1}{c}{$M$} & \multicolumn{1}{c}{$F$}\\\cline{2-3}
+$M$ & $0$ & $1$\\\cline{2-3}
+$F$ & $1$ & $\mathbf4$\\\cline{2-3}
+\end{tabular}
+\end{center}
+Da $(M,M)$ chi passa a $F$ guadagna $1$; poi l'altro guadagna $3$: in entrambi gli ordini $\Phi(F,F)=4$. Massimo in $(F,F)$: è il NE.
+
+Un ciclo di miglioramenti stretti esclude anche un potential ordinale. In un finite potential game la better-response dynamics (uno alla volta) termina sempre in un NE. Il massimo di $\Phi$ non è per forza il welfare migliore.
+
+\textbf{Congestion games} (Rosenthal): se $n_e$ utenti usano la risorsa $e$ con costo $c_e(k)$, allora $\Phi=-\sum_e\sum_{k=1}^{n_e}c_e(k)$.\esempio{} $2$ utenti, strada 1 costo $k$, strada 2 costo $3$. $\Phi$: entrambi su 1 $=-(1+2)=-3$; divisi $=-4$; entrambi su 2 $=-6$. NE: entrambi sulla strada 1.
+
+\subsection{Commons, routing, price of anarchy}\label{s:routing}
+\nota{NE contro ottimo sociale}
+\begin{definition}{Price of anarchy and of stability}
+PoA $=$ cost of the worst equilibrium divided by the optimal social cost; PoS uses the best equilibrium.
+\end{definition}
+Costo privato di un utente $\ell_e(x_e)$; costo sociale $C=\sum_e x_e\ell_e(x_e)$. All'equilibrio (Wardrop) valgono \emph{due} condizioni: (1) tutti i percorsi \emph{usati} hanno lo stesso costo; (2) nessun percorso inutilizzato costa meno (decisiva per le soluzioni di frontiera). Invece l'ottimo uguaglia, sui percorsi usati, i costi marginali $\ell_e+x_e\ell_e'$.
+
+\esempio[ (Pigou)] traffico $1$, strada A tempo $x$, strada B tempo $1$. Equilibrio: $x=1$, $C=1$. Ottimo: $\min x^2+(1-x)\Rightarrow x=\tfrac12$, $C=\tfrac34$. PoA $=4/3$ (il massimo per latenze affini).
+
+\esempio[ (Braess)] due percorsi $(x,1)$ e $(1,x)$: equilibrio a metà, $C=3/2$. Aggiungendo un collegamento gratis fra i nodi intermedi tutti usano $x\to x$, $C=2$: la strada in più peggiora tutti.
+
+\textbf{Commons:} ognuno ignora il danno che infligge agli altri, quindi la risorsa è sovrasfruttata. Confronta la BR individuale con il massimo della somma dei payoff.
+
+\subsection{Preferenze, rischio, informazione}\label{s:pref}
+\nota{Utility, vNM, valore dell'informazione}
+\begin{definition}{Rational preferences}
+A preference relation is rational if it is complete (any two alternatives can be compared) and transitive. On a finite set it can then be represented by an ordinal utility function: $a\succeq b\iff u(a)\ge u(b)$.
+\end{definition}
+\textbf{von Neumann--Morgenstern:} con completezza, transitività, continuità e indipendenza le lotterie si ordinano per expected utility. L'utilità vNM è unica a meno di $\alpha u+\beta$ con $\alpha>0$ (non di una trasformazione crescente qualsiasi).
+
+\textbf{Rischio:} $u$ concava $=$ risk averse, lineare $=$ neutral, convessa $=$ loving.
+
+\textbf{Valore dell'informazione:} $V=\E\bigl[\max_a u(a,\omega)\bigr]-\max_a\E[u(a,\omega)]\ge0$.
+\esempio{} il piatto $r$ vale $5$ o $2$ (metà e metà), $s$ vale $10$ con prob.\ $0.2$, altrimenti $1$, indipendenti. Senza informazione: $\max(3.5,\,2.8)=3.5$. Vedendo i piatti: $0.2\cdot10+0.8\cdot3.5=4.8$. Valore $=1.3$.
+
+\subsection{Voting e complessità}\label{s:altro}
+\textbf{Plurality:} vince chi ha più primi posti. \textbf{Borda:} con $m$ alternative assegna $m-1,\dots,0$ punti. \textbf{Condorcet winner:} batte ogni altra alternativa a maggioranza (può non esistere).
+\esempio[ (Condorcet cycle)] Tre votanti: $A\succ B\succ C$, $B\succ C\succ A$, $C\succ A\succ B$. A maggioranza ($2$ a $1$) $A$ batte $B$, $B$ batte $C$, $C$ batte $A$: nessun vincitore, e l'ordine di voto decide l'esito.
+
+\textbf{Arrow:} con $\ge3$ alternative unanimità, indipendenza dalle irrilevanti e non dittatura sono incompatibili. \textbf{Gibbard--Satterthwaite:} ogni regola non dittatoriale con $\ge3$ esiti possibili è manipolabile.
+
+\textbf{Nash theorem:} dimostrato con un punto fisso della best response (Kakutani/Brouwer). Trovare un NE in bi-matrici è \textbf{PPAD-complete} (la soluzione esiste, trovarla è difficile); zero-sum: linear programming.
+\textbf{$\varepsilon$-NE:} nessuno guadagna più di $\varepsilon$ deviando; calcola il massimo guadagno unilaterale.
+
+\Needspace{30\baselineskip}
+\begin{esercizio}{4.8}
+\nota{Voting}%
+A class of 13 students needs to select the next class rep for the academic year. The three
+candidates are Alicia Allen ($A$), Bill Baker ($B$), and Connie Carter ($C$). The principal was
+clear on allowing only one representative per class, which is chosen as the candidate with most
+votes. Using symbol $\succ$ to denote ``preferred to'', the common knowledge is that students'
+preferences are divided as follows:
+\begin{itemize}
+\item for students 1--5 $A\succ B\succ C$;
+\item for students 6--9 $B\succ C\succ A$;
+\item for students 10--12 $C\succ B\succ A$;
+\item for students 13 $C\succ A\succ B$.
+\end{itemize}
+\begin{enumerate}
+\item What is the outcome of the election under sincere voting? Who is the winner $W$ under this
+assumption?
+\item How can the third group of voters (10--12) tamper with this result by adopting strategic
+voting? Who becomes the winner $W'$?
+\item If this group applies strategic voting, do the supporter of $W$ have some countermeasure to
+this? What is the reason for that?
+\end{enumerate}
+\end{esercizio}
+\come
+\begin{passi}
+\item Voto sincero: $A=5$, $B=4$, $C=3+1=4$. Vince $W=A$.
+\item Il gruppo 10--12 preferisce $B$ ad $A$: vota $B$. Ora $B=7$, $W'=B$.
+\item I votanti 1--5 potrebbero solo votare $C$, ma $C$ arriverebbe a $6<7$ (e comunque
+preferiscono $B$ a $C$): nessuna contromossa. $B$ è il \textbf{Condorcet winner}
+($B$ batte $A$ per $7$ a $6$ e $C$ per $9$ a $4$). La soluzione dell'handbook parla di pareggio:
+è una svista.
+\end{passi}

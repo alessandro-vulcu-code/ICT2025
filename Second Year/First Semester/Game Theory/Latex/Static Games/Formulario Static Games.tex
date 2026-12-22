@@ -530,4 +530,654 @@ Se l'altro chiude al turno dopo e $v_t>0$, $C$ conviene per $\delta<2/3$, $K$ pe
 
 \textbf{Verifica l'unicità prima di concludere.} Con payoff $0$ se il progetto non finisce e $2/3<\delta<1$, sono SPE sia il piano in cui Amelie chiude sempre e Bernard rinvia sempre, sia quello con i ruoli invertiti. Chi rinvia ottiene $0.6\delta v_t>0.4v_t$. Chi dovrebbe chiudere, se rinvia e poi chiude al proprio turno, ottiene solo $0.4\delta^2v_t<0.4v_t$. Attendere ancora paga meno. La richiesta di unicità del manuale fallisce in questo intervallo.
 \end{multicols*}
+\newpage
+\titolo{Lotteries and Other Variations — Lotteries}
+{Handbook, cap.~4, esercizi 4.1–4.7 \enspace\textbar\enspace Expected utility, normal form e backward induction}
+
+\begin{multicols*}{2}
+\blocco{Come riconoscere il tipo di esercizio}
+Cerca \textit{probability of success}, \textit{chance}, \textit{independently}, \textit{Nature}. Una \textbf{lottery} assegna probabilità note agli esiti. Se i giocatori scelgono senza osservare la mossa altrui, costruisci la matrice. Se il secondo osserva la mossa del primo, costruisci l'albero. Una lotteria può comparire in entrambi.
+
+\blocco{\textit{Find a suitable way to express the payoff}}
+Per ogni coppia di azioni $(a,b)$, procedi in due passi.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item Elenca gli esiti $o$, le loro probabilità $p_o$ e il vettore dei payoff $(u_1(o),u_2(o))$.
+\item Controlla che $\sum_o p_o=1$. Calcola le due \textbf{expected utilities} e scrivile nella cella.
+\end{enumerate}
+\[
+U_i(a,b)=\sum_o p_o\,u_i(o),\qquad i=1,2.
+\]
+Applica prima costi, premi e penalità a ogni esito. Poi fai la media.
+
+\textbf{Se trovi \textit{independent events} (4.1).}
+Alla stessa azienda $A$, $L$ è accettato con prob.~$.5$ e $M$ con prob.~$.2$. Moltiplica le probabilità dei due eventi per ciascuna combinazione.
+\[
+\begin{array}{l|c|c}
+\text{esito} & p_o & (u_L,u_M)\\ \hline
+\text{entrambi} & .5\cdot .2=.1 & (200,200)\\
+\text{solo } L  & .5\cdot .8=.4 & (100,0)\\
+\text{solo } M  & .5\cdot .2=.1 & (0,100)\\
+\text{nessuno}  & .5\cdot .8=.4 & (0,0)
+\end{array}
+\]
+La media dà $(60,30)$. Il premio raddoppia solo nell'esito con entrambi accettati. In 4.3, se entrambi vanno allo stesso negozio, i due esiti \emph{compra J} e \emph{compra K} sono invece mutuamente esclusivi, ciascuno con probabilità $1/2$.
+
+\blocco{\textit{Represent this game in normal form / Find all NEs}}
+Ripeti il calcolo per ogni cella. In 4.1, $B$ vale il $10\%$ in più rispetto ad $A$ e, se si separano, ciascuno è ammesso con probabilità $.5$.
+\[
+\begin{array}{c|cc}
+     & A_M & B_M\\ \hline
+ A_L &(\overline{60},30)&(50,\underline{55})\\
+ B_L &(55,\underline{50})&(\overline{66},33)
+\end{array}
+\]
+Marca sulla prima coordinata i massimi in verticale e sulla seconda i massimi in orizzontale. Qui nessuna doppia marcatura. Per il misto, poni $p=\Pr(L:A)$ e $q=\Pr(M:A)$. Pareggia $60q+50(1-q)=55q+66(1-q)$ per $L$ e $30p+50(1-p)=55p+33(1-p)$ per $M$. Ottieni $(p,q)=(17/42,16/21)$.
+
+\textbf{Se trovi \textit{success/failure}, sia $r$ la probabilità di successo.}
+In 4.2, con esiti $+1,-1$, il payoff atteso del cacciatore isolato è $2r-1$. In 4.5, con $+10,-100$, è $110r-100$. Se in ogni esito uno vince e l'altro perde, la somma è $-90$ in ogni cella. Puoi usare maximin/minimax su un solo payoff.
+
+\textbf{Se il premio arriva solo con esito favorevole (4.4).}
+Moltiplica il premio per la probabilità di successo. In $(G,G)$ il vettore è $.4(1,3)=(.4,1.2)$. Con corsi diversi i payoff sono $(0,0)$. Solo dopo aver riempito la matrice, applica dominanza e migliori risposte.
+\columnbreak
+
+\blocco{\textit{Represent this game in extensive form} (4.6–4.7)}
+Disegna chi decide, poi aggiungi un \textbf{chance node} con probabilità sui rami. Se dopo Nature ci sono altre decisioni, risolvi prima le continuazioni rispettando ciò che ciascun giocatore osserva. Con Nature alla fine, fai subito la media.
+
+\textbf{Cake (4.7).} $D$ sceglie $A,B,C$. $E$ vede la torta e sceglie $F$ (\textit{Farmer's market}) o $G$ (\textit{Grocery store}). Qui il ramo $B\to F$.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,every node/.style={font=\small}]
+\node (d) at (0,0) {$D$};
+\node (e) at (1.45,0) {$E$};
+\node (n) at (3.15,0) {Nature};
+\node (y) at (5.55,.65) {$(2,1)$};
+\node (z) at (5.55,-.65) {$(0,0)$};
+\draw[->] (d)--node[above] {$B$} (e);
+\draw[->] (e)--node[above] {$F$} (n);
+\draw[->] (n)--node[above] {$0.8$} (y);
+\draw[->] (n)--node[below] {$0.2$} (z);
+\end{tikzpicture}
+\end{center}
+\[
+0.8(2,1)+0.2(0,0)=(1.6,0.8).
+\]
+
+\blocco{\textit{Represent a flat version of this game}}
+\textbf{Flat.} Tratta $D$ ed $E$ come simultanei. Una colonna per ogni azione $F,G$. I valori sono già le medie di Nature.
+\[
+\begin{array}{c|cc}
+ & F & G\\ \hline
+ A &(1.5,\underline{0.5})&(0.6,0.2)\\
+ B &(1.6,\underline{0.8})&(0.8,0.4)\\
+ C &(0.7,0.7)&(0.9,\underline{0.9})
+\end{array}
+\]
+\textbf{Sequential.} Nella vera forma normale ci sono $2^3$ piani per $E$. Per esempio, $FGG$ prescrive $F$ dopo $A$, $G$ dopo $B$, $G$ dopo $C$. Fissa l'ordine e scegli la lettera corrispondente alla riga.
+
+\blocco{\textit{Find the Nash equilibria and discuss which are subgame-perfect}}
+Per \textbf{SPE}, risali dagli ultimi nodi. Le risposte migliori di $E$ sono sottolineate sopra. Poi $D$ confronta $1.5,1.6,0.9$. SPE $(B,FFG)$, percorso $B\to F$ e payoff attesi $(1.6,0.8)$.
+
+\textbf{Se chiedono tutti i Nash del sequenziale.} Sulla riga raggiunta $E$ deve rispondere in modo ottimo. Fuori percorso verifica quanto $D$ otterrebbe deviando. La dominanza di $A$ nella versione \textit{flat} vale con $F$ o $G$ fissati. Nel sequenziale, $A$ può essere Nash. Per esempio $(A,FGG)$ dà a $D$ $1.5$ contro $0.8$ e $0.9$ deviando. Dopo $B$, $E$ preferirebbe $F$, quindi la minaccia non è credibile.
+
+\textbf{Scorciatoia per tutti i Nash di 4.7.} Chiama $q_j$ la probabilità che $E$ scelga $F$ dopo $j$. $D$ deve essere puro, perché sulle righe giocate otterrebbe i tre valori distinti $1.5,1.6,0.9$. Imposta
+\[
+\begin{array}{c|l}
+D & \text{vincoli sulle risposte di } E\\ \hline
+ A & q_A=1,\quad q_B\le7/8\\
+ B & q_B=1\\
+ C & q_C=0,\quad q_A\le1/3,\quad q_B\le1/8
+\end{array}
+\]
+I $q$ non vincolati sono liberi in $[0,1]$. Per i Nash puri usa $q_j\in\{0,1\}$.
+
+\textbf{Se ci sono tre esiti (4.6).} Con \textit{pistol, first blood}, il Conte vince col $70\%$, il Duca col $20\%$, entrambi muoiono col $10\%$. Ottieni $0.7(10,-20)+0.2(-20,10)+0.1(-100,-100)=(-7,-22)$.
+\end{multicols*}
+
+\newpage
+\titolo{Lotteries and Other Variations — Voting and Stackelberg}
+{Handbook, cap.~4, esercizi 4.8–4.10 \enspace\textbar\enspace Sincere voting, strategic voting e leader--follower}
+
+\begin{multicols*}{2}
+\blocco{Voting — cosa riconoscere}
+Trovi gruppi di elettori, un ordine di preferenza per gruppo e una regola. Con \textbf{plurality} vince chi ha più voti. Nel \textbf{two-round run-off} i primi due vanno al ballottaggio. Lì ogni gruppo sceglie il candidato che preferisce fra i finalisti.
+
+\blocco{\textit{What is the outcome under sincere voting?}}
+Somma i pesi di chi ha ciascun candidato al primo posto. Se c'è ballottaggio, rifai il conteggio usando i confronti fra i due finalisti. Chiama $W$ il vincitore di riferimento.
+
+\blocco{\textit{What is the best strategic voting?}}
+Parti dall'ordine vero del gruppo. Per ogni candidato preferito a $W$, chiediti se i voti spostati possono farlo vincere. Al ballottaggio controlla prima quali coppie danno l'esito voluto, poi calcola quanti voti servono per formarle. Per la \textbf{countermeasure}, lascia in vigore la prima modifica e ricalcola con lo spostamento del gruppo avversario.
+
+\textbf{Se trovi \textit{most votes} (4.8).} Con voto sincero $(A,B,C)=(5,4,4)$. Il gruppo di tre con ordine $C\succ B\succ A$ sposta i tre voti da $C$ a $B$.
+\[
+(5,4,4)\xrightarrow{C\to B:\ 3}(5,7,1).
+\]
+$B$ vince. Anche se tutti i cinque sostenitori di $A$ passano a $C$, il risultato è $(0,7,6)$. I sette voti di $B$ bastano già.
+
+\textbf{Se trovi \textit{two-round run-off} (4.9).} I sostenitori di $D$ preferiscono $C$ a $B$, ma $C$ perde contro $A$ e $D$ non può entrare fra i primi due con i soli suoi voti. Spostano i loro 20 punti percentuali su $B$. I sostenitori di $A$ replicano spostandone 7 su $C$.
+\[
+\begin{array}{l|rrrr|c}
+\text{primo turno} & A & B & C & D & \text{finalisti}\\ \hline
+\text{sincere}      & 42 & 11 & 27 & 20 & A,C\\
+D\to B             & 42 & 31 & 27 &  0 & A,B\\
+\text{anche } A\to C & 35 & 31 & 34 &  0 & A,C
+\end{array}
+\]
+\[
+\begin{array}{c|l}
+A\text{ vs }C & A:42+11=53,\quad C:27+20=47\\
+A\text{ vs }B & A:42,\quad B:11+27+20=58
+\end{array}
+\]
+Vince prima $W=A$, poi $W'=B$, poi di nuovo $A$.
+
+\blocco{\textit{What kind of choice is $W'$?}}
+Per verificare un \textbf{Condorcet winner}, confrontalo uno contro uno con tutti, usando gli ordini veri. In 4.9 $B$ batte $A$ con $58\%$, $C$ con $53\%$, $D$ con $80\%$. Quindi per evitare la vittoria di $B$ conviene tenerlo fuori dal ballottaggio.
+\columnbreak
+
+\blocco{Stackelberg — cosa riconoscere}
+Cerca \textit{leader}, \textit{follower}, \textit{observes}, \textit{generous}. Il leader si impegna in una mossa osservabile. Il follower risponde dopo averla vista. In 4.10 l'ordine dei payoff è sempre $(M,N)$, anche quando il leader è $N$.
+
+\blocco{1. \textit{Find all the Nash equilibria}}
+Nella versione simultanea marca i massimi del primo payoff per colonna e del secondo per riga. La doppia marcatura dà $(A,X)$.
+\[
+\begin{array}{c|ccc}
+ & X & Y & Z\\ \hline
+ A&(\overline{2},\underline{2})&(3,1)&(0,0)\\
+ B&(1,\underline{6})&(\overline{7},4)&(\overline{9},4)\\
+ C&(0,1)&(5,\underline{3})&(\overline{9},2)
+\end{array}
+\]
+Per escludere misti, $Y$ rende a $N$ più di $Z$ se $M$ dà peso positivo ad $A$ o $C$. Se $M$ gioca solo $B$, $N$ preferisce $X$ a $Z$. Tolto $Z$, $B$ domina strettamente $C$ e sulle righe $A,B$, $X$ domina $Y$. Rimane $(A,X)$.
+
+\blocco{2. \textit{Consider a Stackelberg version where $M$ is leader}}
+Per ogni azione del leader, cerchia le celle che massimizzano il payoff del follower. Scorri le migliori risposte del follower e poi confronta soltanto il payoff del leader.
+\[
+\begin{array}{c|ccc}
+\text{mossa di } M & A & B & C\\
+N\text{ risponde} & X & X & Y\\
+\text{payoff di } M & 2 & 1 & \boxed{5}
+\end{array}
+\]
+Percorso $(C,Y)$, payoff $(5,3)$. Se chiedono lo SPE, scrivi anche il piano $XXY$ del follower, nell'ordine $A,B,C$.
+
+\blocco{3. \textit{Consider a Stackelberg version where $N$ is leader}}
+Ripeti lo stesso procedimento scambiando i ruoli. Ora cerchi le risposte di $M$ per colonna e confronti i payoff di $N$.
+\[
+\begin{array}{c|ccc}
+\text{mossa di } N & X & Y & Z\\
+M\text{ risponde} & A & B & B\text{ o }C\\
+\text{payoff di } N & 2 & 4 & 4\text{ o }2
+\end{array}
+\]
+\textbf{Se trovi un \textit{generous follower}.} Dopo $Z$, $M$ ottiene $9$ sia con $B$ sia con $C$. Sceglie $B$ perché dà $4$ a $N$ contro $2$.
+
+\textbf{Se trovi un \textit{generous leader}.} Con quella risposta, $N$ ottiene $4$ sia con $Y$ sia con $Z$. Sceglie $Z$ perché dà $9$ a $M$ contro $7$. Percorso $(B,Z)$, payoff $(9,4)$, piano di $M$ $ABB$.
+
+\textbf{Se manca una regola di \textit{tie-breaking}.} Tieni le continuazioni a parità. Qui $Y$ è sempre ottima per $N$. $Z$ è anch'essa ottima se dopo $Z$ il follower sceglie $B$ con certezza.
+\end{multicols*}
+\newpage
+\titolo{Multistage Games — finite horizon}
+{Handbook, cap.~5, esercizi 5.1–5.10 \enspace\textbar\enspace Teoria preliminare e induzione a ritroso}
+
+\begin{multicols*}{2}
+\blocco{Teoria preliminare}
+Lo \textbf{stage game} è il gioco di un singolo turno. In un \textbf{multistage game} gli stessi giocatori affrontano più stadi, anche diversi. In un \textbf{repeated game} si ripete lo stesso gioco. Negli esercizi con \textbf{observable history}, l'esito di ogni turno è noto prima del successivo, anche se le mosse correnti sono simultanee.
+
+Al turno $t$, la \textbf{history} $h_t=(a^1,\dots,a^{t-1})$ raccoglie i profili osservati. $a^t$ è il profilo di azioni del turno $t$. Una strategia prescrive un'azione o una miscela per ogni storia in cui si muove, anche \textbf{off-path}.
+
+\[
+U_i=\sum_{t=1}^{T}\delta^{\,t-1}u_i^t(a^t).
+\]
+$u_i^t$ è il payoff di $i$ nello stadio $t$. $T$ è l'orizzonte. Il \textbf{discount factor} $\delta$ pesa ciascun turno rispetto al precedente. Con $\delta=1$ e $T$ finito sommi senza sconto. Per $T=\infty$ usi $0\le\delta<1$ e payoff di stadio limitati. Se riparti da una storia, la prima mossa di quel sottogioco ha peso $1$.
+
+\textbf{Nash equilibrium (NE).} Ogni piano è una migliore risposta al piano altrui dalla radice. \textbf{Subgame-perfect equilibrium (SPE).} Lo stesso test vale in ogni sottogioco, anche dopo storie fuori percorso.
+
+\blocco{Come riconoscere la consegna}
+\textit{Stage game, round, repeated for $T$ times, last stage} indicano stadi e un orizzonte finito. \textit{Forever, infinitely repeated, minimum discount factor} rimandano spesso a incentivi scontati e punizioni. Controlla se gli esiti precedenti cambiano il gioco, le mosse disponibili o solo la risposta prevista.
+
+\blocco{\textit{Write the stage game in normal form / Find its NEs}}
+Costruisci la bimatrice dei payoff del singolo stadio. Se i giochi sono diversi, scrivi una matrice per stadio. Marca le migliori risposte per i Nash puri e usa l'indifferenza sul supporto per i misti.
+
+\blocco{\textit{Find a trivial subgame-perfect equilibrium}}
+Usa un Nash dello stadio in ogni storia di quel turno, se il gioco di stadio è lo stesso dopo tutte quelle storie. Ripeti per ogni turno. In un finito, risolvi l'ultimo turno per primo. Se il Nash finale è unico e il suo payoff è identico dopo ogni esito precedente, aggiungi lo stesso vettore a ogni cella e risali. In un ripetuto finito con unico Nash di stadio, questo dà l'unico SPE.
+
+\textbf{Esempio (5.4, $G(3)$).} $(M,M)$ è l'unico Nash di stadio e va prescritto in tutti i turni e dopo ogni storia per lo SPE. Se chiedono solo il percorso di un NE, qui rimane $(M,M)$ a ogni turno. Nell'ultimo turno raggiunto si gioca un Nash. Risalendo, $M$ domina $S$ e garantisce almeno il payoff di $(M,M)$ in ogni turno futuro. Per un NE semplice, le mosse fuori percorso possono differire. Per esempio, prescrivere $(S,S)$ al secondo turno dopo $(S,S)$ al primo lascia un NE, perché per arrivarci devono deviare entrambi.
+\columnbreak
+
+\blocco{\textit{Find a strategically connected SPE / Find $\delta_{\min}$}}
+\textbf{Se l'ultimo stadio ha più Nash}, usa un Nash come premio (\textit{carrot}) e uno come punizione (\textit{stick}). Per due turni:
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item Proponi un profilo obiettivo $a^*$ al turno 1. Scegli un Nash terminale dopo $a^*$ e uno dopo ogni altro esito.
+\item In ogni cella $a$, somma $u_i^1(a)+\delta V_i(a)$. $V_i(a)$ è il payoff al turno 2 del Nash previsto dopo $a$.
+\item Verifica che $a^*$ sia Nash nella matrice aumentata. Per ogni giocatore confronta la cella obiettivo con tutte le sue deviazioni unilaterali. Interseca le condizioni su $\delta$ con $[0,1]$.
+\end{enumerate}
+\[
+\begin{array}{c|c|c}
+\text{turno 1} & \text{turno 2} & \text{totale per }i\\ \hline
+a^* & \text{carrot} & R_i+\delta V_i^+\\
+\text{deviazione di }i & \text{stick} & D_i+\delta V_i^-
+\end{array}
+\]
+$R_i$ è il payoff immediato seguendo il piano, $D_i$ quello deviando. Imposta $D_i-R_i\le\delta(V_i^+-V_i^-)$. Con uno stesso stick per tutte le deviazioni basta usare il massimo $D_i$. Se il divario futuro è nullo o negativo, parti dalla disuguaglianza e controlla i segni prima di dividere.
+
+\textbf{Gifts (5.2).} I regali $(G,G)$ danno $90$ a testa. Deviando a $N$ si ottiene $100$. Dopo $(G,G)$ prescrivi $(D,D)$, payoff $50$ a testa. Dopo ogni altro esito, $(H,H)$, payoff $0$. Entrambi sono Nash finali. Quindi $90+50\delta\ge100$, ossia $\delta\ge1/5$.
+
+\textbf{Library (5.4, $G'(2)$).} Studiare $(S,S)$ al turno 1 dà $10$ a testa. Dopo $(S,S)$ prescrivi $(M,M)$, dopo ogni altro esito $(P,P)$. Con l'altro su $P$, qualunque mossa dà $-10$, quindi $(P,P)$ è Nash.
+\[
+\begin{array}{l|c|c|c}
+ & \text{segue} & \text{devia a }M & \text{vincolo}\\ \hline
+\text{Carl}&10+7.5\delta&15-10\delta&\delta\ge 2/7\\
+\text{Diana}&10+9\delta&18-10\delta&\delta\ge 8/19
+\end{array}
+\]
+Vincolo decisivo (\textbf{binding constraint}) di Diana. Si può studiare al primo turno per $\delta\ge8/19$ con questo piano.
+
+\textbf{Se trovi un Nash finale misto (5.9).} Dopo aver escluso $M$ dallo stadio finale, i Nash puri $FF,HH$ pagano $2,6$ a testa. Il misto ha $\Pr(F)=3/4$ e paga $1.5$. Per sostenere $MM$ al primo turno, confronta $7+6\delta$ con $9+2\delta$ usando $FF$ come stick. Soglia $1/2$. Se usi il misto come stick, la soglia per il piano diventa $4/9$.
+\end{multicols*}
+
+\newpage
+\titolo{Multistage Games — infinite horizon}
+{Handbook, esercizi 5.3–5.4, 5.8 e 5.10 \enspace\textbar\enspace Grim Trigger, Friedman e deviazioni}
+
+\begin{multicols*}{2}
+\blocco{\textit{Write a Grim Trigger strategy}}
+Definisci un profilo da seguire in ogni turno. Parti in \textbf{cooperation}. Se la storia rispetta il piano, continua. Dopo la prima deviazione osservata, passa a \textbf{punishment} per sempre, di solito ripetendo un Nash del gioco di stadio. Se il percorso prevede azioni diverse nei turni pari e dispari, scrivi la regola per entrambi.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,every node/.style={font=\small}]
+\node[draw,rounded corners] (c) at (0,0) {Cooperation};
+\node[draw,rounded corners] (p) at (4.4,0) {Punishment};
+\draw[->] (c) to[bend left=12] node[above] {deviazione} (p);
+\draw[->] (c) to[loop below] node[below] {piano rispettato} (c);
+\draw[->] (p) to[loop below] node[below] {ogni esito} (p);
+\end{tikzpicture}
+\end{center}
+
+\blocco{\textit{What values of $\delta$ allow for sustaining cooperation?}}
+\textbf{Se i payoff sul percorso sono costanti}, poni $R_i$ payoff di cooperazione, $D_i$ miglior payoff immediato deviando e $P_i$ payoff per turno in punizione. Confronta le due sequenze a partire dallo stesso turno:
+\[
+\begin{array}{l|c|ccc}
+ & \text{ora} & \delta & \delta^2 & \cdots\\ \hline
+\text{segue} & R_i & R_i & R_i & \cdots\\
+\text{devia} & D_i & P_i & P_i & \cdots
+\end{array}
+\]
+\[
+\frac{R_i}{1-\delta}\ge D_i+\frac{\delta P_i}{1-\delta}
+\quad\Longleftrightarrow\quad
+D_i-R_i\le\delta(D_i-P_i).
+\]
+Con $D_i>R_i>P_i$ la soglia è $(D_i-R_i)/(D_i-P_i)$. Calcola la soglia per ogni giocatore e prendi la più alta. La parità è ammessa. Controlla anche la punizione.
+
+\textbf{Library (5.4, $G(\infty)$).} Cooperare significa studiare insieme, $R_i=10$. Punizione $(M,M)$, Nash di stadio.
+\[
+\begin{array}{l|ccc|c}
+ & R_i & D_i & P_i & \delta_{\min}\\ \hline
+\text{Carl}  & 10 & 15 & 7.5 & (15-10)/(15-7.5)=2/3\\
+\text{Diana} & 10 & 18 & 9   & (18-10)/(18-9)=8/9
+\end{array}
+\]
+Il piano è SPE per $8/9\le\delta<1$.
+
+\textbf{Se trovi $\delta=0.6$ (5.10).} \textit{Friendship} dà $1$, deviare dà $3$, punizione $(B,B)$ dà $0$. Serve $\delta\ge2/3$. A $\delta=0.6$, seguire vale $2.5$ e deviare una volta vale $3$.
+\columnbreak
+
+\blocco{\textit{Discuss if the outcome is subgame-perfect}}
+Distingui il controllo dalla radice dal controllo dopo ogni storia. Con monitoraggio pubblico e payoff scontati limitati, il \textbf{one-shot deviation principle} permette di testare una mossa diversa oggi e il ritorno al piano da domani, in \emph{ogni} storia. Per il Grim Trigger, bastano le fasi previste di cooperazione e lo stato di punizione. Se la punizione ripete per sempre un Nash, la deviazione in quello stato non cambia il seguito ed è già sconveniente nel gioco di stadio.
+
+\blocco{\textit{Prove that alternating is sustainable} (5.3)}
+\textbf{Se il percorso è periodico}, fai ripartire il confronto da ogni fase del ciclo. Per un ciclo di $k$ turni, con payoff di fase $r_0,\dots,r_{k-1}$, il valore partendo dalla prima fase è
+\[
+V=\frac{r_0+\delta r_1+\cdots+\delta^{k-1}r_{k-1}}{1-\delta^k}.
+\]
+\textbf{Chores.} $C$ fa le faccende, $N$ no. Fare le faccende da soli vale $-2$, l'altro ottiene $5$. Alterna chi fa $C$ e, dopo ogni deviazione, prescrivi sempre $(N,N)$, Nash con payoff $0$:
+\[
+\begin{array}{l|rrrc|c}
+\text{fase} & t & t+1 & t+2 & \cdots & V\\ \hline
+\text{lavora} & -2&5&-2&\cdots&\frac{-2+5\delta}{1-\delta^2}\\[2pt]
+\text{riposa} & 5&-2&5&\cdots&\frac{5-2\delta}{1-\delta^2}
+\end{array}
+\]
+Nella prima fase deviare a $N$ dà $0$ ora e in futuro. Serve $\delta\ge2/5$. Nella seconda, deviare a $C$ dà $-1$ ora e $0$ in futuro, meno del valore del piano. In punizione $(N,N)$ è credibile. Con $\delta=0.9$, i valori sono circa $13.16$ per chi inizia lavorando e $16.84$ per chi inizia riposando. Il piano è SPE.
+
+\blocco{\textit{Prove with a theoretical result}}
+\textbf{Friedman's theorem.} Un payoff ammissibile (\textit{feasible}) che migliora strettamente per tutti rispetto ai payoff $e$ di un Nash di stadio può essere sostenuto con giocatori abbastanza pazienti, con osservazione pubblica degli esiti e la coordinazione necessaria per realizzare il bersaglio. Un bersaglio ammissibile sta nell'inviluppo convesso dei vettori di payoff di stadio. Usa $(1-\delta)U_i$ per esprimere una somma scontata come payoff per turno. Un payoff costante $r$ si normalizza a $r$.
+
+\textbf{Se $\delta$ è dato}, verifica gli incentivi come sopra. Il teorema da solo non dà la soglia numerica. In 5.3 l'alternanza ha media di lungo periodo $(1.5,1.5)$, sopra $(0,0)$. Far lavorare sempre $A$ gli dà $-2$ a turno. Può garantirsi almeno $0$ giocando sempre $N$, quindi quel piano non regge.
+\end{multicols*}
+
+\newpage
+\titolo{Multistage Games — special cases}
+{Handbook, esercizi 5.1, 5.5–5.8 e 5.10 \enspace\textbar\enspace Alberi, credibilità e Tit-for-Tat}
+
+\begin{multicols*}{2}
+\blocco{\textit{Draw the extensive form} (5.5–5.7)}
+\textbf{Se trovi due stadi simultanei}, disegna il turno 1 con i nodi del secondo giocatore nello stesso \textbf{information set}. Dopo ogni profilo osservato, attacca una copia del secondo stadio. I nodi della seconda mossa sono collegati dentro ogni copia, perché la prima azione di quel turno è nascosta. Le copie di storie diverse restano distinte.
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=.78cm,>=stealth,every node/.style={font=\small}]
+\node (w) at (0,0) {$W$};
+\node (l) at (-1.9,-1) {$M$};
+\node (r) at (1.9,-1) {$M$};
+\draw[->] (w)--node[above left] {$C$} (l);
+\draw[->] (w)--node[above right] {$D$} (r);
+\draw[dashed] (l)--(r);
+\foreach \origin/\dest/\h/\action in {l/-2.7/CC/C,l/-.9/CD/D,r/.9/DC/C,r/2.7/DD/D} {
+  \node[draw,rounded corners] (h\h) at (\dest,-2.3) {$\h$};
+  \draw[->] (\origin)--node[midway,above] {$\action$} (h\h);
+}
+\node[anchor=north] at (0,-2.85) {Una copia dello stadio 2 per ogni storia};
+\end{tikzpicture}
+\end{center}
+
+\textbf{\textit{Find all the subgame-perfect equilibria} (5.5–5.6).}
+In 5.5, l'unico Nash finale è $(R,R)$ con payoff $(0,0)$. La matrice del primo turno resta la stessa. I Nash iniziali sono $(C,D)$, $(D,C)$ e il misto con $p=\Pr(W:C)=3/4$ e $q=\Pr(M:C)=1/4$. Per $W$, l'indifferenza è $1-2q=2q$. Prescrivi $(R,R)$ anche dopo gli esiti fuori percorso. In 5.6 sottrai $4$ in ogni cella per il Nash finale $(F,F)$. Al primo turno restano $(O,P)$, $(P,O)$ e il misto simmetrico con $\Pr(O)=2/5$.
+
+\textbf{Se chiedono tutti i NE semplici.} Fissa il piano dell'altro. Dopo ogni esito raggiungibile con una deviazione, trova la tua miglior risposta finale e risali per scegliere la tua migliore prima mossa. Ripeti per entrambi. Così controlli anche deviazioni che cambiano più mosse nello stesso piano.
+
+\blocco{\textit{Apply backward induction to decrease one level} (5.7)}
+\textbf{Se il secondo stadio scatta solo in certi casi}, risolvi solo quei rami. Dopo $(A,S)$ il cavaliere sceglie $F$ e dà $(10,10)$. Dopo $(S,A)$ il ladro sceglie $G$ e dà $(-100,20)$. Inserisci i vettori nella matrice iniziale. Ne esce lo SPE $(AF,SG)$. $(AG,AG)$ è NE, perché cambiare la prima mossa manda a $-100$, ma dopo $(A,S)$ la minaccia del cavaliere di scegliere $G$ fallisce il controllo SPE.
+\columnbreak
+
+\blocco{\textit{Can the first song play out as a duet?} (5.1)}
+\textbf{Se i Nash finali avvantaggiano giocatori diversi}, controlla entrambi i vincoli. Per sostenere $(S,S)$, il chitarrista guadagnerebbe $2$ deviando e il pianista $1$. I due Nash puri finali pagano $(1,6)$ e $(7,1)$. Ciascuno lascia uno dei due al suo minimo. Il Nash misto paga $(7/3,3)$, ancora troppo poco per il chitarrista, che può perdere al massimo $7/3-1<2$. Senza una lotteria pubblica che scelga tra i Nash finali, il duetto non regge. Fra i due Nash puri ripetuti due volte, $(J,S)$ dà il totale congiunto più alto, $16$.
+
+\blocco{\textit{Describe a Tit-for-Tat strategy} (5.8, 5.10)}
+Inizia cooperando. Poi copia l'ultima mossa dell'avversario. Se entrambi tornano a seguire la regola dopo un esito asimmetrico, le due mosse si scambiano a ogni turno.
+\[
+(C,C)\xrightarrow{\text{devia il primo}}(D,C)
+ \xrightarrow{\text{copia}}(C,D)
+ \xrightarrow{\text{copia}}(D,C)\ \dots
+\]
+$C$ è cooperazione, $D$ defezione. Poni $R=u(C,C)$, $T=u(D,C)$, $S=u(C,D)$, $P=u(D,D)$ per il giocatore di riga.
+
+\blocco{\textit{For which values of $\delta$ does cooperation take place?}}
+\textbf{Se l'altro usa Tit-for-Tat}, la sua prossima mossa dipende dalla tua di oggi. Contro un avversario che oggi gioca $C$, confronta cooperazione permanente con due deviazioni:
+\[
+\begin{array}{l|l}
+\text{piano} & \text{payoff}\\ \hline
+C\text{ per sempre} & R/(1-\delta)\\
+D\text{ per sempre} & T+\delta P/(1-\delta)\\
+D\text{ oggi, poi }C & T+\delta S+\delta^2 R/(1-\delta)
+\end{array}
+\]
+Perché sia NE dalla storia iniziale servono entrambe le condizioni
+$R\ge(1-\delta)T+\delta P$ e $(1+\delta)R\ge T+\delta S$.
+Sono sufficienti perché, dopo $D$, la miglior risposta può solo restare su $D$ oppure tornare a $C$ e ripristinare lo stato iniziale. I due stati dipendono solo dalla tua ultima mossa.
+
+\textbf{5.8.} Dalla matrice $(R,T,S,P)=(1,3,-2,0)$. Entrambi i vincoli danno $\delta\ge2/3$. Dopo $(D,D)$, tornare a $C$ per sempre dà $-2+\delta/(1-\delta)>0$ se $\delta>2/3$, quindi Tit-for-Tat fallisce il test SPE. A $\delta=2/3$, contro $C$ entrambe le mosse valgono $3$ con il seguito ottimo, contro $D$ valgono $0$. In questo caso limite è SPE.
+
+\textbf{5.10.} Con $(1,3,-3,0)$ i vincoli danno $2/3$ e $1/2$. A $0.6$ deviare per sempre paga $3>2.5$. Anche per $\delta\ge2/3$, dopo una storia asimmetrica chi dovrebbe cooperare preferisce $D$ e poi tornare a Tit-for-Tat. Ottiene $0$ invece di $(-3+3\delta)/(1-\delta^2)<0$.
+\end{multicols*}
+\newpage
+\titolo{Bayesian Games — theory and Bayesian Nash equilibrium}
+{Handbook, cap.~6 \enspace\textbar\enspace Nature, tipi privati e migliori risposte}
+
+\begin{multicols*}{2}
+\blocco{Teoria preliminare}
+Un \textbf{type} $t_i$ rappresenta un dato privato del giocatore $i$, per esempio qualità, costo o preferenze. \textbf{Nature} estrae i tipi. Il \textbf{common prior} $p(t)$ è la distribuzione iniziale comune sul profilo dei tipi $t$. Ogni giocatore osserva il proprio tipo, se ne ha uno, e ciò che la consegna gli dice che può vedere.
+
+La \textbf{incomplete information} riguarda un dato del gioco ignoto a un giocatore. Nell'albero, un \textbf{information set} raggruppa i nodi che chi muove non può distinguere, per tipo ignoto, mossa non osservata o entrambi. A ogni insieme informativo corrisponde una sola scelta.
+
+\blocco{Riconosci lo schema dalla consegna}
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item \textit{Independently / unbeknownst to each other}. Mosse simultanee, usa le migliori risposte per tipo e il \textbf{BNE}.
+\item \textit{Uninformed player moves first}. \textbf{Screening}. Il primo sceglie senza conoscere il tipo, il secondo risponde alla mossa osservata e al proprio tipo.
+\item \textit{Informed player moves first / observes the signal}. \textbf{Signaling}. Il ricevente può aggiornare il prior. Per un \textbf{PBE} servono strategie e credenze.
+\end{itemize}
+
+\blocco{\textit{Represent the game in extensive form}}
+Disegna Nature alla radice e scrivi probabilità e tipi sui rami. Disegna i giocatori nell'ordine delle mosse e collega con tratteggio i nodi indistinguibili. Nei simultanei, puoi disegnare il giocatore informato prima, ma chi muove dopo non osserva né il tipo né la mossa. Infine indica i payoff \emph{condizionati al tipo} alle foglie.
+
+\blocco{\textit{Write the normal form with a type-agent representation}}
+Fissa l'ordine dei tipi. Un \textbf{pure strategy} è un piano completo, per esempio $PQ$ significa $P$ al primo tipo, $Q$ al secondo. Se il giocatore osserva anche una mossa precedente, il piano specifica una risposta per ogni combinazione distinguibile. Il numero di piani puri è il prodotto delle dimensioni dei menu degli insiemi informativi.
+
+Per costruire la \textbf{ex ante normal form}, fissa una coppia di piani $s$ e seguila per ogni estrazione. Metti nella cella la somma dei vettori, pesata per il prior:
+\[
+U_i(s)=\sum_t p(t)\,u_i(a(s,t),t).
+\]
+Qui $a(s,t)$ è l'esito dei piani se Nature ha estratto $t$.
+\columnbreak
+
+\blocco{\textit{Find the Bayesian Nash equilibria}}
+Ogni tipo con probabilità positiva deve giocare una migliore risposta, usando le probabilità condizionate a ciò che conosce. Per un giocatore che conosce $t_i$, fai la media sui tipi altrui con $p(t_{-i}\mid t_i)$, dove $t_{-i}$ indica quei tipi. Se sa solo il prior, usa quello.
+
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item Per i puri, marca le migliori risposte nella matrice dei piani. In alternativa trova le risposte tipo per tipo e verifica i profili che si rispondono a vicenda.
+\item Per i misti, elenca i supporti. Imponi indifferenza per i soli tipi che mescolano e verifica che le azioni escluse non paghino di più. Controlla probabilità e casi al bordo.
+\end{enumerate}
+
+\textbf{Se solo un tipo può mescolare (6.17).}
+Il giocatore $S$ è \textit{armed} con probabilità $.3$, altrimenti \textit{unarmed}. Le mosse $P,Q$ significano \textit{patrol, quit}. Il suo avversario $T$ sceglie $E,F$ simultaneamente. Contro $E$, il piano $PQ$ produce la cella
+\[
+.3(-100,20)+.7(10,0)=(-23,6).
+\]
+Per il tipo \textit{unarmed}, $P$ dà sempre meno di $Q$. Restano i piani $PQ$ e $QQ$. L'ordine dei payoff è $(T,S)$.
+\[
+\begin{array}{c|cc}
+     & PQ & QQ\\ \hline
+ E &(-23,\underline{6})&(\overline{10},0)\\
+ F &(\overline{0},-3)&(0,\underline{0})
+\end{array}
+\]
+Nessuna doppia marcatura. Poni $x=\Pr(T:E)$ e $y=\Pr(S:P\mid\textit{armed})$:
+\[
+\begin{array}{rcll}
+20x-10(1-x)&=&0 &\Rightarrow x=1/3,\\
+-23y+10(1-y)&=&0 &\Rightarrow y=10/33.
+\end{array}
+\]
+La prima indifferenza è del tipo \textit{armed}, la seconda di $T$. La probabilità totale che $S$ giochi $P$ è $.3y$.
+
+\textbf{Disegno del simultaneo.} Se disegni $S$ prima, tutti e quattro i nodi di $T$ appartengono allo stesso insieme informativo. Ogni nodo ha il menu $E,F$.
+\[
+\begin{array}{c|cc}
+\text{ramo di Nature}&\multicolumn{2}{c}{\text{stesso insieme di }T}\\ \hline
+\textit{armed} & T\text{ dopo }P & T\text{ dopo }Q\\
+\textit{unarmed} & T\text{ dopo }P & T\text{ dopo }Q
+\end{array}
+\]
+
+\textbf{Se un tipo resta indifferente (6.4).}
+Con $p=.3$, il tipo \textit{undercover} è indifferente quando $G$ gioca $I$, mentre l'altro tipo sceglie $C$. Sia $\alpha$ la probabilità di $C$ per il tipo \textit{undercover}. $G$ assegna ai nodi del suo insieme informativo probabilità $(.3\alpha,.3(1-\alpha),.7,0)$, nell'ordine tipo e poi $C,I$. La probabilità di fronteggiare $C$ è almeno $.7$: $I$ resta ottima per ogni $\alpha\in[0,1]$. Ai bordi ottieni i due BNE puri.
+\end{multicols*}
+
+\newpage
+\titolo{Bayesian Games — screening}
+{Handbook, esercizi 6.1–6.3, 6.5–6.7, 6.10 e 6.15 \enspace\textbar\enspace Soglie sul prior e risposte per tipo}
+
+\begin{multicols*}{2}
+\blocco{\textit{Describe this game in extensive form} (6.10)}
+Il giocatore $C$ sceglie $S$ o $P$ prima di conoscere il tipo. I suoi due nodi sono nello stesso insieme informativo. Se sceglie $S$, il gioco finisce. Dopo $P$, $B$ osserva la mossa e conosce il proprio tipo. I suoi nodi sono distinti.
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=.84cm,>=stealth,every node/.style={font=\small}]
+\node (n) at (0,0) {Nature};
+\node (f) at (-1.9,-1.15) {$C$};
+\node (r) at (1.9,-1.15) {$C$};
+\node (sf) at (-2.85,-2.35) {$(0,100)$};
+\node (sr) at (2.85,-2.35) {$(0,100)$};
+\node (bf) at (-1.15,-2.5) {$B_{\rm fake}$};
+\node (br) at (1.15,-2.5) {$B_{\rm real}$};
+\draw[->] (n)--node[above left] {$p$} (f);
+\draw[->] (n)--node[above right] {$1-p$} (r);
+\draw[dashed] (f)--(r);
+\draw[->] (f)--node[left] {$S$} (sf);
+\draw[->] (r)--node[right] {$S$} (sr);
+\draw[->] (f)--node[right] {$P$} (bf);
+\draw[->] (r)--node[left] {$P$} (br);
+\draw[->] (bf)--node[left] {$R$} (-2.45,-3.6) node[below] {$(-10,-10)$};
+\draw[->,very thick] (bf)--node[right] {$F$} (-.8,-3.6) node[below] {$(10,0)$};
+\draw[->,very thick] (br)--node[left] {$R$} (.8,-3.6) node[below] {$(-100,80)$};
+\draw[->] (br)--node[right] {$F$} (2.45,-3.6) node[below] {$(10,0)$};
+\end{tikzpicture}
+\end{center}
+
+\blocco{\textit{Draw the normal form / Find pure BNEs as a function of $p$}}
+Per $B$ elenca $RR,RF,FR,FF$ nell'ordine \textit{fake, real}. Scrivi gli esiti medi per ogni piano. Contro $S$ la cella è sempre $(0,100)$. Contro $P$, per esempio, il piano $FR$ dà
+\[
+p(10,0)+(1-p)(-100,80)=(110p-100,80(1-p)).
+\]
+Per $0<p<1$, $B$ risponde a $P$ con $FR$ e a $S$ con qualsiasi piano. Per la risposta di $C$, confronta con $u_C(S)=0$:
+\[
+\begin{array}{c|r|l}
+B & U_C(P) & S\text{ è ottima se}\\ \hline
+RR &90p-100&\text{sempre}\\
+RF &10-20p&p\ge1/2\\
+FR &110p-100&p\le10/11\\
+FF &10&\text{mai}
+\end{array}
+\]
+I rami spessi mostrano la risposta ottima per tipo dopo $P$. Quindi i BNE con $S$ seguono la tabella. Con $P$ rimane solo $(P,FR)$ per $p\ge10/11$. A una soglia, tieni entrambe le migliori risposte. Se $p=0$ o $1$, nel BNE ex ante il tipo di probabilità zero non pone vincoli. Per esempio, a $p=1$ anche $(P,FF)$ è BNE.
+\columnbreak
+
+\blocco{\textit{Discuss what kind of equilibrium concept is appropriate}}
+\textbf{Se il tipo informato risponde per ultimo}, verifica la sua azione anche quando il primo non la raggiunge. Nei giochi di screening del capitolo, il libro usa \textbf{SPE} sui sottogiochi dei singoli tipi. Puoi riportare anche il \textbf{PBE}, specificando il prior del primo giocatore e la risposta ottima nei nodi del secondo.
+
+\textbf{Ricetta.} Risolvi la risposta a ogni azione iniziale e per ogni tipo. Sostituisci i vettori risultanti. Poi fai la media con il prior e scegli la mossa iniziale. In 6.10, dopo $P$, \textit{fake} sceglie $F$ perché $0>-10$ e \textit{real} sceglie $R$ perché $80>0$. Resta $FR$. Confronta $110p-100$ contro $0$. I piani $RR$ e $RF$ dopo $P$ contengono una \textbf{non-credible threat} del tipo \textit{fake}.
+
+\textbf{Se il ramo senza risposta chiude il gioco (6.1–6.3, 6.5–6.7).} Prima di barrare un piano, separa ciò che è ottimo alla radice da ciò che è ottimo dopo l'ingresso, l'attesa o la richiesta. L'esito del ramo chiuso resta invariato per ogni piano del follower. Una minaccia fuori percorso può quindi generare altri BNE senza superare il controllo di credibilità.
+
+\blocco{\textit{How many strategies? / Acceptance threshold} (6.15)}
+\textbf{Se ci sono molte offerte}, conta prima tutti i piani, poi sfrutta la monotonia. Maria ha due tipi e cinque offerte da osservare. Con due risposte per ciascuna coppia tipo--offerta, ha $2^{10}=1024$ piani. Con un \textbf{cutoff} per tipo, accetta da una certa offerta in poi. Ci sono 6 soglie per tipo, compresa \emph{rifiuta sempre}, quindi $6^2=36$ piani monotoni.
+
+\textbf{Trova ogni cutoff.} Per il tipo \textit{good}, accettare dà $e+3$ contro $6$. Per \textit{bad}, dà $e+1$ contro $3$. Il testo fa accettare in parità. Sia $p=\Pr(\textit{good})$.
+\[
+\begin{array}{c|cc|c}
+e & \textit{bad} & \textit{good} & U_L(e)\\ \hline
+0,1 & \text{reject} & \text{reject} & e\\
+2 & \text{accept} & \text{reject} & 3(1-p)+2p=3-p\\
+3,4 & \text{accept} & \text{accept} & 3(1-p)+5p=3+2p
+\end{array}
+\]
+\textbf{Controlla il payoff dal testo.} Se Maria accetta, il voto è $e+m$, il costo è $e$ e il bonus vale $2$. Il totale è $m+2$. La soluzione del manuale mantiene un termine $-e$ anche dopo averlo già compensato con il voto. Con la formula della consegna, per $0<p<1$ le offerte $3$ e $4$ sono entrambe ottime nel piano con risposte sequenzialmente razionali.
+\end{multicols*}
+
+\newpage
+\titolo{Bayesian Games — signaling and PBE}
+{Handbook, esercizio 6.16 \enspace\textbar\enspace Ogni segnale ha una risposta e una credenza}
+
+\begin{multicols*}{2}
+\blocco{\textit{Represent the game in extensive form}}
+In un \textbf{signaling game}, Nature estrae $t$, il \textbf{sender} conosce $t$ e invia $m$, il \textbf{receiver} osserva $m$ e sceglie la risposta $a$. Collega i nodi del ricevente che seguono lo stesso messaggio e fra cui il tipo è indistinguibile. In 6.16, $L$ significa \textit{legit}, $F$ \textit{fake}, $D$ \textit{display}, $H$ \textit{hide}.
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=.72cm,>=stealth,every node/.style={font=\small}]
+\node (n) at (0,0) {Nature};
+\node (sl) at (-2,-1.2) {$S_L$};
+\node (sf) at (2,-1.2) {$S_F$};
+\node (ld) at (-2.75,-2.7) {$P_D$};
+\node (fd) at (2.75,-2.7) {$P_D$};
+\node (lh) at (-1.35,-4.0) {$P_H$};
+\node (fh) at (1.35,-4.0) {$P_H$};
+\draw[->] (n)--node[above left] {$0.9$} (sl);
+\draw[->] (n)--node[above right] {$0.1$} (sf);
+\draw[->] (sl)--node[left] {$D$} (ld);
+\draw[->] (sf)--node[right] {$D$} (fd);
+\draw[->] (sl)--node[left,pos=.85] {$H$} (lh);
+\draw[->] (sf)--node[right,pos=.85] {$H$} (fh);
+\draw[dashed] (ld)--node[above] {$\mu_D$} (fd);
+\draw[dashed] (lh)--node[above] {$\mu_H$} (fh);
+\end{tikzpicture}
+\end{center}
+I rami da ogni nodo di $P$ sono $A$ (\textit{admit}) e $O$ (\textit{online}). $\mu_m$ è la probabilità del tipo \textit{legit} dopo aver visto $m$.
+
+\blocco{\textit{Write the normal form with a type-agent representation}}
+Per il mittente, fissa l'ordine \textit{legit, fake}. Per il ricevente, fissa l'ordine \textit{after $D$, after $H$}. Ogni coppia di piani definisce un esito per tipo. Esempio:
+\[
+(DH,AO)\ \longmapsto\ .9(10,10)+.1(0,0)=(9,9).
+\]
+La media ex ante aiuta a trovare candidati BNE. Per il PBE verifica anche le risposte dopo i messaggi fuori percorso.
+
+\blocco{\textit{Find the PBEs and give the system of beliefs}}
+Un \textbf{Perfect Bayesian equilibrium} è una coppia $(\sigma,\mu)$, con strategie complete $\sigma$ e credenze $\mu$ a ogni insieme informativo. Richiede \textbf{sequential rationality} e \textbf{Bayes' rule} dove il denominatore è positivo:
+\[
+\mu(t\mid m)=
+\frac{p(t)\,\sigma_S(m\mid t)}
+{\sum_{t'}p(t')\,\sigma_S(m\mid t')}.
+\]
+$\sigma_S(m\mid t)$ è la probabilità di inviare $m$ per il tipo $t$. Il denominatore è la probabilità complessiva di osservare $m$.
+\columnbreak
+
+\blocco{Procedura meccanica per un candidato PBE}
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item Proponi un messaggio per ogni tipo. \textbf{Pooling} se i tipi usano lo stesso messaggio, \textbf{separating} se ciascun tipo ne usa uno distinto. Se uno dei tipi mescola, valuta il caso \textbf{hybrid}.
+\item Calcola i posteriori \textbf{on-path}. Se un messaggio è \textbf{off-path}, introduci una credenza incognita.
+\item Per ogni messaggio, scegli le \textbf{receiver best responses} alla relativa credenza. Tieni tutti i massimi in parità.
+\item Per ogni tipo, verifica la \textbf{sender incentive constraint}. Confronta il payoff del messaggio prescritto con quello di un altro messaggio e usa la risposta già assegnata a quel messaggio.
+\item Interseca i vincoli. Riporta piani di entrambi e posteriori ammessi, anche fuori percorso.
+\end{enumerate}
+
+\blocco{6.16, \textit{Find the PBEs in pure strategies}}
+Il tipo \textit{fake} preferisce $H$ per ogni piano di $P$. Quindi controlla solo $DH$ e $HH$. Per ogni segnale, calcola la differenza di payoff atteso del professore tra $A$ e $O$:
+\[
+\begin{array}{c|c|c}
+m & U_P(A\mid m)-U_P(O\mid m)& A\text{ ottima se}\\ \hline
+D &160\mu_D-100&\mu_D\ge5/8\\
+H &210\mu_H-200&\mu_H\ge20/21
+\end{array}
+\]
+
+\textbf{Se trovi \textit{separating}.} Con $DH$, Bayes dà $\mu_D=1$ e $\mu_H=0$. Il professore sceglie $AO$. Il tipo \textit{legit} preferisce $D$ ($10>0$), il tipo \textit{fake} preferisce $H$ ($0>-100$). Quindi $(DH,AO;1,0)$ è PBE.
+
+\textbf{Se trovi \textit{pooling}.} Con $HH$, il messaggio $H$ non cambia il prior: $\mu_H=.9$. Quindi $P$ sceglie $O$ dopo $H$. Il tipo \textit{legit} passerebbe a $D$ se fosse ammesso. La risposta a $D$ deve quindi essere $O$, ottima per $\mu_D\le5/8$. Il PBE è $(HH,OO;\mu_D,.9)$ con $0\le\mu_D\le5/8$.
+
+\textbf{Se la credenza è \textit{off-path}.} Bayes non la determina, ma deve sostenere la risposta che rende il piano conveniente per entrambi i tipi. In 6.16, ammettere dopo $D$ è ottimo per certe credenze, però rompe il pooling perché il tipo \textit{legit} devia.
+\end{multicols*}
+
+\newpage
+\titolo{Bayesian Games — special cases}
+{Handbook, esercizi 6.8–6.9 e 6.11–6.14 \enspace\textbar\enspace Segnali rivelatori, ibridi e tipi con comportamento fissato}
+
+\begin{multicols*}{2}
+\blocco{\textit{Classify whether they are pooling, separating, or hybrid}}
+\textbf{Se una mossa rivela il tipo (6.8, 6.12)}, separa i nodi del ricevente dopo quella mossa. Il tipo è osservato anche se la mossa rivelatrice è fuori percorso. Risolvi subito la risposta a ogni tipo noto, poi applica Bayes dopo l'altro segnale.
+
+\textbf{6.8, \textit{swab or talk}.} Dopo $S$ (\textit{swab}), risolvi per tipo: ammetti il sano e respingi l'infetto. L'infetto preferisce $T$ (\textit{talk}) perché ottiene almeno $0$, contro $-10$ con $S$. Quindi dopo $T$, la probabilità $\mu$ di tipo infetto è almeno $.2$. Ammettere paga $5(1-\mu)-50\mu$ al ricevente, e conviene solo se $\mu\le1/11$. Respinge dopo $T$, perciò il sano sceglie $S$ ($10>0$). Separating, con $\mu(T)=1$.
+
+\textbf{6.12, \textit{campaign or low profile}.} Dopo la campagna $C$ il concorrente cede se il prodotto è efficace e combatte se è inutile. Questi rami danno al mittente $30$ e $-20$. Con $L$ il mittente ottiene almeno $50$ se efficace e almeno $0$ se inutile. Entrambi scelgono $L$. Il ricevente conserva il prior $.5$ e confronta $50$ cedendo con $80(1-.5)=40$ combattendo. Pooling su $L$, con risposta \textit{yield}.
+
+\blocco{\textit{Find a hybrid equilibrium}}
+\textbf{Se un tipo mescola}, introduci due probabilità e risolvi due indifferenze. Esempio tipo: $H$ invia $m$ sempre, $L$ con probabilità $x$. L'alternativa $n$ chiude con payoff $0$ per il mittente. Dopo $m$, il ricevente ammette con probabilità $q$.
+\[
+\begin{array}{c|cc}
+ & A & O\\ \hline
+H,m &(2,1)&(-1,0)\\
+L,m &(1,-2)&(-1,0)
+\end{array}
+\]
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item $L$ è indifferente se $q-(1-q)=0$, quindi $q=1/2$.
+\item Il ricevente è indifferente se $\mu-2(1-\mu)=0$, quindi $\mu=\Pr(H\mid m)=2/3$.
+\item Se i tipi hanno prior $1/2$, Bayes dà $\mu=1/(1+x)$, quindi $x=1/2$. Per $H$, $m$ vale $2q-(1-q)=1/2>0$. Le due probabilità sono interne e il tipo puro preferisce la mossa prescritta.
+\end{enumerate}
+\columnbreak
+
+\blocco{\textit{What condition on $p$ makes $M$ play $G$?} (6.9)}
+\textbf{Se Nature estrae un tipo con comportamento fissato}, segui la sua regola come dato. Nel gioco dei regali $G$ costa $5$ a chi lo fa e rende $12$ a chi lo riceve. Il tipo \textit{Tit-for-Tat} gioca $G$ e poi copia la mossa precedente di $M$. Il tipo strategico gioca $N$ in entrambi i turni. Nell'ultimo turno anche $M$ sceglie $N$: il proprio regalo ha un costo e non cambia la mossa simultanea di $J$. Per il tipo strategico di $J$, lo stesso ragionamento vale al primo turno perché $M$ gioca comunque $N$ al secondo.
+
+\[
+\begin{array}{c|r|r|l}
+M\text{ al turno }1&J\text{ strategico}&J\text{ TFT}&U_M\\ \hline
+G&-5&7+12&24p-5\\
+N&0&12+0&12p
+\end{array}
+\]
+$p=\Pr(\text{TFT})$. Quindi $M$ gioca $G$ se $p>5/12$, $N$ se $p<5/12$ ed è indifferente alla soglia. $\Pr(J:N_1)=1-p$. A $p=0$ entrambi i payoff totali valgono $0$.
+
+\blocco{\textit{Find for which values of $p$ there is a fully-separating strategy} (6.13)}
+\textbf{Se il gioco è simultaneo}, un piano può essere diverso per tipo e il secondo giocatore può comunque non osservare alcun segnale. In 6.13, il piano $SC$ sceglie $S$ quando il primo tipo è interessato e $C$ altrimenti. L'altro giocatore confronta $2(1-p)$ giocando $C$ con $p$ giocando $S$. Quindi $(SC,C)$ è BNE puro per $p\le2/3$ con entrambi i tipi possibili. $(SS,S)$ è il BNE pooling. Per 6.11 e 6.14, usa lo stesso test sui piani con il prior numerico del testo.
+
+\textbf{Se chiedono anche il misto (6.13).} Il tipo interessato resta su $S$. Poni $r=\Pr(G:C)$ e $s=\Pr(A:C\mid\text{non interessato})$. I pareggi sono $2r=1-r$ per il tipo non interessato e $2(1-p)s=1-(1-p)s$ per $G$. Ne segue $r=1/3$, $s=1/[3(1-p)]$. È interno per $0<p<2/3$. A $p=2/3$ vale $s=1$ e l'altro può usare ogni $r\in[1/3,1]$.
+
+\blocco{Controllo finale da usare all'esame}
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item \textit{Extensive form}. Nature, probabilità, nodi indistinguibili e payoff alle foglie.
+\item \textit{Normal form / BNE}. Ordine dei tipi e delle mosse osservate, payoff medi, migliori risposte. Se chiedono \textit{as a function of $p$}, conserva tutte le uguaglianze di soglia.
+\item \textit{PBE}. Credenza e risposta per ogni segnale, confronto delle deviazioni per ogni tipo, classificazione del profilo.
+\end{itemize}
+\end{multicols*}
 \end{document}

@@ -1,0 +1,98 @@
+% Compile with: latexmk -pdf "Game Theory Exam Guide.tex"
+% Struttura: main + parti in parts/*.tex
+\documentclass[11pt,a4paper,oneside,openany]{book}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[italian]{babel}
+\usepackage[left=22mm,right=22mm,top=22mm,bottom=24mm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{array,booktabs,colortbl,multirow,longtable}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+\usepackage{titlesec,fancyhdr}
+\definecolor{ink}{HTML}{193955}
+\definecolor{sea}{HTML}{116860}
+\titleformat{\chapter}[display]{\bfseries\color{ink}}{\large\chaptername\ \thechapter}{4pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{0pt}{14pt}
+\titleformat{\section}{\Large\bfseries\color{sea}}{\thesection}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.6em}{}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+\fancyhead[L]{\small\color{ink}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\color{sea}\nouppercase{\rightmark}}
+\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{2em}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlist{topsep=3pt,itemsep=2pt,parsep=0pt}
+\setlist[itemize,enumerate]{leftmargin=1.6em}
+\renewcommand{\arraystretch}{1.25}
+\setcounter{tocdepth}{2}
+\raggedbottom
+
+%% ---------- Box ----------
+\tcbset{boxsep=2pt,left=5pt,right=5pt,top=3pt,bottom=3pt,arc=2pt,
+  fonttitle=\bfseries\small,breakable,enhanced jigsaw}
+\newtcolorbox{defbox}[1]{colback=blue!4,colframe=ink,title={#1}}
+\newtcolorbox{procbox}[1]{colback=sea!4,colframe=sea,title={#1}}
+\newtcolorbox{qbox}{colback=ink!3,colframe=ink!75,
+  title={Possibili domande}}
+\newtcolorbox{warnbox}{colback=orange!5,colframe=orange!65!black,title={Controlli}}
+\newtcolorbox{exbox}[1]{colback=gray!5,colframe=ink!85,title={#1}}
+
+%% ---------- Macro ----------
+\newcommand{\EN}[1]{\textit{#1}}              % termine tecnico inglese in corsivo
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\BR}{\mathrm{BR}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+% celle di payoff: ca = best response riga (sopralinea), cb = best response colonna (sottolinea)
+\newcommand{\cell}[2]{$#1,\,#2$}
+\newcommand{\ca}[2]{$\overline{#1},\,#2$}
+\newcommand{\cb}[2]{$#1,\,\underline{#2}$}
+\newcommand{\cab}[2]{\cellcolor{green!20}$\overline{#1},\,\underline{#2}$}
+% intestazione di matrice: nome giocatore riga / colonna
+\newcommand{\hd}[1]{\textbf{#1}}
+
+% Stili per alberi
+\tikzset{
+  tr/.style={font=\small,>=Stealth,
+    every node/.style={inner sep=1.5pt}},
+  dec/.style={circle,draw,fill=white,minimum size=5mm,inner sep=0pt,font=\small\bfseries},
+  leaf/.style={font=\footnotesize,align=center,inner sep=2pt},
+  lab/.style={font=\footnotesize,inner sep=1pt},
+  hl/.style={ultra thick,red!70!black},
+  iset/.style={dashed,thick,blue!60!black}
+}
+
+\begin{document}
+\frontmatter
+\input{parts/00-intro}
+\clearpage
+\tableofcontents
+\mainmatter
+\chapter{Giochi statici}
+\input{parts/10-teoria-static}
+\input{parts/20-esercizio1}
+\chapter{Giochi dinamici}
+\input{parts/11-teoria-dynamic}
+\input{parts/30-esercizio2}
+\chapter{Giochi bayesiani}
+\input{parts/12-teoria-bayesian}
+\input{parts/40-esercizio3}
+\input{parts/50-appendice}
+\end{document}

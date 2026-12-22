@@ -1,0 +1,38 @@
+\thispagestyle{empty}
+{\Huge\bfseries\color{ink}Game Theory\par}
+{\Large Guida allo scritto\par}
+\bigskip
+Ogni capitolo raccoglie la teoria e subito dopo gli esercizi. I numeri degli esercizi
+rimandano al manuale di Badia e Marchioro, \emph{Game Theory. A handbook of problems and exercises}.
+Per riconoscere il metodo, parti dalle informazioni disponibili quando ciascuno sceglie.
+
+\begin{procbox}{Da dove cominciare}
+\begin{description}
+\item[Capitolo 1. Statici] Le scelte sono simultanee e i payoff sono noti.
+Costruisci la matrice. Se interviene il caso, calcola prima le utilità attese.
+\item[Capitolo 2. Dinamici] Almeno una scelta può dipendere dalla storia.
+Disegna l'albero, indica cosa si osserva e risolvi le continuazioni.
+\item[Capitolo 3. Bayesiani] Un giocatore conosce un tipo che altri ignorano.
+Scrivi il prior e un piano per tipo. Se una mossa osservata trasmette informazione,
+aggiorna le probabilità prima di scegliere la risposta.
+\end{description}
+\end{procbox}
+
+\textbf{Come leggere le matrici.} In $(u_1,u_2)$ il primo payoff appartiene alla riga,
+il secondo alla colonna. A colonna fissa, $\overline{x}$ indica un massimo del primo.
+A riga fissa, $\underline{y}$ indica un massimo del secondo. Nelle matrici risolte
+le celle verdi con entrambi i segni indicano i Nash puri.
+
+\begin{exbox}{Come scrivere la soluzione}
+\begin{enumerate}
+\item Specifica giocatori, azioni, ordine dei payoff e significato delle probabilità.
+\item Scrivi il confronto che decide la scelta. Mostra cosa guadagneresti cambiando da solo.
+\item Riporta strategie complete, esito e payoff. Per un PBE aggiungi i belief.
+\item Se leggi \EN{all equilibria}, controlla anche supporti ridotti, pareggi e famiglie di soluzioni.
+Per una soglia, sostituisci il valore di confine e verifica se vale l'uguaglianza.
+\end{enumerate}
+\end{exbox}
+\textbf{Simulazione da 75 minuti.} Prova con 22 minuti per gli statici, 25 per i dinamici,
+25 per i bayesiani e 3 per i controlli. Adatta i tempi alle richieste della traccia.
+
+\textbf{Per il ripasso veloce} consulta il prontuario a pagina~\pageref{quick}.
