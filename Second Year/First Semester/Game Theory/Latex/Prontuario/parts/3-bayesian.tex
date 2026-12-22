@@ -250,6 +250,42 @@ minaccia non credibile del liar che accetta il duello. (L'handbook dice ``only t
 è una svista, l'SPE è $(C,DA)$.)
 \end{passi}
 
+\begin{esame}{gen25c}{Jan 2025, Ex.\ 3}
+\riconosci{Screening con un'opzione di uscita per chi non ha tipo.}
+\dati{\pl{P} sceglie $Q$ ($-30$ a sé, 0 a \pl{S}) o $A$. Dopo $A$, \pl{S} sceglie $H$ o $I$. Tipo $t_1$ con prob.\ $\frac23$, $t_2$ con $\frac13$. $H$: 60 a \pl{P}; a \pl{S} 60 se $t_1$, $-30$ se $t_2$. $I$: a \pl{S} $-30$ se $t_1$, 30 se $t_2$.}
+\chiede{(1) extensive form; (2) normal form type-agent; (3) NE.}
+\end{esame}
+\textbf{Dato mancante:} la traccia che abbiamo non dice quanto prende \pl{P} se \pl{S} gioca $I$. Chiamalo $y$ (uguale per i due tipi) e dichiara l'ipotesi: la soluzione dipende solo da poche soglie.
+\come
+\begin{steps}
+\item Tree, payoffs $(u_P,u_S)$. \pl{P} does not see the type: one information set.
+\begin{center}
+\begin{tikzpicture}[albero]
+\node[n](nat) at (0,0){N}; \node[n](y1) at (-3,-1){P}; \node[n](y2) at (3,-1){P};
+\ramo{nat}{y1}{t_1\ 2/3}\ramo{nat}{y2}{t_2\ 1/3}
+\draw[iset](y1)--(y2);
+\node[f](s1) at (-4.3,-2.4){$-30$\\0}; \node[n](o1) at (-1.8,-2.4){S};
+\node[n](o2) at (1.8,-2.4){S}; \node[f](s2) at (4.3,-2.4){$-30$\\0};
+\ramo{y1}{s1}{Q}\ramo[bi]{y1}{o1}{A}\ramo[bi]{y2}{o2}{A}\ramo{y2}{s2}{Q}
+\node[f](a1) at (-2.7,-3.8){60\\60}; \node[f](d1) at (-0.9,-3.8){$y$\\$-30$};
+\node[f](a2) at (0.9,-3.8){60\\$-30$}; \node[f](d2) at (2.7,-3.8){$y$\\30};
+\ramo[bi]{o1}{a1}{H}\ramo{o1}{d1}{I}\ramo{o2}{a2}{H}\ramo[bi]{o2}{d2}{I}
+\end{tikzpicture}
+\end{center}
+\item Normal form, \pl{S} $=(t_1,t_2)$. E.g.\ $(A,HI)$: $u_P=\frac23 60+\frac13y$, $u_S=\frac23 60+\frac13 30=50$.
+\begin{center}
+\begin{tabular}{cc|c|c|c|c|}
+ & \multicolumn{1}{c}{} & \multicolumn{4}{c}{\pl{S}}\\
+ & \multicolumn{1}{c}{} & \multicolumn{1}{c}{$HH$} & \multicolumn{1}{c}{$HI$} & \multicolumn{1}{c}{$IH$} & \multicolumn{1}{c}{$II$}\\\cline{3-6}
+\multirow{2}{*}{\pl{P}} & $A$ & $\br{60},30$ & $40+\frac y3,\bc{50}$ & $20+\frac{2y}3,-30$ & $y,-10$\\\cline{3-6}
+ & $Q$ & $-30,\bc{0}$ & $-30,\bc{0}$ & $-30,\bc{0}$ & $-30,\bc{0}$\\\cline{3-6}
+\end{tabular}
+\end{center}
+\item BI: $t_1$ plays $H$ ($60>-30$), $t_2$ plays $I$ ($30>-30$). \pl{P} plays $A$ if $40+\frac y3\ge-30$, i.e.\ $y\ge-210$.
+\item \textbf{Answer:} for every $y>-210$ the unique SPE is \fbox{$(A,HI)$}, with payoffs $\bigl(40+\frac y3,\,50\bigr)$.
+\item Other pure BNE, not SPE (\pl{P} quits because of a non-credible threat): $(Q,II)$ if $y\le-30$, $(Q,IH)$ if $y\le-75$. If $y>-30$, $A$ is strictly dominant and $(A,HI)$ is the only NE.
+\end{steps}
+
 \subsection{Decisioni sequenziali e soglie di accettazione}\label{s:soglie}
 \begin{esercizio}{6.15}
 \nota{Soglie di accettazione}%
@@ -378,6 +414,72 @@ $A$ rende $110\mu_D-100$, $O$ rende $-50\mu_D$. Serve $O$, altrimenti il tipo le
 L'handbook indica anche PBE pooling con $A$ dopo $D$ se $\mu_D\ge5/8$: lì però il tipo legit
 preferisce deviare, quindi quel profilo non è un equilibrio.
 
+\begin{metodo}{General procedure: signaling with parameters}
+\begin{enumerate}
+\item For each message compute the receiver's \emph{belief threshold}: set the expected payoffs of the two replies equal and solve for $\mu$.
+\item Compare the prior with the threshold: this gives the reply to a \emph{pooling} message.
+\item Separating candidates: beliefs are 0 or 1, so the replies do not depend on the prior.
+\item For each candidate list one deviation inequality per type, then check it for \emph{all} values of the parameter (extreme cases $\mathcal X=0$ and $\mathcal X=9$).
+\item Off-path message: look for the beliefs that make the deviation unprofitable.
+\end{enumerate}
+\end{metodo}
+
+\begin{esame}{dic21c}{Dec 2021, Ex.\ 3}
+\riconosci{Lo stesso gioco del 6.16, ma con prior parametrico: contano solo i PBE \emph{separating}.}
+\dati{Payoff come nel 6.16 (stesso albero). Pass falso con probabilità $f=0.9-0.1\lfloor\mathcal X/2\rfloor$, quindi $0.5\le f\le0.9$; valido con $g=1-f$.}
+\chiede{(1) extensive form; (2) normal form type-agent; (3) pure PBE separating.}
+\end{esame}
+\come
+\begin{steps}
+\item Normal form, \pl{S} $=$ (valid, fake), \pl{P} $=$ (after $D$, after $H$):
+\begin{center}\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{c|c|c|c|c|}
+\multicolumn{1}{c}{} & \multicolumn{1}{c}{$AA$} & \multicolumn{1}{c}{$AO$} & \multicolumn{1}{c}{$OA$} & \multicolumn{1}{c}{$OO$}\\\cline{2-5}
+$DD$ & $10g{-}100f,\,10g{-}100f$ & $10g{-}100f,\,10g{-}100f$ & $-200f,\,-50g$ & $-200f,\,-50g$\\\cline{2-5}
+$DH$ & $10g{-}50f,\,10g{-}200f$ & $\br{10g},\,\bc{10g}$ & $-50f,\,-50g{-}200f$ & $0,\,-50g$\\\cline{2-5}
+$HD$ & $10g{-}100f,\,10g{-}100f$ & $-100f,\,-100f$ & $10g{-}200f,\,\bc{10g}$ & $-200f,\,0$\\\cline{2-5}
+$HH$ & $10g{-}50f,\,10g{-}200f$ & $0,\,\bc{0}$ & $10g{-}50f,\,10g{-}200f$ & $\br{0},\,\bc{0}$\\\cline{2-5}
+\end{tabular}
+\end{center}
+(Only the marks needed for the equilibria are shown.)
+\item Candidate $DH$: $\mu_D=1$, $\mu_H=0$. \pl{P} replies $A$ after $D$ ($10>-50$) and $O$ after $H$ ($0>-200$). Valid: $10>0$, stays. Fake: $0>-100$, stays. \textbf{Yes.}
+\item Candidate $HD$: $\mu_H=1$, $\mu_D=0$. \pl{P} replies $A$ after $H$ and $O$ after $D$. Fake gets $-200$ and deviates to $H$ ($-50$). \textbf{No.}
+\item \textbf{Answer:} unique separating PBE \fbox{$(DH,AO)$ with $\mu_D=1,\ \mu_H=0$}, for every value of $f$: in a separating PBE the prior plays no role.
+\end{steps}
+
+\begin{esame}{feb23c}{Feb 2023, Ex.\ 3}
+\riconosci{Signaling con costo del segnale che dipende dal tipo e da $\mathcal X$.}
+\dati{\pl{R} è expert con $p=0.1$ (lo sa solo \pl{R}); presenta ($P$) o no ($A$). \pl{K} compra ($B$) o no ($N$). Poni $y=1+\mathcal X$, $1\le y\le10$. Costo di $P$: $y$ se expert, $2y$ se no. \pl{R}: 20 se \pl{K} compra, $-1$ se no, meno il costo. \pl{K} con $B$: $\pm20$ (expert o no), e $\pm y$ dopo $P$. \pl{K} con $N$: $\pm y$ dopo $P$; dopo $A$, $-10$ se expert, 5 se no.}
+\chiede{(1) extensive form; (2) normal form; (3) pure PBE.}
+\end{esame}
+\come
+\begin{steps}
+\item Tree as in 6.16 (sender \pl{R}, receiver \pl{K}, one information set per message). Leaves $(u_R,u_K)$:
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+ & $P,B$ & $P,N$ & $A,B$ & $A,N$\\\midrule
+expert ($0.1$) & $20-y,\ 20+y$ & $-1-y,\ y$ & $20,\ 20$ & $-1,\ -10$\\
+not expert ($0.9$) & $20-2y,\ -20-y$ & $-1-2y,\ -y$ & $20,\ -20$ & $-1,\ 5$\\\bottomrule
+\end{tabular}
+\end{center}
+\item Normal form, \pl{R} $=$ (expert, not expert), \pl{K} $=$ (after $P$, after $A$):
+\begin{center}\footnotesize\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{c|c|c|c|c|}
+\multicolumn{1}{c}{} & \multicolumn{1}{c}{$BB$} & \multicolumn{1}{c}{$BN$} & \multicolumn{1}{c}{$NB$} & \multicolumn{1}{c}{$NN$}\\\cline{2-5}
+$PP$ & $20{-}1.9y,\,-16{-}0.8y$ & $\br{20{-}1.9y},\,-16{-}0.8y$ & $-1{-}1.9y,\,\bc{-0.8y}$ & $-1{-}1.9y,\,\bc{-0.8y}$\\\cline{2-5}
+$PA$ & $20{-}0.1y,\,-16{+}0.1y$ & $1.1{-}0.1y,\,\bc{6.5{+}0.1y}$ & $17.9{-}0.1y,\,-18{+}0.1y$ & $-1{-}0.1y,\,4.5{+}0.1y$\\\cline{2-5}
+$AP$ & $20{-}1.8y,\,-16{-}0.9y$ & $17.9{-}1.8y,\,-19{-}0.9y$ & $1.1{-}1.8y,\,\bc{2{-}0.9y}$ & $-1{-}1.8y,\,-1{-}0.9y$\\\cline{2-5}
+$AA$ & $\br{20},\,-16$ & $-1,\,\bc{3.5}$ & $\br{20},\,-16$ & $\br{-1},\,\bc{3.5}$\\\cline{2-5}
+\end{tabular}
+\end{center}
+Unique pure BNE: $(AA,NN)$.
+\item Belief thresholds, $\mu=\Pr[\text{expert}\mid\cdot]$. After $P$: $B$ if $(20+y)(2\mu-1)\ge y(2\mu-1)$, i.e.\ $\mu_P\ge\frac12$. After $A$: $B$ if $40\mu-20\ge5-15\mu$, i.e.\ $\mu_A\ge\frac5{11}$.
+\item Pooling $AA$: $\mu_A=0.1<\frac5{11}$, so $N$, and both types get $-1$. If \pl{K} replied $B$ after $P$, the expert would deviate ($20-y\ge10>-1$). With $N$ after $P$ nobody deviates. \textbf{Yes}, if $\mu_P\le\frac12$.
+\item Pooling $PP$: $\mu_P=0.1$, so $N$; the expert gets $-1-y$ and deviates to $A$ (at least $-1$). \textbf{No.}
+\item Separating $PA$: \pl{K} plays $B$ after $P$, $N$ after $A$. The non-expert gets $-1$ and deviates to $P$: $20-2y\ge0>-1$ for all $y\le10$. \textbf{No.} Separating $AP$: \pl{K} plays $N$ after $P$, $B$ after $A$; the non-expert deviates to $A$ ($20$). \textbf{No.}
+\item \textbf{Answer:} unique pure PBE, \textbf{pooling}: \fbox{$(AA,NN)$ with $\mu_A=0.1$, $\mu_P\le\frac12$}.
+\end{steps}
+
 \subsection{Verifiable disclosure}\label{s:disclosure}
 \nota{Segnali che rivelano il tipo}
 Se un messaggio \emph{rivela} il tipo (prova verificabile), quei nodi sono singleton: risolvili per primi con la BI, poi analizza solo il messaggio ambiguo.
@@ -423,6 +525,62 @@ The Alpha company (\pl{A}) launches a new gadget in a market dominated by Bad Gu
 \item $LL$ è strictly dominant per \pl{A}; unico NE $(LL,Y)$.
 \item PBE \textbf{pooling}: \pl{A} gioca $L$ con entrambi i tipi; belief dopo $L$ = prior $0.5$; \pl{B} cede ($50>40$). Fuori cammino: cede se $C$ rivela effective, combatte se useless.
 \end{passi}
+
+\Needspace{12\baselineskip}
+\subsubsection*{Disclosure: pooling or separating?}\label{s:unravel}
+\nota{Chi non si rivela è creduto cattivo}
+\begin{metodo}{General procedure}
+\begin{enumerate}
+\item After the \emph{revealing} action the receiver knows the type: solve these singletons first. This gives $r_g$ and $r_b$, the payoffs of the good and of the bad type if they reveal.
+\item After the \emph{hiding} action find the belief threshold: the receiver accepts if $\mu=\Pr[\text{good}\mid\text{hide}]\ge\bar\mu$.
+\item \textbf{Pooling on hide}: $\mu=$ prior. Find the receiver's reply and check that neither $r_g$ nor $r_b$ is a better payoff.
+\item \textbf{Separating, good reveals and bad hides}: $\mu=0$, so the receiver rejects. Check that the good type does not want to hide and the bad type does not want to reveal.
+\item Check the other two candidates: pooling on reveal ($\mu$ is off-path, hence free), and bad reveals while good hides ($\mu=1$).
+\item Write the PBE as strategies \emph{and} beliefs, then classify it.
+\end{enumerate}
+\textbf{Rule of thumb.} Prior $\ge\bar\mu$: hiding is accepted, so revealing is a waste and you get pooling (as in 6.12). Prior $<\bar\mu$: hiding is rejected, so the good type pays to reveal and you get separating. Always verify the deviations.
+\end{metodo}
+
+\begin{esame}{giu23c}{Jun 2023, Ex.\ 3}
+\riconosci{Azione costosa che rivela il tipo, con prior troppo basso per fidarsi: separating.}
+\dati{\pl{T} è trustworthy ($0.8$) o incompetent ($0.2$), lo sa solo \pl{T}. Visita ($V$, rivela il tipo) o no ($N$). \pl{L} vende ($S$) o no ($U$). $S$: \pl{T} prende 2 dopo $V$, 4 dopo $N$; \pl{L} prende 1 se trustworthy, $-10-\mathcal X$ se incompetent. $U$: \pl{T} prende $-2$ dopo $V$, 0 dopo $N$; \pl{L} 0.}
+\chiede{(1) extensive form; (2) normal form con strategie; (3) pure PBE, pooling, separating o hybrid.}
+\end{esame}
+\come
+\begin{steps}
+\item Tree, payoffs $(u_T,u_L)$. After $V$ the nodes are singletons, after $N$ they form one information set with belief $\mu=\Pr[\text{trustworthy}\mid N]$.
+\begin{center}
+\begin{tikzpicture}[albero]
+\node[n](nat) at (0,0){N}; \node[n](a1) at (-2.8,0){T}; \node[n](a2) at (2.8,0){T};
+\ramo{nat}{a1}{\text{trust.\ }.8}\ramo{nat}{a2}{\text{incomp.\ }.2}
+\node[n](c1) at (-2.8,1.4){L}; \node[n](c2) at (2.8,1.4){L};
+\node[n](l1) at (-2.8,-1.4){L}; \node[n](l2) at (2.8,-1.4){L};
+\ramo[bi]{a1}{c1}{V}\ramo{a2}{c2}{V}\ramo{a1}{l1}{N}\ramo[bi]{a2}{l2}{N}
+\draw[iset](l1)--node[above,font=\scriptsize]{$\mu$\hfil\quad$1-\mu$}(l2);
+\foreach \p/\dy/\x/\y/\s/\t in {c1/1.1/{2\\1}/{$-2$\\0}/bi/, c2/1.1/{2\\$-10-\mathcal X$}/{$-2$\\0}//bi, l1/-1.1/{4\\1}/{0\\0}//bi, l2/-1.1/{4\\$-10-\mathcal X$}/{0\\0}//bi}{
+  \node[f](\p f) at ($(\p)+(-1,\dy)$){\x}; \node[f](\p y) at ($(\p)+(1,\dy)$){\y};
+  \draw[\s](\p)--node[a]{$S$}(\p f); \draw[\t](\p)--node[a]{$U$}(\p y);
+}
+\end{tikzpicture}
+\end{center}
+\item Sequential rationality after $V$: \pl{L} sells to the trustworthy type ($1>0$), not to the incompetent one. So $r_g=2$, $r_b=-2$.
+\item Strategies: \pl{T} $=$ (trustworthy, incompetent), $2^2=4$. \pl{L} has three information sets, so $2^3=8$: (after $V$ trustworthy, after $V$ incompetent, after $N$). Full normal form $4\times8$, with $c=0.2(10+\mathcal X)=2+0.2\mathcal X$:
+\begin{center}\scriptsize\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{c|c|c|c|c|c|c|c|c|}
+\multicolumn{1}{c}{} & \multicolumn{1}{c}{$SSS$} & \multicolumn{1}{c}{$SSU$} & \multicolumn{1}{c}{$SUS$} & \multicolumn{1}{c}{$SUU$} & \multicolumn{1}{c}{$USS$} & \multicolumn{1}{c}{$USU$} & \multicolumn{1}{c}{$UUS$} & \multicolumn{1}{c}{$UUU$}\\\cline{2-9}
+$VV$ & $2,0.8{-}c$ & $\br{2},0.8{-}c$ & $1.2,\bc{0.8}$ & $1.2,\bc{0.8}$ & $-1.2,-c$ & $-1.2,-c$ & $-2,0$ & $-2,0$\\\cline{2-9}
+$VN$ & $2.4,0.8{-}c$ & $1.6,\bc{0.8}$ & $2.4,0.8{-}c$ & $\br{1.6},\bc{0.8}$ & $-0.8,-c$ & $-1.6,0$ & $-0.8,-c$ & $-1.6,0$\\\cline{2-9}
+$NV$ & $3.6,0.8{-}c$ & $0.4,-c$ & $2.8,\bc{0.8}$ & $-0.4,0$ & $3.6,0.8{-}c$ & $\br{0.4},-c$ & $2.8,\bc{0.8}$ & $-0.4,0$\\\cline{2-9}
+$NN$ & $\br{4},0.8{-}c$ & $0,\bc{0}$ & $\br{4},0.8{-}c$ & $0,\bc{0}$ & $\br{4},0.8{-}c$ & $0,\bc{0}$ & $\br{4},0.8{-}c$ & $\br{0},\bc{0}$\\\cline{2-9}
+\end{tabular}
+\end{center}
+Pure BNE: $(VN,SUU)$ and $(NN,UUU)$. The second one is not a PBE: after $V$ from a trustworthy \pl{T}, refusing to sell is not credible ($1>0$).
+\item After $N$: \pl{L} sells if $\mu-(1-\mu)(10+\mathcal X)\ge0$, i.e.\ $\mu\ge\bar\mu=\frac{10+\mathcal X}{11+\mathcal X}$. The prior is $0.8<\bar\mu$.
+\item Pooling $NN$: $\mu=0.8$, \pl{L} plays $U$, the trustworthy type gets 0 and deviates to $V$ ($2>0$). \textbf{No.} $VV$: the incompetent type gets $-2$ and deviates to $N$ (at least 0). \textbf{No.} $NV$: $\mu=1$, \pl{L} sells, the incompetent type deviates to $N$ ($4>-2$). \textbf{No.}
+\item Separating $VN$: $\mu=0$, \pl{L} plays $U$. Trustworthy: $2>0$. Incompetent: $0>-2$. Nobody deviates.
+\item \textbf{Answer:} unique PBE, \textbf{separating}: \fbox{$(VN,SUU)$ with $\mu=0$}.
+\end{steps}
+\textbf{Stesso schema:} test PCR (Dec 2020, Ex.\ 3). Il sano fa il tampone, l'infetto prova a convincere, e chi non fa il tampone viene respinto.
 
 \subsection{Signaling con strategie ibride}\label{s:hybrid}
 \nota{Semi-separating}

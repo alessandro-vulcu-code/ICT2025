@@ -201,7 +201,7 @@ The set of pure strategies played with positive probability in a mixed strategy.
 \textbf{Giochi degeneri} (utile se la traccia chiede \emph{tutti} i NE): i due support possono avere cardinalità diverse; se il sistema è indeterminato cerca gli \emph{intervalli} di probabilità ammissibili; le strategie nel support hanno probabilità strettamente positiva.
 
 \Needspace{20\baselineskip}
-\esempio[ ($3\times2$, nessun pure NE)]
+\esempio[ ($3\times2$, nessun pure NE)]\label{s:supporto-es}
 \begin{center}
 \begin{tabular}{c|c|c|}
 \multicolumn{1}{c}{} & \multicolumn{1}{c}{$X$} & \multicolumn{1}{c}{$Y$}\\\cline{2-3}
@@ -227,6 +227,86 @@ NE: riga $(\tfrac12,0,\tfrac12)$, colonna $(\tfrac23,\tfrac13)$.
 \textbf{Teorema di Nash:} ogni gioco finito ha almeno un NE, eventualmente misto. Dice che
 esiste, non quanti sono.
 \end{metodo}
+
+\subsection{\texorpdfstring{Non-zero-sum $3\times3$: all the NE}{Non-zero-sum 3x3: all the NE}}\label{s:nzs}
+\nota{Il caso più frequente come Es.\ 1}
+\begin{definition}{Symmetric game}
+A two-player game with the same strategy set for both players and $u_2(s,t)=u_1(t,s)$.
+\end{definition}
+I ruoli sono scambiabili: basta la matrice della riga. Se $(A,B)$ è un NE, lo è anche $(B,A)$.
+\begin{teorema}[Symmetric equilibrium]
+Every finite symmetric game has a symmetric NE, possibly in mixed strategies.
+\end{teorema}
+
+\begin{metodo}{General procedure}
+\begin{enumerate}
+\item Fill the matrix. If the game is symmetric, write only the row player's payoffs.
+\item Delete strictly dominated strategies (IESDS), then mark the best responses: pure NE.
+\item Symmetric mixed NE: both players use the same mix. Pick a support, equate the payoffs of the strategies \emph{in} the support, add ``probabilities sum to 1''.
+\item Check: all probabilities $>0$, and no strategy \emph{outside} the support pays more.
+\item Asymmetric mixed NE: suppose the opponent only uses some columns. Delete a row only if it is not a best response to \emph{any} mix of those columns, i.e.\ it is strictly dominated there by a pure \emph{or mixed} strategy. Checking the pure columns one by one is not enough. Repeat, switching player, until the supports are consistent or you reach a contradiction.
+\item Ties among the best responses to a \emph{pure} strategy: the game is degenerate, look for intervals of probabilities.
+\end{enumerate}
+\end{metodo}
+\attenzione{Nell'esempio $3\times2$ di p.~\pageref{s:supporto-es} $C$ non è mai best response a una colonna pura, ma lo è contro $q=\frac12$ ($2.5>2$): eliminarla sarebbe un errore.}
+
+\textbf{Parametro $\mathcal X$} (ultima cifra della matricola): sostituiscilo subito, poi controlla se crea dei tie.
+
+\begin{esame}{gen25}{Jan 2025, Ex.\ 1}
+\riconosci{Matrice $3\times3$ simmetrica, nessun pure NE: full support.}
+\dati{\pl{A} e \pl{B} scelgono $D$, $L$, $S$. Stessa scelta: 0. Altrimenti $L$ rende 4, $S$ rende 7, $D$ rende 11 solo se l'altro gioca $L$ (se no 0).}
+\chiede{(1) normal form; (2) pure NE; (3) mixed NE.}
+\end{esame}
+\come
+\begin{steps}
+\item Symmetric game: row player's payoffs, best response in each column overlined.
+\[\begin{array}{c|ccc}&D&L&S\\\hline D&0&\br{11}&0\\ L&4&0&\br{4}\\ S&\br{7}&7&0\end{array}\]
+\item The best responses form a cycle: $S$ against $D$, $D$ against $L$, $L$ against $S$. No pure NE.
+\item Smaller supports. Delete only strictly dominated rows. Opponent on $\{D,L\}$: $L$ is worse than $S$ in both columns, so I use $\{D,S\}$. Opponent on $\{D,S\}$: $D$ is worse than $L$, so I use $\{L,S\}$. Opponent on $\{L,S\}$: $S$ is worse than $D$, so I use $\{D,L\}$. Following the chain, the supports never match: only full support is left.
+\item Indifference with $(d,\ell,s)$, $d+\ell+s=1$:
+\[\underbrace{11\ell}_{D}=\underbrace{4(1-\ell)}_{L}=\underbrace{7(1-s)}_{S}
+\ \Rightarrow\ \ell=\tfrac{4}{15},\quad v=\tfrac{44}{15},\quad s=1-\tfrac v7=\tfrac{61}{105},\quad d=\tfrac{16}{105}.\]
+\item \textbf{Answer:} unique NE, both play $\bigl(\tfrac{16}{105},\tfrac{28}{105},\tfrac{61}{105}\bigr)$.
+\end{steps}
+
+\begin{esame}{dic21a}{Dec 2021, Ex.\ 1}
+\riconosci{Matrice $3\times3$ simmetrica che si riduce a $2\times2$: due pure NE e uno misto.}
+\dati{Due aziende scelgono $C$, $G$, $S$. $C$ rende $1-0.2$, $G$ rende $0.8-0.1$; se scelgono entrambe $C$ o entrambe $G$, si toglie $D=(\mathcal X+1)/100$. $S$ rende $0.5$, più $0.4$ se la sceglie una sola.}
+\chiede{(1) normal form; (2) pure NE; (3) tutti i NE.}
+\end{esame}
+\come
+\begin{steps}
+\item Row player's payoffs:
+\[\begin{array}{c|ccc}&C&G&S\\\hline C&0.8-D&0.8&\br{0.8}\\ G&0.7&0.7-D&0.7\\ S&\br{0.9}&\br{0.9}&0.5\end{array}\]
+\item $G$ is strictly dominated by $C$ if $D<0.1$, i.e.\ $\mathcal X<9$. For $\mathcal X=9$ there is a tie against $C$, but $G$ is still never a best response ($S$ gives $0.9$ against $C$ and $G$, $C$ gives $0.8$ against $S$): the result does not change.
+\item Pure NE: $(C,S)$ and $(S,C)$.
+\item Mixed NE on $\{C,S\}$, with $c=\Pr[C]$:
+\[(0.8-D)c+0.8(1-c)=0.9c+0.5(1-c)\ \Rightarrow\ c=\frac{0.3}{0.4+D}=\frac{30}{41+\mathcal X}.\]
+\item \textbf{Answer:} three NE: $(C,S)$, $(S,C)$, and both playing $C$ with probability $\frac{30}{41+\mathcal X}$.
+\end{steps}
+
+\begin{esame}{giu23a}{Jun 2023, Ex.\ 1}
+\riconosci{Matrice $3\times3$ \emph{asimmetrica}: servono entrambi i payoff e due mix diversi.}
+\dati{\pl{R} (energia 15) sceglie $M,R,S$; \pl{C} (energia 20) sceglie $M,R,E$. $M$: $-3$ se si muovono entrambi, $-6$ se da solo. $R$: $+7$. $E$: $+10$ a entrambi, $-5$ a \pl{C}. $S$: $-5$ a \pl{R}. $(S,E)$: altri $+15$ a testa.}
+\chiede{(1) normal form; (2) pure NE; (3) mixed NE.}
+\end{esame}
+\come
+\begin{steps}
+\item Add the terms cell by cell, e.g.\ $(S,E)$: $15-5+10+15=35$ and $20+10-5+15=40$.
+\begin{center}
+\begin{tabular}{c|c|c|c|}
+\multicolumn{1}{c}{$\pl{R}\backslash\pl{C}$} & \multicolumn{1}{c}{$M$} & \multicolumn{1}{c}{$R$} & \multicolumn{1}{c}{$E$}\\\cline{2-4}
+$M$ & $12,17$ & $9,\bc{27}$ & $19,25$\\\cline{2-4}
+$R$ & $\br{22},14$ & $\br{22},\bc{27}$ & $32,25$\\\cline{2-4}
+$S$ & $10,14$ & $10,27$ & $\br{35},\bc{40}$\\\cline{2-4}
+\end{tabular}
+\end{center}
+\item IESDS: row $M$ is dominated by $R$ ($12<22$, $9<22$, $19<32$); then column $M$ is dominated by $R$ ($14<27$). A $2\times2$ game is left.
+\item Pure NE: $(R,R)$ and $(S,E)$.
+\item Not symmetric, so \emph{two} different mixes. $q=\Pr[\pl{C}=R]$ makes \pl{R} indifferent, $p=\Pr[\pl{R}=R]$ makes \pl{C} indifferent:
+\[22q+32(1-q)=10q+35(1-q)\Rightarrow q=\tfrac15,\qquad 27=25p+40(1-p)\Rightarrow p=\tfrac{13}{15}.\]
+\item \textbf{Answer:} three NE: $(R,R)$, $(S,E)$, and $\bigl(\tfrac{13}{15}R+\tfrac{2}{15}S,\ \tfrac15R+\tfrac45E\bigr)$.
+\end{steps}
 
 \subsection{Tre giocatori}\label{s:tre}
 Una matrice per ogni azione del terzo. Il terzo confronta il suo numero nella \emph{stessa
@@ -274,6 +354,41 @@ resta non vuole andare ($4>3$).
 uno degli altri due va:
 \[3=4\bigl(1-(1-p)^2\bigr)\ \Rightarrow\ (1-p)^2=\tfrac14\ \Rightarrow\ p=\tfrac12.\]
 \end{passi}
+
+\begin{metodo}{General procedure: mixed NE with three players}
+\begin{enumerate}
+\item Look for a player with a (weakly) dominant action: fix it and solve the $2\times2$ game that is left.
+\item Otherwise fix who mixes. Each mixing player is indifferent given the \emph{product} of the other players' probabilities.
+\item Indifference of a player in a pure NE: check whether that player can mix freely, which gives infinitely many NE.
+\end{enumerate}
+\end{metodo}
+
+\begin{esame}{gen16a}{Jan 2016, Ex.\ 1}
+\riconosci{Tre giocatori, il terzo guadagna la somma degli altri due.}
+\dati{\pl{A} e \pl{B} giocano con il trenino ($T$) o con il gioco nuovo ($N$); \pl{M} compra $D$ o $S$. $(T,T)$: 3 a testa. $(N,N)$: $(6,1)$ se $D$, $(1,4)$ se $S$. Scelte diverse: 0 a tutti. \pl{M} prende la somma.}
+\chiede{(1) normal form; (2) pure NE; (3) gli altri NE.}
+\end{esame}
+\come
+\begin{steps}
+\item One matrix for each action of \pl{M}, payoffs $(u_A,u_B,u_M)$:
+\begin{center}
+\begin{tabular}{c|c|c|}
+\multicolumn{1}{c}{\pl{M}$=D$} & \multicolumn{1}{c}{$T$} & \multicolumn{1}{c}{$N$}\\\cline{2-3}
+$T$ & $3,3,6$ & $0,0,0$\\\cline{2-3}
+$N$ & $0,0,0$ & $6,1,7$\\\cline{2-3}
+\end{tabular}\qquad
+\begin{tabular}{c|c|c|}
+\multicolumn{1}{c}{\pl{M}$=S$} & \multicolumn{1}{c}{$T$} & \multicolumn{1}{c}{$N$}\\\cline{2-3}
+$T$ & $3,3,6$ & $0,0,0$\\\cline{2-3}
+$N$ & $0,0,0$ & $1,4,5$\\\cline{2-3}
+\end{tabular}
+\end{center}
+\item Pure NE: $(T,T,D)$, $(T,T,S)$, $(N,N,D)$. Not $(N,N,S)$: \pl{M} moves to $D$ ($7>5$).
+\item $D$ is weakly dominant for \pl{M}, and strictly better as soon as $\Pr[(N,N)]>0$. So if both kids mix, \pl{M} plays $D$.
+\item With $D$ fixed, $a=\Pr[\pl{A}=T]$ and $b=\Pr[\pl{B}=T]$. \pl{A}: $3b=6(1-b)\Rightarrow b=\tfrac23$. \pl{B}: $3a=1-a\Rightarrow a=\tfrac14$.
+\item If $\Pr[(N,N)]=0$, one kid plays $T$ for sure, so the other one does too. \pl{M} is then indifferent ($6=6$).
+\item \textbf{Answer:} besides the pure ones: $\bigl(\tfrac14T+\tfrac34N,\ \tfrac23T+\tfrac13N,\ D\bigr)$, and $(T,T)$ with \emph{any} mix of \pl{M}.
+\end{steps}
 
 \section{Lotterie ed expected utility}\label{s:lotterie}
 

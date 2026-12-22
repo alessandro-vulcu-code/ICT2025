@@ -113,6 +113,120 @@ SPE, con \pl{1} $=(x_0,x_3,x_4)$ e \pl{2} $=(x_1,x_2)$: \fbox{$\bigl((B,A,A),(D,
 \item NE non SPE: $\bigl((A,A,A),(D,D)\bigr)$ (minaccia non credibile di \pl{2} in $x_2$).
 \end{passi}
 
+\subsection{Long trees, ties and number of SPE}\label{s:longtree}
+\nota{Centipede, stopping games, conteggio degli SPE}
+\begin{definition}{Stopping game (centipede)}
+A dynamic game in which, at every stage, a player can either end the game or let it continue to the next stage.
+\end{definition}
+Non serve disegnare tutto: primi due stadi, puntini, ultimo stadio.
+
+\begin{metodo}{General procedure}
+\begin{enumerate}
+\item Write the \emph{state} at stage $t$: who moves, what is at stake.
+\item Number of strategies $=$ product of the number of actions over \emph{all} information sets of the player. Careful with the last stage, where an action may be missing.
+\item Solve the last stage $T$ and call $V_T$ its payoffs.
+\item Generic stage $t$: compare \emph{stop now} with the continuation value $V_{t+1}$. If the comparison has the same sign for every $t$, conclude by induction. Check the first stages separately.
+\item Simultaneous stage: write the matrix, put $V_{t+1}$ in the cell (continue, continue), find its NE.
+\item \emph{Tie}: every optimal action generates an SPE. If the tied actions give the same payoffs to \emph{all} players, the number of pure SPE is the product of the numbers of optimal actions over all nodes, off-path nodes included. Otherwise solve each case separately.
+\end{enumerate}
+\end{metodo}
+
+\begin{esame}{feb21b}{Feb 2021, Ex.\ 2}
+\riconosci{Si alternano a gestire un fondo che cresce: centipede.}
+\dati{Fondo 100, $+20$ a trimestre, al massimo 7 trimestri; \pl{P} gestisce i dispari, \pl{S} i pari. $A$: $(70+\mathcal X)\%$ a chi gestisce, 0 all'altro. $B$: $50\%$ a entrambi. $C$: si continua (non disponibile al trimestre 7).}
+\chiede{(1) extensive form; (2) numero di strategie; (3) SPE.}
+\end{esame}
+\come
+\begin{steps}
+\item Strategies: \pl{P} has information sets $1,3,5,7$, so $3\cdot3\cdot3\cdot2=54$. \pl{S} has $2,4,6$, so $3^3=27$.
+\item Stage 7: $A$ beats $B$ ($70+\mathcal X>50$). \pl{P} plays $A$ and \pl{S} gets 0.
+\item Stage $t<7$: if the next handler plays $A$, continuing gives 0. So $A$ is best at every $t$, by induction.
+\item \textbf{Answer:} unique SPE: $A$ at \emph{every} information set. The game ends in trimester 1 with payoffs $(70+\mathcal X,0)$.
+\end{steps}
+
+\begin{esame}{feb23b}{Feb 2023, Ex.\ 2}
+\riconosci{Stopping game con mosse \emph{simultanee} a ogni stadio.}
+\dati{Al giorno $t$ la scatola contiene $2t$. \pl{A} e \pl{G} scelgono $D$ (chiedi) o $K$ (aspetta). Un solo $D$: prende tutto. Due $D$: $t$ a testa. Due $K$: si passa al giorno dopo; al giorno 100 il denaro brucia.}
+\chiede{(1) extensive form; (2) SPE e somma finale; (3) numero di strategie se $n=4$.}
+\end{esame}
+\come
+\begin{steps}
+\item Day 100: $D$ is strictly dominant ($100>0$ against $D$, $200>0$ against $K$). So $V_{100}=(100,100)$.
+\item Day $t$, if $D$ is played at $t+1$, then $V_{t+1}=(t+1,t+1)$:
+\begin{center}
+\begin{tabular}{c|c|c|}
+\multicolumn{1}{c}{day $t$} & \multicolumn{1}{c}{$D$} & \multicolumn{1}{c}{$K$}\\\cline{2-3}
+$D$ & $t,\ t$ & $2t,\ 0$\\\cline{2-3}
+$K$ & $0,\ 2t$ & $t+1,\ t+1$\\\cline{2-3}
+\end{tabular}
+\end{center}
+\item $D$ is strictly dominant if $2t>t+1$, i.e.\ $t\ge2$. On day 1 there is a tie, $2=2$: both $(D,D)$ and $(K,K)$ are NE of the matrix.
+\item \textbf{Answer:} two SPE. (i) Always $D$: 1 euro each. (ii) $K$ on day 1, then always $D$: the game ends on day 2 with 2 euros each.
+\item With $n=4$ each player has 4 information sets with 2 actions: $2^4=16$ strategies.
+\end{steps}
+
+\begin{esame}{feb20b}{Feb 2020, Ex.\ 2}
+\riconosci{Gioco ``chi vince'' con parità: contare gli SPE.}
+\dati{Quota iniziale 1, muove \pl{C}, poi si alternano. Ogni mossa: $+3$ oppure $\times2$, senza superare 8. Chi non ha mosse legali perde. Vince: $\mathcal X+1$; perde: $-\mathcal X$.}
+\chiede{(1) extensive form; (2) chi vince e con quale metodo; (3) numero di SPE.}
+\end{esame}
+\come
+\begin{steps}
+\item Tree: nodes show the player and the quota, leaves show the winner.
+\begin{center}
+\begin{tikzpicture}[albero]
+\node[n](r) at (0,0){C}; \node[n](d4) at (-3,-1.1){D}; \node[n](d2) at (2.4,-1.1){D};
+\node[f](a) at (-3.9,-2.4){7\\\pl{D}}; \node[f](b) at (-2.1,-2.4){8\\\pl{D}};
+\node[n](c5) at (0.9,-2.3){C}; \node[n](c4) at (3.9,-2.3){C};
+\node[f](e) at (0.9,-3.6){8\\\pl{C}}; \node[f](g) at (3,-3.6){7\\\pl{C}}; \node[f](h) at (4.8,-3.6){8\\\pl{C}};
+\ramo{r}{d4}{+3}\ramo[bi]{r}{d2}{\times2}
+\ramo[bi]{d4}{a}{+3}\ramo[bi]{d4}{b}{\times2}\ramo[bi]{d2}{c5}{+3}\ramo[bi]{d2}{c4}{\times2}
+\ramo[bi]{c5}{e}{+3}\ramo[bi]{c4}{g}{+3}\ramo[bi]{c4}{h}{\times2}
+\node[right=1pt] at (r.east){1}; \node[left=1pt] at (d4.west){4}; \node[right=1pt] at (d2.east){2};
+\node[left=1pt] at (c5.west){5}; \node[right=1pt] at (c4.east){4};
+\end{tikzpicture}
+\end{center}
+\item Backward induction: after $+3$ \pl{D} wins, after $\times2$ \pl{C} wins. So \pl{C} plays $\times2$ and wins.
+\item Optimal actions: root 1, \pl{D} at 4: 2, \pl{D} at 2: 2, \pl{C} at 5: 1, \pl{C} at 4: 2.
+\item \textbf{Answer:} $1\cdot2\cdot2\cdot1\cdot2=8$ pure SPE, all with the same winner.
+\end{steps}
+
+\begin{metodo}{General procedure: games where you choose the payoffs}
+\begin{enumerate}
+\item Choose small numbers, all different for each player: fewer ties and immediate BI. Ties can still come from two paths leading to the same outcome.
+\item State your assumptions in one line (what a rejection does, whether a choice can be repeated).
+\item Solve by BI, bottom up, and write complete strategies.
+\item NE that is not an SPE: keep the equilibrium path and change an \emph{off-path} action to a suboptimal one. Then check that nobody gains by deviating.
+\end{enumerate}
+\end{metodo}
+
+\begin{esame}{gen25b}{Jan 2025, Ex.\ 2}
+\riconosci{Uno sceglie, l'altro accetta o fa scegliere di nuovo (una volta sola); payoff da inventare.}
+\dati{\pl{A} sceglie un regalo fra $X,Y,Z$; \pl{B} lo paga e può accettare ($Y\!es$) o chiedere un'altra scelta ($N\!o$), che è definitiva. Scelte nostre: \pl{A} preferisce $X\succ Y\succ Z$ con $u_A=3,2,1$; costi $c_X=3$, $c_Y=2$, $c_Z=1$ e $u_B=4-c$. La seconda scelta deve essere diversa dalla prima.}
+\chiede{(1) payoff sensati ed extensive form; (2) SPE; (3) un NE non SPE.}
+\end{esame}
+\come
+\begin{steps}
+\item Payoffs $(u_A,u_B)$: gift $X=(3,1)$, $Y=(2,2)$, $Z=(1,3)$.
+\begin{center}
+\begin{tikzpicture}[albero]
+\node[n](r) at (0,0){A};
+\foreach \g/\x/\acc/\p/\pp/\q/\qq/\s/\t/\u in {X/-5/{3\\1}/Y/{2\\2}/Z/{1\\3}//bi/bi, Y/0/{2\\2}/X/{3\\1}/Z/{1\\3}/bi//bi, Z/5/{1\\3}/X/{3\\1}/Y/{2\\2}/bi//}{
+  \node[n](b\g) at (\x,-1.2){B}; \node[f](y\g) at (\x-1.2,-2.5){\acc}; \node[n](a\g) at (\x+0.9,-2.5){A};
+  \node[f](p\g) at (\x+0.1,-3.9){\pp}; \node[f](q\g) at (\x+1.7,-3.9){\qq};
+  \draw[\s](b\g)--node[a]{yes}(y\g); \draw[\t](b\g)--node[a]{no}(a\g);
+  \draw[bi](a\g)--node[a]{$\p$}(p\g); \draw(a\g)--node[a]{$\q$}(q\g);
+}
+\draw[bi](r)--node[a]{$X$}(bX); \draw[bi](r)--node[a]{$Y$}(bY); \draw(r)--node[a]{$Z$}(bZ);
+\end{tikzpicture}
+\end{center}
+\item Second choice of \pl{A}: the best gift left, i.e.\ $Y$ after $X$, $X$ after $Y$, $X$ after $Z$.
+\item \pl{B}: after $X$, no ($2>1$); after $Y$, yes ($2>1$); after $Z$, yes ($3>1$).
+\item Root: $X$ leads to $Y$ and gives \pl{A} 2; $Y$ gives 2; $Z$ gives 1. Tie between $X$ and $Y$.
+\item \textbf{Answer:} two pure SPE, both with final gift $Y$ and payoffs $(2,2)$. Writing \pl{A} $=$ (first choice; after $X$, after $Y$, after $Z$): \fbox{$(X;Y,X,X)$ or $(Y;Y,X,X)$}, with \pl{B} $=$ (no, yes, yes).
+\item NE that is not an SPE: \pl{A} plays $(X;Y,Z,X)$, \pl{B} (no, yes, yes). Nobody gains by deviating, but after a refusal of $Y$ \pl{A} would choose $Z$ instead of $X$: suboptimal off path.
+\end{steps}
+
 \section{Da extensive form a normal form}\label{s:estnorm}
 
 \begin{metodo}{Procedimento}
@@ -473,6 +587,34 @@ $(GG,GN,NG,NN)$.
 abbassa la soglia: $90+50\delta\ge100-40\delta\Rightarrow\delta\ge1/9$. L'handbook considera solo
 i pure NE ($\delta_{\min}=1/5$).
 
+\begin{esame}{dic20b}{Dec 2020, Ex.\ 2}
+\riconosci{Due stadi diversi con sconto: cooperare nel primo grazie a due NE nel secondo.}
+\dati{\pl{K} e \pl{P} scelgono $G$ o $B$. $G$ dà 10 all'altra; $B$ dà 3 a sé. Stadio 1: gioco $\mathcal V$. Stadio 2: gioco $\mathcal W$, uguale ma $(G,G)$ rende $w=62+\mathcal X$ a testa. Sconto $\delta$.}
+\chiede{(1) tutti i NE di $\mathcal W$; (2) extensive form con $\delta=1$; (3) $\delta$ per un SPE con $G$ sempre.}
+\end{esame}
+\come
+\begin{steps}
+\item Stage games:
+\begin{center}
+\begin{tabular}{c|c|c|}
+\multicolumn{1}{c}{$\mathcal V$} & \multicolumn{1}{c}{$G$} & \multicolumn{1}{c}{$B$}\\\cline{2-3}
+$G$ & $10,10$ & $0,\bc{13}$\\\cline{2-3}
+$B$ & $\br{13},0$ & $\br{3},\bc{3}$\\\cline{2-3}
+\end{tabular}\qquad
+\begin{tabular}{c|c|c|}
+\multicolumn{1}{c}{$\mathcal W$} & \multicolumn{1}{c}{$G$} & \multicolumn{1}{c}{$B$}\\\cline{2-3}
+$G$ & $\br{w},\bc{w}$ & $0,13$\\\cline{2-3}
+$B$ & $13,0$ & $\br{3},\bc{3}$\\\cline{2-3}
+\end{tabular}
+\end{center}
+\item NE of $\mathcal W$: $(G,G)$, $(B,B)$ and a mixed one. With $g=\Pr[G]$: $wg=13g+3(1-g)\Rightarrow g=\dfrac{3}{w-10}=\dfrac{3}{52+\mathcal X}$.
+\item Extensive form: \pl{K} moves, then \pl{P} in one information set (simultaneous). Under each of the 4 outcomes attach the tree of $\mathcal W$, again with one information set for \pl{P}. Leaf payoff $=$ stage 1 $+$ stage 2, e.g.\ $(G,G),(G,G)$ gives $72+\mathcal X$ each. Each player has $1+4=5$ information sets, so $2^5=32$ strategies.
+\item Carrot $(G,G)=w$, stick $(B,B)=3$. Follow: $10+\delta w$. Deviate: $13+3\delta$.
+\[\delta\ge\frac{13-10}{w-3}=\frac{3}{59+\mathcal X}\]
+\item The mixed NE of $\mathcal W$ pays $wg=\frac{3w}{w-10}>3$: a softer stick, so it does not lower the threshold.
+\item \textbf{Answer:} $\delta\ge\frac{3}{59+\mathcal X}$, strategy $(G;\,G,B,B,B)$ for both: stage 1, then the replies to $(GG,GB,BG,BB)$.
+\end{steps}
+
 \section{Infinitely repeated games}\label{s:grim}
 
 Con $0<\delta<1$: un payoff costante $c$ vale $\dfrac{c}{1-\delta}$ (da ora) o
@@ -541,6 +683,99 @@ $\dfrac{-2+5\delta}{1-\delta^2}$, deviando 0. Serve $\delta\ge2/5$: vero per $\d
 oggi non pulisce non ha interesse a deviare ($5>-1$). A $\delta=0.9$: chi inizia pulendo ha
 $\approx13.2$, l'altro $\approx16.8$ (i valori numerici stampati nell'handbook sono errati).
 \end{passi}
+
+\subsection{Grim Trigger: general recipe and special cases}\label{s:grimcases}
+\nota{Più NE, cooperazione già NE, payoff medio massimo}
+\begin{metodo}{General procedure}
+\begin{enumerate}
+\item Write the stage game and find \emph{all} its NE.
+\item Fix the target profile $a^*$ to be played forever.
+\item \emph{Is $a^*$ a stage-game NE?} Then playing it always is an SPE for every $\delta$: nobody ever gains by deviating, no threshold is needed.
+\item Otherwise, for each player $i$: $R_i=u_i(a^*)$, $D_i=$ best one-shot deviation, $P_i=$ payoff in the punishment NE.
+\item \emph{Several NE?} Punish with the one that gives the deviator the \emph{lowest} $P_i$: a harsher stick means a lower threshold. A NE with $P_i\ge R_i$ is useless as a stick.
+\item Threshold $\delta_i=\dfrac{D_i-R_i}{D_i-P_i}$ (no constraint if $D_i\le R_i$). \textbf{Answer:} $\delta\ge\max_i\delta_i$.
+\item Write the strategy: ``play $a^*$ as long as nobody has deviated; otherwise play the punishment NE forever''.
+\end{enumerate}
+\end{metodo}
+
+\begin{esame}{dic22b}{Dec 2022, Ex.\ 2}
+\riconosci{La cooperazione è già un NE dello stage game.}
+\dati{Investitore \pl{I}: grande ($B$) o piccolo ($S$); startup \pl{S}: quota alta ($H$) o bassa ($L$). Payoff nella matrice.}
+\chiede{(1) normal form e pure NE; (2) carrot e stick; (3) $\delta$ per cui la startup preferisce deviare dal Grim Trigger.}
+\end{esame}
+\come
+\begin{steps}
+\item Stage game, two pure NE:
+\begin{center}
+\begin{tabular}{c|c|c|}
+\multicolumn{1}{c}{$\pl{I}\backslash\pl{S}$} & \multicolumn{1}{c}{$H$} & \multicolumn{1}{c}{$L$}\\\cline{2-3}
+$B$ & $\br{5},\bc{6}$ & $-1-\mathcal X,\ 3$\\\cline{2-3}
+$S$ & $3,\ -1-\mathcal X$ & $\br{1},\bc{1}$\\\cline{2-3}
+\end{tabular}
+\end{center}
+\item Carrot $=(B,H)$, stick $=(S,L)$: both are NE, so both are credible.
+\item For the startup $R=6$, $D=3$, $P=1$. Since $D<R$, deviating loses today \emph{and} tomorrow: $\frac{6}{1-\delta}>3+\frac{\delta}{1-\delta}$ for every $\delta\in[0,1)$.
+\item \textbf{Answer:} no value of $\delta$ makes the startup deviate.
+\end{steps}
+
+\begin{esame}{ex5b}{example 5, Ex.\ 2}
+\riconosci{Stage game $3\times3$ con più NE: scegliere la punizione.}
+\dati{\pl{A} e \pl{B}: maschera ($M$), senza ($N$), online ($O$). Entrambi online 20; uno solo online 0 a entrambi. Di persona $50+\mathcal X$, $-20$ se porti la maschera, $+30$ se la porta l'altro.}
+\chiede{(1) stage game; (2) $\delta_{\min}$ per $(O,O)$ ogni giorno; (3) $\delta_{\min}$ per $(M,M)$ ogni giorno.}
+\end{esame}
+\come
+\begin{steps}
+\item Symmetric game, row player's payoffs:
+\[\begin{array}{c|ccc}&M&N&O\\\hline M&60+\mathcal X&30+\mathcal X&0\\ N&\br{80+\mathcal X}&\br{50+\mathcal X}&0\\ O&0&0&\br{20}\end{array}\]
+Pure NE: $(N,N)$ and $(O,O)$.
+\item $(O,O)$ is a stage-game NE: sustainable for every $\delta$, so $\delta_{\min}=0$.
+\item $(M,M)$: $R=60+\mathcal X$, $D=80+\mathcal X$. Compare the two sticks:
+\[(N,N):\ \delta\ge\tfrac{20}{30}=\tfrac23,\qquad (O,O):\ \delta\ge\frac{20}{60+\mathcal X}.\]
+\item Third stick, the mixed NE on $\{N,O\}$: $(50+\mathcal X)q=20(1-q)$ gives $q=\Pr[N]=\frac{20}{70+\mathcal X}$ and payoff $v=\frac{20(50+\mathcal X)}{70+\mathcal X}<20$. It is the harshest one, and $v$ is also the minmax payoff: no punishment can do better.
+\item \textbf{Answer}, stating the assumption:
+\[\text{pure punishments: }\delta_{\min}=\frac{20}{60+\mathcal X};\quad\text{mixed too: }\delta_{\min}=\frac{20}{80+\mathcal X-\frac{20(50+\mathcal X)}{70+\mathcal X}}.\]
+\end{steps}
+
+\subsubsection*{Maximum average payoff as $\delta\to1$}\label{s:folk}
+\begin{definition}{Minmax payoff}
+$\underline v_j=\min_{s_{-j}}\max_{s_j}u_j(s_j,s_{-j})$: the lowest payoff the opponents can force on player $j$.
+\end{definition}
+\begin{teorema}[Folk theorem, Nash version]
+Any feasible payoff that gives every player strictly more than their minmax payoff can be sustained as a NE of the infinitely repeated game for $\delta$ close enough to 1.
+\end{teorema}
+\emph{Feasible} $=$ media pesata delle celle dello stage game: si ottiene alternando le celle nel tempo.
+\begin{metodo}{General procedure}
+\begin{enumerate}
+\item Compute the minmax $\underline v_j$ of the \emph{other} player: they never accept an average below it.
+\item Solve the linear problem over \emph{all} cells $k$ of the stage game, with weights $\lambda_k$:
+\[\max_\lambda\ \sum_k\lambda_ku_i(k)\quad\text{s.t.}\quad\sum_k\lambda_ku_j(k)\ge\underline v_j,\quad\sum_k\lambda_k=1,\quad\lambda_k\ge0.\]
+\item By hand: one constraint, so at most \emph{two} cells are needed. Candidates: every single cell with $u_j\ge\underline v_j$, and every pair with one cell below $\underline v_j$ and one above, mixed until $u_j=\underline v_j$. Keep the best for $i$. The pair need not contain the best cell for $i$.
+\item Graphically: draw the cells in the plane $(u_j,u_i)$, take their convex hull and read its highest point with $u_j\ge\underline v_j$.
+\item Check individual rationality of $i$ too: $u_i\ge\underline v_i$.
+\end{enumerate}
+\end{metodo}
+
+\begin{esame}{dic21b}{Dec 2021, Ex.\ 2}
+\riconosci{Soglia con giocatori asimmetrici, poi payoff medio massimo.}
+\dati{Charlie \pl{C}: helpful ($H$) o selfish ($S$); genitori \pl{P}: loving ($L$) o absent ($A$). Payoff $(u_C,u_P)$ nella matrice.}
+\chiede{(1) stage game; (2) $\delta$ per un SPE con $(H,L)$ per sempre; (3) massimo payoff medio di \pl{C} in un NE per $\delta\to1$.}
+\end{esame}
+\come
+\begin{steps}
+\item Stage game, unique NE $(S,A)$ in dominant strategies:
+\begin{center}
+\begin{tabular}{c|c|c|}
+\multicolumn{1}{c}{$\pl{C}\backslash\pl{P}$} & \multicolumn{1}{c}{$L$} & \multicolumn{1}{c}{$A$}\\\cline{2-3}
+$H$ & $10+\mathcal X,\ 1$ & $-1,\bc{2}$\\\cline{2-3}
+$S$ & $\br{20+\mathcal X},\ -1$ & $\br{0},\bc{0}$\\\cline{2-3}
+\end{tabular}
+\end{center}
+\item Grim Trigger with punishment $(S,A)$:
+\[\delta_C=\frac{10}{20+\mathcal X},\qquad \delta_P=\frac{2-1}{2-0}=\frac12\ \Rightarrow\ \delta\ge\max\{\delta_C,\delta_P\}=\tfrac12.\]
+\item Maximum for \pl{C}, with minmax $\underline v_P=0$. Only $(S,L)$ is below it ($u_P=-1$). Single cells with $u_P\ge0$: the best is $(H,L)$, $10+\mathcal X$. Then the pairs with $(S,L)$; with $(S,A)$ all the weight goes to $(S,A)$ and \pl{C} gets 0.
+\item Mix $(S,L)$ with $(H,L)$: $-\lambda+(1-\lambda)=0\Rightarrow\lambda=\frac12$, so \pl{C} gets $15+\mathcal X$. Mix $(S,L)$ with $(H,A)$: $-\lambda+2(1-\lambda)=0\Rightarrow\lambda=\frac23$, so \pl{C} gets $13+\frac23\mathcal X$, less.
+\item \textbf{Answer:} $15+\mathcal X$ (above $\underline v_C=0$), as a limit: \pl{P} is always loving, \pl{C} alternates $H$ and $S$ (with $H$ slightly more often), $(S,A)$ forever after a deviation.
+\end{steps}
 
 \subsection{Tit-for-Tat}\label{s:tft}
 
@@ -616,8 +851,45 @@ Con $\delta=0.8$: $v_1=1$, $v_2=1-0.8=0.2$, $v_3=1-0.8\cdot0.2=0.84$.
 
 \textbf{Orizzonte infinito:} il gioco è identico a ogni turno, quindi $v=1-\delta v\Rightarrow v=\dfrac1{1+\delta}$; divisione $\Bigl(\dfrac{1}{1+\delta},\dfrac{\delta}{1+\delta}\Bigr)$. Con sconti diversi: proponente $\dfrac{1-\delta_2}{1-\delta_1\delta_2}$.
 
+\enlargethispage{2\baselineskip}
+\subsection{Ultimatum game: ties at the outside option}\label{s:ultimatum}
+\nota{Un solo turno, divisioni discrete}
+\begin{definition}{Ultimatum game}
+A proposer offers a split of a resource; the responder accepts, and the split is implemented, or rejects, and both get their outside option (usually 0).
+\end{definition}
+È l'ultimo turno del bargaining. Il punto delicato è l'offerta che lascia il responder indifferente.
+\begin{metodo}{General procedure}
+\begin{enumerate}
+\item Responder, at \emph{every} offer: accept if the share is above the outside option, reject if below, \emph{indifferent} if equal.
+\item Split into two cases at the tie.\\
+(a) The tie is \emph{accepted}: the proposer offers exactly the outside option.\\
+(b) The tie is \emph{rejected}: the proposer offers the smallest available share above it.
+\item Discrete offers: both cases are SPE. Continuous offers: only (a), since in (b) there is no smallest share above the outside option.
+\item Write the responder's strategy as a full plan: one answer per offer.
+\item NE that is not an SPE: the responder threatens to reject positive offers (non-credible threat).
+\end{enumerate}
+\end{metodo}
+
+\begin{esame}{feb21u}{Feb 2021 (5 Feb), Ex.\ 2}
+\riconosci{Uno propone, l'altro dice sì o no; è ammessa l'offerta 0.}
+\dati{\pl{C} propone a \pl{M} una divisione di $4\mathcal X$: $(4\mathcal X,0)$, $(3\mathcal X,\mathcal X)$, $(2\mathcal X,2\mathcal X)$, $(\mathcal X,3\mathcal X)$, $(0,4\mathcal X)$. Se \pl{M} rifiuta, 0 a entrambi. Si assume $\mathcal X>0$.}
+\chiede{(1) extensive form; (2) divisione scelta; (3) SPE in pure strategies.}
+\end{esame}
+\come
+\begin{steps}
+\item Tree: \pl{C} has 5 branches; after each one \pl{M} chooses $Y$ or $N$. Strategies: 5 for \pl{C}, $2^5=32$ for \pl{M}.
+\item \pl{M} strictly prefers $Y$ whenever the share is positive. At $(4\mathcal X,0)$ it is a tie, $0=0$.
+\item \textbf{Answer:} two pure SPE.
+\begin{enumerate}[label=(\alph*)]
+\item \pl{M} plays $YYYYY$, \pl{C} proposes $(4\mathcal X,0)$: payoffs $(4\mathcal X,0)$.
+\item \pl{M} plays $NYYYY$, \pl{C} proposes $(3\mathcal X,\mathcal X)$: payoffs $(3\mathcal X,\mathcal X)$.
+\end{enumerate}
+\item NE that is not an SPE: \pl{M} accepts only $(2\mathcal X,2\mathcal X)$ and \pl{C} proposes it.
+\item Case $\mathcal X=0$: all payoffs are 0, so \emph{every} profile is an SPE. Counting the five offers as distinct actions, there are $5\cdot32=160$ pure SPE.
+\end{steps}
+
 \subsection{Riepilogo dello sconto}
-\begin{center}\small
+\begin{center}\footnotesize\renewcommand{\arraystretch}{0.9}
 \begin{tabular}{@{}lll@{}}\toprule
 sconto & pesi nei periodi $1,2,3,\dots$ & consistenza\\\midrule
 nessuno & $1,1,1,\dots$ & sì\\
