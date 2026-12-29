@@ -1,0 +1,905 @@
+[00:00:00] The last slide, where the last one, alpha-terminus,
+[00:00:03] is a sort of container that, by varying the parameter alpha,
+[00:00:11] returns each of the big ones, as we will see.
+[00:00:15] So in the first part of the lecture,
+[00:00:18] we'll define the two criteria
+[00:00:21] and describe the utility function whose maximization
+[00:00:26] It's a resource allocation that satisfies that criteria.
+[00:00:32] So let's start with a minimum potential delay fairness.
+[00:00:36] So this is a shape of a criterion
+[00:00:39] that basically can be applied any time the utility of a user
+[00:00:51] is proportional to the resource allocated
+[00:00:56] So ask if you have to transmit a packet of a certain size.
+[00:01:06] Suppose that, I think, the running example that we
+[00:01:09] consider.
+[00:01:09] We have the different sources, S1, S2, Sn.
+[00:01:15] We have our source manager, the time.
+[00:01:19] And this resource manager decides
+[00:01:21] how to distribute the capacity of a link, C,
+[00:01:25] strikes give a fraction ri in the basket.
+[00:01:36] If rho si is the complete packet of size of i,
+[00:01:41] then completion time will be proportional to ri divided
+[00:01:46] by the amount of allocated resources to ri.
+[00:01:50] And the objective of an allocation
+[00:01:52] that is a minimum potential delay is to minimize.
+[00:02:10] Of course, if we assign more resources to one user,
+[00:02:13] it's only the day we decrease.
+[00:02:16] But in order to assign more resources to one user,
+[00:02:19] we need to remove resources from another user.
+[00:02:21] And therefore, the day of this other user will decrease.
+[00:02:25] So the objective here is to minimize the sum of the
+[00:02:28] potential delays.
+[00:02:29] Potential delays because they are not proper delays.
+[00:02:32] It depends on, in this simple case, they are delays,
+[00:02:36] but they don't consider, for example,
+[00:02:39] viewing or other aspects that are neglected.
+[00:02:42] OK.
+[00:02:43] So the optimal allocation according to the minimum potential delay is the one that minimizes this time.
+[00:02:49] Now the question is how do we define a unique function such that this allocation is the result of our maximization problem.
+[00:03:01] So our standard maximization problem that we have defined so far
+[00:03:06] consists in finding the allocation vector that maximizes the system-wide utility function,
+[00:03:19] where we said that this utility function in many cases is the sum of the utility functions of the single users.
+[00:03:39] For me, to define ui of ri in such a way
+[00:03:46] that the result of this operation,
+[00:03:50] so the maximization of the sum of these functions
+[00:03:53] will be done as the optimizer, the point that
+[00:03:58] reaches the maximum, the allocation
+[00:04:00] that satisfies this relation, that minimizes that sum.
+[00:04:04] Or that sum that we did there.
+[00:04:07] Of course, in this case, the solution is trivial.
+[00:04:09] it's sufficient to write to the triangle ri r minus li over ri.
+[00:04:20] Because in this case, the maximization
+[00:04:22] of the sum of these functions corresponds
+[00:04:24] to the minimization of distance here, right?
+[00:04:29] That's trivial in this case.
+[00:04:31] But we will see that for the next third-place criterion,
+[00:04:38] finding the u is not so simple.
+[00:04:41] But in this case, it should be treated, right?
+[00:04:43] The maximization of a new function defined in this way
+[00:04:47] corresponds to the minimization of the sum
+[00:04:50] of l i over r i.
+[00:04:58] In the slides, you find the example
+[00:05:00] where the lengths are constant, are the same for all nodes,
+[00:05:04] but this can be generalized for values of length that are different from different nodes.
+[00:05:14] Of course, you can interpret Li as a packet size,
+[00:05:17] but more generally you can assume it is just a weight that you assign to the user i.
+[00:05:24] So the larger the weight, the more important is the user i,
+[00:05:30] So the more resources the user finds.
+[00:05:44] Questions?
+[00:05:48] Let's move to the second fairness criteria
+[00:05:50] that is more articulated.
+[00:05:53] It's called weighted proportional fairness.
+[00:05:55] This is a very common fairness criteria
+[00:05:58] that is used in many cases, for example,
+[00:06:02] to allocate resources in a server system
+[00:06:04] or in other networks as well.
+[00:06:08] So the concept of weighted proportional theorem
+[00:06:11] is slightly more complicated than the previous one.
+[00:06:17] The idea is that a certain resource allocation, R star,
+[00:06:21] is weighted proportional to 4.
+[00:06:24] Let's start from the case where
+[00:06:25] the weights are identical to all users.
+[00:06:28] All users have the same three differences.
+[00:06:31] So we are in this.
+[00:06:33] So in this case, when the weights are
+[00:06:35] the same for all of them, weighted proportional
+[00:06:38] to our location is such that any other location,
+[00:06:42] to Vi will determine aggregate variation
+[00:06:49] of the allocations, relative variation of the allocations,
+[00:06:52] that is not positive, so it is zero or negative.
+[00:06:57] What do I mean by that?
+[00:06:58] I mean that if moving from Ri to Vi,
+[00:07:03] if we move from Ri star to another allocation, Vi,
+[00:07:07] then some users will get more resources,
+[00:07:09] some others will get less resources, right?
+[00:07:11] because we allocate all possible resources in these pages,
+[00:07:15] because all these utility functions grow with the amount of resources that are assigned.
+[00:07:21] So we allocate all resources.
+[00:07:24] So if we decide to allocate more resources to one user with respect to the optimal location,
+[00:07:28] we need to subtract resources to another user.
+[00:07:31] Ri is optimal by computing this relative gain of each user with respect to the new allocation,
+[00:07:39] with respect to the previous one,
+[00:07:41] then the average gain, the sum of the average gains, is negative.
+[00:07:46] So the users that gain some resources, relatively
+[00:07:54] to what they already have, perceive a gain
+[00:08:00] that is slower than the loss of those
+[00:08:01] that have received that resources.
+[00:08:04] Let's take an example.
+[00:08:06] Suppose that we start from allocation.
+[00:08:09] are non-optimal locations between two users of a certain resource that is equal to 0.2 and 0.8 for user 1 and user 2.
+[00:08:31] Then we consider the new allocation B that is 0.4 and 0.6.
+[00:08:41] So the new allocation with respect to the previous one
+[00:08:44] gives a memory gate change
+[00:08:49] of the relative allocation to each user that is equal to
+[00:08:58] ri divided by ri, and in our case is
+[00:09:02] a1 minus r1 divided by r1 plus
+[00:09:06] b2 minus r2 divided by r2.
+[00:09:11] If you replace the values that we have
+[00:09:14] In the first case, you have 04 minus 02 divided by 02, so you have 1.
+[00:09:23] In fact, the first user gets 100% more resources than he had before.
+[00:09:30] The second user is penalized, he gets less resources than before.
+[00:09:35] Actually, now the difference is 0.06 minus 0.08 divided by 0.04 divided by 0.08.
+[00:09:47] So we have 1 minus 0.02 divided by 0.08.
+[00:10:04] And you see that this 1 minus 1.04 is 0.75.
+[00:10:12] That is positive.
+[00:10:14] Being positive means that R is not an optimal location in a proportional third sense, and that V is better than R.
+[00:10:31] So by adopting V, we are improving the fairness of our location with respect to R.
+[00:10:42] If R is optimal, then this cannot happen.
+[00:10:48] So we will see in the next lecture,
+[00:10:53] but we can see that if all users are the same,
+[00:10:57] then only a weighted parallel addition is one word.
+[00:11:02] So if Wi is equal to constant is equal to, sorry,
+[00:11:11] It's equal to, for example, 1 for all i to be equal to the capacity divided by the number of users.
+[00:11:25] And all users get the same amount of resources, if the weights are all the same.
+[00:11:35] And you can easily see that this is optimal, because if you choose any other allocation
+[00:11:41] and you compute the difference between the new allocation
+[00:11:48] and the popular one, the relative difference
+[00:11:56] is not positive.
+[00:11:59] So for every other b such that we allocate all resources
+[00:12:08] and we consider allocations that
+[00:12:13] are non-negative for obvious reason,
+[00:12:15] you have the sum of Vi minus Ri star divided by Ri star,
+[00:12:25] where Ri star is the one that we define in this case.
+[00:12:35] And we written as the sum of Vi divided by 10 over C
+[00:12:45] minus Vi sums to C. This one is equal to C.
+[00:13:08] Here we have two.
+[00:13:09] So you see that any kind of allocation would not improve,
+[00:13:14] actually, with respect to the terminus of the allocation.
+[00:13:17] We'd rather do r star.
+[00:13:18] So r star is optimal.
+[00:13:24] If we introduce weights, then the definition
+[00:13:27] of weighted per sharing is conceptually the same,
+[00:13:30] but we multiply the relative variation of an allocation,
+[00:13:34] user i, by the weight of that user.
+[00:13:38] So we need to guarantee that this relative variation
+[00:13:41] of the weight, possibly, of the resources allocated to one user multiplied by the weight assigned to each user is non-positive.
+[00:13:51] In that case, we have an optimal allocation.
+[00:14:09] So intuitively, weighted proportional to the allocation assigns resources proportionally to the weight of the different users.
+[00:14:25] And we will see later on that it's an optimal location in case we have...
+[00:14:35] As I mentioned, we will see that.
+[00:14:47] So I'm anticipating a result, as we will find out immediately.
+[00:14:51] Let me just anticipate it.
+[00:14:54] If Wi...
+[00:14:57] Or in general, this is actually also in the case they are all different.
+[00:15:02] So for every part of Wi, the current secure allocation
+[00:15:12] is proportional to the capacity multiplied by Wi divided
+[00:15:18] by the sum of all these.
+[00:15:23] So you get a fraction of the resource
+[00:15:26] that is proportional to the weight of the user
+[00:15:28] divided by the weight of all users.
+[00:15:31] Of course, if all weights are the same,
+[00:15:34] then this fraction becomes one over n.
+[00:15:36] And we find, again, the result that we found before.
+[00:15:39] This is an anticipation.
+[00:15:41] We will prove that this location
+[00:15:43] is the result of proportional fairness all day long.
+[00:15:48] Before doing that, however, we
+[00:15:50] wonder, what's the activity function whose maximization
+[00:15:55] leads to a solution, Ri star, that satisfies this constraint?
+[00:16:00] But this is not easy to really imagine, but actually
+[00:16:04] we proved that by defining the utility function for the user
+[00:16:12] ri as wi multiplied by the logarithm of ri,
+[00:16:21] then the result of our optimization is such that
+[00:16:37] it satisfies those constraints for every algorithm
+[00:16:48] and therefore is proportional to it.
+[00:17:07] You get it? So we define the multiplicative functions in this way, we maximize the sum of these multiplicative functions
+[00:17:14] and the result is that the optimal point, so the maximizer of these multiplicative functions, does satisfy the proportional terms.
+[00:17:23] Sorry, here I should also add wi.
+[00:17:28] That's the things I wrote, wi here, I also need to put it here, so I need to get the definition of proportional terms.
+[00:17:36] So what we prove now is that the solution of this problem satisfies this condition.
+[00:17:46] The condition that guarantees that this solution is weighted proportional to theta.
+[00:17:56] And to prove that the solution of this problem satisfies this condition,
+[00:18:02] we start by assuming that R-star solves the problem.
+[00:18:11] So we gave the problem, we assume that we know the solution,
+[00:18:14] so one tests the solution, our class is optimal, is the optimizer.
+[00:18:32] So it maximizes this function.
+[00:18:35] But we observe that this function is the sum of logarithmic functions,
+[00:18:42] like these, and so on.
+[00:18:56] And all these functions are concrete, right?
+[00:19:00] The sum of concrete functions is a concrete function, so the utility function is concrete.
+[00:19:22] If the function is concrete and R star is an optimizer of this function, it means that for every other point belonging to a real set,
+[00:19:36] to define the n-dimensional real set,
+[00:19:39] it shows that the gradient of the function in r star
+[00:19:46] multiplied by b minus r star is non-positive.
+[00:19:54] Remember, this is the property that we
+[00:19:57] had even proved in one of the previous lectures.
+[00:20:01] So for concave functions, r star
+[00:20:05] is a maximizer only if this relation holds
+[00:20:08] for any other point in the domain.
+[00:20:16] So to give you time to think about that.
+[00:20:31] But what's the gradient?
+[00:20:33] Oh, sorry.
+[00:20:33] This is the gradient of u transposed, right?
+[00:20:36] Because the gradient of u is a common vector.
+[00:20:40] So we have a row vector multiplied by a common vector.
+[00:20:43] So the gradient of u is given
+[00:20:45] by the partial derivatives, right?
+[00:20:48] So the gradient of u is the vector of partial derivatives.
+[00:20:53] If we compute the partial derivative of this function,
+[00:21:08] the partial derivative of the sum, j equal to one over i
+[00:21:15] equal to one up to n of wi dot of ri,
+[00:21:22] you compute the partial derivative directly
+[00:21:23] to a specific variable part h.
+[00:21:28] You have that all terms except the one
+[00:21:31] corresponding to the index h, r-constant with respect to r-h and therefore the derivative is 0.
+[00:21:40] And the only one that remains is the derivative of the term in h.
+[00:21:54] w-h constant, so we have the derivative of a logarithmic function,
+[00:22:01] and the result is wh divided by rh, constant divided by 1 over the argument of the solution.
+[00:22:17] This is a natural logarithm. If it is a base-band logarithm, you have a constant that is probably relevant.
+[00:22:24] Okay, so this is the gradient.
+[00:22:27] If we go back here, this solution, gradient multiplied by w1 divided by r1,
+[00:22:52] W1 W2 divided by R2 and so on, Wn divided by Rn multiplied by Rn.
+[00:23:11] And this product has to be less than or equal to zero because of this slide.
+[00:23:17] Here we have a 1 times n matrix multiplied by Rn times 1 matrix.
+[00:23:23] So the result is just the sum of the bitwise product of these two vectors.
+[00:23:28] So this can be written as the sum of w i divided by r i
+[00:23:42] multiplied by d i times r i.
+[00:23:47] And this has to be less than or equal to 0.
+[00:23:51] And you see that this is exactly the proportion
+[00:23:56] for this condition that we defined for r i to be optimal.
+[00:24:04] So the point that maximizes the function
+[00:24:08] given by the sum of the logarithms
+[00:24:12] satisfies this proportion to the square root of e, right?
+[00:24:17] So here, I should have written ri star at the river.
+[00:24:24] Sorry, guys.
+[00:24:27] This is not wi.
+[00:24:28] It's actually ri in the whole thing.
+[00:24:44] You have this term multiplied by e,
+[00:24:46] plus this one multiplied by e, you get x.
+[00:24:49] Especially here, this is less than a river,
+[00:24:51] because you started on the assumption
+[00:24:53] that r i star was an optimal point for the function u,
+[00:25:00] and therefore that it has to extract the gradient.
+[00:25:06] All right.
+[00:25:06] Here, in the slide, we find the same.
+[00:25:11] Clear?
+[00:25:13] Easy, right?
+[00:25:14] Questions?
+[00:25:21] OK.
+[00:25:26] Let's consider another definition of fairness, now.
+[00:25:29] Max mean to the rest.
+[00:25:32] Now, with this new definition, our social location, r star,
+[00:25:37] is much better if you cannot increase the resources to one
+[00:25:44] user without decreasing the resources to a user that got
+[00:25:48] less than the first one.
+[00:25:50] So it's a little bit complicated to be expressed,
+[00:25:53] but it's actually very intuitive.
+[00:25:55] So suppose that you assign some resources.
+[00:26:08] Here are the examples that we started with.
+[00:26:10] Example with n equal to 2 and c equal to 1.
+[00:26:14] Suppose that you start from a first allocation that is 0.2, 0.8.
+[00:26:23] Is this max-in-fair?
+[00:26:25] It is not, because we can increase
+[00:26:27] the resources of this user by subtracting the resources
+[00:26:30] to a user that has more than that one.
+[00:26:33] So for example, the allocation is 0.04, 0.06.
+[00:26:40] Is more max-in-fair than this one?
+[00:26:42] It is not yet maximally fair, because we can still do better, but it is better than so.
+[00:26:49] How can we do better? Well, we have a node that has a lot, a node that has less.
+[00:26:54] We can take some resources from the node that has more, and these resources to the node that has less.
+[00:27:01] And therefore we arrive at this optimal location. It is 0.5, 0.5.
+[00:27:10] This is maxmin-fair because if we increase the resources given to one user, we need to remove those resources from a user task, the same or less.
+[00:27:22] So we are decreasing the minimum. That is against the principle of maxmin-fair allocation.
+[00:27:30] Of course, if you consider this simple example,
+[00:27:34] then it seems that all the only possible mass
+[00:27:38] conferral is the one that gives the same resources
+[00:27:40] to all nodes.
+[00:27:43] It is true if we don't have constraints.
+[00:27:45] But if we do have constraints, so if nodes maybe
+[00:27:49] require less than or better, require maximum resources,
+[00:27:53] they don't need more than Wi resources, for example,
+[00:27:57] then the maximum correctness can be revised.
+[00:28:02] Consider, for example, the age where we still have two users,
+[00:28:08] c equal to 1, but suppose that the first user is happy with 0.7 and 0.8.
+[00:28:31] Suppose that the first user requires 40% of the capacity,
+[00:28:35] second requires 8% of the requests.
+[00:28:38] Of course these two requests cannot be simultaneously accepted
+[00:28:44] because otherwise we would allocate 120% of the capacity that we don't have.
+[00:28:50] So we need to reduce the request for some users.
+[00:28:53] So one possibility is to reduce proportionally, this is weighted fair sharing.
+[00:28:58] Another possibility is to say, maximum curve,
+[00:29:01] is to say, well, you are two users,
+[00:29:03] So an equal share will give you 50% and 50%.
+[00:29:13] Since you only request 40%, then I give you 40%.
+[00:29:19] Just because you require less than your first share.
+[00:29:23] And since you only require 40%,
+[00:29:25] I allow 10% that is spare, then I
+[00:29:29] can allocate to the other one.
+[00:29:31] So the maximum internal rotation in this case is 46.
+[00:29:38] You cannot be more than this one, because our users are getting closer to any of them as required,
+[00:29:46] because this would imply taking some resources from someone that has asked less than is paired here.
+[00:29:53] And this is not much compared.
+[00:29:59] Let me show this most graphical example.
+[00:30:09] Suppose that we have these five users.
+[00:30:12] Suppose these are the requests of the users.
+[00:30:18] We order the user for increasing requests.
+[00:30:23] The user asks less than all the others, and they are ordered.
+[00:30:27] Suppose that we have a certain resource that we split equally.
+[00:30:31] We split it equally among all users.
+[00:30:34] This is the level of resource that we can assign to each user if the resource is split equally.
+[00:30:40] So the source is C, and we divide it by the number of users, N.
+[00:30:46] If we allocate these resources to user A, however, it gives us more than what is required,
+[00:30:53] and therefore this violates the principle of frugality, if you remember.
+[00:30:58] It does not give more than is required.
+[00:31:00] So user A will get just what it requires, and we will be happy with that.
+[00:31:05] And this leaves this amount of resources unalocated to user A,
+[00:31:11] and this amount of resources can be again divided among the other users in an equal manner.
+[00:31:17] So we can take these resources and redistribute them among the remaining users.
+[00:31:23] And this will increase or eliminate the amount of resources given to all the other users.
+[00:31:28] Then we allocate the second user, it will get this amount of resources, it asks less than that,
+[00:31:33] and therefore we can re-distribute, we can take body tasks and re-distribute the rest to the other users.
+[00:31:41] And we did this reasoning for the other users until we arrived at a situation like this,
+[00:31:48] where user C actually is required less than its first share,
+[00:31:52] so again it would be allocated its first share, then it is distributed.
+[00:31:58] For now, when we redistribute the remaining users are asking more than the first share that they can get at this point.
+[00:32:11] In this case, we don't have any spare resource and we just allocate this amount to these other two users.
+[00:32:18] So with maximum error allocation, we satisfy all users, so giving them what they acquire, until we reach a certain point after which all the other users will get the same amount of resources to respectfully go off what they acquire.
+[00:32:42] What is important to notice is that these guys that are not fully satisfied because they acquire more, anyway they get more than the figures of the log.
+[00:32:53] So this allocation is clear in the sense that if there are sufficient resources you will be fully satisfied.
+[00:33:05] If the resources are not sufficient for everybody, then you satisfy all users that require less than the amount of resources given to the users that are not satisfied.
+[00:33:16] So, formally, these allocations can be expressed as in the previous slide.
+[00:33:36] The optimal allocation is like this.
+[00:33:39] Users get what they require, w i, up to a certain point.
+[00:33:45] The remaining user gets a fair share of what is left by the first key.
+[00:33:51] So the first k users have fully subscribed, they get wi.
+[00:33:56] What remains is c minus all allocated resources.
+[00:34:00] And this remaining is equally straight
+[00:34:04] among the nodes that are still to be allocated.
+[00:34:08] This works only if you order the nodes
+[00:34:11] in increasing order of requests.
+[00:34:14] Otherwise, it doesn't work.
+[00:34:15] So this is important.
+[00:34:18] The question is, let's see if you got the concept first.
+[00:34:41] We have four users, or five, let's see.
+[00:34:44] We have five users.
+[00:34:47] The first one requires 10% of the resources.
+[00:34:53] The second one requires 12%.
+[00:34:56] The third one requires 50%, and the fourth one requires 40%.
+[00:35:17] So the total request is 127%.
+[00:35:26] That exceeds the capacity, right?
+[00:35:30] So some users will not be completely satisfied.
+[00:35:39] What's the next feature of this page?
+[00:35:41] How many resources do you give?
+[00:35:43] What percentage of resources do you give to the users?
+[00:35:48] For sure, the first two are completely satisfied.
+[00:35:51] Which one?
+[00:35:52] The first two.
+[00:35:53] The first two. Why? For now. Because I simply made a division. 100 divided by 5 is 20%.
+[00:36:03] So for sure the first two are statistical. Correct. So the equal share would be 20% each.
+[00:36:11] So each node should have the right to have 20%. Since they ask best, they will certainly be satisfied.
+[00:36:17] So R1 is 10%, R2 is 5%.
+[00:36:23] Now what's about the other one?
+[00:36:27] So in principle, they all require more than the equal share of the resources.
+[00:36:32] But since the first two are not using their equal share,
+[00:36:37] there are some resources that are spared and can be assigned to the other resources.
+[00:36:45] Now we take the remaining capacity that's left.
+[00:36:50] So let's do things a little bit simpler, because that's also the second one asked.
+[00:36:55] 10%, right? 10%.
+[00:36:57] So the computation is slightly simpler.
+[00:37:02] So we have a meaning of 80%, right?
+[00:37:06] And we can use the same principle and divide by 3.
+[00:37:15] So 80 divided by 3 is like...
+[00:37:17] It's less than 30.
+[00:37:19] Yeah.
+[00:37:20] So 80 divided by 3 is less than 30, so neither of these will get their share.
+[00:37:27] We get their full request.
+[00:37:30] They each have the same amount, that is 80 divided by 3 percent.
+[00:37:37] 80 divided by 3, what is that?
+[00:37:42] About 26.6.
+[00:37:47] 26.6.
+[00:37:50] And all of them get the same amount.
+[00:37:59] So you see that those that are unsatisfied,
+[00:38:03] every task doesn't have more than those
+[00:38:06] that are unsatisfied, but less than what they require.
+[00:38:11] This is max-meter, because in order
+[00:38:13] to increase any of these allocations,
+[00:38:17] we need to decrease a node that has the same or less.
+[00:38:22] And this variable is the max-meter.
+[00:38:24] So this is the optimal number.
+[00:38:29] There.
+[00:38:31] Now, more difficult is to find a utility function
+[00:38:34] that leads to such monotheism.
+[00:38:38] It's not easy to close the right.
+[00:38:39] This function, we will see when
+[00:38:41] we talk about the alpha-permeance,
+[00:38:43] that is the next topic, that this must-be parallel
+[00:38:46] location can be seen as a particular case of the alpha-permeance
+[00:38:50] algorithm.
+[00:38:53] All right.
+[00:38:54] So for the previous cases, we started
+[00:38:56] We start from a definition of fairness, and we find the utility function that produces that allocation.
+[00:39:06] For the amplifiers, we start from a definition of the utility function, and then we analyze the fairness property of the solution.
+[00:39:16] OK?
+[00:39:18] So we start from this definition of this.
+[00:39:20] Actually, let me slightly describe this.
+[00:39:31] We start from a definition of a utility function
+[00:39:33] to use at i that is parameterized on a parameter
+[00:39:38] alpha.
+[00:39:40] All right?
+[00:39:41] Or a in the slide, I don't remember.
+[00:39:43] Sometimes I use alpha, sometimes I use a.
+[00:39:48] Anyway, it's a parameter.
+[00:39:50] And we define this function as ri to the power of 1
+[00:39:55] alpha minus 1 divided by 1 minus 1.
+[00:40:01] And minus 1 is not in the slide.
+[00:40:02] It doesn't change anything.
+[00:40:04] You will see that it's only a trick
+[00:40:07] to make the computation slightly easier.
+[00:40:10] But you understand that any constant
+[00:40:13] that you add to a utility function that
+[00:40:15] is the same for all the nodes doesn't
+[00:40:18] change to the maximizer.
+[00:40:20] You are just shifting the maximum value
+[00:40:22] at the maximizer, the point where you reach the maximum.
+[00:40:24] that we have placed this constant.
+[00:40:29] So this function is the one that you have in the slide,
+[00:40:32] minus a constant.
+[00:40:38] That is the same for all users.
+[00:40:40] So if you have a function, a u r, that is maximized.
+[00:40:50] If r star maximizes a certain function, u r,
+[00:40:57] Then R star maximizes also any function
+[00:41:10] U R star plus constant.
+[00:41:16] The constant just shapes the function half of them,
+[00:41:19] but doesn't change the shape of the function.
+[00:41:21] Therefore, the point where this function reaches
+[00:41:23] the maximum is exactly the same where also
+[00:41:26] this other function reaches the maximum for the minimum.
+[00:41:30] The only thing that changes is the value of the function
+[00:41:33] at the maximum point, but not the maximum, the point where the maximum is used.
+[00:41:37] So when we define a utility function, any constant term that is equal for all users
+[00:41:42] is totally equivalent, it can be correct.
+[00:41:45] We add it here because it is convenient from a manual point of view
+[00:41:50] for a deviation that we are going to show you, but in practice, if you implement
+[00:41:54] a resource manager that uses these functions or these functions,
+[00:42:00] then our issue will be exactly the same.
+[00:42:16] So this is a new function that depends on the parameter alpha.
+[00:42:21] So our solution of the maximization problem
+[00:42:24] will also be a function of alpha.
+[00:42:37] Let me write it explicitly.
+[00:42:41] I1 minus alpha times 1 divided by 1 minus 1.
+[00:42:47] And you can immediately see that if alpha is between 0 and 1, then this function is
+[00:43:11] not ri, this function is concave, like this, while if alpha is larger than 1, then the
+[00:43:56] function, we can't have i, 1-alpha-1, divided by 1-alpha.
+[00:44:07] In this case, you see that this 1 is convex.
+[00:44:12] But 1-alpha is negative.
+[00:44:17] And therefore, the function is, again, convex.
+[00:44:20] It's the negative of a convex function.
+[00:44:22] So it's, again, convex.
+[00:44:26] So these are proper utility functions.
+[00:44:31] So you have this one is convex.
+[00:44:32] This one is negative, therefore this one is concave.
+[00:44:50] OK?
+[00:44:51] So in any case, we have a concave function,
+[00:44:54] and the sum of concave function is also concave.
+[00:45:05] So it's a properly defined unit function.
+[00:45:14] And what we'll see is that, of course,
+[00:45:17] given a certain value of alpha,
+[00:45:18] we have a certain unit function with certain properties.
+[00:45:21] And we can maximize this function
+[00:45:23] by finding a certain allocation vector of alpha.
+[00:45:26] We will see that changing alpha, the fairness properties
+[00:45:30] of this allocation vector will also change.
+[00:45:37] In particular, you see that if alpha tends to 0,
+[00:45:43] then r star of alpha tends to r.
+[00:45:49] So we have a composite initial for the allocation.
+[00:46:12] Alpha tends to 1, so alpha becomes a weighted per share
+[00:46:20] allocation.
+[00:46:35] And finally, if alpha is equal to 2,
+[00:46:39] then r star of 2 is max min here.
+[00:46:50] I'm not 100% sure of this allocation.
+[00:46:52] I don't remember exactly, but we will derive them now.
+[00:46:55] so we can check whether this memory is correct or not.
+[00:46:59] Anyway, the idea is that by changing that one,
+[00:47:02] you can change the fairness property
+[00:47:03] of your optimal solution.
+[00:47:06] Of course, you also find a different of this, right?
+[00:47:08] You find a different solution depending on that.
+[00:47:11] And for any intermediate value of alpha,
+[00:47:13] you will have fairness properties
+[00:47:14] that are intermediate.
+[00:47:17] I'm not too bad at time.
+[00:47:18] I've just been speaking of how many intermediates
+[00:47:21] we've been waiting for here in my opinion.
+[00:47:28] OK, now, let's try to see if my memory is correct.
+[00:47:32] Let's find what is the solution when alpha is equal to 0.
+[00:47:49] If alpha is 0, we have that alpha is equal to 0.
+[00:47:52] And we have that Ue of Ri alpha
+[00:47:57] is equal to, for alpha equal to 0,
+[00:48:27] We don't have this one, the potential delay, the potential delay for allocation, we had it for alpha equal to 2.
+[00:48:51] So let me correct this.
+[00:48:57] For alpha equal to 0, you don't have anything for power, right? This way.
+[00:49:01] Sorry.
+[00:49:02] For alpha equal to 2, you have the potential delay for this, and let's prove it.
+[00:49:06] you have R1-1-1 divided by x-1, so your utility function uR2 is the sum of minus over ri plus,
+[00:49:34] and this is a constant, so you can forget about that, right, this is totally relevant,
+[00:49:39] And you have the utility function that we found for the potential meaningful potential delay.
+[00:49:48] Remember?
+[00:49:50] So that was quite simple.
+[00:50:08] Now let's see what happens if we...
+[00:50:10] Is it clear?
+[00:50:14] Let's see what happens if we move alpha to one.
+[00:50:20] I mean, it could have worked.
+[00:50:33] Now, if we start with try to evaluate the utility function for alpha equal to 1, you
+[00:50:51] You will see that we have a problem in this case, because when alpha is equal to 1, our i is raised to the power of 0, so it becomes 1, and the denominator also becomes 0.
+[00:51:02] So you have 1 times 1 divided by 0, so 0 over 0.
+[00:51:06] It's an indeterminate case, so what we can do is compute the limit for alpha that goes to 1 of this function.
+[00:51:19] Since in 1 is not defined, but we can get closer and closer to 1.
+[00:51:23] We have p of 0 over 0, so we can apply the optical rule and compute the limit of the ratio as the limit of the derivative of the numerator divided by the derivative of the numerator of the rule.
+[00:51:38] I hope everyone recalls this rule.
+[00:51:45] So the derivative of the numerator with respect to our variable.
+[00:51:55] OK, so let me write it just for your notes.
+[00:52:12] Does anybody remember what's the derivative of this function
+[00:52:17] with respect to alpha?
+[00:52:18] Our unknown now is alpha.
+[00:52:19] It's not ri.
+[00:52:21] It's alpha.
+[00:52:22] So we have something like the derivative of x of b
+[00:52:29] to the power of 1 minus x, where b might be a little
+[00:52:36] bit more pronounced.
+[00:52:37] b is a constant, so it will be 0.
+[00:52:39] When you compute the derivative of a function where the unknown is
+[00:52:46] the exponential of a certain number,
+[00:52:49] then you know that this one is the derivative of a function.
+[00:52:55] Let me write it in even more general form, like this.
+[00:53:00] This one is f prime x multiplied by the log of a.
+[00:53:10] Remember, natural log.
+[00:53:13] In our case, f' is simply minus the log of p is the log of ri,
+[00:53:30] and the denominator here is the derivative of 1 minus alpha
+[00:53:34] So alpha is minus one.
+[00:53:38] So we have a minus on the later, a minus on the denominator,
+[00:53:42] and the recorded data is just log of alpha.
+[00:53:46] Which means that when alpha is very close to one,
+[00:53:49] this function is very close to the sum of log items.
+[00:53:54] And again, you proved before that the sum of log items
+[00:53:58] is to a per share allocation.
+[00:54:02] If you add a weight in the MWI,
+[00:54:04] you will get the weighted first-share allocation, OK?
+[00:54:10] So can I write this here, or this one for alpha
+[00:54:20] that is very close to 1 converges to the sum of the
+[00:54:28] logarithms of alpha i plus the constant that
+[00:54:32] is coming back.
+[00:54:39] So there is a peak.
+[00:54:40] There isn't any constant here.
+[00:54:42] So we can say that is constant.
+[00:54:44] And this is a first-share.
+[00:54:56] is that our optimal allocation tends to the weighted proportional fair share allocation.
+[00:55:23] That be quite the board?
+[00:55:29] Last case.
+[00:55:30] This is slightly more complicated to be demonstrated.
+[00:55:33] We consider a value of alpha to be less large.
+[00:55:36] So theoretically, it goes to infinity.
+[00:55:58] Before doing that, however, we assume that alpha is very, very large.
+[00:56:06] So ideally, alpha goes to infinity.
+[00:56:08] Let r star alpha be the solution of this optimization problem
+[00:56:14] when we have a very large alpha.
+[00:56:16] And assume, without loss of generality,
+[00:56:21] that nodes are numbered so that according to this solution,
+[00:56:26] we have the allocation of node 1 is less than the allocation
+[00:56:31] of node 2, less than node 4, and so on.
+[00:56:39] So we number the nodes so that the allocation
+[00:56:41] will be ordered in this increasing order.
+[00:56:47] Now, what we wish to prove is
+[00:56:49] that if alpha is less than r, then this allocation
+[00:56:52] is weighted proportional here.
+[00:57:02] Hence, this means that r star is weighted proportional here.
+[00:57:09] If for every other allocation, it
+[00:57:13] holds that the relative difference, right?
+[00:57:31] We need to prove that this solution satisfies
+[00:57:34] this condition.
+[00:57:36] Because if this is true, then we
+[00:57:37] we know that R-star is weighted proportionality.
+[00:57:48] So again, this one is wrong.
+[00:57:51] This is for alpha 10 that goes to infinity
+[00:57:54] that we get the weighted proportionality.
+[00:58:04] I think we have the potential in the area
+[00:58:06] with a bit of math here.
+[00:58:13] So by and large, we want to prove this property.
+[00:58:16] We want to prove that
+[00:58:19] the R-star that optimizes this function
+[00:58:21] also satisfies this property.
+[00:58:24] If this is the case,
+[00:58:25] since then R-star is weighted proportionately.
+[00:58:29] How can we prove that this problem is satisfied?
+[00:58:31] Well, we start from the assumption that R-star is a maximizer for this function.
+[00:58:36] Actually, now for alpha, that goes to infinity.
+[00:58:39] Of course, we don't have this equality.
+[00:58:43] So we assume that R-star is a maximizer for this function for a very large alpha.
+[00:58:50] As we proved, this function is only.
+[00:58:57] And therefore, if our side is maximized and the function is complete,
+[00:59:01] then we know that it's been a very long day, even if it's only midday,
+[00:59:19] but still I've been going from one meeting to another since 8.30, so forget what I said.
+[00:59:26] This is the condition for proportional weighted fairness, this is correct,
+[00:59:30] but this is not what we want to do.
+[00:59:32] We want to prove that the allocation is max-mean-fair,
+[00:59:36] right?
+[00:59:38] The thing that I cleverly just deleted there.
+[00:59:41] So for alpha that is very large,
+[00:59:43] our alpha should tend to max-mean-fair allocation.
+[00:59:47] What's the property of a max-mean-fair allocation?
+[00:59:50] The property is that for any allocation b such
+[00:59:53] such that the age is larger than, oh sorry, the age is larger than what we used up in the slides.
+[01:00:17] If we find another location that gives more to a certain user, j, then it is by the same location,
+[01:00:24] has to be less to a user that received less resources to the previous location.
+[01:00:33] So there must exist a niche lower than j, so a user that got less than j,
+[01:00:41] for which this new allocation actually gives less resources.
+[01:00:52] If R-star satisfies this condition, then it is max-square, and all the other allocations are null.
+[01:00:59] So we need to prove that the solution that we find from this proven problem satisfies this condition.
+[01:01:06] So anytime we consider any other allocation that gives more to a certain user,
+[01:01:12] then that same allocation should give less to a user that got an amount of resources lower than rj*.
+[01:01:21] In this case, bj is not max-compared because it's taken from cooler to give to richer,
+[01:01:29] and therefore it doesn't satisfy our max-compared criteria.
+[01:01:32] which means that rj star is a mass of a star or a mass
+[01:01:36] of a star.
+[01:01:39] To prove this, we start from the observation
+[01:01:49] that r star is optimum, and therefore, for every other
+[01:01:52] vector b, it must hope that the gradient in r star
+[01:01:58] multiplied by the vector b minus r star
+[01:02:03] cannot be positive.
+[01:02:05] But this is a definition of optimality for us.
+[01:02:11] It is a condition of optimality for us.
+[01:02:13] It has to be to hold for any possible vector.
+[01:02:19] As we proved before, the gradient
+[01:02:21] has this force, right over ri to the power of i.
+[01:02:29] Let me review the proof in this case,
+[01:02:32] because we changed a little bit the function,
+[01:02:35] because now the other side does.
+[01:02:36] So we compute the partial derivative
+[01:02:38] with respect to ri of our function,
+[01:02:41] ri of 1 minus alpha minus 1 divided by 1 minus alpha.
+[01:02:47] Right?
+[01:02:48] Here I used a instead of alpha, but the concept is the same.
+[01:02:52] Pay attention that before we computed the derivative,
+[01:02:54] compute the integral, we computed the partial
+[01:02:57] derivative with respect to alpha.
+[01:03:01] Now we are computing the gradient in a cube.
+[01:03:04] And therefore, we need to compute the derivative
+[01:03:06] This derivative is 1 minus alpha divided by ri, 1 minus ri minus 1, divided by 1 minus ri.
+[01:03:21] This constant has a derivative and therefore we get this value here, this is 5 to this, this is 5 to this, and what we get is ri to the power of 1 minus alpha.
+[01:03:42] Now, if you use the gradient relation, the one that I've written at the top of the blackboard there, and you replace the gradient with this values, what will happen?
+[01:04:09] And that star is actually equal to 1 over r1 to the power of
+[01:04:28] alpha, 1 over r2 to the power of alpha, and so on.
+[01:04:42] That's going to be an e to the power of rho vector.
+[01:05:04] And this product is not realized.
+[01:05:06] And the sum of the ei numbers, ri,
+[01:05:15] Now suppose that we take the i for which there exists an inverse j, the new allocation is better than rj.
+[01:05:39] In order to prove our max min-ferris, we have to have that the new allocation is even more resource-impossible,
+[01:05:45] otherwise it would be exactly the same algorithm.
+[01:05:48] So suppose that this is, this use of j gets more resource-impossible with the new allocation than what is not with the previous one.
+[01:05:54] Then we need to prove that if it is true, then there must exist another user age,
+[01:06:02] with an index age that is lower than j, which means that the user gets less resources than rj,
+[01:06:09] for which the age is less than this rj.
+[01:06:16] If we prove that, so for any possible addition b for which one user gets more,
+[01:06:22] and then the same allocation will subtract resources
+[01:06:25] from users that care less.
+[01:06:28] Then we know that R is maxing here.
+[01:06:32] So we need to prove that whenever
+[01:06:33] we have a relation like this, we will also find an H,
+[01:06:37] for which we have a relation like this.
+[01:06:39] An H less than J, for which there is things like that.
+[01:06:45] And to prove this, we start from here,
+[01:06:48] and we split this summation by highlighting
+[01:06:52] in the term, the j-th pair.
+[01:06:54] So we write it as the sum from i equal to 1 up to j minus 1.
+[01:07:00] So we stop one step before.
+[01:07:03] The i minus ri is divided by ri to the power of a.
+[01:07:07] Then we have the term in j, rj divided by rj to the power
+[01:07:23] of a plus the terms that are larger than j,
+[01:07:48] try to be consistent with the notation.
+[01:07:52] One of my professors when I was a student, the professor that I chose for my master's
+[01:07:58] Ph.D. set for my Ph.D. up there with Ph.D. was actually a professor of video networks.
+[01:08:04] It was old at the time. It looked old to me at the time. It was very good.
+[01:08:15] You remember all these steps, everything, but it was not very clean in the use of the board.
+[01:08:29] And so I remember that one day I was in his office and he told me,
+[01:08:36] but students are actually really complaining because I keep changing the notation where I develop an equation.
+[01:08:43] It's sort of obvious that it's the same term, right?
+[01:08:46] It should be obvious, but it is not obvious.
+[01:08:50] So I guess I changed alpha into a,
+[01:08:53] and I'm not as good as my old professor,
+[01:08:56] but it should be kind of obvious that it's the same symbol.
+[01:08:59] If you notice anything like that,
+[01:09:01] just raise your hands and let me know.
+[01:09:04] All right, so what is it?
+[01:09:06] So we highlight the middle term, the term j,
+[01:09:10] and we get this input. We know that we started from the fact that the gradient multiplied by the vector has to be negative, right?
+[01:09:21] And so we know that all this sum has to be less than the derivative.
+[01:09:25] This is something that we know because we started assuming that R is optimal for our contour.
+[01:09:35] Okay, so we are here. Now, we can multiply without loss, without losing the sign of the inequality.
+[01:09:43] We can multiply all these terms by this one, just to get rid of it.
+[01:09:49] Let me write it down.
+[01:09:54] We multiply right and left by Rj to the power of pi 1.
+[01:10:38] And this has to be less than or equal to 0, right?
+[01:10:40] This term is served in the middle of the theorem,
+[01:10:46] and therefore we can multiply the right-hand side
+[01:10:50] of this inequality in the left-hand side
+[01:10:52] and the right-hand side without changing
+[01:10:54] the sign of the inequality test, of course we need it.
+[01:10:57] Why do we do that?
+[01:10:58] Because with this multiplication,
+[01:11:00] these terms can be simplified, and we
+[01:11:02] can write the equality in this format.
+[01:11:11] We can collect the terms in Ri together.
+[01:11:16] So here we have rj divided by ri to the power of alpha
+[01:11:22] plus j minus rj plus.
+[01:11:39] Notice that in this summations, these terms
+[01:11:42] will change at every step because the index changes
+[01:11:46] while this term is constant, right?
+[01:11:49] It's an rj.
+[01:11:50] Now, since we have ordered the nodes
+[01:11:53] in increasing order of ri, we know
+[01:11:56] that for all the indices that are lower than j,
+[01:11:59] ri is lower than rj.
+[01:12:03] So this fraction is greater than 1.
+[01:12:09] By and large, this fraction is less than 1.
+[01:12:17] Of course, this has to be less than or equal to 0.
+[01:12:22] Follow me, right guys?
+[01:12:23] We have all of the notes in order of ri.
+[01:12:27] rj is a certain point in this sequence of allocations.
+[01:12:33] All points that come before have an allocation
+[01:12:35] that is lower than rj.
+[01:12:36] rj, so this ratio is greater than 1, almost a dollar.
+[01:12:40] And after rj gets an allocation that is larger than 1,
+[01:12:44] so this ratio is less than 1.
+[01:12:46] Why is this relevant?
+[01:12:47] Because when after is very large,
+[01:12:49] if we have a number that is less than 1,
+[01:12:51] brings a very high number, then this tends to zero.
+[01:12:56] And we can forget this term.
+[01:12:59] We can assume that this term is negligible.
+[01:13:04] So we can set 0 this term, or assume it is invisible,
+[01:13:10] and just focus on the remaining terms.
+[01:13:12] And we are almost done.
+[01:13:14] Because if we focus on the remaining terms,
+[01:13:16] we have this summation here that
+[01:13:21] considers all the nodes coming before node j.
+[01:13:25] It has to be less than or equal to 0.
+[01:13:53] By assumption, we said that bj is larger than rj.
+[01:13:59] So this difference is positive.
+[01:14:04] So if this sum has to be less than 0, and this one is positive,
+[01:14:08] it means that this one has to be strictly less than 0, right?
+[01:14:13] So what we find is that for i equal to 1 up to j minus 1
+[01:14:32] of what?
+[01:14:34] Of phi minus r phi, that would be pi rt divided by phi
+[01:14:47] to the power of 3 has to be strictly less than 0.
+[01:14:51] Strictly less, not less or equal, strictly less, right?
+[01:14:56] Because we are...
+[01:14:58] Here we have a positive term, this is not bigger than or equal, this is bigger than zero.
+[01:15:02] Which means that for this to be less than or equal to zero, this has to be strictly less than zero.
+[01:15:16] This has to be strictly less than zero, since these terms are always positive.
+[01:15:21] It means that there must be at least one each
+[01:15:28] between 1 and j plus 1, for which this term has to be negative, strictly negative.
+[01:15:41] Which means that vh is less than rh.
+[01:15:46] And this proves our claim.
+[01:15:48] So we show that any allocation that gives more than the ultimate solution of our original problem to one node
+[01:15:55] has to give less to one node that received lower allocations in the previous problem.
+[01:16:02] Right, so this means that the r star, alpha, or alpha,
+[01:16:10] that is very, very large, is mass meter.
+[01:16:22] What did I ask?
+[01:16:25] Oh, no.
+[01:16:26] Sorry.
+[01:16:26] I didn't realize that it was so long.
+[01:16:29] For 10 minutes.
+[01:16:30] So we will explain to you in a minute, but it's true.
+[01:16:46] OK, I can just do this as the next topic.
+[01:16:48] So we have defined utility functions. We have found some special utility functions that lead to allocations that appear in different terms.
+[01:17:05] In particular, if you consider this general utility function that we wrote somewhere,
+[01:17:10] If you consider the general utility function, ri, 1 minus alpha minus 1, divided by 1, etc.
+[01:17:25] This utility function leads to a location.
+[01:17:30] Optimal locations that change in alpha can respect different kernel spaces.
+[01:17:36] Now the next step is, alright, this is hopeful, we can define our utility functions.
+[01:17:41] By solving the maximization problem, we find the resource allocation that maximizes the function.
+[01:17:49] But how can I solve the problem?
+[01:18:03] We discussed one method, some I've used before, when we discussed the gradient ascent approach.
+[01:18:13] But now I wish to introduce a more analytical approach.
+[01:18:17] The gradient ascent approach is a numerical,
+[01:18:21] so you need to implement an algorithm
+[01:18:22] that makes the computation.
+[01:18:25] Now, we'll see an analytical approach,
+[01:18:30] something that allows you to find maximum certain basis
+[01:18:33] and a minimum.
+[01:18:35] So the problem that we want to find,
+[01:18:36] that we want to solve is the problem one.
+[01:18:38] We have a certain utility function
+[01:18:40] that is complicated over a certain domain.
+[01:18:42] We have some constraints.
+[01:18:44] So we want to maximize the user function, but not over the old domain, but only on a subdomain that is determined by these conditions.
+[01:18:56] So we have a constraint optimization problem. These are the constraints, the conditions that have to be respected for the solution to be valid.
+[01:19:07] and within the set of points that satisfy these conditions
+[01:19:15] we want to maximize the function.
+[01:19:18] We will link our attention to problems like these
+[01:19:21] where the conditions define a convex set
+[01:19:25] which means that they are either affine functions
+[01:19:28] or convex functions
+[01:19:31] so that the feasible set, so the set of points
+[01:19:35] that satisfy the constraints
+[01:19:37] and where the utility function is also defined
+[01:19:40] is also a convex set.
+[01:19:42] A convex set is a set where
+[01:19:44] every linear combination of points
+[01:19:45] is within a set.
+[01:19:47] No, every convex combination of points is within a set.
+[01:19:49] Right? We discussed it last time.
+[01:19:52] Pay attention that
+[01:19:54] this problem of maximizing
+[01:19:55] a concrete function
+[01:19:57] is exactly identical conceptually.
+[01:19:59] So if this is the same
+[01:20:02] maximizer, then
+[01:20:03] is to work on this complementary problem that is minimizing a convex function.
+[01:20:08] If you are as convex, minus you are as convex.
+[01:20:13] So we can either maximize our complete function or minimize our convex function.
+[01:20:20] Why do I say this? Because in many problems, rather than having a utility function that you want to maximize,
+[01:20:26] you have a cost function that you want to minimize.
+[01:20:28] You can redefine the cross-function as a negative utility function, and you are back to the original problem.
+[01:20:40] In order to solve this problem, we can use an approach that is pretty intuitive.
+[01:20:50] Consider, in this example, you have this utility function that you can see is not even from the table.
+[01:20:59] is just a certain intuitive function.
+[01:21:02] It has a global maximum that is here.
+[01:21:04] However, this intuitive function
+[01:21:06] is constrained by these other two functions, h1 and h2,
+[01:21:12] in this example, that have to be negative.
+[01:21:16] So we are only interested on the solutions
+[01:21:19] for which h1 and h2 are negative,
+[01:21:22] which means that in this lab, this point here
+[01:21:25] is not interesting for us, because for this point,
+[01:21:30] the function u2 is positive.
+[01:21:32] So it doesn't identify a physical region.
+[01:21:36] In this example, the physical region
+[01:21:38] is this one, actually, from here to here.
+[01:21:42] This one is also not feasible, because the function h1
+[01:21:45] is positive.
+[01:21:46] So it's only this interval of all.
+[01:21:49] In this interval, our maximum is reached at this point.
+[01:21:55] But if we neglect the constraints and try to maximize the original problem, then we will find this solution.
+[01:22:03] If we want to try to find the maximum within the constraint, a trick that we can adopt is to change our target function by subtracting the constraint function.
+[01:22:17] So rather than considering U-r, we might consider U-r minus the constraint function,
+[01:22:23] multiplying it by an undefined factor.
+[01:22:26] So we can define a new support function,
+[01:22:34] we can define a new function, let me call it,
+[01:22:43] that is given by our original function,
+[01:22:45] minus our constraint functions.
+[01:22:50] In this example, H1 of, well, in this case we only have,
+[01:22:59] And actually, this function might be multiplied by coefficients that are positive in order
+[01:23:12] to amplify the type of the feature.
+[01:23:15] We can add a constraint on the utility function, then forget our constraints and maximize
+[01:23:21] the new utility function over the old domain.
+[01:23:25] Why do we do that?
+[01:23:26] Because the constraint, since we are subtracting the constraint from the utility function,
+[01:23:31] In the points where the constraints are satisfied, these functions are negative, right?
+[01:23:38] Because our constraints require that the functions here are negative.
+[01:23:43] So when we subtract this function from the utility,
+[01:23:46] it means that within the feasible region, we are amplifying the value of our function.
+[01:23:51] So we are coming at this point.
+[01:23:58] This is the shape of the new function.
+[01:24:01] So we are finding that the box within the feasible region,
+[01:24:05] while outside the feasible region, at least one of these two equations,
+[01:24:10] these two functions, at least one of them is positive,
+[01:24:16] which means that we are decreasing the value of Q outside the feasible region.
+[01:24:22] So we are finding out these points and we are decreasing the points outside the feasible region.
+[01:24:26] So if we do things properly,
+[01:24:28] it is possible that the new maximum is an absolute maximum
+[01:24:32] without considering any longer training constraint
+[01:24:34] is actually the maximum that we have in the constraint program.
+[01:24:39] Right?
+[01:24:40] This is a waterfall method, so it means that we change
+[01:24:44] the utility function by penalizing any point that is outside
+[01:24:49] the physical condition.
+[01:24:51] And we penalize this point by adding the function
+[01:24:54] a penalty that is as large as possible
+[01:24:57] whenever the point R is outside the physical region.
+[01:25:02] While if it is inside the physical region,
+[01:25:04] then this term might become a booster.
+[01:25:08] This also works for the momentous.
+[01:25:11] That is the basic idea behind a very solid approach
+[01:25:15] that is proposed by Lagrange.
+[01:25:19] That has been proposed by Lagrange a few years ago.
+[01:25:25] And that consists, and I stop here, in defining what is called a Lagrangian function.
+[01:25:33] It is the top is one over there, so it's the original function,
+[01:25:37] not all the constraints that have to be complex,
+[01:25:42] multiplied by a certain coefficient, lambda I.
+[01:25:45] Plus, these are the constraints, but these, in the physical region, these are zero,
+[01:25:50] And for the reason that I will maybe explain that in the next time,
+[01:25:55] we can also neglect this part. This is not very important for us,
+[01:25:59] because any policy constraint can be expressed as a pair of inequality constraints.
+[01:26:05] So we can always write our maximization problem in terms of inequality constraints.
+[01:26:10] And we can define the Lagrange functions in this book.
+[01:26:14] Bear this in mind and we will move on here next week.
