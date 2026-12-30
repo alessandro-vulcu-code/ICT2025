@@ -1,0 +1,18 @@
+# BEACON dataset: gated, CC BY-NC 4.0, must not be redistributed
+BEACON-Keyboard/
+BEACON-Hardware/
+.cache/
+
+# Reference paper (third-party PDF)
+*.pdf
+
+# Generated outputs (rebuilt by the beacon.* scripts)
+results/
+
+# Python environment and caches
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
